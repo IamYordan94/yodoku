@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import HomeLayout from './layouts/HomeLayout';
 import Home from './pages/Home';
@@ -14,6 +14,7 @@ import { isNativeApp } from './utils/platform';
 import { App as CapApp } from '@capacitor/app';
 import { handleAuthCallback } from './utils/account';
 import { syncEntitlement } from './utils/entitlement';
+import { PLUS_VISIBLE } from './utils/monetization';
 
 // Lazy-loaded game pages for code splitting
 const LetterMixHome = lazy(() => import('./pages/LetterMixHome'));
@@ -113,7 +114,7 @@ function ExternalLinks() {
 // yodoku://auth/callback deep link (see AndroidManifest intent filter).
 function NativeDeepLinks() {
   useEffect(() => {
-    if (!isNativeApp()) return;
+    if (!PLUS_VISIBLE || !isNativeApp()) return;
     const sub = CapApp.addListener('appUrlOpen', async ({ url }) => {
       if (!url || !url.startsWith('yodoku://')) return;
       const res = await handleAuthCallback(url);
@@ -131,7 +132,7 @@ function NativeDeepLinks() {
 // call, and only for a visitor who actually has a session.
 function EntitlementSync() {
   useEffect(() => {
-    void syncEntitlement();
+    if (PLUS_VISIBLE) void syncEntitlement();
   }, []);
   return null;
 }
@@ -153,7 +154,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
-          <Route path="plus" element={<PlusPage />} />
+          <Route path="plus" element={PLUS_VISIBLE ? <PlusPage /> : <Navigate to="/" replace />} />
         </Route>
         <Route path="/lettermix">
           <Route index element={<LetterMixHome />} />

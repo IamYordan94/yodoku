@@ -1,12 +1,5 @@
 // Daily progress — "played today" signals for the hub strip.
-import { getLetterMixCompletedFor, getWordPoolDailyUnlockedLevel } from './storage';
-import { loadCboState } from './cbo-gameState';
-import { getQuizDone } from './quizStorage';
-
-export function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+import { getDailySummary } from './dailySummary';
 
 const PLAYED_KEYS: Record<string, string> = {
   orderle: 'yodoku_orderle_played',
@@ -30,38 +23,16 @@ export interface HubGame {
   played: boolean;
 }
 
+const HUB: Record<string, { accent: string; to: string }> = {
+  lettermix: { accent: '#D63B3B', to: '/lettermix' },
+  changebyone: { accent: '#3E9FA8', to: '/changebyone' },
+  wordpool: { accent: '#9FC3DA', to: '/wordpool' },
+  orderle: { accent: '#39c96b', to: '/orderle' },
+  fermi: { accent: '#ff6b35', to: '/fermi' },
+  quiz: { accent: '#8b5cf6', to: '/quiz' },
+  seven: { accent: '#E7B10A', to: '/seven' },
+};
+
 export function getTodayProgress(): HubGame[] {
-  const today = todayISO();
-  const lmEasy = getLetterMixCompletedFor(today, 'easy');
-  const lmMed = getLetterMixCompletedFor(today, 'medium');
-  const lmHard = getLetterMixCompletedFor(today, 'hard');
-  const cbo = loadCboState(today);
-  const cboPlayed = !!cbo && cbo.puzzles.some((p) => p.status === 'won' || p.status === 'playing');
-  let sevenPlayed = false;
-  try {
-    const s = localStorage.getItem('yodoku_seven_letters');
-    if (s) {
-      const d = JSON.parse(s) as Record<string, { foundWords?: string[] }>;
-      sevenPlayed = !!(d[today]?.foundWords && d[today].foundWords!.length > 0);
-    }
-  } catch {
-    // ignore
-  }
-  let orderlePlayed = false;
-  let fermiPlayed = false;
-  try {
-    orderlePlayed = localStorage.getItem(PLAYED_KEYS.orderle) === today;
-    fermiPlayed = localStorage.getItem(PLAYED_KEYS.fermi) === today;
-  } catch {
-    // ignore
-  }
-  return [
-    { id: 'lettermix', label: 'Clear the String', accent: '#D63B3B', to: '/lettermix', played: !!(lmEasy || lmMed || lmHard) },
-    { id: 'changebyone', label: 'Change by One', accent: '#3E9FA8', to: '/changebyone', played: cboPlayed },
-    { id: 'wordpool', label: 'Word Pool', accent: '#9FC3DA', to: '/wordpool', played: getWordPoolDailyUnlockedLevel(today) > 1 },
-    { id: 'orderle', label: 'ORDERLE', accent: '#39c96b', to: '/orderle', played: orderlePlayed },
-    { id: 'fermi', label: 'FERMI', accent: '#ff6b35', to: '/fermi', played: fermiPlayed },
-    { id: 'quiz', label: 'Quiz Master', accent: '#8b5cf6', to: '/quiz', played: !!getQuizDone(today) },
-    { id: 'seven', label: '7 Letters', accent: '#E7B10A', to: '/seven', played: sevenPlayed },
-  ];
+  return getDailySummary().items.map(({ id, label, played }) => ({ id, label, played, ...HUB[id] }));
 }

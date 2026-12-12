@@ -1,30 +1,30 @@
 // scripts/sustain/keepers/seven.mjs
 //
-// 7 Letters (game 7) serves boards on a `days % boards.length` rotation, so N
-// boards = a repeat every N days (target 180 = ~6 months). Boards are generated
-// from the curated standard by scripts/generate-seven-boards.mjs, which is
-// deterministic and supports --append / --count / --seed-base.
+// 7 Letters plays one board a day, the ones nobody has seen first (see
+// src/data/calendar/seven.json). This keeper makes new boards so there are
+// always DAYS_OF_NEW_BOARDS unseen ones waiting. They come from the shared word
+// list through scripts/generate-seven-boards.mjs, so nobody has to write them.
 //
-// Usage: node scripts/sustain/keepers/seven.mjs [--apply] [--target=180]
+// Usage: node scripts/sustain/keepers/seven.mjs [--apply] [--days=90]
 
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { p, readJson, log, arg } from '../lib.mjs';
+import { readCalendar } from '../../lib/content.mjs';
 
 export const game = '7 Letters';
 const FILE = () => p('public', 'data', 'seven-boards.json');
-const MIN_WORDS = 25;
+const DAYS_OF_NEW_BOARDS = 90;
+const MIN_WORDS = 18;
 
-export function topUp({ dryRun = true, target = Number(arg('target', 180)) } = {}) {
-  const data = readJson(FILE());
-  const boards = data.boards ?? [];
+export function topUp({ dryRun = true, days = Number(arg('days', DAYS_OF_NEW_BOARDS)) } = {}) {
+  const boards = readJson(FILE()).boards ?? [];
   const before = boards.length;
-  if (before >= target) {
-    return { ok: true, added: 0, note: `${before} boards (target ${target}) — runway ${before} days, nothing to do` };
-  }
-  if (dryRun) {
-    return { ok: true, added: 0, note: `would grow ${before} → ${target} boards (runway ${before} → ${target} days)` };
-  }
+  const planned = new Set(readCalendar('seven').days);
+  const unseen = boards.filter((b) => !b.retired && !planned.has(String(b.id))).length;
+  if (unseen >= days) return { ok: true, added: 0, note: `${unseen} new boards waiting, nothing to do` };
+  const target = before + days - unseen;
+  if (dryRun) return { ok: true, added: 0, note: `${unseen} new boards waiting, would make ${days - unseen} more` };
 
   const file = FILE();
   const backup = fs.readFileSync(file, 'utf8');
@@ -56,7 +56,7 @@ export function topUp({ dryRun = true, target = Number(arg('target', 180)) } = {
   return {
     ok: thin.length === 0 && idsOk,
     added: after.length - before,
-    note: `${before} → ${after.length} boards (runway ${after.length} days)`
+    note: `${before} → ${after.length} boards, ${unseen + after.length - before} new ones waiting`
       + (idsOk ? '' : ' BUT board ids are not sequential')
       + (thin.length ? ` BUT ${thin.length} board(s) have fewer than ${MIN_WORDS} words` : ''),
   };

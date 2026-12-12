@@ -1,11 +1,9 @@
 // scripts/sustain/lib.mjs
 // Shared helpers for the content sustainers ("keepers").
 //
-// The hub ships seven daily games. Each one draws its puzzle from a data source
-// with a FIXED number of items, picked by a date-derived index. That means every
-// game has a finite "runway": the number of days before a player sees a puzzle
-// they have already played. The keepers measure that runway and top the source up
-// before it runs short.
+// The hub ships seven daily games. Each one has a limited number of puzzles, so
+// each has a "runway": the number of days before a daily player meets one they
+// have already had. runway.mjs measures it; the keepers add puzzles where they can.
 //
 // Rule of this folder: nothing here talks to a model or the network unless a
 // keeper explicitly opts in. Deterministic, offline, stdlib + repo data only, so
@@ -85,20 +83,6 @@ export function jaccard(a, b) {
   let inter = 0;
   for (const t of A) if (B.has(t)) inter++;
   return inter / (A.size + B.size - inter);
-}
-
-/** Days until a `days % count` rotation repeats. */
-export function rotationRunway(count) {
-  return count;
-}
-
-/**
- * Statistical runway for a date-seeded random pick (fires with p = 1/count each
- * day). Returns the expected gap before the same item comes up again, which is
- * what a player actually experiences as "I've seen this already".
- */
-export function seededRandomRunway(count) {
-  return count;
 }
 
 export const STATUS = { OK: 'OK', WARN: 'WARN', LOW: 'LOW', FAIL: 'FAIL' };

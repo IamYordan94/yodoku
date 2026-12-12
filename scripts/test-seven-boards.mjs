@@ -3,8 +3,8 @@
 //
 //   node scripts/test-seven-boards.mjs
 //
-// Checks: 180 boards, sequential ids 0..179, every word in the curated universe
-// (english-common.txt minus names-blocklist.txt), every word contains the center,
+// Checks: sequential ids, every word in the curated universe
+// (english-common.txt minus answer-blocklist.txt), every word contains the center,
 // every word is formable from the board's letters, >=1 pangram per board, no
 // duplicate boards, and maxScore == a recomputed score.
 // Stats: words/board (min/median/max), maxScore range, and the share of boards a
@@ -26,9 +26,9 @@ function readList(rel) {
   return readFileSync(join(ROOT, 'scripts', 'data', rel), 'utf-8')
     .split(/\r?\n/).map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
-const names = new Set(readList('names-blocklist.txt'));
+const blocked = new Set(readList('answer-blocklist.txt'));
 const universe = new Set(
-  readList('english-common.txt').filter((w) => /^[a-z]+$/.test(w) && w.length >= 3 && w.length <= 7 && !names.has(w))
+  readList('english-common.txt').filter((w) => /^[a-z]+$/.test(w) && w.length >= 3 && w.length <= 7 && !blocked.has(w))
 );
 
 function isPangram(word, letters) {
@@ -55,7 +55,7 @@ const boards = data.boards;
 
 // ── Structural assertions ──────────────────────────────────────────────────
 assert(Array.isArray(boards), 'boards is not an array');
-assert(boards.length === 180, `expected 180 boards, got ${boards.length}`);
+assert(boards.length >= 180, `expected at least 180 boards, got ${boards.length}`);
 
 const keys = new Set();
 for (let i = 0; i < boards.length; i++) {
@@ -72,14 +72,18 @@ for (let i = 0; i < boards.length; i++) {
     assert(formable(w, b.letters), `board ${b.id}: word "${w}" not formable from letters`);
     if (isPangram(w, b.letters)) pangrams++;
   }
-  assert(pangrams >= 1, `board ${b.id}: no pangram`);
+  assert(pangrams >= 1 || b.retired, `board ${b.id}: no pangram`);
+  const accepted = new Set(b.words);
+  for (const w of universe) {
+    assert(accepted.has(w) || !w.includes(b.center) || !formable(w, b.letters), `board ${b.id}: refuses the valid word "${w}"`);
+  }
   const rec = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
   assert(rec === b.maxScore, `board ${b.id}: maxScore ${b.maxScore} != recomputed ${rec}`);
   const key = [...b.letters].sort().join('') + '|' + b.center;
   assert(!keys.has(key), `duplicate board ${key}`);
   keys.add(key);
 }
-console.log('structure: 180 boards, ids 0..179, all words curated + centered + formable, >=1 pangram, maxScore exact, 0 duplicate boards');
+console.log(`structure: ${boards.length} boards, ids 0..${boards.length - 1}, all words curated + centered + formable, >=1 pangram, maxScore exact, 0 duplicate boards`);
 
 // ── Stats ──────────────────────────────────────────────────────────────────
 const wc = boards.map((b) => b.words.length).sort((a, b) => a - b);

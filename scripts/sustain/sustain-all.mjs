@@ -1,105 +1,65 @@
 // scripts/sustain/sustain-all.mjs
 //
-// One entry point that runs every game's content keeper, then re-measures the
-// runway so you can see what actually changed. This is what the weekly GitHub
-// Actions workflow runs; it works the same locally.
+// The weekly refill of all seven games. The GitHub job runs this; it works the
+// same on your own computer.
 //
-//   node scripts/sustain/sustain-all.mjs              # dry run: report only
+//   node scripts/sustain/sustain-all.mjs              # report only
 //   node scripts/sustain/sustain-all.mjs --apply      # write changes
 //   node scripts/sustain/sustain-all.mjs --apply --only=quiz,fermi
 //
-// Exit code is 0 only when every game ends above its runway floor. A keeper that
-// cannot refill a game is reported as a failure — silently "passing" a starving
-// game is the one outcome this script must never produce.
+// Order: write down the coming two weeks, let every keeper add puzzles, write
+// down again. New puzzles therefore never move a day that was already planned.
+//
+// One keeper that fails does not stop the others: each restores its own file,
+// so what the others added is still good and is worth publishing. Exit code 1
+// means a keeper broke. Whether a game needs new puzzles is for runway.mjs --check.
 
-import { measure, FLOOR_DAYS, CRIT_DAYS } from './runway.mjs';
-import { table, log, arg, STATUS } from './lib.mjs';
+import { spawnSync } from 'node:child_process';
+import { measure, report } from './runway.mjs';
+import { log, arg, p } from './lib.mjs';
 
-async function loadKeepers() {
-  const [lettermix, wordpool, orderle, fermi, seven, quiz, cbo, exportDailybrain] = await Promise.all([
-    import('./keepers/lettermix.mjs'),
-    import('./keepers/wordpool.mjs'),
-    import('./keepers/orderle.mjs'),
-    import('./keepers/fermi.mjs'),
-    import('./keepers/seven.mjs'),
-    import('./keepers/quiz.mjs'),
-    import('./keepers/cbo.mjs'),
-    import('./keepers/export-dailybrain.mjs'),
-  ]);
+const KEEPERS = [
+  ['lettermix', 'Clear the String', (m, o) => m.topUp(o)],
+  ['wordpool', 'Word Pool', (m, o) => m.topUp(o)],
+  ['orderle', 'ORDERLE', (m, o) => m.topUp(o)],
+  ['fermi', 'FERMI', (m, o) => m.topUp(o)],
+  ['seven', '7 Letters', (m, o) => m.topUp(o)],
+  ['quiz', 'Quiz Master', (m, o) => m.topUp(o)],
+  ['cbo', 'Change by One', (m) => m.check()],
+  // Reads the files the others just wrote, so it goes last.
+  ['export-dailybrain', 'Calendar export', (m, o) => m.exportDailybrain(o)],
+];
 
-  // Order matters: the generators that rewrite a whole file run before the
-  // export that reads those files.
-  return [
-    { name: 'Clear the String', key: 'lettermix', module: lettermix, run: (o) => lettermix.topUp(o) },
-    { name: 'Word Pool', key: 'wordpool', module: wordpool, run: (o) => wordpool.topUp(o) },
-    { name: 'ORDERLE', key: 'orderle', module: orderle, run: (o) => orderle.topUp(o) },
-    { name: 'FERMI', key: 'fermi', module: fermi, run: (o) => fermi.topUp(o) },
-    { name: '7 Letters', key: 'seven', module: seven, run: (o) => seven.topUp(o) },
-    { name: 'Quiz Master', key: 'quiz', module: quiz, run: (o) => quiz.topUp(o) },
-    { name: 'Change by One', key: 'cbo', module: cbo, run: () => cbo.check() },
-    { name: 'Calendar export', key: 'export', module: exportDailybrain, run: (o) => exportDailybrain.exportDailybrain(o) },
-  ];
+function planCalendar(dryRun) {
+  const res = spawnSync(process.execPath, [p('scripts', 'plan-calendar.mjs'), ...(dryRun ? ['--check'] : [])], { cwd: p(), encoding: 'utf8' });
+  if (res.status !== 0) throw new Error(`the calendar could not be written, so no puzzles were added:\n${res.stderr || res.stdout}`);
 }
 
-function indexByKey(games) {
-  return new Map(games.map((g) => [g.key, g]));
+const dryRun = !arg('apply');
+const only = arg('only') ? String(arg('only')).split(',').map((s) => s.trim()) : null;
+
+log(dryRun ? 'REPORT ONLY, nothing is written\n' : 'REFILL\n');
+planCalendar(dryRun);
+
+const failed = [];
+for (const [key, name, run] of KEEPERS) {
+  if (only && !only.includes(key)) continue;
+  let res;
+  try {
+    res = await run(await import(`./keepers/${key}.mjs`), { dryRun });
+  } catch (e) {
+    res = { ok: false, note: e.message };
+  }
+  if (!res.ok) failed.push(name);
+  log(`${res.ok ? ' ok ' : 'FAIL'} ${name.padEnd(16)} ${res.note}`);
+  const rejected = res.rejected ?? [];
+  for (const r of rejected.slice(0, 5)) log(`        rejected: ${r}`);
+  if (rejected.length > 5) log(`        … and ${rejected.length - 5} more`);
 }
 
-async function main() {
-  const apply = Boolean(arg('apply'));
-  const only = arg('only');
-  const wanted = only ? String(only).split(',').map((s) => s.trim()).filter(Boolean) : null;
-  const dryRun = !apply;
-
-  const before = measure();
-  const beforeByKey = indexByKey(before);
-  const keepers = await loadKeepers();
-
-  log(`${apply ? 'APPLY' : 'DRY RUN'} — ${before.length} games · floor ${FLOOR_DAYS}d · critical ${CRIT_DAYS}d\n`);
-  const results = [];
-
-  for (const keeper of keepers) {
-    if (wanted && !wanted.includes(keeper.key)) continue;
-    let res;
-    try {
-      res = keeper.run({ dryRun });
-    } catch (e) {
-      res = { ok: false, added: 0, note: `threw ${e.message}` };
-    }
-    results.push({ keeper: keeper.name, key: keeper.key, ...res });
-    log(`${res.ok ? ' ok ' : 'FAIL'} ${keeper.name.padEnd(16)} ${res.note}`);
-    for (const r of res.rejected ?? []) log(`        rejected: ${r}`);
-  }
-
-  const after = measure();
-  const afterByKey = indexByKey(after);
-
-  log('\nRunway before → after');
-  log(table(after.map((g) => {
-    const b = beforeByKey.get(g.key);
-    const bDays = b?.runway === Infinity ? 'generated' : `${b?.runway ?? '?'}d`;
-    const aDays = g.runway === Infinity ? 'generated' : `${g.runway}d`;
-    return {
-      game: g.game,
-      before: bDays,
-      after: aDays,
-      status: apply ? g.status : (b?.status ?? g.status),
-    };
-  })));
-
-  const starving = after.filter((g) => g.runway !== Infinity && g.runway < FLOOR_DAYS);
-  const failed = results.filter((r) => !r.ok);
-
-  if (starving.length) {
-    log(`\nStill below the ${FLOOR_DAYS}-day floor: ${starving.map((g) => `${g.game} (${g.runway}d)`).join(', ')}`);
-    log('Add more material to scripts/sustain/facts/ (or raise the generator targets) and run again.');
-  }
-  if (failed.length) log(`\nKeepers that failed: ${failed.map((f) => f.keeper).join(', ')}`);
-  if (!starving.length && !failed.length) {
-    log(`\nAll games above the ${FLOOR_DAYS}-day floor.${apply ? ' Changes written — commit them to publish.' : ' (dry run: nothing written)'}`);
-  }
-
-  if (failed.length || (apply && starving.length)) process.exit(1);
+planCalendar(dryRun);
+log(`\n${report(await measure())}`);
+if (failed.length) {
+  log(`\nKeepers that failed: ${failed.join(', ')}`);
+  process.exitCode = 1;
 }
-
-main();

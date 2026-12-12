@@ -99,21 +99,6 @@
     "difficulty": 1
   },
   {
-    "category": "grammar",
-    "rule": "Structuring a persuasive speech",
-    "items": [
-      "open by stating the purpose",
-      "establish the problem",
-      "give evidence and reasoning",
-      "present the strongest point",
-      "issue a call to action",
-      "close with a memorable line"
-    ],
-    "reveal": "Save the strongest argument for second-to-last: an audience remembers the middle of a speech least. The close has to be quotable, because that is the line they carry out of the room.",
-    "citation": "https://www.britannica.com/",
-    "difficulty": 2
-  },
-  {
     "category": "everyday",
     "rule": "Tying a shoelace with the loop method",
     "items": [
@@ -169,19 +154,6 @@
     "reveal": "Triassic, Jurassic, Cretaceous — the three periods that together make up the Mesozoic, ending 66 million years ago with the impact that ended the non-avian dinosaurs.",
     "citation": "https://www.britannica.com/science/geologic-time",
     "difficulty": 2
-  },
-  {
-    "category": "biology",
-    "rule": "Development of a honey bee",
-    "items": [
-      "egg",
-      "larva",
-      "pupa",
-      "adult bee"
-    ],
-    "reveal": "Complete metamorphosis. Whether the adult emerges as a worker or a queen is decided by diet: royal jelly throughout the larval stage produces a queen.",
-    "citation": "https://www.britannica.com/",
-    "difficulty": 1
   },
   {
     "category": "biology",

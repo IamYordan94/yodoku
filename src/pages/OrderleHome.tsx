@@ -1,23 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
-import { ORDERLE_BANK } from '../utils/puzzleGenerator';
-
-const LAUNCH_DATE = '2026-08-07';
-const DAY_MS = 86400000;
-
-function getTodayIndex(): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const now = new Date();
-  const days = Math.floor((utcDay(now) - utcDay(new Date(LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS);
-  return ((days % ORDERLE_BANK.length) + ORDERLE_BANK.length) % ORDERLE_BANK.length;
-}
+import { orderleDaily } from '../utils/bankDaily';
+import { getTodayDateStr } from '../utils/dailySeed';
 
 export default function OrderleHome() {
-  const todayIdx = getTodayIndex();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getTodayDateStr();
+  const { num, item: puzzle } = orderleDaily.forDate(today);
   const [showHowToPlay, setShowHowToPlay] = useState(false);
-  const puzzle = ORDERLE_BANK[todayIdx] || null;
 
   return (
     <div className="relative min-h-screen" style={{ background: 'var(--ol-bg)', color: 'var(--ol-text)' }}>
@@ -64,7 +54,7 @@ export default function OrderleHome() {
               <div className="flex flex-col items-start gap-2 min-w-0">
                 <div className="flex items-baseline gap-[10px] flex-wrap">
                   <div className="font-black" style={{ color: 'var(--ol-ink)' }}>Daily puzzle</div>
-                  <div className="text-sm font-bold" style={{ color: 'var(--ol-ink-soft)' }}>#{todayIdx} · {today}</div>
+                  <div className="text-sm font-bold" style={{ color: 'var(--ol-ink-soft)' }}>#{num} · {today}</div>
                 </div>
                 {puzzle && (
                   <p className="text-sm font-bold m-0" style={{ color: '#2a9f52' }}>

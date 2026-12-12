@@ -83,9 +83,9 @@ export function pickWords(wordsByLen, config, rand, used = new Set()) {
   return words;
 }
 
-export function generateOne(dateStr, level, wordsByLen) {
+export function generateOne(dateStr, level, wordsByLen, variant = '') {
   const config = CONFIG[level];
-  const rand = seedRandom(dateStr + '-' + level);
+  const rand = seedRandom(dateStr + '-' + level + variant);
 
   const used = new Set();
   const words = pickWords(wordsByLen, config, rand, used);
@@ -110,13 +110,13 @@ export function generateOne(dateStr, level, wordsByLen) {
  * The old 15 MB words.json dictionary is packed with non-words ("ignobly",
  * "hyalite", "zel", "vau") — drawing solutions from it produced puzzles nobody
  * could beat. Every solution word must be a word a player recognises, so the
- * pool is the curated list minus the given-name/surname blocklist.
+ * pool is the curated list minus scripts/data/answer-blocklist.txt.
  */
 export function loadPools() {
   const wordsPath = join(__dirname, '..', 'public', 'words-cbo.json');
   const data = JSON.parse(readFileSync(wordsPath, 'utf-8'));
-  const nameBlocklist = new Set(
-    readFileSync(join(__dirname, 'data', 'names-blocklist.txt'), 'utf-8')
+  const blocklist = new Set(
+    readFileSync(join(__dirname, 'data', 'answer-blocklist.txt'), 'utf-8')
       .split(/\r?\n/)
       .map((w) => w.trim().toLowerCase())
       .filter(Boolean)
@@ -130,9 +130,41 @@ export function loadPools() {
     if (!Array.isArray(entries)) continue;
     wordsByLen[key] = entries
       .map((w) => String(w).toLowerCase())
-      .filter((w) => w.length === n && !nameBlocklist.has(w));
+      .filter((w) => w.length === n && !blocklist.has(w));
   }
   return wordsByLen;
+}
+
+/**
+ * --clean --from=YYYY-MM-DD: replace only the coming puzzles that use a blocked
+ * word, and add a puzzle for any day that has none. Everything else keeps its
+ * exact bytes; days before --from are never replaced.
+ */
+export function cleanPuzzles(puzzles, from, wordsByLen) {
+  const allowed = new Set(Object.values(wordsByLen).flat());
+  let replaced = 0;
+  // Two days were in the file twice (a clock-change bug when it was made). The
+  // game shows the first one, so that is the one to keep.
+  const seen = new Set();
+  const unique = puzzles.filter((p) => !seen.has(p.date + p.level) && seen.add(p.date + p.level));
+  const out = unique.map((p) => {
+    if (p.date < from || p.solutionWords.every((w) => allowed.has(w))) return p;
+    replaced++;
+    return generateOne(p.date, p.level, wordsByLen, '-clean');
+  });
+  const have = new Set(out.map((p) => `${p.date}|${p.level}`));
+  const dates = out.map((p) => p.date).sort();
+  let added = 0;
+  for (let t = Date.parse(dates[0]); t <= Date.parse(dates[dates.length - 1]); t += 86400000) {
+    const date = new Date(t).toISOString().slice(0, 10);
+    for (const level of LEVELS) {
+      if (have.has(`${date}|${level}`)) continue;
+      out.push(generateOne(date, level, wordsByLen));
+      added++;
+    }
+  }
+  const order = (p) => p.date + LEVELS.indexOf(p.level);
+  return { puzzles: added ? out.sort((a, b) => order(a).localeCompare(order(b))) : out, replaced, added };
 }
 
 function main() {
@@ -154,6 +186,15 @@ function main() {
     const hit = argv.find((a) => a.startsWith(`--${n}=`));
     return hit ? hit.slice(n.length + 3) : dflt;
   };
+  if (argv.includes('--clean')) {
+    const from = getArg('from');
+    if (!from) throw new Error('--clean needs --from=YYYY-MM-DD');
+    const file = join(__dirname, '..', 'public', 'data', 'lettermix-puzzles.json');
+    const res = cleanPuzzles(JSON.parse(readFileSync(file, 'utf-8')), from, wordsByLen);
+    writeFileSync(file, JSON.stringify(res.puzzles, null, 2) + '\n');
+    console.log(`Replaced ${res.replaced} puzzles that used a blocked word, added ${res.added} missing.`);
+    return;
+  }
   const APPEND = argv.includes('--append');
   const endDate = new Date(getArg('to', '2026-12-31'));
 

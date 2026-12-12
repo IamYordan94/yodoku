@@ -1,9 +1,8 @@
 // scripts/sustain/keepers/wordpool.mjs
 //
-// Word Pool (game 3) picks a category per day with a date-seeded random index
-// (getDailyPuzzleIndex), so with 35 categories a player meets the same category
-// roughly every 35 days — the shortest rotation in the hub after FERMI. The
-// runway is therefore the number of categories.
+// Word Pool (game 3) plays one category a day: new ones first, then the longest
+// rested (src/data/calendar/wordpool.json). With 45 categories each one returns
+// every 45 days.
 //
 // This keeper appends new themed categories (6 levels each) from
 // scripts/sustain/facts/wordpool-facts.json. A category is rejected if its name
@@ -66,7 +65,7 @@ export function topUp({ dryRun = true } = {}) {
     return {
       ok: true, added: added.length, rejected,
       note: added.length
-        ? `would add ${added.length} categories (${before} → ${before + added.length}, runway ${before} → ${before + added.length} days)`
+        ? `would add ${added.length} categories (${before} → ${before + added.length})`
         : `nothing to add (${rejected.length} rejected)`,
     };
   }
@@ -76,7 +75,7 @@ export function topUp({ dryRun = true } = {}) {
   return {
     ok: true, added: added.length, rejected,
     note: changed
-      ? `${before} → ${existing.length} categories (runway ${before} → ${existing.length} days)`
+      ? `${before} → ${existing.length} categories`
       : 'file already up to date',
   };
 }

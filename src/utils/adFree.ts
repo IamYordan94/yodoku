@@ -4,7 +4,8 @@
 // before. The gate returns LOAD for every signal combination that is false —
 // i.e. ordinary web traffic. It returns BLOCK only for:
 //   • the native Android app (always), and
-//   • a web visitor with an active Yodoku+ state (?plus=1 / persisted flag).
+//   • a web visitor with a stored Yodoku+ state. There is deliberately no
+//     address switch for it: ?plus=1 used to turn the ads off for anyone.
 //
 // index.html mirrors this table in a tiny inline <head> guard so the Monetag
 // tag never even requests for those visitors. scripts/test-ad-guard.mjs
@@ -15,8 +16,6 @@ export const PLUS_STORAGE_KEY = 'yodoku_plus_local';
 export interface AdGuardSignals {
   /** ?native=1 — debug override that simulates the native app in a browser. */
   nativeParam: boolean;
-  /** ?plus=1 — debug override that simulates a Yodoku+ subscriber. */
-  plusParam: boolean;
   /** window.Capacitor.isNativePlatform() (or platform !== 'web'). */
   capacitorNative: boolean;
   /** Native WebView origin: https://localhost (Capacitor server.androidScheme). */
@@ -63,7 +62,7 @@ export function isNativeShell(win: GuardWindow): boolean {
 
 /** True when the visitor must never receive the ad tag. */
 export function isAdFree(s: AdGuardSignals): boolean {
-  return s.nativeParam || s.plusParam || s.capacitorNative || s.nativeOrigin || s.storedPlus;
+  return s.nativeParam || s.capacitorNative || s.nativeOrigin || s.storedPlus;
 }
 
 /**
@@ -97,7 +96,6 @@ export function currentSignals(win: GuardWindow): AdGuardSignals {
   }
   return {
     nativeParam: hasSearchFlag(search, 'native'),
-    plusParam: hasSearchFlag(search, 'plus'),
     capacitorNative,
     nativeOrigin: isNativeOrigin(loc.protocol ?? '', loc.hostname ?? '', loc.port ?? ''),
     storedPlus: readStoredPlus(win),

@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
 import { CATEGORY_META, QUIZ_PER_DAY, getQuizNumber } from '../utils/quizLogic';
 import { getStreak } from '../utils/quizStorage';
-import { getTodayUTCStr } from '../utils/dailySeed';
+import { getTodayDateStr } from '../utils/dailySeed';
 
 export default function QuizHome() {
-  const date = getTodayUTCStr();
+  const date = getTodayDateStr();
   const num = getQuizNumber(date);
   const streak = getStreak();
   const [showHowToPlay, setShowHowToPlay] = useState(false);

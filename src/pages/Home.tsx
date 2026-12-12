@@ -8,6 +8,7 @@ import NewsletterSignup from '../components/NewsletterSignup';
 import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
 import { getTodayProgress } from '../utils/dailyProgress';
+import { PLUS_VISIBLE } from '../utils/monetization';
 
 type GameCardProps = {
   delay?: number;
@@ -258,24 +259,26 @@ export default function Home() {
           }}>
             7 games
           </span>
-          <Link
-            to="/plus"
-            className="ml-auto"
-            style={{
-              background: 'linear-gradient(180deg,#2a2d38,#1E2028)',
-              color: 'var(--yodoku-lime)',
-              border: '2px solid var(--yodoku-lime)',
-              borderRadius: '999px',
-              padding: '5px 13px',
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '11px',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textDecoration: 'none',
-            }}
-          >
-            YODOKU+ ✦
-          </Link>
+          {PLUS_VISIBLE && (
+            <Link
+              to="/plus"
+              className="ml-auto"
+              style={{
+                background: 'linear-gradient(180deg,#2a2d38,#1E2028)',
+                color: 'var(--yodoku-lime)',
+                border: '2px solid var(--yodoku-lime)',
+                borderRadius: '999px',
+                padding: '5px 13px',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: '11px',
+                fontWeight: 800,
+                letterSpacing: '0.08em',
+                textDecoration: 'none',
+              }}
+            >
+              YODOKU+ ✦
+            </Link>
+          )}
         </div>
         <p
           className="text-sm font-semibold m-0"
@@ -306,7 +309,7 @@ export default function Home() {
 
       {/* Countdown to the next daily reset — in the hub header area */}
       <div className="px-4 md:px-6 max-w-[1040px] mx-auto mt-5">
-        <NextDailyCountdown mode="utc" />
+        <NextDailyCountdown />
       </div>
 
       {/* Today progress strip */}

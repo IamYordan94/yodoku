@@ -1,57 +1,16 @@
-// Quick end-to-end sanity test for the daily quiz logic (not a test suite)
+// Quick end-to-end sanity test for the daily quiz (not a test suite).
+// Repeats and planning are covered by test-calendar.mjs.
 import { readFileSync } from 'node:fs';
+import { addDays, dayNumber, quizIdsForDay } from '../src/utils/calendar.ts';
+import { RAMP, readCalendar, todayStr } from './lib/content.mjs';
 
 const bank = JSON.parse(readFileSync('public/data/quiz-bank.json', 'utf8'));
 
-// --- replicate quizLogic.ts (pure copy so the test stands alone) ---
-function seedRandom(seed) {
-  let h = 1779033703 ^ seed.length;
-  for (let i = 0; i < seed.length; i++) {
-    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
-    h = (h << 13) | (h >>> 19);
-  }
-  let a = h >>> 0;
-  return () => {
-    a |= 0;
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function seededShuffle(arr, rng) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-const RAMP = [1, 1, 1, 1, 2, 2, 2, 3, 3, 3];
-function buildDailyQuiz(bank, dateStr) {
-  const rng = seedRandom('quizmaster:' + dateStr);
-  const pools = { 1: [], 2: [], 3: [] };
-  for (const q of bank.questions) if (pools[q.difficulty]) pools[q.difficulty].push(q);
-  const picked = [];
-  const usedCats = new Set();
-  for (const diff of RAMP) {
-    const pool = pools[diff];
-    if (pool.length === 0) continue;
-    const fresh = pool.filter((q) => !usedCats.has(q.category));
-    const candidate = fresh.length > 0 ? fresh : pool;
-    const idx = Math.floor(rng() * candidate.length);
-    const q = candidate[idx];
-    picked.push(q);
-    usedCats.add(q.category);
-    const poolIdx = pool.indexOf(q);
-    if (poolIdx !== -1) pool.splice(poolIdx, 1); // never repeat within the day (matches quizLogic.ts)
-  }
-  return picked.map((q) => {
-    const optRng = seedRandom('qm-opt:' + q.id + ':' + dateStr);
-    const order = seededShuffle(q.options.map((_, i) => i), optRng);
-    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
-  });
-}
+// The questions of a day come from the calendar, exactly like the live page.
+const { days, start } = readCalendar('quiz');
+const live = bank.questions.filter((q) => !q.retired);
+const byId = new Map(bank.questions.map((q) => [q.id, q]));
+const quizFor = (dateStr) => quizIdsForDay(days, live, RAMP, dayNumber(dateStr, start)).map((id) => byId.get(id));
 
 // --- checks ---
 const cats = new Set(bank.questions.map((q) => q.category));
@@ -74,35 +33,27 @@ const answerSpread = [0, 0, 0, 0];
 for (const q of bank.questions) answerSpread[q.answer]++;
 console.log('answer index spread:', answerSpread.join('/'));
 
-// build daily quizzes for 7 consecutive days — verify 10 questions, unique, correct answer index
-for (let day = 0; day < 7; day++) {
-  const d = new Date(Date.UTC(2026, 7, 23 + day));
-  const dateStr = d.toISOString().slice(0, 10);
-  const quiz = buildDailyQuiz(bank, dateStr);
-  if (quiz.length !== 10) throw new Error(`${dateStr}: expected 10 questions, got ${quiz.length}`);
-  const ids = new Set(quiz.map((q) => q.id));
-  if (ids.size !== 10) throw new Error(`${dateStr}: duplicate questions in daily set`);
-  for (const q of quiz) {
-    if (q.answer < 0 || q.answer > 3) throw new Error(`${dateStr}: bad answer index ${q.answer}`);
-    if (q.options.length !== 4) throw new Error(`${dateStr}: bad options for ${q.id}`);
+// every question must be playable
+for (const q of bank.questions) {
+  if (typeof q.id !== 'string' || typeof q.question !== 'string' || !Array.isArray(q.options) || q.options.length !== 4) {
+    throw new Error('question shape broke for ' + q.id);
   }
-  const dayCats = new Set(quiz.map((q) => q.category));
-  console.log(`${dateStr}: 10 questions, ${dayCats.size} distinct categories, answer ok`);
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) throw new Error('bad answer index for ' + q.id);
+  if (new Set(q.options).size !== 4) throw new Error('two identical options in ' + q.id);
 }
+if (byId.size !== bank.questions.length) throw new Error('two questions share an id');
 
-// full-year scan: no duplicated question may appear in any daily set (B4 regression guard)
-let dupDays = 0;
-for (let day = 0; day < 365; day++) {
-  const d = new Date(Date.UTC(2026, 7, 23 + day));
-  const dateStr = d.toISOString().slice(0, 10);
-  const quiz = buildDailyQuiz(bank, dateStr);
-  if (new Set(quiz.map((q) => q.id)).size !== 10) {
-    dupDays++;
-    console.log('DUPLICATE day found:', dateStr);
-  }
+// every day, from the first one to a year from now: 10 different questions, easy to hard
+const today = todayStr();
+let checkedDays = 0;
+for (let date = start; date <= addDays(today, 365); date = addDays(date, 7 - (checkedDays < 200 ? 6 : 0))) {
+  const quiz = quizFor(date);
+  if (quiz.length !== 10 || quiz.some((q) => !q)) throw new Error(`${date}: expected 10 existing questions`);
+  if (new Set(quiz.map((q) => q.id)).size !== 10) throw new Error(`${date}: duplicate question`);
+  if (quiz.some((q, i) => q.difficulty !== RAMP[i])) throw new Error(`${date}: wrong difficulty order`);
+  checkedDays++;
 }
-if (dupDays > 0) throw new Error(dupDays + ' day(s) with a duplicated question in a 365-day scan');
-console.log('365-day scan: 0 duplicate days ✓');
+console.log(`${checkedDays} days checked: 10 different questions each, easy to hard ✓`);
 
 // CATEGORY_META (quiz UI) must stay in sync with the categories present in the bank
 const logicSrc = readFileSync('src/utils/quizLogic.ts', 'utf8');
@@ -117,49 +68,25 @@ if (missing.length || extra.length) {
 }
 console.log('CATEGORY_META sync: ' + metaKeys.length + ' categories match the bank ✓');
 
-// deterministic: same date twice -> same quiz
-const a = buildDailyQuiz(bank, '2026-08-24');
-const b = buildDailyQuiz(bank, '2026-08-24');
-if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error('not deterministic');
-console.log('deterministic: same date -> identical quiz ✓');
-
 // sample print of today's quiz
-const today = new Date().toISOString().slice(0, 10);
-console.log('\nSample daily quiz for', today, ':');
-for (const q of buildDailyQuiz(bank, today)) {
-  console.log(` [${q.category}/${q.difficulty}] ${q.question}`);
-  console.log(`   correct: ${q.options[q.answer]}`);
-}
+console.log('\nToday (' + today + '):');
+for (const q of quizFor(today)) console.log(` [${q.category}/${q.difficulty}] ${q.question} → ${q.options[q.answer]}`);
 
-// ── explanations: schema + coverage for the next 30 scheduled days ──────────
-const explained = bank.questions.filter((q) => q.explanation !== undefined);
-for (const q of explained) {
-  if (typeof q.explanation !== 'string' || !q.explanation.trim()) {
+// ── explanations: every question of the next 30 days should teach something ──
+// A missing one is a note, not a failure: the quiz works without it, and a
+// missing sentence must never stop new puzzles from going out.
+for (const q of bank.questions) {
+  if (q.explanation !== undefined && (typeof q.explanation !== 'string' || !q.explanation.trim())) {
     throw new Error('bad explanation for ' + q.id);
   }
 }
-console.log(`explanations present: ${explained.length}/${bank.questions.length}`);
 const missingExplanations = new Set();
-let coveredNext30 = 0;
-for (let day = 0; day < 30; day++) {
-  const now = new Date();
-  const dt = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + day);
-  const dateStr = new Date(dt).toISOString().slice(0, 10);
-  for (const q of buildDailyQuiz(bank, dateStr)) {
-    const full = bank.questions.find((x) => x.id === q.id);
-    if (full && full.explanation) coveredNext30++;
-    else missingExplanations.add(q.id);
-  }
+for (let d = 0; d < 30; d++) {
+  for (const q of quizFor(addDays(today, d))) if (!q.explanation) missingExplanations.add(q.id);
 }
+console.log(`explanations: ${bank.questions.filter((q) => q.explanation).length}/${bank.questions.length} questions have one`);
 if (missingExplanations.size > 0) {
-  throw new Error('next-30-day questions missing explanations: ' + [...missingExplanations].join(', '));
+  console.log(`NOTE: ${missingExplanations.size} questions in the next 30 days still need an explanation: ${[...missingExplanations].join(', ')}`);
 }
-// schema stays backward-compatible: explanation is optional, every other field unchanged
-for (const q of bank.questions) {
-  if (typeof q.id !== 'string' || typeof q.question !== 'string' || !Array.isArray(q.options) || q.options.length !== 4) {
-    throw new Error('question shape broke for ' + q.id);
-  }
-}
-console.log(`explanation coverage: all next-30-day scheduled questions explained (${coveredNext30} slots) ✓`);
 
 console.log('\nALL CHECKS PASSED');

@@ -1,8 +1,10 @@
 // QUIZ MASTER — pure game logic (daily general-knowledge quiz)
 
 import { seedRandom } from './dailySeed';
+import { dayNumber, quizIdsForDay, type MultiCalendar } from './calendar';
+import quizCalendar from '../data/calendar/quiz.json';
 
-export const QUIZ_LAUNCH_DATE = '2026-08-22';
+export const QUIZ_LAUNCH_DATE = quizCalendar.start;
 export const QUIZ_PER_DAY = 10;
 // Difficulty ramp: 4 easy, 3 medium, 3 hard
 export const RAMP: (1 | 2 | 3)[] = [1, 1, 1, 1, 2, 2, 2, 3, 3, 3];
@@ -17,6 +19,8 @@ export interface QuizQuestion {
   hint?: string;
   /** Optional teaching line shown when the answer is revealed (wrong answers). */
   explanation?: string;
+  /** Keep for past days, never schedule again. */
+  retired?: boolean;
 }
 
 export interface QuizCategory {
@@ -48,15 +52,9 @@ export const CATEGORY_META: Record<string, { label: string; emoji: string }> = {
   animals: { label: 'Animals', emoji: '🦁' },
 };
 
-const DAY_MS = 86400000;
-
 /** Quiz number = days since launch. Same for everyone, ticks daily. */
 export function getQuizNumber(dateStr: string): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const days = Math.floor(
-    (utcDay(new Date(dateStr + 'T00:00:00Z')) - utcDay(new Date(QUIZ_LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS
-  );
-  return Math.max(days, 0);
+  return Math.max(dayNumber(dateStr, QUIZ_LAUNCH_DATE), 0);
 }
 
 export function seededShuffle<T>(arr: T[], rng: () => number): T[] {
@@ -69,31 +67,22 @@ export function seededShuffle<T>(arr: T[], rng: () => number): T[] {
 }
 
 /**
- * Build the daily question set. Deterministic per date — every player
- * gets the same quiz, which is the whole point (shared score).
+ * The ten questions of a date. Which questions play on which day comes from the
+ * calendar, so every player gets the same quiz and nothing returns early.
  */
-export function buildDailyQuiz(bank: QuizBank, dateStr: string): DailyQuestion[] {
-  const rng = seedRandom('quizmaster:' + dateStr);
-  const pools: Record<number, QuizQuestion[]> = { 1: [], 2: [], 3: [] };
-  for (const q of bank.questions) {
-    if (pools[q.difficulty]) pools[q.difficulty].push(q);
-  }
-  const picked: QuizQuestion[] = [];
-  const usedCats = new Set<string>();
-  for (const diff of RAMP) {
-    const pool = pools[diff];
-    if (pool.length === 0) continue;
-    // Prefer a question from a category not yet used today (max diversity)
-    const fresh = pool.filter((q) => !usedCats.has(q.category));
-    const candidate = fresh.length > 0 ? fresh : pool;
-    const idx = Math.floor(rng() * candidate.length);
-    const q = candidate[idx];
-    picked.push(q);
-    usedCats.add(q.category);
-    // remove the picked question so it can never repeat within the daily set
-    const poolIdx = pool.indexOf(q);
-    if (poolIdx !== -1) pool.splice(poolIdx, 1);
-  }
+export function buildDailyQuiz(
+  bank: QuizBank,
+  dateStr: string,
+  calendar: MultiCalendar = quizCalendar,
+): DailyQuestion[] {
+  const byId = new Map(bank.questions.map((q) => [q.id, q]));
+  const ids = quizIdsForDay(
+    calendar.days,
+    bank.questions.filter((q) => !q.retired),
+    RAMP,
+    dayNumber(dateStr, calendar.start),
+  );
+  const picked = ids.map((id) => byId.get(id)).filter((q): q is QuizQuestion => !!q);
   return picked.map((q) => {
     // Re-shuffle options for the day so the correct position varies.
     const optRng = seedRandom('qm-opt:' + q.id + ':' + dateStr);

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import AdSlot from '../components/AdSlot';
 import ShareCardModal from '../components/ShareCardModal';
@@ -9,14 +10,12 @@ import {
   isOrderleWin,
   shareOrderleText,
 } from '../utils/orderleLogic';
-import { ORDERLE_BANK } from '../utils/puzzleGenerator';
-import { markPlayed, todayISO } from '../utils/dailyProgress';
-import { getTodayUTCStr } from '../utils/dailySeed';
+import { orderleDaily } from '../utils/bankDaily';
+import { playableDate } from '../utils/calendar';
+import { markPlayed } from '../utils/dailyProgress';
+import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
-
-const LAUNCH_DATE = '2026-08-07';
-const DAY_MS = 86400000;
 
 type OrderleSaved = {
   idx: number;
@@ -27,67 +26,81 @@ type OrderleSaved = {
   over: boolean;
 };
 
-function getTodayIndex(): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const now = new Date();
-  const days = Math.floor((utcDay(now) - utcDay(new Date(LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS);
-  return ((days % ORDERLE_BANK.length) + ORDERLE_BANK.length) % ORDERLE_BANK.length;
+interface RoundProps {
+  /** Today's puzzle, a past one from the calendar, or a random practice one. */
+  kind: 'daily' | 'archive' | 'practice';
+  date: string;
+  onPractice: () => void;
 }
 
-interface OrderlePageProps {
-  practice?: boolean;
+// A past puzzle keeps its own saved game, so it can never replace today's.
+const RESUME_KEY = { daily: 'orderle', archive: 'orderle-archive' };
+
+function startRound(kind: RoundProps['kind'], date: string) {
+  const pick = kind === 'practice' ? orderleDaily.practice(date) : orderleDaily.forDate(date);
+  const state = initOrderleState(pick.item, pick.idx);
+  let resumed = false;
+  if (kind !== 'practice') {
+    const saved = loadResume<OrderleSaved>(RESUME_KEY[kind], date);
+    if (saved && saved.idx === pick.idx && Array.isArray(saved.current)) {
+      state.current = saved.current;
+      state.attempts = saved.attempts;
+      state.history = saved.history;
+      state.won = saved.won;
+      state.over = saved.over;
+      resumed = !saved.over && saved.attempts > 0;
+    }
+  }
+  return { pick, state, resumed };
 }
 
-export default function OrderlePage({ practice = false }: OrderlePageProps) {
-  const [state, setState] = useState<OrderleState | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function OrderlePage() {
+  const [params] = useSearchParams();
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [today] = useState(() => getTodayDateStr());
+  const [practiceRound, setPracticeRound] = useState(0);
+  const date = playableDate(params.get('date'), orderleDaily.start, today);
+  const kind = practiceRound > 0 ? 'practice' : date === today ? 'daily' : 'archive';
+  return (
+    <OrderleRound
+      key={`${kind}-${date}-${practiceRound}`}
+      kind={kind}
+      date={kind === 'practice' ? today : date}
+      onPractice={() => {
+        setPracticeRound((n) => n + 1);
+        window.scrollTo(0, 0);
+      }}
+    />
+  );
+}
+
+function OrderleRound({ kind, date, onPractice }: RoundProps) {
+  const [{ pick, state: firstState, resumed }] = useState(() => startRound(kind, date));
+  const [state, setState] = useState<OrderleState>(firstState);
   const [copied, setCopied] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const [puzzleIdx, setPuzzleIdx] = useState(0);
-  const [resumed, setResumed] = useState(false);
+  const label = kind === 'practice' ? 'practice' : `#${pick.num}`;
 
   useEffect(() => {
-    if (state?.won) markPlayed('orderle', todayISO());
-  }, [state?.won]);
+    if (state.won && kind === 'daily') markPlayed('orderle', date);
+  }, [state.won, kind, date]);
 
+  // Persist in-progress state so leaving the site never resets the board.
   useEffect(() => {
-    const idx = practice ? Math.floor(Math.random() * ORDERLE_BANK.length) : getTodayIndex();
-    const puzzle = ORDERLE_BANK[idx];
-    const s = initOrderleState(puzzle, idx);
-    if (!practice) {
-      const saved = loadResume<OrderleSaved>('orderle', getTodayUTCStr());
-      if (saved && saved.idx === idx && Array.isArray(saved.current)) {
-        s.current = saved.current;
-        s.attempts = saved.attempts;
-        s.history = saved.history;
-        s.won = saved.won;
-        s.over = saved.over;
-        s.selected = -1;
-        if (!saved.over && saved.attempts > 0) setResumed(true);
-      }
-    }
-    setPuzzleIdx(idx);
-    setState(s);
-    setLoading(false);
-  }, [practice]);
-
-  // Persist in-progress state so leaving the site never resets the daily board.
-  useEffect(() => {
-    if (practice || !state || !state.puzzle) return;
-    saveResume<OrderleSaved>('orderle', getTodayUTCStr(), {
-      idx: puzzleIdx,
+    if (kind === 'practice') return;
+    saveResume<OrderleSaved>(RESUME_KEY[kind], date, {
+      idx: pick.idx,
       current: state.current,
       attempts: state.attempts,
       history: state.history,
       won: state.won,
       over: state.over,
     });
-  }, [practice, state, puzzleIdx]);
+  }, [kind, date, state, pick]);
 
   const handleTileClick = useCallback((i: number) => {
-    if (!state || state.over) return;
     setState(prev => {
-      if (!prev) return prev;
+      if (prev.over) return prev;
       if (prev.selected === -1) {
         return { ...prev, selected: i };
       }
@@ -106,12 +119,12 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
       const over = won || attempts >= prev.maxAttempts;
       return { ...prev, current, attempts, history, won, over, selected: -1 };
     });
-  }, [state]);
+  }, []);
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (!state || state.over) return;
+    if (state.over) return;
     if (e.key === 'Escape') {
-      setState(prev => prev ? { ...prev, selected: -1 } : prev);
+      setState(prev => ({ ...prev, selected: -1 }));
       return;
     }
     if (state.selected === -1) return;
@@ -128,9 +141,8 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
   }, [handleKeyDown]);
 
   const handleShare = useCallback(async () => {
-    if (!state || !state.puzzle) return;
     const score = state.won ? `${state.attempts}/${state.maxAttempts}` : `X/${state.maxAttempts}`;
-    const text = shareOrderleText(state.history, puzzleIdx, score, state.puzzle.rule, state.optimal);
+    const text = shareOrderleText(state.history, label, score, pick.item.rule, state.optimal);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -140,25 +152,9 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  }, [state, puzzleIdx]);
+  }, [state, label, pick]);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--ol-ink-soft)' }}>
-        <span className="font-bold text-sm">Loading puzzle...</span>
-      </div>
-    );
-  }
-
-  if (!state || !state.puzzle) {
-    return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--ol-ink-soft)' }}>
-        <span className="font-bold text-sm">Puzzle not found.</span>
-      </div>
-    );
-  }
-
-  const puzzle = state.puzzle;
+  const puzzle = pick.item;
   const lastFb = state.history[state.history.length - 1] || null;
 
   return (
@@ -183,6 +179,11 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
               {puzzle.category}{puzzle.reverse ? ' · REVERSED' : ''}
             </span>
           </h2>
+          {kind !== 'daily' && (
+            <span className="text-xs font-bold" style={{ color: 'var(--ol-ink-soft)' }}>
+              {kind === 'practice' ? 'practice puzzle' : `puzzle of ${date}`}
+            </span>
+          )}
         </div>
         <span className="text-xs font-bold"
           style={{
@@ -196,6 +197,23 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
           {state.maxAttempts} tries
         </span>
       </div>
+
+      {/* What to put in order: without it the tiles alone can fit several orders */}
+      {!state.over && (
+        <div style={{
+          background: 'var(--ol-panel)',
+          border: '2.5px solid var(--ol-ink)',
+          borderRadius: '12px',
+          padding: '12px 16px',
+          boxShadow: '4px 4px 0 var(--ol-ink)',
+          marginBottom: '12px',
+        }}>
+          <p className="text-xs font-bold m-0 mb-1" style={{ color: 'var(--ol-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
+            Put these in order, first to last:
+          </p>
+          <p className="text-base font-black m-0" style={{ color: 'var(--ol-ink)' }}>{puzzle.rule}</p>
+        </div>
+      )}
 
       {/* Hint line */}
       <p className="text-sm font-bold mb-4" style={{ color: 'var(--ol-ink-soft)' }}>
@@ -373,22 +391,20 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
               }}>
               Share card
             </button>
-            {!practice && (
-              <button onClick={() => window.location.reload()}
-                style={{
-                  background: 'var(--ol-panel)',
-                  color: 'var(--ol-ink)',
-                  border: '2.5px solid var(--ol-ink)',
-                  borderRadius: '8px',
-                  padding: '8px 16px',
-                  fontWeight: 700,
-                  fontSize: '13px',
-                  boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
-                  cursor: 'pointer',
-                }}>
-                Play again (practice)
-              </button>
-            )}
+            <button onClick={onPractice}
+              style={{
+                background: 'var(--ol-panel)',
+                color: 'var(--ol-ink)',
+                border: '2.5px solid var(--ol-ink)',
+                borderRadius: '8px',
+                padding: '8px 16px',
+                fontWeight: 700,
+                fontSize: '13px',
+                boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
+                cursor: 'pointer',
+              }}>
+              Practice another
+            </button>
           </div>
         </motion.div>
       )}
@@ -398,26 +414,22 @@ export default function OrderlePage({ practice = false }: OrderlePageProps) {
         open={cardOpen}
         onClose={() => setCardOpen(false)}
         options={{
-          gameId: `orderle-${puzzleIdx}`,
+          gameId: `orderle-${pick.num}`,
           title: 'ORDERLE',
           accentColor: '#39c96b',
-          lines: state && state.puzzle
-            ? [
-                state.won ? `Solved in ${state.attempts} swap${state.attempts === 1 ? '' : 's'}` : "Today's sequence",
-                state.puzzle.rule,
-                `optimal ${state.optimal}`,
-              ]
-            : [],
+          lines: [
+            state.won ? `Solved in ${state.attempts} swap${state.attempts === 1 ? '' : 's'}` : kind === 'daily' ? "Today's sequence" : 'The sequence',
+            puzzle.rule,
+            `optimal ${state.optimal}`,
+          ],
         }}
-        shareText={state && state.puzzle
-          ? shareOrderleText(
-              state.history,
-              puzzleIdx,
-              state.won ? `${state.attempts}/${state.maxAttempts}` : `X/${state.maxAttempts}`,
-              state.puzzle.rule,
-              state.optimal,
-            )
-          : ''}
+        shareText={shareOrderleText(
+          state.history,
+          label,
+          state.won ? `${state.attempts}/${state.maxAttempts}` : `X/${state.maxAttempts}`,
+          puzzle.rule,
+          state.optimal,
+        )}
       />
     </div>
   );

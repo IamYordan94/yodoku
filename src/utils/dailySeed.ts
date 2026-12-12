@@ -1,7 +1,6 @@
-/**
- * Daily puzzle seeding (research #3).
- * Deterministic random from date string - same puzzle for all users on same date.
- */
+// dailySeed.ts — today's date, and the seeded random used to mix quiz options.
+
+/** Deterministic random from a text seed: same seed, same numbers, everywhere. */
 export function seedRandom(seed: string): () => number {
   // mulberry32 — clean PRNG, well-distributed
   let h = 1779033703 ^ seed.length;
@@ -19,30 +18,15 @@ export function seedRandom(seed: string): () => number {
   };
 }
 
-export function getDailyPuzzleIndex(dateStr: string, totalCount: number): number {
-  const rand = seedRandom(dateStr);
-  return Math.floor(rand() * totalCount);
-}
-
-/** Get today's date as YYYY-MM-DD using local time (not UTC) */
-export function getTodayDateStr(): string {
-  const d = new Date();
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
-}
-
 /**
- * Today's date as YYYY-MM-DD in UTC. Quiz Master seeds on this so the daily
- * set is identical for every player worldwide at any moment (ORDERLE and
- * FERMI already rotate on UTC days too). The "same questions for everyone"
- * promise on the quiz pages is true because of this function.
+ * Today's date as YYYY-MM-DD on the player's own clock. All seven games use
+ * this one function, so every game gets its new puzzle at the same moment:
+ * midnight where the player is. Two players on the same date always get the
+ * same puzzle.
  */
-export function getTodayUTCStr(): string {
-  const d = new Date();
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(d.getUTCDate()).padStart(2, '0');
+export function getTodayDateStr(now: Date = new Date()): string {
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
 }

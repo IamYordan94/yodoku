@@ -1,27 +1,16 @@
 import { Link } from 'react-router-dom';
-import { getQuizNumber } from '../utils/quizLogic';
-import { getTodayUTCStr } from '../utils/dailySeed';
+import { getQuizNumber, QUIZ_LAUNCH_DATE } from '../utils/quizLogic';
+import { addDays } from '../utils/calendar';
+import { getTodayDateStr } from '../utils/dailySeed';
 
-// Past Quiz Master puzzles. buildDailyQuiz is deterministic for any date, so an
-// archive entry is just /quiz/play?date=YYYY-MM-DD — the same 10 questions the
-// player would have seen that day.
+// Past Quiz Master puzzles: /quiz/play?date=YYYY-MM-DD shows the same 10
+// questions players had that day.
 const DAYS = 30;
-const LAUNCH_UTC = Date.UTC(2026, 7, 22);
-
-function recentDates(): string[] {
-  const out: string[] = [];
-  const now = new Date();
-  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const maxBack = Math.min(DAYS, Math.floor((todayUtc - LAUNCH_UTC) / 86400000));
-  for (let d = 1; d <= maxBack; d++) {
-    out.push(new Date(todayUtc - d * 86400000).toISOString().slice(0, 10));
-  }
-  return out;
-}
 
 export default function QuizArchive() {
-  const today = getTodayUTCStr();
-  const dates = recentDates();
+  const today = getTodayDateStr();
+  const dates = Array.from({ length: DAYS }, (_, i) => addDays(today, -(i + 1)))
+    .filter((d) => d >= QUIZ_LAUNCH_DATE);
 
   return (
     <div>

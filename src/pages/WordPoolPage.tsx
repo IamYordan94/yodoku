@@ -5,7 +5,9 @@ import ResumeBanner from '../components/ResumeBanner';
 import { wordpoolHintText } from '../utils/wordpoolHints';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { getTodayDateStr, getDailyPuzzleIndex } from '../utils/dailySeed';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { playableDate } from '../utils/calendar';
+import { wordpoolDaily, WORDPOOL_START } from '../utils/wordpoolDaily';
 import {
   unlockWordPoolLevel,
   getWordPoolUnlockedLevel,
@@ -26,7 +28,9 @@ import {
 } from '../utils/storage';
 
 type Level = { level: number; name: string; words: string[] };
-type Category = { id: string; name: string; levels: Level[] };
+/** `also`: more words that fit the theme. They are not hidden, but a player who
+ *  types one hears that it fits instead of "wrong". */
+type Category = { id: string; name: string; levels: Level[]; also?: string[] };
 type WordPoolData = { categories: Category[] };
 type HintState = { word: string; stage: 1 | 2 | 3 | 4 } | null;
 
@@ -141,7 +145,9 @@ function DailyResultsPanel({
 
 export default function WordPoolPage() {
   const { date, categoryId } = useParams();
-  const puzzleDate = date ?? getTodayDateStr();
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [today] = useState(() => getTodayDateStr());
+  const puzzleDate = playableDate(date, WORDPOOL_START, today);
   const isDaily = !categoryId;
 
   const [data, setData] = useState<WordPoolData | null>(null);
@@ -170,7 +176,7 @@ export default function WordPoolPage() {
         if (categoryId) {
           cat = d.categories.find((c) => c.id === categoryId) ?? d.categories[0];
         } else {
-          cat = d.categories[getDailyPuzzleIndex(puzzleDate, d.categories.length)];
+          cat = wordpoolDaily(d.categories).forDate(puzzleDate).item;
         }
         setCategory(cat);
 
@@ -222,7 +228,17 @@ export default function WordPoolPage() {
     const word = input.trim().toLowerCase();
     if (!word || !level || !category) return;
     if (foundWords.includes(word)) { setMessage({ text: 'Already found', type: 'error' }); setInput(''); return; }
-    if (!level.words.includes(word)) { setMessage({ text: 'Not in this category', type: 'error' }); setInput(''); return; }
+    if (!level.words.includes(word)) {
+      const other = category.levels.find((l) => l.words.includes(word));
+      const text = other
+        ? `“${word}” is not hidden in this level, but it is in level ${other.level}`
+        : category.also?.includes(word)
+          ? `“${word}” fits ${category.name}, but it isn’t one of the hidden words`
+          : 'Not one of the hidden words';
+      setMessage({ text, type: 'error' });
+      setInput('');
+      return;
+    }
     const next = [...foundWords, word];
     setFoundWords(next);
     if (isDaily) saveWordPoolDailySessionWords(puzzleDate, level.level, next);

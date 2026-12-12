@@ -8,9 +8,12 @@
 //   - every level has a name and a words array
 //   - every word is a single lowercase alphabetic token, 3-8 characters, [a-z] only
 //   - every word is in the curated list (scripts/data/english-common.txt)
-//   - no word is in names-blocklist / prune-blocklist / safety-blocklist
+//   - no word is in answer-blocklist / prune-blocklist / safety-blocklist,
+//     except the few names that ARE the theme (THEME_NAMES)
 //   - every level has >= 4 words and no more than the per-level cap
 //   - no duplicate word within a level
+//   - every category has an "also" list: 20+ more words that fit the theme, so a
+//     player who types a good word is told it fits instead of "wrong"
 import { readFileSync } from 'node:fs';
 
 const CAP = { 1: 12, 2: 12, 3: 10, 4: 8, 5: 7, 6: 6 };
@@ -26,7 +29,7 @@ const readSet = (path) =>
   );
 
 const common = readSet('scripts/data/english-common.txt');
-const names = readSet('scripts/data/names-blocklist.txt');
+const blocked = readSet('scripts/data/answer-blocklist.txt');
 const prune = readSet('scripts/data/prune-blocklist.txt');
 // safety-blocklist.txt is a single space-separated line
 const safety = new Set(
@@ -34,6 +37,12 @@ const safety = new Set(
     .split(/\s+/)
     .map((w) => w.trim().toLowerCase())
     .filter(Boolean)
+);
+
+// Names are never a random answer, but they belong in a level about ancient
+// cities, gods or planets.
+const THEME_NAMES = new Set(
+  'athens babylon egypt greece india persia sparta bordeaux hades loki medusa poseidon shiva neptune tit'.split(' ')
 );
 
 const fail = (msg) => { throw new Error(msg); };
@@ -49,6 +58,7 @@ if (cats.length !== CATEGORY_COUNT) {
 
 let levelCount = 0;
 let wordCount = 0;
+let alsoCount = 0;
 for (const cat of cats) {
   if (typeof cat.id !== 'string' || !cat.id) fail('category missing string id');
   if (typeof cat.name !== 'string' || !cat.name) fail(`category ${cat.id} missing string name`);
@@ -75,7 +85,7 @@ for (const cat of cats) {
       if (typeof word !== 'string') fail(`${where}: non-string word ${JSON.stringify(word)}`);
       if (!TOKEN.test(word)) fail(`${where}: "${word}" is not a single lowercase [a-z] token of length 3-8`);
       if (!common.has(word)) fail(`${where}: "${word}" is not in english-common.txt`);
-      if (names.has(word)) fail(`${where}: "${word}" is in names-blocklist`);
+      if (blocked.has(word) && !THEME_NAMES.has(word)) fail(`${where}: "${word}" is in answer-blocklist`);
       if (prune.has(word)) fail(`${where}: "${word}" is in prune-blocklist`);
       if (safety.has(word)) fail(`${where}: "${word}" is in safety-blocklist`);
       if (seen.has(word)) fail(`${where}: duplicate word "${word}"`);
@@ -84,8 +94,18 @@ for (const cat of cats) {
     wordCount += level.words.length;
     levelCount++;
   }
+  const hidden = new Set(cat.levels.flatMap((l) => l.words));
+  if (!Array.isArray(cat.also) || cat.also.length < 20) fail(`${cat.id}: needs at least 20 "also" words`);
+  if (new Set(cat.also).size !== cat.also.length) fail(`${cat.id}: duplicate "also" word`);
+  for (const word of cat.also) {
+    if (!/^[a-z]{2,20}$/.test(word)) fail(`${cat.id}: bad "also" word "${word}"`);
+    if (hidden.has(word)) fail(`${cat.id}: "${word}" is a hidden word, remove it from "also"`);
+    if (safety.has(word)) fail(`${cat.id}: "also" word "${word}" is in safety-blocklist`);
+  }
+  alsoCount += cat.also.length;
 }
 
 console.log(`categories: ${cats.length} x 6 levels = ${levelCount} levels`);
 console.log(`words: ${wordCount} (all typeable, in-bar, non-blocked, within caps)`);
+console.log(`also accepted as fitting the theme: ${alsoCount} words`);
 console.log('\nALL CHECKS PASSED');

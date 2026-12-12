@@ -282,7 +282,8 @@
   {
     "start_word": "flores",
     "end_word": "soared",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "parted",
@@ -492,7 +493,8 @@
   {
     "start_word": "swayed",
     "end_word": "sutter",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "packet",
@@ -742,7 +744,8 @@
   {
     "start_word": "racing",
     "end_word": "turing",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "spider",
@@ -857,7 +860,8 @@
   {
     "start_word": "shamed",
     "end_word": "flores",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "teaser",
@@ -1037,7 +1041,8 @@
   {
     "start_word": "raping",
     "end_word": "curing",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "pocket",
@@ -1047,7 +1052,8 @@
   {
     "start_word": "jagger",
     "end_word": "latter",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "misled",
@@ -1067,7 +1073,8 @@
   {
     "start_word": "stares",
     "end_word": "sutter",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "sinned",
@@ -1937,7 +1944,8 @@
   {
     "start_word": "sutter",
     "end_word": "lashes",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "reared",

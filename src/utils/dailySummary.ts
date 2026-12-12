@@ -4,16 +4,15 @@
 // state) for TODAY and distils it into a single shareable line-up. No new
 // per-game writes are required; missing data simply shows as not-played.
 //
-// Date keys mirror each game: Clear the String / Change by One / Word Pool /
-// 7 Letters use the LOCAL day, while ORDERLE / FERMI / Quiz Master rotate on
-// the UTC day.
+// Every game uses the same day: the player's own date (getTodayDateStr). This is
+// also where the home page gets its "played" marks, so the number at the top and
+// the summary below can never disagree.
 
 import { getLetterMixCompletedFor, getWordPoolDailyEntry } from './storage';
 import { loadCboState } from './cbo-gameState';
 import { getQuizDone } from './quizStorage';
 import { loadResume } from './gameResume';
-import { todayISO } from './dailyProgress';
-import { getTodayUTCStr } from './dailySeed';
+import { getTodayDateStr } from './dailySeed';
 
 export interface DailySummaryItem {
   id: string;
@@ -33,16 +32,15 @@ type OrderleSaved = { won: boolean; attempts: number };
 type FermiSaved = { won: boolean; attempts: number };
 
 export function getDailySummary(): DailySummary {
-  const local = todayISO();
-  const utc = getTodayUTCStr();
+  const today = getTodayDateStr();
 
   // Clear the String
-  const lm = ['easy', 'medium', 'hard'].some((lvl) => !!getLetterMixCompletedFor(local, lvl));
+  const lm = ['easy', 'medium', 'hard'].some((lvl) => !!getLetterMixCompletedFor(today, lvl));
 
   // Change by One
   let cboWon = 0;
   let cboPlaying = 0;
-  const cbo = loadCboState(local);
+  const cbo = loadCboState(today);
   if (cbo) {
     for (const p of cbo.puzzles) {
       if (p.status === 'won') cboWon++;
@@ -52,26 +50,26 @@ export function getDailySummary(): DailySummary {
   const cboPlayed = cboWon > 0 || cboPlaying > 0;
 
   // Word Pool
-  const wpEntry = getWordPoolDailyEntry(local);
+  const wpEntry = getWordPoolDailyEntry(today);
   const wpLevels = Object.keys(wpEntry.levels).length;
 
   // ORDERLE
-  const orderle = loadResume<OrderleSaved>('orderle', utc);
+  const orderle = loadResume<OrderleSaved>('orderle', today);
   const orderlePlayedKey = (() => {
-    try { return localStorage.getItem('yodoku_orderle_played') === local; } catch { return false; }
+    try { return localStorage.getItem('yodoku_orderle_played') === today; } catch { return false; }
   })();
   const orderlePlayed = !!orderle && orderle.attempts > 0 ? true : orderlePlayedKey;
 
   // FERMI
-  const fermi = loadResume<FermiSaved>('fermi', utc);
+  const fermi = loadResume<FermiSaved>('fermi', today);
   const fermiPlayedKey = (() => {
-    try { return localStorage.getItem('yodoku_fermi_played') === local; } catch { return false; }
+    try { return localStorage.getItem('yodoku_fermi_played') === today; } catch { return false; }
   })();
   const fermiPlayed = !!fermi && fermi.attempts > 0 ? true : fermiPlayedKey;
 
-  // Quiz Master (completion is stored per UTC day; the score needs the bank,
-  // so we just report that it was played).
-  const quiz = getQuizDone(utc);
+  // Quiz Master (the score needs the question bank, so we only report that it
+  // was played).
+  const quiz = getQuizDone(today);
 
   // 7 Letters
   let sevenWords = 0;
@@ -79,7 +77,7 @@ export function getDailySummary(): DailySummary {
     const raw = localStorage.getItem('yodoku_seven_letters');
     if (raw) {
       const d = JSON.parse(raw) as Record<string, { foundWords?: string[] }>;
-      sevenWords = d[local]?.foundWords?.length ?? 0;
+      sevenWords = d[today]?.foundWords?.length ?? 0;
     }
   } catch { /* ignore */ }
 

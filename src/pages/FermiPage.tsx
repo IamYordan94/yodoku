@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import AdSlot from '../components/AdSlot';
 import ShareCardModal from '../components/ShareCardModal';
@@ -7,17 +8,17 @@ import {
   type FermiGuess,
   initFermiState,
   fermiFeedback,
+  fermiScale,
   formatNumber,
   shareFermiText,
 } from '../utils/fermiLogic';
-import { FERMI_BANK } from '../utils/puzzleGenerator';
-import { markPlayed, todayISO } from '../utils/dailyProgress';
-import { getTodayUTCStr } from '../utils/dailySeed';
+import { readNumber } from '../utils/numberInput';
+import { fermiDaily } from '../utils/bankDaily';
+import { playableDate } from '../utils/calendar';
+import { markPlayed } from '../utils/dailyProgress';
+import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
-
-const LAUNCH_DATE = '2026-08-07';
-const DAY_MS = 86400000;
 
 type FermiSaved = {
   idx: number;
@@ -27,76 +28,115 @@ type FermiSaved = {
   over: boolean;
 };
 
-function getTodayIndex(): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const now = new Date();
-  const days = Math.floor((utcDay(now) - utcDay(new Date(LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS);
-  return ((days % FERMI_BANK.length) + FERMI_BANK.length) % FERMI_BANK.length;
+interface RoundProps {
+  /** Today's puzzle, a past one from the calendar, or a random practice one. */
+  kind: 'daily' | 'archive' | 'practice';
+  date: string;
+  onPractice: () => void;
+}
+
+// A past puzzle keeps its own saved game, so it can never replace today's.
+const RESUME_KEY = { daily: 'fermi', archive: 'fermi-archive' };
+
+const MARK_COLORS = { green: '#39c96b', yellow: '#ffc93c', orange: '#ff6b35', red: '#ff4d4d' };
+
+function startRound(kind: RoundProps['kind'], date: string) {
+  const pick = kind === 'practice' ? fermiDaily.practice(date) : fermiDaily.forDate(date);
+  const state = initFermiState(pick.item);
+  let resumed = false;
+  if (kind !== 'practice') {
+    const saved = loadResume<FermiSaved>(RESUME_KEY[kind], date);
+    if (saved && saved.idx === pick.idx && Array.isArray(saved.guesses)) {
+      // Feedback is worked out again, so older saves get the new wording too.
+      state.guesses = saved.guesses.map(({ guess }) => ({ guess, fb: fermiFeedback(guess, pick.item.answer) }));
+      state.attempts = saved.attempts;
+      state.won = saved.won;
+      state.over = saved.over;
+      resumed = !saved.over && saved.attempts > 0;
+    }
+  }
+  return { pick, state, resumed };
+}
+
+/** "300,000 (300 thousand)": every digit, plus words for the big ones. */
+function spellOut(n: number): string {
+  if (n < 1000) return formatNumber(n);
+  return `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} (${formatNumber(n)})`;
 }
 
 export default function FermiPage() {
-  const [state, setState] = useState<FermiState | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [params] = useSearchParams();
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [today] = useState(() => getTodayDateStr());
+  const [practiceRound, setPracticeRound] = useState(0);
+  const date = playableDate(params.get('date'), fermiDaily.start, today);
+  const kind = practiceRound > 0 ? 'practice' : date === today ? 'daily' : 'archive';
+  return (
+    <FermiRound
+      key={`${kind}-${date}-${practiceRound}`}
+      kind={kind}
+      date={kind === 'practice' ? today : date}
+      onPractice={() => {
+        setPracticeRound((n) => n + 1);
+        window.scrollTo(0, 0);
+      }}
+    />
+  );
+}
+
+function FermiRound({ kind, date, onPractice }: RoundProps) {
+  const [{ pick, state: firstState, resumed }] = useState(() => startRound(kind, date));
+  const [state, setState] = useState<FermiState>(firstState);
   const [inputVal, setInputVal] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const [resumed, setResumed] = useState(false);
-
-  useEffect(() => {
-    if (state?.won) markPlayed('fermi', todayISO());
-  }, [state?.won]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const label = kind === 'practice' ? 'practice' : `#${pick.num}`;
 
   useEffect(() => {
-    const idx = getTodayIndex();
-    const puzzle = FERMI_BANK[idx];
-    const s = initFermiState(puzzle);
-    const saved = loadResume<FermiSaved>('fermi', getTodayUTCStr());
-    if (saved && saved.idx === idx && Array.isArray(saved.guesses)) {
-      s.guesses = saved.guesses;
-      s.attempts = saved.attempts;
-      s.won = saved.won;
-      s.over = saved.over;
-      if (!saved.over && saved.attempts > 0) setResumed(true);
-    }
-    setState(s);
-    setLoading(false);
-  }, []);
+    if (state.won && kind === 'daily') markPlayed('fermi', date);
+  }, [state.won, kind, date]);
 
   // Persist in-progress guesses so leaving the site never resets the puzzle.
   useEffect(() => {
-    if (!state || !state.puzzle) return;
-    saveResume<FermiSaved>('fermi', getTodayUTCStr(), {
-      idx: getTodayIndex(),
+    if (kind === 'practice') return;
+    saveResume<FermiSaved>(RESUME_KEY[kind], date, {
+      idx: pick.idx,
       guesses: state.guesses,
       attempts: state.attempts,
       won: state.won,
       over: state.over,
     });
-  }, [state]);
+  }, [kind, date, state, pick]);
 
   useEffect(() => {
-    if (!state?.over && inputRef.current) {
+    if (!state.over && inputRef.current) {
       inputRef.current.focus();
     }
-  }, [state?.attempts, state?.over]);
+  }, [state.attempts, state.over]);
 
   const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
-    if (!state || state.over) return;
+    if (state.over) return;
     setError('');
 
-    const v = parseFloat(inputVal);
-    if (!isFinite(v) || v <= 0) {
-      setError('Enter a positive number.');
+    const v = readNumber(inputVal);
+    if (v === null) {
+      setError(inputVal.trim()
+        ? 'I can’t read that as a number. Try 7000000, 7,000,000 or 7 million.'
+        : 'Type a number first.');
+      return;
+    }
+    if (v <= 0) {
+      setError('Enter a number above zero.');
       return;
     }
 
-    const fb = fermiFeedback(v, state.puzzle!.answer);
+    const fb = fermiFeedback(v, pick.item.answer);
     const guess: FermiGuess = { guess: v, fb };
     setState(prev => {
-      if (!prev) return prev;
+      if (prev.over) return prev;
       const attempts = prev.attempts + 1;
       const won = fb.win;
       const over = won || attempts >= prev.maxAttempts;
@@ -109,13 +149,11 @@ export default function FermiPage() {
       };
     });
     setInputVal('');
-  }, [state, inputVal]);
+  }, [state.over, inputVal, pick]);
 
   const handleShare = useCallback(async () => {
-    if (!state || !state.puzzle) return;
     const score = state.won ? `${state.attempts}/6` : 'X/6';
-    const idx = getTodayIndex();
-    const text = shareFermiText(state.guesses, idx, score, state.puzzle.prompt);
+    const text = shareFermiText(state.guesses, label, score, pick.item.prompt);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -124,29 +162,15 @@ export default function FermiPage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  }, [state]);
+  }, [state, label, pick]);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--fm-ink-soft)' }}>
-        <span className="font-bold text-sm">Loading puzzle...</span>
-      </div>
-    );
-  }
-
-  if (!state || !state.puzzle) {
-    return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--fm-ink-soft)' }}>
-        <span className="font-bold text-sm">Puzzle not found.</span>
-      </div>
-    );
-  }
-
-  const puzzle = state.puzzle;
+  const puzzle = pick.item;
   const answer = puzzle.answer;
-  const lo = Math.log10(answer) - 2.5;
-  const hi = Math.log10(answer) + 2.5;
-  const pos = (x: number) => Math.max(2, Math.min(98, (Math.log10(x) - lo) / (hi - lo) * 100));
+  const typed = readNumber(inputVal);
+  const scale = state.guesses.length > 0 ? fermiScale(state.guesses, state.over ? answer : undefined) : null;
+  const pos = (x: number) => scale
+    ? Math.max(2, Math.min(98, (Math.log10(x / scale.min) / Math.log10(scale.max / scale.min)) * 100))
+    : 0;
 
   return (
     <div>
@@ -168,6 +192,11 @@ export default function FermiPage() {
             }}>
             {puzzle.category}
           </span>
+          {kind !== 'daily' && (
+            <span className="text-xs font-bold" style={{ color: 'var(--fm-ink-soft)' }}>
+              {kind === 'practice' ? 'practice puzzle' : `puzzle of ${date}`}
+            </span>
+          )}
         </h2>
         <span className="text-xs font-bold"
           style={{
@@ -199,14 +228,17 @@ export default function FermiPage() {
 
       {/* Input form */}
       {!state.over && (
-        <form onSubmit={handleSubmit} className="flex gap-2 mb-4">
+        <form onSubmit={handleSubmit} className="flex gap-2 mb-2">
           <input
             ref={inputRef}
             type="text"
             inputMode="decimal"
+            aria-label="Your guess"
+            aria-describedby="fermi-reads-as"
+            autoComplete="off"
             value={inputVal}
             onChange={e => { setInputVal(e.target.value); setError(''); }}
-            placeholder="Your guess..."
+            placeholder="e.g. 7 million"
             disabled={state.over}
             style={{
               flex: 1,
@@ -240,16 +272,26 @@ export default function FermiPage() {
           </button>
         </form>
       )}
+      {!state.over && (
+        <p id="fermi-reads-as" aria-live="polite" className="text-sm font-bold m-0 mb-3"
+          style={{ color: error ? '#c22f2f' : 'var(--fm-ink-soft)', minHeight: '20px' }}>
+          {error || (typed !== null && typed > 0
+            ? `Your guess: ${spellOut(typed)}${puzzle.units ? ' ' + puzzle.units : ''}`
+            : inputVal.trim() ? '…' : '')}
+        </p>
+      )}
       {/* Number pad for mobile */}
       {!state.over && (
         <div className="grid grid-cols-3 gap-2 mb-4 max-w-[320px] mx-auto">
-          {['7','8','9','4','5','6','1','2','3','0','.','⌫'].map((key) => (
+          {['7','8','9','4','5','6','1','2','3','.','0','⌫',' thousand',' million',' billion'].map((key) => (
             <button key={key} data-haptic
+              type="button"
               onClick={() => {
+                setError('');
                 if (key === '⌫') {
-                  setInputVal(prev => prev.slice(0, -1));
+                  setInputVal(prev => prev.replace(/(\s*[a-z]+|.)$/i, ''));
                 } else {
-                  setInputVal(prev => prev + key);
+                  setInputVal(prev => (key.length > 1 ? prev.replace(/\s*[a-z]+$/i, '') : prev) + key);
                 }
               }}
               style={{
@@ -258,18 +300,17 @@ export default function FermiPage() {
                 borderRadius: '8px',
                 padding: '10px 0',
                 fontWeight: 800,
-                fontSize: '18px',
+                fontSize: key.length > 1 ? '12px' : '18px',
                 color: 'var(--fm-ink)',
                 boxShadow: '3px 3px 0 var(--fm-ink)',
                 cursor: 'pointer',
                 fontFamily: "'JetBrains Mono', monospace",
               }}>
-              {key}
+              {key.trim()}
             </button>
           ))}
         </div>
       )}
-      {error && <p className="text-sm font-bold mb-3" style={{ color: 'var(--fm-red)' }}>{error}</p>}
 
       {/* Feedback */}
       {state.guesses.length > 0 && !state.over && (
@@ -278,7 +319,7 @@ export default function FermiPage() {
           return (
             <div className="text-sm font-bold mb-4" style={{ color: 'var(--fm-ink)' }}>
               {last.fb.direction === 'lower' ? '↓ Lower' : '↑ Higher'}
-              {' — about '}{last.fb.times} off
+              {' — your guess is '}{last.fb.times}{last.fb.direction === 'lower' ? ' too high' : ' too low'}
             </div>
           );
         })()
@@ -291,7 +332,7 @@ export default function FermiPage() {
             <div key={i} className="flex items-center gap-2">
               <span style={{
                 width: '28px', height: '28px',
-                background: g.fb.color === 'green' ? '#39c96b' : g.fb.color === 'yellow' ? '#ffc93c' : g.fb.color === 'orange' ? '#ff6b35' : '#ff4d4d',
+                background: MARK_COLORS[g.fb.color],
                 border: '2px solid var(--fm-ink)',
                 borderRadius: '6px',
                 display: 'inline-flex',
@@ -303,7 +344,7 @@ export default function FermiPage() {
                 {formatNumber(g.guess)}
               </span>
               <span className="text-xs font-bold" style={{ color: 'var(--fm-ink-soft)' }}>
-                {g.fb.win ? '✓ WIN!' : g.fb.direction === 'lower' ? `↓ ~${g.fb.times}` : `↑ ~${g.fb.times}`}
+                {g.fb.win ? '✓ WIN!' : g.fb.direction === 'lower' ? `↓ ${g.fb.times} too high` : `↑ ${g.fb.times} too low`}
               </span>
             </div>
           ))}
@@ -311,13 +352,15 @@ export default function FermiPage() {
       )}
 
       {/* Log-scale chart */}
-      {state.guesses.length > 0 && (
+      {scale && (
         <div className="mb-4" style={{ display: 'block' }}>
           <div className="flex justify-between items-center text-[10px] font-bold mb-1"
             style={{ color: 'var(--fm-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
-            <span>MIN · {formatNumber(Math.pow(10, lo))}{puzzle.units ? ' ' + puzzle.units : ''}</span>
-            <span style={{ opacity: 0.85, letterSpacing: '0.12em' }}>GUESS RANGE · LOG SCALE</span>
-            <span>MAX · {formatNumber(Math.pow(10, hi))}{puzzle.units ? ' ' + puzzle.units : ''}</span>
+            <span>{formatNumber(scale.min)}{scale.openLow && !state.over ? ' or less' : ''}</span>
+            <span style={{ opacity: 0.85 }}>
+              {state.over ? `your guesses${puzzle.units ? `, in ${puzzle.units}` : ''}` : 'orange: where the answer can still be'}
+            </span>
+            <span>{formatNumber(scale.max)}{scale.openHigh && !state.over ? ' or more' : ''}</span>
           </div>
           <div style={{
             position: 'relative',
@@ -327,20 +370,34 @@ export default function FermiPage() {
             borderRadius: '12px',
             overflow: 'hidden',
           }}>
-            {/* Answer marker */}
-            <div style={{
-              position: 'absolute',
-              left: `${pos(answer)}%`,
-              top: '2px',
-              width: '14px',
-              height: '14px',
-              background: state.over ? 'var(--fm-ink)' : 'var(--fm-panel)',
-              border: '2.5px solid var(--fm-ink)',
-              borderRadius: '50%',
-              transform: 'translateX(-50%)',
-              zIndex: 10,
-              boxShadow: state.over ? '0 0 0 3px var(--fm-bg)' : 'none',
-            }} />
+            {/* Where the answer can still be, from the feedback so far */}
+            {!state.over && (
+              <div style={{
+                position: 'absolute',
+                left: `${pos(scale.low)}%`,
+                width: `${Math.max(1, pos(scale.high) - pos(scale.low))}%`,
+                top: 0,
+                bottom: 0,
+                background: 'var(--fm-orange)',
+                opacity: 0.35,
+              }} />
+            )}
+            {/* The answer itself: only once the game is over */}
+            {state.over && (
+              <div style={{
+                position: 'absolute',
+                left: `${pos(answer)}%`,
+                top: '3px',
+                width: '14px',
+                height: '14px',
+                background: 'var(--fm-ink)',
+                border: '2.5px solid var(--fm-ink)',
+                borderRadius: '50%',
+                transform: 'translateX(-50%)',
+                zIndex: 10,
+                boxShadow: '0 0 0 3px var(--fm-bg)',
+              }} />
+            )}
             {/* Guess markers */}
             {state.guesses.map((g, i) => (
               <div key={i} style={{
@@ -349,7 +406,7 @@ export default function FermiPage() {
                 top: '5px',
                 width: '8px',
                 height: '8px',
-                background: g.fb.color === 'green' ? '#39c96b' : g.fb.color === 'yellow' ? '#ffc93c' : g.fb.color === 'orange' ? '#ff6b35' : '#ff4d4d',
+                background: MARK_COLORS[g.fb.color],
                 border: '1.5px solid var(--fm-ink)',
                 borderRadius: '50%',
                 transform: 'translateX(-50%)',
@@ -452,7 +509,7 @@ export default function FermiPage() {
               }}>
               Share card
             </button>
-            <button onClick={() => window.location.reload()}
+            <button onClick={onPractice}
               style={{
                 background: 'var(--fm-panel)',
                 color: 'var(--fm-ink)',
@@ -464,7 +521,7 @@ export default function FermiPage() {
                 boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
                 cursor: 'pointer',
               }}>
-              Play again
+              Practice another
             </button>
           </div>
         </motion.div>
@@ -475,20 +532,16 @@ export default function FermiPage() {
         open={cardOpen}
         onClose={() => setCardOpen(false)}
         options={{
-          gameId: `fermi-${getTodayIndex()}`,
+          gameId: `fermi-${pick.num}`,
           title: 'FERMI',
           accentColor: '#ff6b35',
-          lines: state && state.puzzle
-            ? [
-                state.won ? 'WIN ✓' : 'missed it',
-                state.puzzle.prompt,
-                `answer: ${formatNumber(state.puzzle.answer)}${state.puzzle.units ? ' ' + state.puzzle.units : ''}`,
-              ]
-            : [],
+          lines: [
+            state.won ? 'WIN ✓' : 'missed it',
+            puzzle.prompt,
+            `answer: ${formatNumber(answer)}${puzzle.units ? ' ' + puzzle.units : ''}`,
+          ],
         }}
-        shareText={state && state.puzzle
-          ? shareFermiText(state.guesses, getTodayIndex(), state.won ? `${state.attempts}/6` : 'X/6', state.puzzle.prompt)
-          : ''}
+        shareText={shareFermiText(state.guesses, label, state.won ? `${state.attempts}/6` : 'X/6', puzzle.prompt)}
       />
     </div>
   );

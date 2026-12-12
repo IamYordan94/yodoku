@@ -28,15 +28,15 @@ export default function SevenLettersLayout() {
       >
         <div className="flex items-center gap-3">
           <Link to="/" className="text-sm font-semibold transition-colors"
-            style={{ color: 'var(--sv-ink-soft)' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--sv-ink)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--sv-ink-soft)')}
+            style={{ color: 'rgba(255,255,255,0.7)' }}
+            onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
+            onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.7)')}
           >
             ← Home
           </Link>
-          <span style={{ color: 'var(--sv-ink-soft)', opacity: 0.3 }}>|</span>
+          <span style={{ color: 'rgba(255,255,255,0.3)' }}>|</span>
           <h1 className="text-base font-black tracking-wide flex items-center gap-2"
-            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", color: 'var(--sv-ink)' }}>
+            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", color: '#E7B10A' }}>
             7 LETTERS
             <span className="text-xs px-2 py-0.5 font-bold"
               style={{
@@ -55,7 +55,7 @@ export default function SevenLettersLayout() {
           <button
             onClick={(e) => { e.stopPropagation(); setMenuOpen(!menuOpen); }}
             className="p-2 rounded transition-colors"
-            style={{ color: 'var(--sv-ink-soft)' }}
+            style={{ color: 'rgba(255,255,255,0.7)' }}
             aria-label="Menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

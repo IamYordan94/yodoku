@@ -123,10 +123,10 @@ export function initOrderleState(puzzle: OrderlePuzzle, seedIndex: number): Orde
 // Share emoji
 const EMOJI = { green: '🟩', yellow: '🟨' };
 
-export function shareOrderleText(rows: OrderleFeedback[][], puzzleNum: number, score: string, rule: string, optimal: number): string {
+export function shareOrderleText(rows: OrderleFeedback[][], label: string, score: string, rule: string, optimal: number): string {
   const lines = rows.map((fb) => fb.map((f) => EMOJI[f.state]).join(''));
   return [
-    `ORDERLE #${puzzleNum} ${score}`,
+    `ORDERLE ${label} ${score}`,
     `${rule} · optimal ${optimal}`,
     ...lines,
     'yodoku.app/orderle — put it in order, learn why',

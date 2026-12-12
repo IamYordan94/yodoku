@@ -1,14 +1,18 @@
 // monetization.ts — Yodoku+ entitlement + archive gating scaffolding.
 //
-// STATE (2026-10-03): scaffolding only. PAID_ENABLED is the master switch and
-// stays false until accounts exist (Supabase auth + Lemon Squeezy checkout and
-// webhooks). While PAID_ENABLED is false every helper returns "unlocked", so
-// production behaviour is unchanged. Local testing: append ?plus=1 to any URL
-// to simulate a subscriber.
+// STATE (2026-12-12): hidden. The accounts database does not answer, so a buyer
+// would pay and get nothing. PLUS_VISIBLE = false hides the page, the link, the
+// checkout and sign-in; the code stays here for when accounts work again.
+// PAID_ENABLED is a second switch: it locks the older puzzles. Both stay false
+// until a real purchase has been tested from payment to unlocked archive.
+//
+// On your own computer (npm run dev) ?plus=1 simulates a subscriber and
+// ?pluspreview=1 shows the locked tiles. Neither does anything on the live site.
 //
 // Integration points (Phase C): OrderleCalendar, FermiCalendar,
 // ChangeByOneCalendar, LetterMixCalendar, WordPoolPreviousGames.
 
+export const PLUS_VISIBLE: boolean = false;
 export const PAID_ENABLED = false;
 export const FREE_ARCHIVE_DAYS = 7;
 
@@ -22,10 +26,10 @@ export const SUPABASE_ANON_KEY: string = env.VITE_SUPABASE_ANON_KEY || '';
 export const NEWSLETTER_ENABLED: boolean = env.VITE_NEWSLETTER_ENABLED === 'true';
 
 export function checkoutConfigured(): boolean {
-  return Boolean(CHECKOUT_URL);
+  return PLUS_VISIBLE && Boolean(CHECKOUT_URL);
 }
 export function accountConfigured(): boolean {
-  return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+  return PLUS_VISIBLE && Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 }
 
 const PLUS_KEY = 'yodoku_plus_local'; // temporary until real entitlements land
@@ -43,18 +47,15 @@ export function setPlusState(active: boolean): void {
   }
 }
 
-
-function urlOverride(): boolean {
-  try {
-    return new URL(window.location.href).searchParams.get('plus') === '1';
-  } catch {
-    return false;
-  }
+/** A `name=1` address switch that only works while developing. */
+function devSwitch(name: string): boolean {
+  if (!import.meta.env?.DEV) return false;
+  return new URLSearchParams(window.location.search).get(name) === '1';
 }
 
 /** True when the current visitor has Yodoku+ (or a local/dev override). */
 export function isPlusActive(): boolean {
-  if (urlOverride()) return true;
+  if (devSwitch('plus')) return true;
   if (!PAID_ENABLED) return false;
   try {
     return localStorage.getItem(PLUS_KEY) === '1';
@@ -81,18 +82,9 @@ export function isArchiveUnlocked(dateStr: string): boolean {
   return daysAgoUtc(dateStr) <= FREE_ARCHIVE_DAYS || isPlusActive();
 }
 
-/** Local design preview: ?pluspreview=1 forces the locked tiles regardless of PAID_ENABLED. */
-function previewForce(): boolean {
-  try {
-    return new URL(window.location.href).searchParams.get('pluspreview') === '1';
-  } catch {
-    return false;
-  }
-}
-
 /** True when a day should show the lock ("Plus") treatment. */
 export function showsPlusHint(dateStr: string): boolean {
   if (daysAgoUtc(dateStr) <= FREE_ARCHIVE_DAYS) return false;
-  if (previewForce()) return true;
+  if (devSwitch('pluspreview')) return true;
   return PAID_ENABLED && !isPlusActive();
 }

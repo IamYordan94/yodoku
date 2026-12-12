@@ -1,244 +1,113 @@
 // scripts/sustain/runway.mjs
 //
-// "Is there always something to play?" — answered per game, from the files the
-// live game actually reads.
+// "How long until a daily player sees a puzzle again?" Answered per game from
+// the calendars the live game plays, not by counting puzzles.
 //
-// Runway = days before a daily player meets a puzzle they have already played.
-// Each game's number is derived from its OWN selection rule (see the comment on
-// every keeper), never from a guess.
+//   new for   days of puzzles left that nobody has had before
+//   rest      the shortest wait before a puzzle comes back, in the year after the
+//             written days
+//   planned   days already written down in src/data/calendar
 //
 //   node scripts/sustain/runway.mjs            # table
-//   node scripts/sustain/runway.mjs --check    # exit 1 if any game is below the floor
+//   node scripts/sustain/runway.mjs --check    # exit 1 when a game needs new puzzles
 //   node scripts/sustain/runway.mjs --json     # machine-readable
 
-import fs from 'node:fs';
-import {
-  DATA, FACTS, p, readJson, readText, daysSince, todayUtcStr, arg, table, log,
-  STATUS, rotationRunway, seededRandomRunway,
-} from './lib.mjs';
+import { pathToFileURL } from 'node:url';
+import { p, readJson, daysBetween, todayUtcStr, arg, table, log, STATUS } from './lib.mjs';
+import { addDays, dayNumber } from '../../src/utils/calendar.ts';
+import { loadContent, schedulable, STARTS } from '../lib/content.mjs';
+import { readCalendars, extendAll } from '../plan-calendar.mjs';
 
-// A game below this many days of runway is "running out" and gets topped up.
+/** Fewer days of new puzzles than this: plan the next batch. */
 export const FLOOR_DAYS = Number(arg('floor', 45));
-// Below this it needs a human's attention (the keeper could not refill it).
+/** Fewer than this: the game is repeating, or about to. The weekly job fails. */
 export const CRIT_DAYS = Number(arg('crit', 14));
+const YEAR = 365;
 
-const RECENT = 14; // how far back we look for an immediate repeat (quality check)
-
-/** How the games actually index their daily puzzle, as of this repo revision. */
-const RULES = {
-  lettermix: 'calendar: puzzle matched by exact date + level (LetterMixPage.tsx)',
-  cbo: 'date-seeded generator over the full word list (cbo-dailyChallenge.ts)',
-  wordpool: 'seeded random by date over categories (getDailyPuzzleIndex)',
-  orderle: 'days % ORDERLE_BANK.length (OrderlePage.tsx)',
-  fermi: 'days % fermi.length from public/data/dailybrain-puzzles.json (FermiPage.tsx)',
-  quiz: '10 questions/day, no-repeat, seeded per date (buildDailyQuiz)',
-  seven: 'getTodayIndex() % boards.length (SevenLettersPage.tsx)',
+const NAMES = {
+  lettermix: 'Clear the String', cbo: 'Change by One', wordpool: 'Word Pool', orderle: 'ORDERLE',
+  fermi: 'FERMI', quiz: 'Quiz Master', seven: '7 Letters',
 };
 
-/** Distinct playable items per source, and the days each item buys. */
-export function measure(now = new Date()) {
-  const games = [];
-  const today = todayUtcStr(now);
+const statusOf = (fresh) => (fresh < CRIT_DAYS ? STATUS.FAIL : fresh < FLOOR_DAYS ? STATUS.LOW : STATUS.OK);
 
-  // ── Clear the String: one calendar entry per date+level until the last date ──
-  let lm = { dates: [], levels: [] };
-  try {
-    const j = readJson(p('public', 'data', 'lettermix-puzzles.json'));
-    const arr = Array.isArray(j) ? j : Object.values(j);
-    lm.dates = arr.map((x) => x.date).filter(Boolean).sort();
-    lm.levels = [...new Set(arr.map((x) => x.level).filter(Boolean))];
-    const last = lm.dates[lm.dates.length - 1];
-    const runway = last ? Math.max(0, Math.round((Date.parse(last + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000)) : 0;
-    // A calendar game does not repeat — when the last date passes, players get
-    // nothing at all. So the cliff, not the floor, is what matters here.
-    const CLIFF = 120;
-    games.push({
-      game: 'Clear the String', key: 'lettermix',
-      source: 'public/data/lettermix-puzzles.json',
-      items: lm.dates.length,
-      runway,
-      status: runway > CLIFF ? STATUS.OK : runway > 30 ? STATUS.LOW : STATUS.FAIL,
-      detail: `${lm.levels.length} levels/day · hard cliff ${last} (${runway}d)`,
-    });
-  } catch (e) {
-    games.push({ game: 'Clear the String', key: 'lettermix', source: 'lettermix-puzzles.json', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
-
-  // ── Change by One: generated per date, bounded by the word list ──
-  try {
-    const words = readJson(p('scripts', 'data', 'words.json'));
-    let total = 0;
-    for (const v of Object.values(words)) {
-      if (Array.isArray(v)) total += v.length;
-      else if (v && typeof v === 'object') total += Object.keys(v).length;
+/**
+ * Looks at the showings from day `from` up to (not including) day `to`.
+ * fresh = days on which every puzzle is one nobody has had before.
+ * rest  = shortest wait between two showings, from day `restFrom` on.
+ */
+export function repeats(days, from, to, restFrom = from) {
+  const last = new Map();
+  let fresh = 0;
+  let rest = null;
+  days.slice(0, to).forEach((entry, n) => {
+    const ids = [entry].flat();
+    if (n >= from && ids.every((id) => !last.has(id))) fresh++;
+    for (const id of ids) {
+      if (n >= restFrom && last.has(id)) rest = Math.min(rest ?? Infinity, n - last.get(id));
+      last.set(id, n);
     }
-    games.push({
-      game: 'Change by One', key: 'cbo',
-      source: 'scripts/data/words.json (generated per date)',
-      items: total,
-      runway: Infinity, // generated per date, not drawn from a fixed list
-      status: STATUS.OK,
-      detail: `generated per date from ${total} word entries — no fixed puzzle list to exhaust`,
-    });
-  } catch (e) {
-    games.push({ game: 'Change by One', key: 'cbo', source: 'words.json', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
+  });
+  return { fresh, rest };
+}
 
-  // ── Word Pool: seeded random category per date ──
-  try {
-    const wp = readJson(p('public', 'data', 'wordpool-categories.json'));
-    const cats = wp.categories ?? [];
-    const levels = cats.reduce((n, c) => n + (c.levels?.length ?? 0), 0);
-    const runway = seededRandomRunway(cats.length);
-    games.push({
-      game: 'Word Pool', key: 'wordpool',
-      source: 'public/data/wordpool-categories.json',
-      items: cats.length,
-      runway,
-      status: runway >= FLOOR_DAYS ? STATUS.OK : STATUS.LOW,
-      detail: `${cats.length} categories / ${levels} levels`,
-    });
-  } catch (e) {
-    games.push({ game: 'Word Pool', key: 'wordpool', source: 'wordpool-categories.json', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
+/** The live state of all seven games, games that need puzzles first in line. */
+export async function measure(today = todayUtcStr()) {
+  const content = await loadContent();
+  const pools = schedulable(content);
+  const calendars = readCalendars();
+  const ahead = extendAll(calendars, pools, addDays(today, YEAR));
+  const items = { ...Object.fromEntries(Object.keys(STARTS).map((g) => [g, pools[g].length])), cbo: Math.min(...pools.cbo.map((x) => x.length)) };
 
-  // ── ORDERLE: the TS bank is what the game imports ──
-  try {
-    const ts = readText(p('src', 'utils', 'puzzleGenerator.ts'));
-    const bankBlock = ts.slice(ts.indexOf('const ORDERLE_BANK'), ts.indexOf('const FERMI_BANK'));
-    const count = (bankBlock.match(/^  \{/gm) ?? []).length;
-    const byCat = {};
-    for (const m of bankBlock.matchAll(/category:\s*"([a-z]+)"/g)) byCat[m[1]] = (byCat[m[1]] ?? 0) + 1;
-    const runway = rotationRunway(count);
-    const thinnest = Object.entries(byCat).sort((a, b) => a[1] - b[1])[0];
-    games.push({
-      game: 'ORDERLE', key: 'orderle',
-      source: 'src/utils/puzzleGenerator.ts (ORDERLE_BANK)',
-      items: count,
-      runway,
-      status: runway >= FLOOR_DAYS ? STATUS.OK : STATUS.LOW,
-      detail: `${Object.keys(byCat).length} categories, thinnest "${thinnest?.[0]}" = ${thinnest?.[1]}`,
-    });
-  } catch (e) {
-    games.push({ game: 'ORDERLE', key: 'orderle', source: 'puzzleGenerator.ts', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
+  // Clear the String has one puzzle per date in its own file. It never repeats;
+  // it ends. On the last date there is nothing left to show.
+  const puzzles = readJson(p('public', 'data', 'lettermix-puzzles.json'));
+  const lastDate = puzzles.reduce((max, x) => (x.date > max ? x.date : max), '');
+  const left = Math.max(0, daysBetween(today, lastDate));
+  const games = [{
+    key: 'lettermix', game: NAMES.lettermix, items: puzzles.length, fresh: left, rest: null, planned: left, status: statusOf(left),
+  }];
 
-  // ── FERMI: the live page imports FERMI_BANK from the TS module (FermiPage.tsx);
-  //    dailybrain-puzzles.json only feeds FermiCalendar and is stale by design of
-  //    the missing export step, so it is reported separately, never as the runway.
-  try {
-    const ts = readText(p('src', 'utils', 'puzzleGenerator.ts'));
-    const tsBank = ts.slice(ts.indexOf('const FERMI_BANK'), ts.indexOf('// ─── Weekly scheduler'));
-    const count = (tsBank.match(/^  \{/gm) ?? []).length;
-    const j = readJson(p('public', 'data', 'dailybrain-puzzles.json'));
-    const served = (j.fermi ?? []).length;
-    const runway = rotationRunway(count);
+  for (const key of ['cbo', 'wordpool', 'orderle', 'fermi', 'quiz', 'seven']) {
+    const { start, days } = ahead[key];
+    // Tomorrow on: today's puzzle is already being played.
+    const from = dayNumber(today, start) + 1;
+    // Change by One shows four pairs a day, one per length: a pair only repeats within its own length.
+    const tracks = key === 'cbo' ? pools.cbo.map((_, i) => days.map((d) => d[i])) : [days];
+    const found = tracks.map((t) => repeats(t, from, from + YEAR - 1, calendars[key].days.length));
+    const fresh = Math.min(...found.map((f) => f.fresh));
+    const rests = found.map((f) => f.rest).filter((x) => x !== null);
     games.push({
-      game: 'FERMI', key: 'fermi',
-      source: 'src/utils/puzzleGenerator.ts (FERMI_BANK)',
-      items: count,
-      runway,
-      status: runway >= FLOOR_DAYS ? STATUS.OK : STATUS.LOW,
-      detail: served === count
-        ? `${count} puzzles served`
-        : `${count} served · calendar JSON ${served} (${count - served} behind — export stale)`,
+      key, game: NAMES[key], items: items[key], fresh, rest: rests.length ? Math.min(...rests) : null,
+      planned: Math.max(0, calendars[key].days.length - from), status: statusOf(fresh),
     });
-  } catch (e) {
-    games.push({ game: 'FERMI', key: 'fermi', source: 'puzzleGenerator.ts', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
   }
-
-  // ── Quiz Master: 10 fresh questions a day ──
-  try {
-    const q = readJson(p('public', 'data', 'quiz-bank.json'));
-    const questions = q.questions ?? [];
-    const perDay = 10;
-    const categories = new Set(questions.map((x) => x.category ?? 'unknown'));
-    const runway = Math.floor(questions.length / perDay);
-    games.push({
-      game: 'Quiz Master', key: 'quiz',
-      source: 'public/data/quiz-bank.json',
-      items: questions.length,
-      runway,
-      status: runway >= FLOOR_DAYS ? STATUS.OK : STATUS.LOW,
-      detail: `${perDay}/day · ${categories.size} categories · ${(questions.length / perDay / 7).toFixed(0)} weeks left`,
-    });
-  } catch (e) {
-    games.push({ game: 'Quiz Master', key: 'quiz', source: 'quiz-bank.json', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
-
-  // ── 7 Letters: board rotation ──
-  try {
-    const j = readJson(p('public', 'data', 'seven-boards.json'));
-    const boards = j.boards ?? [];
-    const runway = rotationRunway(boards.length);
-    const noPangram = boards.filter((b) => !b.hasPangram && !(b.tiers && b.maxScore)).length;
-    games.push({
-      game: '7 Letters', key: 'seven',
-      source: 'public/data/seven-boards.json',
-      items: boards.length,
-      runway,
-      status: runway >= FLOOR_DAYS ? STATUS.OK : STATUS.LOW,
-      detail: `${boards.length} boards, avg ${Math.round(boards.reduce((n, b) => n + (b.words?.length ?? 0), 0) / Math.max(1, boards.length))} words/board${noPangram ? ` (${noPangram} unverified)` : ''}`,
-    });
-  } catch (e) {
-    games.push({ game: '7 Letters', key: 'seven', source: 'seven-boards.json', items: 0, runway: 0, status: STATUS.FAIL, detail: String(e.message) });
-  }
-
-  for (const g of games) g.rule = RULES[g.key];
   return games;
 }
 
-/** Immediate-repeat check: does the rotation serve the same item two days in a row? */
-export function recentRepeatCheck(now = new Date()) {
-  const today = todayUtcStr(now);
-  const notes = [];
-  try {
-    const j = readJson(p('public', 'data', 'dailybrain-puzzles.json'));
-    const n = (j.fermi ?? []).length;
-    if (n) {
-      const idx = (d) => Math.abs(Math.floor((d - Date.parse('2026-08-07T00:00:00Z')) / 86400000)) % n;
-      const hits = new Map();
-      for (let i = 0; i < RECENT; i++) {
-        const day = Date.parse(today + 'T00:00:00Z') - i * 86400000;
-        const k = idx(day);
-        hits.set(k, (hits.get(k) ?? 0) + 1);
-      }
-      const dup = [...hits.values()].filter((v) => v > 1).length;
-      if (dup) notes.push(`FERMI: ${dup} puzzle(s) served twice within ${RECENT} days (${n}-item loop)`);
-    }
-  } catch { /* not fatal for the report */ }
-  return notes;
+const freshText = (g) => (g.fresh >= YEAR - 1 ? 'a year or more' : `${g.fresh} ${g.fresh === 1 ? 'day' : 'days'}`);
+const restText = (g) => (g.rest === null ? 'no repeat' : `${g.rest} days`);
+
+export function report(games) {
+  const lines = [table(games.map((g) => ({
+    game: g.game, puzzles: g.items, 'new for': freshText(g), 'an old one rests': restText(g), planned: `${g.planned} days`, status: g.status,
+  })))];
+  const out = games.filter((g) => g.status === STATUS.FAIL);
+  const low = games.filter((g) => g.status === STATUS.LOW);
+  lines.push('');
+  for (const g of out) {
+    lines.push(`NEEDS NEW PUZZLES  ${g.game}: ${g.fresh ? `only ${g.fresh} ${g.fresh === 1 ? 'day' : 'days'} of new puzzles left` : 'no new puzzles left'}${g.rest === null ? '' : `, old ones come back after ${g.rest} days`}.`);
+  }
+  for (const g of low) lines.push(`Plan the next batch  ${g.game}: new puzzles for ${g.fresh} more days.`);
+  if (!out.length && !low.length) lines.push(`Every game has at least ${FLOOR_DAYS} days of puzzles nobody has seen.`);
+  return lines.join('\n');
 }
 
-function main() {
-  const games = measure();
-  const worst = games.some((g) => g.status === STATUS.FAIL)
-    ? STATUS.FAIL
-    : games.some((g) => g.runway < CRIT_DAYS) ? 'CRIT'
-      : games.some((g) => g.status !== STATUS.OK) ? STATUS.WARN : STATUS.OK;
-
-  if (arg('json')) {
-    log(JSON.stringify({ generated: new Date().toISOString(), floor: FLOOR_DAYS, worst, games }, null, 2));
-  } else {
-    log(`Content runway — ${todayUtcStr()}  (floor ${FLOOR_DAYS}d, critical ${CRIT_DAYS}d)\n`);
-    log(table(games.map(({ game, items, runway, status, source }) => ({ game, items, days: runway, status, source }))));
-    log('');
-    for (const g of games) log(`  ${g.game.padEnd(16)} ${g.detail}`);
-    const notes = recentRepeatCheck();
-    if (notes.length) {
-      log('\nRepeat warnings:');
-      for (const n of notes) log(`  - ${n}`);
-    }
-    log(`\nWorst: ${worst}`);
-  }
-
-  if (arg('check')) {
-    const short = games.filter((g) => g.runway < FLOOR_DAYS);
-    if (short.length) {
-      console.error(`\nRUNWAY CHECK FAILED: ${short.map((g) => `${g.game} (${g.runway}d)`).join(', ')} below the ${FLOOR_DAYS}-day floor.`);
-      process.exit(1);
-    }
-  }
+async function main() {
+  const games = await measure();
+  if (arg('json')) log(JSON.stringify({ generated: new Date().toISOString(), floor: FLOOR_DAYS, critical: CRIT_DAYS, games }, null, 2));
+  else log(`Days of new puzzles left, ${todayUtcStr()}\n\n${report(games)}`);
+  if (arg('check') && games.some((g) => g.status === STATUS.FAIL)) process.exitCode = 1;
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('runway.mjs')) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

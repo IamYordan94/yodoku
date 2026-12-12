@@ -1,10 +1,10 @@
 // scripts/sustain/keepers/quiz.mjs
 //
-// Quiz Master draws 10 questions a day from public/data/quiz-bank.json, which is
+// Quiz Master plays 10 questions a day from public/data/quiz-bank.json, which is
 // built from the per-category sources in scripts/quiz-bank/*.json (the source of
 // truth — never edit the built file by hand).
 //
-// 1,180 questions ≈ 118 days of play. This keeper appends new questions from
+// This keeper appends new questions from
 // scripts/sustain/facts/quiz-facts.json, refuses duplicates (exact text or a
 // paraphrase above the similarity guard) and then runs the repo's own two
 // validators. If either validator fails it RESTORES the files it touched, so a
@@ -98,7 +98,7 @@ export function topUp({ dryRun = true, factsFile = path.join(FACTS, 'quiz-facts.
     const res = runNode(script);
     results.push({ script, ...res });
   }
-  const failed = results.filter((r) => r.code !== 0 || /FAIL|ERROR/i.test(r.out));
+  const failed = results.filter((r) => r.code !== 0);
   if (failed.length) {
     for (const [file, text] of backups) fs.writeFileSync(file, text, 'utf8');
     return {

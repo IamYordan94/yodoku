@@ -1,8 +1,8 @@
 // scripts/sustain/keepers/fermi.mjs
 //
-// FERMI (game 5) serves FERMI_BANK from src/utils/puzzleGenerator.ts on a
-// `days % bank.length` rotation, so the bank size IS the runway in days: 40
-// puzzles means a player meets a repeat every 40 days.
+// FERMI (game 5) plays one question a day from FERMI_BANK in
+// src/utils/puzzleGenerator.ts: new ones first, then the longest rested
+// (src/data/calendar/fermi.json).
 //
 // This keeper appends new estimation items from
 // scripts/sustain/facts/fermi-facts.json and refuses duplicates. Every item must
@@ -48,7 +48,7 @@ export function topUp({ dryRun = true, factsFile = p('scripts', 'sustain', 'fact
     ok: true,
     added: res.added.length,
     rejected: res.rejected.map((r) => `${r.entry?.prompt?.slice(0, 60) ?? '?'}: ${r.reason}`),
-    note: `${before} → ${before + res.added.length} puzzles (runway ${before} → ${before + res.added.length} days)`,
+    note: `${before} → ${before + res.added.length} puzzles`,
   };
 }
 

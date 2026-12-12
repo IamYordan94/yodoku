@@ -37,7 +37,6 @@
     { "source": "/seven/archive", "destination": "/seven/archive/index.html" },
     { "source": "/seven/about", "destination": "/seven/about/index.html" },
 
-    { "source": "/plus", "destination": "/plus/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
 

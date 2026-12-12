@@ -1,9 +1,8 @@
 // scripts/sustain/keepers/export-dailybrain.mjs
 //
-// public/data/dailybrain-puzzles.json feeds the ORDERLE and FERMI calendars.
-// It was exported by hand once and has been drifting ever since: the live games
-// import the TypeScript banks (40 FERMI / 60 ORDERLE) while this file still
-// serves 19 of each, so the calendars show a different rotation than the games.
+// public/data/dailybrain-puzzles.json is a plain copy of the ORDERLE and FERMI
+// puzzles. Since 2026-12-12 no page of the game reads it (the pages use the
+// TypeScript banks and src/data/calendar); it is kept for outside readers.
 //
 // This keeper re-exports the JSON from the TS banks. Nothing is authored here —
 // it is a pure projection, safe to run any time.

@@ -5,7 +5,7 @@
 // Every pair is guaranteed solvable inside public/words-cbo.json: the shortest
 // path is computed by BFS over the dictionary itself. Start/end words are drawn
 // only from curated tokens that are NOT common given/surnames
-// (scripts/data/names-blocklist.txt), and the reconstructed shortest path is
+// (scripts/data/answer-blocklist.txt), and the reconstructed shortest path is
 // rejected if any intermediate step is a name — so puzzle words stay words a
 // player recognises. The audited abbreviation / foreign-word / proper-noun
 // blocklist (scripts/data/prune-blocklist.txt) and the safety blocklist
@@ -45,7 +45,7 @@ const loadBlocklist = (path) =>
 
 // A token excluded from endpoints and from every reconstructed shortest path.
 const blocked = new Set([
-  ...loadBlocklist('scripts/data/names-blocklist.txt'),
+  ...loadBlocklist('scripts/data/answer-blocklist.txt'),
   ...loadBlocklist('scripts/data/prune-blocklist.txt'),
   ...loadBlocklist('scripts/data/safety-blocklist.txt'),
 ]);

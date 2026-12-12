@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ShareCardModal from '../components/ShareCardModal';
 import ResumeBanner from '../components/ResumeBanner';
 import { getTodayDateStr } from '../utils/dailySeed';
+import { playableDate } from '../utils/calendar';
 import { saveResume, loadResume, clearResume } from '../utils/gameResume';
 import {
   loadEnglishCommon,
@@ -22,7 +23,12 @@ import {
 type LetterMixSaved = { foundWords: string[]; letters: string[]; hintsUsed: number };
 type Puzzle = { date: string; level: string; scrambledLetters: string; solutionWords: string[] };
 const LEVELS = ['easy', 'medium', 'hard'] as const;
+const FIRST_PUZZLE_DATE = '2025-01-01';
 type LayoutContextType = { setResetHandler: (handler: (() => void) | null) => void };
+
+/** A past puzzle keeps its own saved game, so it can never replace today's. */
+const resumeKey = (p: Puzzle, today: string): string =>
+  p.date === today ? `lettermix:${p.level}` : `lettermix-archive:${p.level}`;
 
 // ─── Results panel ────────────────────────────────────────────────────────────
 
@@ -164,7 +170,9 @@ export default function LetterMixPage() {
   const { date: dateParam, level: levelParam } = useParams();
   const navigate = useNavigate();
   const { setResetHandler } = useOutletContext<LayoutContextType>();
-  const puzzleDate = dateParam ?? getTodayDateStr();
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [today] = useState(() => getTodayDateStr());
+  const puzzleDate = playableDate(dateParam, FIRST_PUZZLE_DATE, today);
   const level: (typeof LEVELS)[number] =
     levelParam && LEVELS.includes(levelParam as (typeof LEVELS)[number])
       ? (levelParam as (typeof LEVELS)[number])
@@ -183,6 +191,7 @@ export default function LetterMixPage() {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
   const [puzzleLoaded, setPuzzleLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [letters, setLetters] = useState<string[]>([]);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [foundWords, setFoundWords] = useState<string[]>([]);
@@ -195,6 +204,7 @@ export default function LetterMixPage() {
 
   useEffect(() => {
     setPuzzleLoaded(false);
+    setLoadFailed(false);
     setFoundWords([]);
     setSelectedIndices([]);
     setMessage(null);
@@ -206,11 +216,10 @@ export default function LetterMixPage() {
     fetch('/data/lettermix-puzzles.json')
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then((data: Puzzle[]) => {
-        let p = data.find(q => q.date === puzzleDate && q.level === level) ?? null;
-        if (!p && data.length > 0) p = data.find(q => q.level === level) ?? data[0];
+        const p = data.find(q => q.date === puzzleDate && q.level === level) ?? null;
         setPuzzle(p);
         const completed = p ? getLetterMixCompletedFor(p.date, p.level) : undefined;
-        const saved = p ? loadResume<LetterMixSaved>(`lettermix:${p.level}`, p.date) : null;
+        const saved = p ? loadResume<LetterMixSaved>(resumeKey(p, today), p.date) : null;
         if (completed && p) { setFoundWords(completed.words); setLetters([]); }
         else if (saved && p && saved.foundWords.length > 0) {
           setFoundWords(saved.foundWords);
@@ -221,8 +230,8 @@ export default function LetterMixPage() {
         else setLetters(p?.scrambledLetters.split('') ?? []);
         setPuzzleLoaded(true);
       })
-      .catch(() => setPuzzleLoaded(true));
-  }, [puzzleDate, level]);
+      .catch(() => { setLoadFailed(true); setPuzzle(null); setPuzzleLoaded(true); });
+  }, [puzzleDate, level, today]);
 
   const selectedWord = selectedIndices.map(i => letters[i]).join('').toLowerCase();
 
@@ -260,10 +269,10 @@ export default function LetterMixPage() {
       setHintsUsed(0);
       setShared(false);
       setResumed(false);
-      clearResume(`lettermix:${puzzle.level}`, puzzle.date);
+      clearResume(resumeKey(puzzle, today), puzzle.date);
       clearHintTargetAsync('lettermix', `${puzzle.date}_${puzzle.level}`);
     }
-  }, [puzzle]);
+  }, [puzzle, today]);
 
   const foundSolutionWords = puzzle ? foundWords.filter(w => puzzle.solutionWords.includes(w)) : [];
   const isWon = !!(puzzle && foundSolutionWords.length === puzzle.solutionWords.length);
@@ -276,9 +285,9 @@ export default function LetterMixPage() {
   // site never resets the string. Cleared once the puzzle is solved.
   useEffect(() => {
     if (!puzzle) return;
-    if (isWon) { clearResume(`lettermix:${puzzle.level}`, puzzle.date); return; }
-    saveResume<LetterMixSaved>(`lettermix:${puzzle.level}`, puzzle.date, { foundWords, letters, hintsUsed });
-  }, [puzzle, foundWords, letters, hintsUsed, isWon]);
+    if (isWon) { clearResume(resumeKey(puzzle, today), puzzle.date); return; }
+    saveResume<LetterMixSaved>(resumeKey(puzzle, today), puzzle.date, { foundWords, letters, hintsUsed });
+  }, [puzzle, today, foundWords, letters, hintsUsed, isWon]);
 
   useEffect(() => {
     if (!puzzle || foundWords.length === 0) return;
@@ -368,7 +377,9 @@ export default function LetterMixPage() {
     return (
       <div className="flex flex-col items-center justify-center py-12 space-y-4">
         <p className="text-sm text-center" style={{ color: 'var(--lm-text-muted)' }}>
-          Could not load puzzles. Check that <code style={{ color: 'var(--lm-accent)' }}>/data/lettermix-puzzles.json</code> is available.
+          {loadFailed
+            ? 'The puzzle couldn’t load. Check your connection and try again.'
+            : `There is no puzzle for ${puzzleDate}.`}
         </p>
         <Link to="/lettermix" className="px-4 py-2 font-bold text-sm text-white rounded"
           style={{ background: 'var(--lm-accent)', textDecoration: 'none' }}>Try again</Link>

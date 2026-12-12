@@ -1,7 +1,7 @@
 // Generates daily boards for "7 Letters" → public/data/seven-boards.json
 //
 // Answer universe = scripts/data/english-common.txt (the shared curated standard)
-// MINUS scripts/data/names-blocklist.txt (a name is never a puzzle answer).
+// MINUS scripts/data/answer-blocklist.txt (names, places and junk are never an answer).
 // Earlier revisions solved against public/data/words.json — a 15 MB uncurated
 // dictionary full of non-words — which is why ~58% of board answers were junk.
 // Every board is pangram-seeded: its letters come from a curated 7-letter word
@@ -10,7 +10,9 @@
 // Run from the repo root:  node scripts/generate-seven-boards.mjs
 // CLI: --count=N total boards (default 180), --append to keep existing boards
 // and add more, --seed-base=N where to start scanning seeds (append defaults to
-// the number of boards already present, so a top-up does not rescan them).
+// the number of boards already present, so a top-up does not rescan them),
+// --rescore to keep every board's letters and only rebuild its word list after
+// the word lists changed.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,8 +32,9 @@ const getArg = (n, dflt) => {
   const hit = argv.find((a) => a.startsWith(`--${n}=`));
   return hit ? hit.slice(n.length + 3) : dflt;
 };
-const APPEND = argv.includes('--append');
-const NUM_BOARDS = Number(getArg('count', DEFAULT_COUNT));
+const RESCORE = argv.includes('--rescore');
+const APPEND = RESCORE || argv.includes('--append');
+const COUNT = Number(getArg('count', DEFAULT_COUNT));
 
 // Same mulberry32 PRNG family as the repo's dailySeed.ts (deterministic)
 function seedRandom(seed) {
@@ -58,11 +61,11 @@ function readList(file) {
     .filter(Boolean);
 }
 
-const names = new Set(readList('names-blocklist.txt'));
+const blocked = new Set(readList('answer-blocklist.txt'));
 const universe = [
   ...new Set(
     readList('english-common.txt').filter(
-      (w) => /^[a-z]+$/.test(w) && w.length >= 3 && w.length <= 7 && !names.has(w)
+      (w) => /^[a-z]+$/.test(w) && w.length >= 3 && w.length <= 7 && !blocked.has(w)
     )
   ),
 ];
@@ -72,7 +75,7 @@ for (const w of universe) (byLen[w.length] ??= []).push(w);
 console.log(
   'Curated universe:',
   Object.entries(byLen).map(([l, w]) => `${l}:${w.length}`).join(' '),
-  `= ${universe.length} words (names excluded)`
+  `= ${universe.length} words (blocked words excluded)`
 );
 
 // Pangram seeds: curated words with exactly 7 distinct letters.
@@ -130,6 +133,18 @@ if (APPEND) {
   }
 }
 
+if (RESCORE) {
+  for (const b of boards) {
+    b.words = solve(b.letters, b.center);
+    b.maxScore = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
+    b.tiers = tierBlock(b.maxScore);
+    // Its only seven-letter word is blocked now: keep it for the archive, but
+    // never schedule it again.
+    if (!b.words.some((w) => isPangram(w, b.letters))) b.retired = true;
+  }
+}
+const NUM_BOARDS = RESCORE ? boards.length : COUNT;
+
 let candidateSeed = Number(getArg('seed-base', APPEND ? boards.length : BASE_SEED));
 const SEED_LIMIT = 200000;
 
@@ -184,7 +199,7 @@ for (const b of boards) {
     if (!ok) { console.error(`FAILED: board ${b.id} word "${w}" not formable from letters`); process.exit(1); }
     if (isPangram(w, b.letters)) pangrams++;
   }
-  if (pangrams < 1) { console.error(`FAILED: board ${b.id} has no pangram`); process.exit(1); }
+  if (pangrams < 1 && !b.retired) { console.error(`FAILED: board ${b.id} has no pangram`); process.exit(1); }
   const recomputed = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
   if (recomputed !== b.maxScore) { console.error(`FAILED: board ${b.id} maxScore ${b.maxScore} != recomputed ${recomputed}`); process.exit(1); }
 }

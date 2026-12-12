@@ -83,7 +83,8 @@
             "cheetah"
           ]
         }
-      ]
+      ],
+      "also": ["alligator", "ape", "badger", "bat", "bear", "beaver", "bee", "bird", "bison", "boar", "buffalo", "bull", "camel", "caribou", "chicken", "chimp", "crocodile", "deer", "dolphin", "donkey", "duck", "eagle", "ferret", "fish", "fox", "frog", "goat", "goose", "hamster", "hare", "hawk", "hedgehog", "hyena", "kangaroo", "kitten", "koala", "lamb", "lion", "lizard", "llama", "lynx", "mole", "moose", "mule", "otter", "owl", "ox", "penguin", "pony", "porcupine", "puppy", "rabbit", "raccoon", "ram", "reindeer", "seal", "shark", "skunk", "sloth", "snake", "squirrel", "swan", "toad", "tortoise", "turkey", "turtle", "walrus", "weasel", "whale", "wolf", "wolves", "wombat", "yak"]
     },
     {
       "id": "food",
@@ -168,7 +169,8 @@
             "tortilla"
           ]
         }
-      ]
+      ],
+      "also": ["apple", "avocado", "bacon", "banana", "bean", "beans", "beef", "berry", "biscuits", "broccoli", "broth", "burger", "burrito", "cabbage", "candy", "carrot", "casserole", "cherry", "chicken", "chili", "chips", "chocolate", "cookie", "cookies", "corn", "crackers", "croissant", "cucumber", "curry", "dip", "donut", "dumpling", "fish", "fries", "garlic", "grape", "ham", "honey", "jam", "jelly", "ketchup", "lamb", "lemon", "lettuce", "lobster", "mango", "mayo", "meatball", "melon", "muffin", "mushroom", "mustard", "noodles", "nuts", "oats", "olive", "omelette", "onion", "orange", "pancakes", "peach", "peanut", "pear", "peas", "pepper", "pickle", "popcorn", "pork", "porridge", "potato", "pretzel", "quiche", "raisin", "ravioli", "rice", "risotto", "sandwich", "sauce", "sausage", "shrimp", "spaghetti", "spinach", "steak", "stew", "strawberry", "sugar", "sushi", "taco", "toffee", "tomato", "tuna", "turkey", "vegetable", "yoghurt"]
     },
     {
       "id": "transport",
@@ -249,7 +251,8 @@
             "tandem"
           ]
         }
-      ]
+      ],
+      "also": ["airplane", "ambulance", "barge", "blimp", "buggy", "cab", "camper", "canal", "caravan", "carriage", "cart", "catamaran", "chariot", "coach", "convoy", "dinghy", "elevator", "escalator", "forklift", "gondola", "helicopter", "horse", "hovercraft", "jeep", "lorry", "metro", "minibus", "minivan", "monorail", "moped", "motorbike", "motorcycle", "parachute", "pickup", "raft", "railway", "rickshaw", "sailboat", "sedan", "skateboard", "sled", "sleigh", "snowmobile", "speedboat", "submarine", "tank", "tractor", "trailer", "trams", "trolley", "tube", "unicycle", "van", "wagon"]
     },
     {
       "id": "nature",
@@ -327,7 +330,8 @@
             "pollen"
           ]
         }
-      ]
+      ],
+      "also": ["acorn", "algae", "apple", "azalea", "basil", "beech", "berry", "birch", "blossom", "branch", "bud", "bush", "cactus", "cedar", "cherry", "clover", "cone", "daffodil", "daisy", "dandelion", "elm", "fern", "fig", "flower", "flowers", "forest", "fungus", "garden", "hazel", "hedge", "herb", "herbs", "holly", "iris", "ivy", "jasmine", "larch", "leaves", "lilac", "lily", "lime", "lotus", "magnolia", "mahogany", "moss", "mushroom", "nettle", "oak", "olive", "palm", "peony", "petal", "pine", "plant", "poplar", "poppy", "primrose", "reed", "root", "rose", "rosemary", "sage", "seaweed", "seed", "shrub", "sunflower", "sycamore", "teak", "thistle", "thorn", "twig", "vine", "violet", "weed", "willow"]
     },
     {
       "id": "occupations",
@@ -407,7 +411,8 @@
             "midwife"
           ]
         }
-      ]
+      ],
+      "also": ["accountant", "architect", "astronaut", "author", "baker", "banker", "barber", "bartender", "biologist", "butcher", "butler", "captain", "carpenter", "cashier", "chauffeur", "cleaner", "clerk", "cook", "detective", "director", "editor", "electrician", "farmer", "firefighter", "fisherman", "florist", "gardener", "guard", "hairdresser", "historian", "janitor", "jeweller", "journalist", "judge", "librarian", "lifeguard", "maid", "manager", "miner", "model", "nanny", "nurse", "officer", "optician", "painter", "paramedic", "pharmacist", "photographer", "physicist", "politician", "postman", "priest", "professor", "programmer", "psychologist", "receptionist", "reporter", "sailor", "salesman", "scientist", "secretary", "singer", "tailor", "therapist", "translator", "veterinarian", "waiter", "waitress", "welder"]
     },
     {
       "id": "sports",
@@ -487,7 +492,8 @@
             "paddle"
           ]
         }
-      ]
+      ],
+      "also": ["archery", "athletics", "badminton", "basketball", "biathlon", "bobsleigh", "bowls", "canoeing", "chess", "climbing", "croquet", "darts", "decathlon", "dodgeball", "equestrian", "football", "gymnastics", "handball", "hiking", "hurdles", "javelin", "jogging", "kickboxing", "lacrosse", "marathon", "netball", "polo", "pool", "racing", "relay", "riding", "shooting", "skateboarding", "sledding", "snooker", "snowboarding", "softball", "sprinting", "sumo", "swim", "taekwondo", "triathlon", "volleyball", "walking", "wrestling"]
     },
     {
       "id": "music",
@@ -560,7 +566,8 @@
             "violin"
           ]
         }
-      ]
+      ],
+      "also": ["accordion", "alto", "bagpipes", "band", "bass", "bassoon", "beat", "bell", "bells", "blues", "bongo", "bugle", "cello", "choir", "chord", "chorus", "concert", "conductor", "cornet", "country", "cymbal", "cymbals", "disco", "duet", "flutes", "folk", "harmonica", "harmony", "harp", "harpsichord", "horn", "jazz", "lute", "lyre", "mandolin", "maracas", "melody", "metal", "note", "oboe", "opera", "orchestra", "percussion", "pop", "quartet", "rap", "reggae", "rhythm", "rock", "sax", "saxophone", "singer", "sitar", "solo", "song", "soprano", "synth", "synthesizer", "tambourine", "techno", "tempo", "tenor", "timpani", "trombone", "tuba", "tune", "ukulele", "viola", "xylophone"]
     },
     {
       "id": "space",
@@ -603,7 +610,9 @@
           "name": "Planets",
           "words": [
             "earth",
+            "mars",
             "mercury",
+            "venus",
             "jupiter",
             "saturn",
             "neptune",
@@ -643,7 +652,8 @@
             "capsule"
           ]
         }
-      ]
+      ],
+      "also": ["alien", "aliens", "apollo", "astronaut", "astronomy", "atmosphere", "aurora", "axis", "bang", "blackhole", "celestial", "constellation", "cosmic", "cosmonaut", "cosmos", "dwarf", "flare", "gravity", "hubble", "interstellar", "lander", "light", "meteorite", "moon", "moons", "nebula", "nova", "observatory", "planets", "probe", "pulsar", "quasar", "rover", "satellite", "shadow", "sky", "solstice", "spacecraft", "spaceship", "spacesuit", "star", "stars", "station", "supernova", "telescope", "universe", "weightless", "zodiac"]
     },
     {
       "id": "geography",
@@ -731,7 +741,8 @@
             "canyon"
           ]
         }
-      ]
+      ],
+      "also": ["archipelago", "atoll", "bay", "beach", "bog", "brook", "butte", "cave", "channel", "cliff", "continent", "cove", "dale", "estuary", "fjord", "ford", "forest", "geyser", "glen", "gorge", "grassland", "harbour", "heath", "hill", "hills", "island", "isle", "isthmus", "land", "ledge", "loch", "marsh", "meadow", "mesa", "moor", "mound", "oasis", "peninsula", "plains", "pond", "prairie", "rainforest", "ravine", "river", "sand", "savanna", "savannah", "shore", "steppe", "strait", "tundra", "valley", "volcano", "waterfall", "wetland", "woodland"]
     },
     {
       "id": "food_extended",
@@ -814,7 +825,8 @@
             "rum"
           ]
         }
-      ]
+      ],
+      "also": ["absinthe", "bourbon", "brandy", "cappuccino", "champagne", "cocktail", "coffee", "cognac", "cordial", "espresso", "grog", "kombucha", "latte", "lemon", "lime", "liqueur", "macchiato", "malt", "martini", "mead", "mint", "mocha", "mojito", "nectar", "port", "prosecco", "rye", "sangria", "schnapps", "sherry", "smoothies", "spritzer", "stout", "syrup", "tequila", "vermouth", "whisky"]
     },
     {
       "id": "body",
@@ -899,7 +911,8 @@
             "atrium"
           ]
         }
-      ]
+      ],
+      "also": ["abdomen", "ankle", "appendix", "arm", "armpit", "arms", "back", "beard", "belly", "bicep", "blood", "body", "bone", "bones", "bottom", "breast", "brow", "bum", "buttock", "calf", "cartilage", "cheek", "chest", "chin", "collarbone", "colon", "cornea", "ears", "elbow", "eyebrow", "eyelash", "eyelid", "eyes", "face", "feet", "finger", "fingers", "fist", "foot", "forehead", "gland", "groin", "gum", "gums", "gut", "hair", "hand", "hands", "head", "heel", "iris", "jaw", "joint", "kidneys", "knuckle", "larynx", "lash", "leg", "legs", "lips", "lungs", "mouth", "muscle", "nail", "navel", "neck", "nerve", "nipple", "nostril", "palm", "pancreas", "pelvis", "pupil", "retina", "scalp", "shin", "shoulder", "skin", "spleen", "temple", "tendon", "thigh", "throat", "thumb", "toe", "toes", "tongue", "tonsil", "tooth", "torso", "trachea", "waist", "windpipe", "womb"]
     },
     {
       "id": "technology",
@@ -980,7 +993,8 @@
             "byte"
           ]
         }
-      ]
+      ],
+      "also": ["algorithm", "app", "bandwidth", "bit", "bluetooth", "browser", "bug", "chip", "computer", "console", "cookie", "cpu", "cursor", "data", "database", "desktop", "digital", "download", "email", "firewall", "firmware", "gadget", "hacker", "hardware", "headphones", "internet", "joystick", "keypad", "laser", "link", "login", "malware", "memory", "microchip", "microphone", "modem", "motherboard", "network", "offline", "online", "password", "pixel", "plug", "podcast", "processor", "program", "projector", "robot", "router", "satellite", "scanner", "sensor", "server", "software", "speaker", "speakers", "storage", "switch", "television", "terminal", "transistor", "upload", "username", "video", "virus", "webcam", "website", "wifi", "wire", "wireless"]
     },
     {
       "id": "weather",
@@ -1061,7 +1075,8 @@
             "blizzard"
           ]
         }
-      ]
+      ],
+      "also": ["blizzards", "breeze", "chill", "clear", "clouds", "cloudy", "cold", "damp", "dew", "downpour", "drought", "dry", "dust", "flood", "flurry", "foggy", "forecast", "freeze", "freezing", "frost", "gale", "gust", "haze", "hazy", "heat", "heatwave", "hot", "humid", "hurricane", "icy", "lightning", "mild", "misty", "monsoon", "overcast", "rainy", "sandstorm", "shade", "showers", "sleet", "smog", "snow", "snowfall", "snowstorm", "snowy", "storm", "stormy", "sun", "sunny", "sunshine", "temperature", "thaw", "twister", "typhoon", "warm", "wet", "wind", "windy"]
     },
     {
       "id": "clothing",
@@ -1141,7 +1156,8 @@
             "tuxedo"
           ]
         }
-      ]
+      ],
+      "also": ["apron", "bathrobe", "beanie", "belts", "bikini", "blouse", "bodysuit", "bow", "bowtie", "bra", "briefs", "cap", "cloth", "clothes", "collar", "corset", "cuff", "denim", "dungarees", "earmuffs", "fleece", "flipflops", "frock", "garment", "glove", "gloves", "gowns", "heels", "hood", "hoodie", "jersey", "jumpsuit", "kilt", "kimono", "leather", "leggings", "lingerie", "loafers", "mittens", "nightgown", "overalls", "overcoat", "pajamas", "parka", "petticoat", "pocket", "polo", "poncho", "pullover", "pyjamas", "raincoat", "robe", "sandals", "sari", "sarong", "scarf", "shawl", "shoe", "shorts", "skirt", "sleeve", "slip", "slippers", "smock", "sneakers", "sock", "socks", "stockings", "suits", "sweater", "sweatshirt", "swimsuit", "tights", "toga", "top", "tracksuit", "trainers", "trousers", "tunic", "turban", "turtleneck", "undershirt", "underwear", "uniform", "veil", "waistcoat", "wool", "zip"]
     },
     {
       "id": "architecture",
@@ -1224,7 +1240,8 @@
             "priory"
           ]
         }
-      ]
+      ],
+      "also": ["abbey", "apartment", "arena", "bank", "barn", "barracks", "bridge", "bungalow", "cabin", "castle", "cathedral", "chapel", "chateau", "church", "cinema", "clinic", "college", "cottage", "courthouse", "embassy", "farmhouse", "flat", "gallery", "gym", "hall", "hangar", "hostel", "hotel", "houses", "hut", "igloo", "inn", "jail", "kiosk", "lighthouse", "lodge", "mall", "manor", "mill", "monastery", "motel", "observatory", "office", "pagoda", "parliament", "pavilion", "pub", "pyramid", "restaurant", "shed", "shop", "skyscraper", "store", "supermarket", "synagogue", "temple", "tent", "theater", "theatre", "tower", "townhouse", "university", "villa", "warehouse", "windmill", "workshop"]
     },
     {
       "id": "literature",
@@ -1304,7 +1321,8 @@
             "fable"
           ]
         }
-      ]
+      ],
+      "also": ["anthology", "article", "author", "autobiography", "bestseller", "biography", "book", "books", "chapter", "character", "climax", "comedy", "comic", "criticism", "drama", "editor", "epilogue", "epistle", "fantasy", "genre", "hero", "horror", "index", "journal", "legend", "library", "line", "literature", "magazine", "manuscript", "metaphor", "mystery", "narrative", "narrator", "notebook", "ode", "page", "paragraph", "parody", "plays", "plot", "poet", "poetry", "preface", "prologue", "publisher", "report", "review", "romance", "saga", "satire", "sentence", "sequel", "short", "simile", "sonnet", "story", "syllable", "tale", "text", "theme", "thriller", "title", "tragedy", "trilogy", "villain", "word", "writer", "writing"]
     },
     {
       "id": "science",
@@ -1387,7 +1405,8 @@
             "isotope"
           ]
         }
-      ]
+      ],
+      "also": ["acceleration", "alloy", "antimatter", "astronomy", "bacteria", "base", "biology", "bond", "carbon", "catalyst", "cells", "chemical", "chemistry", "chlorine", "compound", "copper", "crystal", "density", "dna", "ecology", "element", "enzyme", "evolution", "experiment", "fission", "friction", "fusion", "gas", "gene", "genetics", "genome", "gold", "helium", "hydrogen", "hypothesis", "inertia", "ion", "iron", "isotopes", "lab", "laboratory", "laser", "light", "liquid", "magnet", "magnetism", "microscope", "mineral", "momentum", "motion", "nitrogen", "nucleus", "organism", "oxygen", "particle", "physics", "plasma", "polymer", "power", "pressure", "protein", "radiation", "reaction", "silver", "sodium", "solid", "solution", "sound", "spectrum", "speed", "temperature", "theory", "time", "uranium", "vacuum", "velocity", "volt", "voltage", "volume", "water", "weight"]
     },
     {
       "id": "mythology",
@@ -1467,7 +1486,8 @@
             "goblin"
           ]
         }
-      ]
+      ],
+      "also": ["achilles", "ajax", "ambrosia", "angel", "aphrodite", "apollo", "ares", "artemis", "athena", "atlas", "banshee", "basilisk", "centaur", "cerberus", "chimera", "cupid", "demon", "devil", "dragon", "dryad", "echo", "elves", "eros", "fates", "gaia", "genie", "ghost", "ghoul", "gnome", "god", "goddess", "golem", "gorgon", "griffin", "hector", "hera", "hercules", "hermes", "hero", "icarus", "imp", "isis", "jupiter", "kraken", "legend", "leprechaun", "mars", "midas", "minotaur", "monster", "muse", "narcissus", "neptune", "nymph", "odin", "odysseus", "olympus", "orpheus", "osiris", "pan", "pandora", "pegasus", "perseus", "phantom", "pixie", "pluto", "prometheus", "ra", "satyr", "serpent", "sphinx", "spirit", "sprite", "styx", "thor", "underworld", "valkyrie", "vampire", "venus", "vulcan", "werewolf", "yeti", "zeus", "zombie"]
     },
     {
       "id": "marine",
@@ -1549,7 +1569,8 @@
             "plankton"
           ]
         }
-      ]
+      ],
+      "also": ["anchovy", "anemone", "angelfish", "barnacle", "barracuda", "bass", "carp", "clams", "clownfish", "conch", "coral", "cuttlefish", "dolphin", "dugong", "flounder", "grouper", "haddock", "halibut", "herring", "jellyfish", "krill", "limpet", "lobsters", "manatee", "marlin", "mussel", "mussels", "narwhal", "orca", "oysters", "penguin", "pike", "piranha", "plaice", "porpoise", "prawn", "puffer", "ray", "reef", "salmon", "sardine", "scallop", "seahorse", "sealion", "seaweed", "shell", "snail", "snapper", "starfish", "stingray", "sturgeon", "swordfish", "tarpon", "trout", "turtle", "urchin", "walrus", "whale"]
     },
     {
       "id": "games_hobbies",
@@ -1630,7 +1651,8 @@
             "checkers"
           ]
         }
-      ]
+      ],
+      "also": ["arcade", "archery", "astronomy", "backgammon", "baking", "ballet", "beading", "billiards", "birdwatching", "blogging", "bowling", "bridge", "calligraphy", "camping", "cards", "carpentry", "chequers", "climbing", "coding", "collecting", "coloring", "crafting", "crochet", "crossword", "cycling", "darts", "dominoes", "draughts", "embroidery", "gardening", "hiking", "hockey", "hopscotch", "hunting", "jenga", "jigsaw", "jogging", "juggling", "kites", "knitting", "magic", "marbles", "monopoly", "music", "needlework", "ocarina", "origami", "photography", "piano", "poetry", "pool", "pottery", "puzzles", "quilting", "quiz", "riding", "roulette", "rugby", "running", "sailing", "sculpting", "sewing", "skating", "skiing", "snooker", "solitaire", "stamps", "sudoku", "surfing", "theatre", "travel", "travelling", "videogames", "walking", "whittling", "woodwork", "writing"]
     },
     {
       "id": "emotions",
@@ -1715,7 +1737,8 @@
             "remorse"
           ]
         }
-      ]
+      ],
+      "also": ["adoration", "affection", "aggression", "agony", "alarm", "amazement", "amusement", "anguish", "annoyance", "apathy", "bitterness", "bliss", "boredom", "compassion", "confidence", "confusion", "courage", "curiosity", "delight", "depression", "desire", "disappointment", "distress", "doubt", "ecstasy", "elation", "embarrassment", "empathy", "enthusiasm", "euphoria", "excitement", "frustration", "fury", "gladness", "gratitude", "greed", "happiness", "happy", "hate", "hatred", "homesick", "hope", "horror", "hostility", "humiliation", "hurt", "hysteria", "insecurity", "irritation", "joy", "loneliness", "longing", "love", "lust", "melancholy", "misery", "nervous", "nostalgia", "outrage", "pain", "panic", "passion", "pity", "pleasure", "pride", "rage", "resentment", "sad", "satisfaction", "serenity", "shock", "shyness", "sorrow", "stress", "sympathy", "terror", "trust", "upset", "wonder", "worry", "wrath"]
     },
     {
       "id": "kitchen",
@@ -1793,7 +1816,8 @@
             "spoon"
           ]
         }
-      ]
+      ],
+      "also": ["apron", "bin", "blenders", "board", "bottle", "cabinet", "can", "chopsticks", "colander", "cooker", "corkscrew", "counter", "cupboard", "cutlery", "dish", "dishwasher", "drawer", "faucet", "foil", "funnel", "glass", "grater", "grill", "jar", "jug", "kettles", "knives", "ladle", "lid", "masher", "microwave", "mixer", "mug", "mugs", "napkin", "opener", "pan", "pans", "pantry", "peeler", "pitcher", "plate", "plates", "platter", "recipe", "rolling", "scales", "sieve", "sink", "skewer", "spatula", "spoons", "steamer", "strainer", "tap", "teapot", "tongs", "towel", "tray", "utensil", "wok"]
     },
     {
       "id": "school",
@@ -1873,7 +1897,8 @@
             "chalk"
           ]
         }
-      ]
+      ],
+      "also": ["algebra", "art", "backpack", "biology", "blackboard", "book", "books", "calculator", "chair", "chemistry", "class", "classroom", "college", "crayons", "desks", "detention", "diary", "dictionary", "education", "eraser", "essay", "exam", "examination", "exams", "geography", "glue", "grade", "gym", "history", "homework", "kindergarten", "language", "lesson", "library", "locker", "lunch", "math", "maths", "pen", "pencils", "pens", "physics", "playground", "principal", "pupil", "recess", "report", "rubber", "schoolbag", "science", "semester", "spelling", "stapler", "student", "students", "study", "subject", "teacher", "term", "test", "timetable", "uniform", "whiteboard"]
     },
     {
       "id": "insects",
@@ -1949,7 +1974,8 @@
             "comma"
           ]
         }
-      ]
+      ],
+      "also": ["ants", "aphid", "bedbug", "bee", "bees", "beetles", "bug", "bugs", "bumblebee", "butterfly", "caterpillar", "cicada", "cockroach", "damselfly", "dragonfly", "earwig", "firefly", "flea", "flies", "fruitfly", "gnat", "grasshopper", "hornet", "horsefly", "ladybird", "ladybug", "larva", "lice", "locust", "louse", "maggot", "mantis", "mayfly", "midge", "mite", "moth", "pupa", "roach", "silverfish", "spider", "stinkbug", "swarm", "termite", "wasps", "weevil"]
     },
     {
       "id": "military",
@@ -2027,7 +2053,8 @@
             "dagger"
           ]
         }
-      ]
+      ],
+      "also": ["admiral", "aircraft", "ambush", "ammunition", "armour", "army", "artillery", "axe", "barracks", "base", "battalion", "battle", "battleship", "bayonet", "bombs", "brigade", "bullet", "bullets", "bunker", "cadet", "camouflage", "camp", "cannon", "captain", "cavalry", "colonel", "combat", "commander", "commando", "corporal", "destroyer", "drill", "drone", "flag", "frigate", "general", "grenade", "gun", "guns", "invasion", "jet", "knife", "lance", "lieutenant", "major", "marine", "marines", "medal", "medic", "mine", "missiles", "officer", "parachute", "parade", "patrol", "platoon", "private", "rank", "recruit", "regiment", "rocket", "sailor", "sergeant", "siege", "sniper", "soldier", "soldiers", "spear", "squad", "submarine", "tactics", "tanks", "torpedo", "trench", "troops", "truce", "uniform", "veteran", "war", "warship", "weapon"]
     },
     {
       "id": "environment",
@@ -2106,7 +2133,8 @@
             "tundra"
           ]
         }
-      ]
+      ],
+      "also": ["air", "animals", "atmosphere", "bay", "beach", "biodiversity", "biome", "biosphere", "climates", "coast", "compost", "conservation", "coral", "deforestation", "delta", "earth", "ecology", "ecosystem", "emissions", "endangered", "energy", "extinction", "fauna", "fire", "flora", "forest", "fossil", "fuel", "garden", "grassland", "green", "greenhouse", "island", "lake", "landfill", "litter", "marsh", "meadow", "mountain", "nature", "ozone", "pesticide", "planet", "plant", "plants", "plastic", "pollution", "pond", "rain", "rainforest", "recycle", "recycling", "reef", "renewable", "reserve", "river", "savanna", "sea", "sewage", "smog", "solar", "steppe", "stream", "sustainable", "taiga", "tree", "trees", "valley", "vegetation", "volcano", "waste", "water", "wildlife", "wind", "woods"]
     },
     {
       "id": "medicine",
@@ -2188,7 +2216,8 @@
             "biopsy"
           ]
         }
-      ]
+      ],
+      "also": ["allergy", "ambulance", "anesthetic", "antibiotic", "antibiotics", "antidote", "arthritis", "asthma", "bandage", "blood", "bruise", "capsule", "cast", "chemotherapy", "cholera", "clinic", "coma", "cough", "cramp", "crutches", "cure", "dentist", "diabetes", "diagnosis", "diet", "disease", "doctor", "drug", "drugs", "epidemic", "flu", "gauze", "germ", "headache", "healing", "health", "heart", "hospital", "hygiene", "illness", "infection", "inflammation", "influenza", "inhaler", "injection", "injury", "insulin", "malaria", "measles", "medication", "migraine", "needle", "nurse", "ointment", "operation", "pain", "painkiller", "pandemic", "paramedic", "patient", "penicillin", "pharmacy", "physician", "pills", "plague", "plaster", "pneumonia", "polio", "prescription", "rash", "recovery", "scalpel", "scar", "sedative", "sick", "sickness", "sling", "splint", "sprain", "stethoscope", "stitches", "stroke", "surgeon", "swab", "symptom", "syndrome", "syringe", "syrup", "tablet", "thermometer", "tonic", "transplant", "treatment", "tumor", "tumour", "ulcer", "vaccination", "vitamin", "vitamins", "ward", "wheelchair", "wound", "xray"]
     },
     {
       "id": "colors",
@@ -2203,7 +2232,12 @@
             "orange",
             "pink",
             "purple",
-            "crimson"
+            "crimson",
+            "red",
+            "green",
+            "black",
+            "white",
+            "brown"
           ]
         },
         {
@@ -2259,7 +2293,8 @@
             "maroon"
           ]
         }
-      ]
+      ],
+      "also": ["amber", "aqua", "aquamarine", "auburn", "azure", "beige", "bronze", "cerise", "charcoal", "chartreuse", "cherry", "chocolate", "cobalt", "copper", "coral", "cream", "cyan", "ebony", "emerald", "fuchsia", "gold", "gray", "grey", "hazel", "indigo", "ivory", "jade", "khaki", "lavender", "lemon", "lilac", "lime", "magenta", "magnolia", "mahogany", "mauve", "mint", "mustard", "navy", "ochre", "olive", "peach", "plum", "rose", "ruby", "russet", "rust", "sage", "salmon", "sand", "sapphire", "scarlet", "sepia", "sienna", "silver", "sky", "tan", "tangerine", "taupe", "teal", "terracotta", "turquoise", "ultramarine", "umber", "vermilion", "violet"]
     },
     {
       "id": "ancient_civ",
@@ -2331,7 +2366,8 @@
             "consul"
           ]
         }
-      ]
+      ],
+      "also": ["acropolis", "alexander", "altar", "amphitheatre", "aqueduct", "archaeology", "artifact", "assyria", "aztec", "aztecs", "bronze", "caesar", "carthage", "chariot", "china", "christ", "city", "cleopatra", "coliseum", "colosseum", "crete", "democracy", "druid", "emperors", "empires", "gladiator", "god", "gods", "greek", "greeks", "hieroglyph", "hieroglyphics", "inca", "incas", "iron", "king", "kings", "maya", "mayan", "mesopotamia", "monarch", "mosaic", "mummy", "myth", "nile", "oracle", "papyrus", "parthenon", "peasant", "pharaoh", "philosopher", "philosophy", "phoenicia", "plague", "plato", "pompeii", "priest", "pyramid", "pyramids", "queen", "roman", "romans", "rome", "ruins", "ruler", "scribe", "scroll", "sculpture", "senator", "shrine", "slave", "socrates", "soldier", "sphinx", "statue", "stonehenge", "sumer", "temple", "throne", "toga", "tomb", "trojan", "troy", "tunic", "viking", "vikings", "villa", "warrior", "zeus"]
     },
     {
       "id": "household",
@@ -2417,7 +2453,8 @@
             "armchair"
           ]
         }
-      ]
+      ],
+      "also": ["alarm", "appliance", "bath", "bathtub", "bed", "bedding", "bin", "blinds", "bookcase", "bookshelf", "bowl", "box", "broom", "brush", "bulb", "cabinet", "cabinets", "carpet", "chairs", "chest", "chimney", "closet", "cot", "cradle", "crib", "cupboard", "desk", "detergent", "dish", "dishwasher", "door", "doormat", "dresser", "duster", "duvet", "fan", "faucet", "fireplace", "floor", "frame", "freezer", "fridge", "furniture", "garage", "heater", "hoover", "iron", "jug", "kettle", "key", "keys", "lamp", "lampshade", "laundry", "light", "lock", "mat", "mattress", "microwave", "mop", "oven", "painting", "pan", "phone", "picture", "pillow", "pillows", "plant", "plate", "plug", "pot", "quilt", "radiator", "radio", "recliner", "roof", "rug", "seat", "sheet", "sheets", "shower", "sink", "soap", "sponge", "stairs", "stereo", "switch", "tap", "teapot", "television", "tiles", "toaster", "toilet", "towel", "trash", "tray", "vacuum", "wall", "wardrobe", "washer", "window"]
     },
     {
       "id": "airports",
@@ -2496,7 +2533,8 @@
             "engineer"
           ]
         }
-      ]
+      ],
+      "also": ["aeroplane", "aircraft", "airline", "airlines", "airplane", "airspace", "altitude", "announcement", "arrivals", "attendant", "aviation", "bag", "bags", "boeing", "cabin", "cancelled", "cargo", "carousel", "check", "checkin", "cockpit", "connection", "control", "copilot", "counter", "delay", "delayed", "departure", "departures", "destination", "domestic", "duty", "escalator", "exit", "flight", "flights", "flying", "fuel", "helicopter", "hostess", "immigration", "international", "jet", "kiosk", "landing", "layover", "lounge", "pass", "passenger", "passengers", "passports", "propeller", "queue", "radar", "reclaim", "scanner", "screen", "seat", "seats", "steward", "stewardess", "stopover", "suitcase", "suitcases", "takeoff", "taxi", "tickets", "tower", "trolley", "turbulence", "visa", "wing", "wings"]
     },
     {
       "id": "tools",
@@ -2569,7 +2607,8 @@
             "scissors"
           ]
         }
-      ]
+      ],
+      "also": ["adhesive", "anvil", "auger", "axe", "bench", "bit", "bolt", "bolts", "brush", "bucket", "cable", "caliper", "chainsaw", "chisel", "clamp", "crowbar", "cutter", "drills", "fastener", "files", "glue", "goggles", "grinder", "hacksaw", "hammer", "hammers", "handsaw", "hatchet", "hinge", "hoe", "hook", "iron", "jack", "knives", "ladder", "lathe", "lever", "machete", "mallet", "measure", "metal", "nails", "nuts", "paint", "pickaxe", "pin", "pins", "plank", "pliers", "plunger", "pulley", "rake", "ratchet", "rivet", "rope", "sander", "sandpaper", "saw", "sawdust", "saws", "screwdriver", "screws", "shears", "shovel", "sledgehammer", "socket", "solder", "spade", "spanner", "staple", "staples", "tack", "tacks", "toolbox", "torch", "trowel", "varnish", "vice", "vise", "washer", "wedge", "welder", "wire", "wood", "workbench", "wrench"]
     },
     {
       "id": "farm",
@@ -2653,7 +2692,8 @@
             "spelt"
           ]
         }
-      ]
+      ],
+      "also": ["acre", "agriculture", "alfalfa", "animal", "animals", "apple", "apples", "axe", "bale", "barn", "barns", "beans", "beef", "bees", "beet", "berries", "bull", "bulls", "calf", "cattle", "cereal", "chick", "chicken", "chickens", "coop", "corral", "country", "cow", "cowboy", "cows", "crops", "dairy", "dog", "donkey", "duck", "ducks", "egg", "eggs", "farmer", "farmers", "farmhouse", "farming", "farmland", "feed", "feeder", "fertilizer", "field", "fields", "flock", "flour", "flower", "flowers", "foal", "fowl", "fruit", "garden", "gate", "goat", "goats", "goose", "grass", "harvester", "hay", "haystack", "hen", "hens", "herd", "hive", "hoe", "honey", "horse", "horses", "hose", "irrigation", "kale", "lamb", "lambs", "land", "livestock", "manure", "mare", "meadow", "milk", "mill", "mud", "mule", "orchards", "ox", "paddock", "pasture", "pea", "peas", "pen", "pepper", "pig", "piglet", "pigs", "pitchfork", "plant", "planting", "plants", "plough", "plow", "pony", "poultry", "produce", "rabbit", "radish", "rain", "rake", "ram", "ranch", "rice", "rooster", "rows", "rural", "rye", "scarecrow", "scythe", "seed", "seeds", "shears", "shed", "sheep", "shepherd", "shovel", "silo", "sow", "spade", "spinach", "squash", "stable", "straw", "strawberry", "sugar", "sun", "tomato", "tomatoes", "trough", "turkey", "turnip", "vegetable", "vegetables", "vine", "vineyard", "water", "weed", "weeds", "well", "wheelbarrow", "wool", "yard"]
     },
     {
       "id": "camping",
@@ -2741,7 +2781,8 @@
             "torch"
           ]
         }
-      ]
+      ],
+      "also": ["axe", "backpacking", "bag", "bags", "bear", "blanket", "bonfire", "boot", "bucket", "bug", "bugs", "cabin", "camp", "camper", "campfire", "campground", "campsite", "canteen", "caravan", "chair", "charcoal", "coals", "cookout", "creek", "deer", "fire", "firewood", "fish", "fishing", "flashlight", "food", "forest", "fun", "gear", "grill", "hammock", "hatchet", "hike", "hiker", "hiking", "hotdog", "insects", "jacket", "kayak", "knife", "lake", "lamp", "lighter", "logs", "marshmallow", "marshmallows", "match", "mosquito", "mug", "nature", "night", "outdoors", "owl", "park", "path", "picnic", "pillow", "pole", "raincoat", "ranger", "river", "sleep", "smores", "sparks", "spray", "stars", "stick", "sticks", "stream", "sunscreen", "tarp", "tents", "thermos", "torches", "trails", "trees", "trek", "water", "wilderness", "wildlife", "wood", "woods"]
     },
     {
       "id": "cinema",
@@ -2826,7 +2867,8 @@
             "script"
           ]
         }
-      ]
+      ],
+      "also": ["acting", "action", "actors", "animation", "audience", "award", "background", "blockbuster", "boxoffice", "cameraman", "cameras", "cartoon", "celebrity", "character", "cinematographer", "clapper", "clip", "close", "comedy", "credits", "crew", "crime", "critic", "cut", "dialogue", "documentary", "drama", "dub", "dvd", "edit", "effects", "entertainment", "fame", "fantasy", "films", "flashback", "flick", "footage", "genre", "hero", "hollywood", "horror", "interval", "lead", "lights", "microphone", "monster", "montage", "movies", "music", "musical", "mystery", "oscar", "oscars", "performance", "picture", "plot", "popcorn", "poster", "premiere", "producers", "production", "projector", "reel", "rehearsal", "review", "role", "romance", "scenes", "screening", "screenplay", "seat", "seats", "sequel", "sound", "soundtrack", "special", "spotlight", "star", "stars", "story", "studio", "stunt", "stunts", "subtitle", "subtitles", "suspense", "television", "theatre", "thriller", "ticket", "tickets", "usher", "video", "villain", "western"]
     },
     {
       "id": "jewellery",
@@ -2920,7 +2962,8 @@
             "prospect"
           ]
         }
-      ]
+      ],
+      "also": ["agate", "amber", "amethyst", "amulet", "anklet", "aquamarine", "band", "bangle", "bead", "beads", "bracelets", "brooch", "cameo", "carat", "choker", "clasp", "coral", "crystal", "cufflink", "cufflinks", "diamond", "diamonds", "earring", "earrings", "emerald", "emeralds", "engagement", "engraving", "garnet", "gemstone", "glass", "gold", "ivory", "jade", "jewel", "jeweller", "jewels", "karat", "locket", "moonstone", "nose", "onyx", "opal", "ornament", "pearl", "pearls", "pendant", "piercing", "ring", "rings", "rubies", "ruby", "sapphire", "silver", "stone", "stones", "studs", "tiara", "titanium", "topaz", "treasure", "turquoise", "wedding"]
     },
     {
       "id": "sailing",
@@ -3003,7 +3046,8 @@
             "tide"
           ]
         }
-      ]
+      ],
+      "also": ["admiral", "aft", "anchors", "astern", "ballast", "beam", "boat", "boathook", "boats", "bosun", "bow", "bowsprit", "breeze", "bridge", "bulkhead", "bunk", "buoy", "capsize", "captain", "cargo", "catamaran", "chandler", "cleat", "coastguard", "cockpit", "crew", "crows", "cruise", "cruiser", "deck", "dinghy", "dockyard", "engine", "figurehead", "flag", "fleet", "frigate", "funnel", "galleon", "galley", "hammock", "harbor", "harbour", "hatch", "helm", "hold", "horn", "hull", "jetty", "jib", "kayak", "keel", "knot", "knots", "ladder", "lifeboat", "lifejacket", "lighthouse", "lookout", "mainsail", "marina", "mast", "mate", "mooring", "nautical", "navigation", "navigator", "navy", "net", "oar", "oars", "ocean", "overboard", "paddle", "pier", "pirate", "plank", "port", "porthole", "propeller", "prow", "quay", "regatta", "rigging", "rowing", "rudder", "sailboat", "sailor", "sailors", "sails", "schooner", "sea", "ship", "ships", "skipper", "sloop", "spinnaker", "steer", "stern", "storm", "submarine", "swell", "tiller", "tug", "vessel", "voyage", "wake", "warship", "wave", "waves", "winch", "wind", "yachts"]
     },
     {
       "id": "law",
@@ -3098,7 +3142,8 @@
             "motive"
           ]
         }
-      ]
+      ],
+      "also": ["accused", "acquit", "acquittal", "act", "affidavit", "agreement", "alibi", "amendment", "arbitration", "arrest", "arson", "bail", "bailiff", "ban", "bar", "barrister", "bill", "bribe", "bribery", "case", "cases", "claim", "clerk", "client", "code", "confession", "constitution", "convict", "conviction", "cop", "cops", "copyright", "court", "courthouse", "courtroom", "crime", "crimes", "criminal", "cross", "defendant", "defense", "deposition", "detective", "divorce", "dock", "docket", "duty", "enforcement", "execution", "felony", "fine", "fines", "gavel", "guilt", "guilty", "handcuffs", "homicide", "hung", "illegal", "immunity", "injunction", "inmate", "inquest", "investigation", "jurisdiction", "juror", "jurors", "kidnapping", "law", "laws", "lawsuit", "lawyers", "legal", "legislation", "liability", "liable", "litigation", "magistrate", "manslaughter", "misdemeanor", "negligence", "oath", "objection", "offence", "offense", "officer", "order", "pardon", "parole", "perjury", "plaintiff", "plea", "plead", "police", "precedent", "probation", "proof", "prosecution", "prosecutor", "punishment", "regulation", "rights", "rule", "rules", "search", "settlement", "slander", "solicitor", "statute", "sue", "suit", "summons", "suspect", "testify", "testimony", "tort", "transcript", "tribunal", "truth", "verdict", "victim", "violation", "will", "wills", "witnesses"]
     },
     {
       "id": "finance",
@@ -3195,7 +3240,8 @@
             "leverage"
           ]
         }
-      ]
+      ],
+      "also": ["accountant", "accounting", "accounts", "allowance", "annuity", "atm", "auction", "bank", "banker", "banking", "banknote", "bankrupt", "bankruptcy", "banks", "bear", "bill", "bills", "bond", "bonds", "bonus", "borrow", "borrower", "broker", "bull", "bullion", "bursar", "business", "buy", "cash", "cashier", "cent", "cents", "charge", "check", "checking", "cheque", "coin", "coins", "commission", "commodity", "company", "corporation", "cost", "costs", "coupon", "creditor", "crypto", "debit", "debts", "dime", "dividend", "dollar", "dollars", "donation", "earnings", "economics", "economy", "euro", "euros", "fee", "fees", "finance", "financial", "fortune", "franc", "funds", "gain", "gains", "gift", "gold", "grant", "gross", "growth", "holding", "inflation", "inheritance", "insurance", "invest", "investing", "investment", "investor", "invoice", "lend", "lender", "liability", "loans", "loss", "losses", "market", "markets", "merger", "mint", "nickel", "overdraft", "owe", "pay", "paycheck", "payroll", "pence", "pennies", "penny", "piggybank", "pound", "pounds", "price", "prices", "principal", "purchase", "purse", "quarter", "receipt", "recession", "refund", "rich", "royalty", "salary", "sale", "sales", "saver", "savings", "security", "sell", "shareholder", "shares", "silver", "spend", "spending", "spent", "statement", "stock", "stocks", "subsidy", "sum", "taxes", "teller", "trade", "trader", "trust", "value", "vault", "venture", "wage", "wages", "wallet", "wealth", "worth", "yen"]
     },
     {
       "id": "photography",
@@ -3292,7 +3338,8 @@
             "crop"
           ]
         }
-      ]
+      ],
+      "also": ["album", "angle", "aperture", "artist", "autofocus", "background", "beach", "blur", "brightness", "camcorder", "candid", "capture", "card", "cards", "cast", "close", "closeup", "collage", "color", "colour", "composition", "darkroom", "develop", "developer", "digital", "documentary", "double", "editing", "editor", "enlarge", "enlarger", "eyepiece", "fisheye", "flashes", "foreground", "format", "frame", "frames", "framing", "gallery", "glare", "glass", "hdr", "image", "images", "landscape", "lenses", "light", "lighting", "lights", "location", "macro", "manual", "megapixel", "memory", "microscope", "mirror", "model", "models", "monochrome", "motion", "negatives", "panorama", "photo", "photograph", "photographer", "photos", "picture", "pictures", "pixel", "pixels", "polaroid", "portfolio", "portrait", "portraits", "pose", "printer", "prints", "resolution", "retouch", "saturation", "scene", "selfie", "setting", "settings", "shade", "shadow", "shadows", "sharp", "shoot", "shooting", "shot", "shots", "shutter", "silhouette", "smile", "snap", "snapshot", "speed", "stabilizer", "still", "stills", "strap", "studio", "subject", "sunset", "telephoto", "telescope", "tint", "tripod", "video", "view", "viewfinder", "vignette", "white", "wide", "wildlife", "zoom"]
     },
     {
       "id": "fishing",
@@ -3379,7 +3426,8 @@
             "liver"
           ]
         }
-      ]
+      ],
+      "also": ["anchor", "angler", "anglers", "angling", "baits", "bank", "barb", "barbel", "bass", "beach", "bite", "boat", "boats", "bobber", "boots", "box", "bream", "bridge", "bug", "can", "canoe", "carp", "cast", "catch", "clam", "cooler", "cork", "crab", "creel", "current", "deep", "dock", "eel", "fish", "fisherman", "fishery", "fishes", "flies", "floats", "gaff", "gear", "gills", "grub", "halibut", "harbor", "harbour", "hat", "herring", "hook", "hooks", "jetty", "jig", "kayak", "line", "lines", "lobster", "lures", "mackerel", "maggot", "maggots", "marine", "marlin", "minnow", "mussel", "nets", "netted", "oyster", "pail", "perch", "permit", "pier", "pike", "pole", "pond", "pool", "prawn", "rainbow", "reel", "reels", "release", "river", "rivers", "rod", "rods", "roe", "salmon", "sardine", "scale", "scales", "shark", "shore", "shrimp", "sinker", "snapper", "spear", "spinner", "spool", "sportsman", "squid", "sturgeon", "sunfish", "swivel", "trawler", "trout", "wade", "waders", "walleye", "water", "waterproof", "weight", "weights", "whale", "worm", "worms"]
     },
     {
       "id": "birds",
@@ -3454,7 +3502,8 @@
             "ostrich"
           ]
         }
-      ]
+      ],
+      "also": ["albatross", "bird", "blackbird", "bluebird", "bluejay", "budgie", "bunting", "buzzard", "canary", "cardinal", "chick", "chickadee", "chicken", "cockatoo", "cockerel", "condor", "coot", "cormorant", "crane", "crow", "crows", "curlew", "dodo", "dove", "doves", "duck", "ducks", "eagle", "egret", "emu", "fledgling", "geese", "goldfinch", "hawk", "hawks", "hen", "heron", "hummingbird", "ibis", "jackdaw", "jay", "kestrel", "kingfisher", "kiwi", "lapwing", "lark", "loon", "macaw", "magpie", "mallard", "martin", "mockingbird", "moorhen", "nightingale", "oriole", "osprey", "parakeet", "partridge", "peacock", "peahen", "pheasant", "pigeon", "plover", "puffin", "raven", "ravens", "robin", "robins", "rooster", "sandpiper", "seagull", "skylark", "snipe", "sparrow", "sparrows", "starling", "stork", "swan", "swans", "swift", "tern", "thrush", "toucan", "warbler", "woodcock", "woodpecker", "wren"]
     },
     {
       "id": "theatre",
@@ -3551,7 +3600,8 @@
             "irony"
           ]
         }
-      ]
+      ],
+      "also": ["acting", "actors", "acts", "applause", "audition", "auditorium", "backdrop", "backstage", "balcony", "bow", "box", "broadway", "cabaret", "caller", "center", "character", "characters", "choir", "choreographer", "choreography", "chorus", "clown", "comic", "costumes", "cue", "cues", "curtain", "curtains", "dance", "dancer", "dancers", "debut", "downstage", "dramatist", "encore", "ensemble", "entrance", "exit", "farce", "finale", "foyer", "greasepaint", "hall", "hero", "improv", "improvisation", "intermission", "interval", "lights", "limelight", "line", "lines", "lyrics", "makeup", "mask", "masks", "matinee", "microphone", "mime", "monologue", "music", "narrator", "orchestra", "overture", "pantomime", "performance", "performer", "performers", "places", "playbill", "plays", "playwright", "plot", "podium", "premiere", "production", "program", "programme", "prologue", "prompt", "prompter", "prop", "props", "protagonist", "puppet", "puppets", "rehearsal", "review", "revue", "roles", "satire", "scenery", "scenes", "score", "screen", "script", "scripts", "seats", "shakespeare", "shows", "sing", "singer", "skit", "soliloquy", "song", "spotlight", "stagehand", "stalls", "star", "stars", "story", "storyline", "theater", "tickets", "tights", "understudy", "upstage", "usher", "venue", "villain", "vocal", "voice", "wardrobe", "wig", "wigs", "wings"]
     },
     {
       "id": "dance",
@@ -3635,7 +3685,8 @@
             "corps"
           ]
         }
-      ]
+      ],
+      "also": ["acrobatics", "ballerina", "ballroom", "balls", "barre", "bolero", "boogie", "bop", "bow", "bows", "breakdance", "breakdancing", "calypso", "can", "cancan", "carnival", "cha", "chacha", "charleston", "choreographer", "choreography", "chorus", "club", "clubs", "conga", "costume", "dancer", "dancers", "dances", "disco", "duet", "flamenco", "flexibility", "flow", "folk", "footwork", "foxtrot", "freestyle", "gala", "gown", "grace", "groove", "heels", "hiphop", "hula", "jig", "jitterbug", "jive", "jump", "jumps", "leaps", "leotard", "lift", "limbo", "lindy", "mambo", "mazurka", "minuet", "modern", "move", "movement", "moves", "music", "pas", "performance", "pirouette", "plie", "pointe", "polka", "pose", "posture", "quadrille", "quickstep", "recital", "rhythm", "rumba", "salsa", "samba", "sequence", "shimmy", "shoes", "show", "shuffle", "skip", "slow", "spins", "split", "splits", "square", "stage", "stomp", "street", "stretch", "studio", "stunt", "sway", "tangos", "tapping", "tempo", "turns", "tutu", "twerk", "twirl", "twists", "waltz", "wiggle", "wings", "zumba"]
     },
     {
       "id": "beauty",
@@ -3729,7 +3780,8 @@
             "citrus"
           ]
         }
-      ]
+      ],
+      "also": ["aftershave", "balm", "balsam", "bath", "beauty", "blender", "blonde", "blowdryer", "blusher", "bob", "body", "braid", "bronzer", "brow", "brows", "brushes", "bubbles", "clay", "cleanser", "cologne", "color", "colour", "comb", "concealer", "conditioner", "contour", "cosmetics", "curl", "curler", "curlers", "curls", "cuticle", "deodorant", "dryer", "exfoliate", "exfoliator", "eye", "eyebrow", "eyelash", "eyelashes", "eyeliner", "eyes", "eyeshadow", "face", "facial", "foundation", "fragrance", "gloss", "glow", "hair", "hairbrush", "hairdresser", "hairdryer", "hairspray", "hand", "henna", "herbal", "highlighter", "highlights", "honey", "jojoba", "lash", "lashes", "lavender", "lip", "lips", "lotion", "makeup", "manicure", "mascara", "massage", "moisturiser", "moisturizer", "mousse", "mud", "nail", "nails", "ointment", "parlor", "parlour", "pedicure", "perm", "pigment", "polish", "pomade", "pore", "powder", "razor", "remover", "rinse", "rose", "scrub", "shade", "shadow", "shave", "shaver", "shaving", "shimmer", "shine", "shower", "skin", "skincare", "soap", "spa", "sponge", "straightener", "style", "styling", "stylist", "sunblock", "sunscreen", "talc", "tan", "tanning", "tattoo", "toner", "towel", "tweezer", "tweezers", "varnish", "vaseline", "wash", "waxing", "wig"]
     }
   ]
 }

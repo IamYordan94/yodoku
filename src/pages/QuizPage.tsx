@@ -12,6 +12,7 @@ import {
   verdict,
   shareQuizText,
   getQuizNumber,
+  QUIZ_LAUNCH_DATE,
 } from '../utils/quizLogic';
 import {
   getQuizDone,
@@ -22,7 +23,8 @@ import {
   saveQuizProgress,
   clearQuizProgress,
 } from '../utils/quizStorage';
-import { getTodayUTCStr } from '../utils/dailySeed';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { playableDate } from '../utils/calendar';
 
 function difficultyDots(d: 1 | 2 | 3): string {
   return '●'.repeat(d) + '○'.repeat(3 - d);
@@ -40,11 +42,10 @@ export default function QuizPage() {
   const [resumed, setResumed] = useState(false);
 
   const [searchParams] = useSearchParams();
-  const dateParam = searchParams.get('date');
-  const [date] = useState(() =>
-    dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : getTodayUTCStr()
-  );
-  const isToday = date === getTodayUTCStr();
+  // Fixed while the page is open: a quiz started before midnight stays that quiz.
+  const [today] = useState(() => getTodayDateStr());
+  const [date] = useState(() => playableDate(searchParams.get('date'), QUIZ_LAUNCH_DATE, today));
+  const isToday = date === today;
   const quizNum = getQuizNumber(date);
 
   // Load bank + build today's quiz (restore saved answers if already done)
@@ -93,7 +94,7 @@ export default function QuizPage() {
     // Only the FIRST completion is stored as the day's result; replays don't overwrite it
     if (!getQuizDone(date)) saveQuizDone(date, finalAnswers);
     if (isToday) setStreak(bumpStreak(date));
-    clearQuizProgress();
+    clearQuizProgress(date);
     setOver(true);
   }, [date, isToday]);
 
@@ -121,7 +122,7 @@ export default function QuizPage() {
 
   const handleReplay = () => {
     if (!quiz) return;
-    clearQuizProgress();
+    clearQuizProgress(date);
     setResumed(false);
     setAnswers(new Array(quiz.length).fill(null));
     setQIndex(0);

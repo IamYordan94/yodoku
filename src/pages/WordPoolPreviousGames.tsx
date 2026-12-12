@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getTodayDateStr, getDailyPuzzleIndex } from '../utils/dailySeed';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { wordpoolDaily, WORDPOOL_START } from '../utils/wordpoolDaily';
 import { getWordPoolDailyEntry, isWordPoolDailyAllDone } from '../utils/storage';
 import { showsPlusHint } from '../utils/monetization';
 import { PlusSheet } from '../components/PlusLocked';
 
 type Category = { id: string; name: string; levels: { level: number; name: string }[] };
 type WordPoolData = { categories: Category[] };
-
-const FIRST_PUZZLE_DATE = '2026-03-01';
 
 export default function WordPoolPreviousGames() {
   const todayStr = getTodayDateStr();
@@ -56,13 +55,12 @@ export default function WordPoolPreviousGames() {
 
   const isAvailable = (day: number): boolean => {
     const ds = getDateStr(day);
-    return ds >= FIRST_PUZZLE_DATE && ds <= todayStr;
+    return ds >= WORDPOOL_START && ds <= todayStr;
   };
 
-  const getCategoryForDate = (dateStr: string): Category | null => {
-    if (!data) return null;
-    return data.categories[getDailyPuzzleIndex(dateStr, data.categories.length)];
-  };
+  const daily = data ? wordpoolDaily(data.categories) : null;
+  const getCategoryForDate = (dateStr: string): Category | null =>
+    daily ? daily.forDate(dateStr).item : null;
 
   const isCompleted = (dateStr: string): boolean => {
     const cat = getCategoryForDate(dateStr);

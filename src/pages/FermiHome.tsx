@@ -1,34 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
-import { FERMI_BANK } from '../utils/puzzleGenerator';
-
-const LAUNCH_DATE = '2026-08-07';
-const DAY_MS = 86400000;
-
-function getTodayIndex(): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const now = new Date();
-  const days = Math.floor((utcDay(now) - utcDay(new Date(LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS);
-  return ((days % FERMI_BANK.length) + FERMI_BANK.length) % FERMI_BANK.length;
-}
+import { fermiDaily } from '../utils/bankDaily';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { loadResume } from '../utils/gameResume';
 
 export default function FermiHome() {
-  const todayIdx = getTodayIndex();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getTodayDateStr();
+  const { num, item: puzzle } = fermiDaily.forDate(today);
   const [showHowToPlay, setShowHowToPlay] = useState(false);
-  const puzzle = FERMI_BANK[todayIdx] || null;
 
-  // Simple completion check from localStorage
-  const doneToday = (() => {
-    try {
-      const raw = localStorage.getItem('db.fermi.v1');
-      if (!raw) return false;
-      const db = JSON.parse(raw);
-      const todayStr = today;
-      return db.days?.[todayStr] !== undefined;
-    } catch { return false; }
-  })();
+  const doneToday = !!loadResume<{ over: boolean }>('fermi', today)?.over;
 
   return (
     <div className="relative min-h-screen" style={{ background: 'var(--fm-bg)', color: 'var(--fm-text)' }}>
@@ -75,7 +57,7 @@ export default function FermiHome() {
               <div className="flex flex-col items-start gap-2 min-w-0">
                 <div className="flex items-baseline gap-[10px] flex-wrap">
                   <div className="font-black" style={{ color: 'var(--fm-ink)' }}>Daily puzzle</div>
-                  <div className="text-sm font-bold" style={{ color: 'var(--fm-ink-soft)' }}>#{todayIdx} · {today}</div>
+                  <div className="text-sm font-bold" style={{ color: 'var(--fm-ink-soft)' }}>#{num} · {today}</div>
                 </div>
                 {puzzle && (
                   <p className="text-sm font-bold m-0" style={{ color: '#d4542a' }}>

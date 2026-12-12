@@ -5,7 +5,7 @@
          Mirrors src/utils/adFree.ts (asserted by scripts/test-ad-guard.mjs).
          The tag loads ONLY for web visitors without an active Yodoku+ state.
          The native app (window.Capacitor / https://localhost origin) and
-         ?native=1 / ?plus=1 overrides never load it. Ordinary web traffic is
+         ?native=1 never load it. Ordinary web traffic is
          unchanged — the same tag, the same zone, at the same point in <head>. -->
     <script>(function () {
   var ZONE = '11640179';
@@ -14,7 +14,6 @@
     try {
       var q = new URLSearchParams(location.search);
       if (q.get('native') === '1') return true;                              // ?native=1 simulation
-      if (q.get('plus') === '1') return true;                                // ?plus=1 subscriber
       if (localStorage.getItem('yodoku_plus_local') === '1') return true;    // stored Yodoku+
     } catch (e) { /* no window APIs — treat as plain web */ }
     var cap = window.Capacitor;

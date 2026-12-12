@@ -1,5 +1,5 @@
 // Puzzle generation and validation for ORDERLE and FERMI
-// Generates a full year of puzzles following the weekly rotation schedule
+// Which puzzle plays on which day is decided by src/data/calendar, not here.
 
 export interface OrderlePuzzle {
   category: string;
@@ -9,6 +9,8 @@ export interface OrderlePuzzle {
   citation: string;
   difficulty: string;
   reverse?: boolean;
+  /** Keep for past days, never schedule again. */
+  retired?: boolean;
 }
 
 export interface FermiPuzzle {
@@ -19,6 +21,8 @@ export interface FermiPuzzle {
   reveal: string;
   citation: string;
   difficulty: string;
+  /** Keep for past days, never schedule again. */
+  retired?: boolean;
 }
 
 // ─── Puzzle banks ────────────────────────────────────────────────────────────
@@ -167,37 +171,6 @@ const FERMI_BANK: FermiPuzzle[] = [
   { category:"geography", units:"km", prompt:"How long is the Great Wall of China, measured end to end?", answer:21196, reveal:"About 21,196 km counting every branch and the trenches and natural barriers — the single-line main wall is roughly 8,850 km.", citation:"https://whc.unesco.org/en/list/438", difficulty:"hard" },
   { category:"art", units:"lines", prompt:"How many lines are in a Shakespearean sonnet?", answer:14, reveal:"14 lines in three quatrains plus a couplet, rhymed abab cdcd efef gg. The turn — the argument's reversal — usually lands at line 9 or 13.", citation:"https://www.britannica.com/", difficulty:"medium" },
 ];
-
-// ─── Weekly scheduler ─────────────────────────────────────────────────────
-
-function getDayOfWeek(date: Date): number {
-  // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
-  return date.getDay();
-}
-
-export function generateOrderleForDate(date: Date): OrderlePuzzle {
-  const dow = getDayOfWeek(date);
-  let category: string;
-
-  if (dow === 1) { category = "cooking"; }
-  else if (dow === 2) { category = "science"; }
-  else if (dow === 3) { category = "history"; }
-  else if (dow === 4) { category = "grammar"; }
-  else if (dow === 5) { category = "everyday"; }
-  else if (dow === 6) { category = "mixed"; }
-  else { category = "biology"; } // Sunday
-
-  const pool = ORDERLE_BANK.filter(p => p.category === category);
-  // Deterministic pick based on date
-  const weekNum = Math.floor((date.getTime() - new Date('2026-01-05').getTime()) / (7 * 86400000));
-  return pool[Math.abs(weekNum) % pool.length];
-}
-
-export function generateFermiForDate(date: Date): FermiPuzzle {
-  const weekNum = Math.floor((date.getTime() - new Date('2026-01-05').getTime()) / (7 * 86400000));
-  // Simple rotation through the bank
-  return FERMI_BANK[Math.abs(weekNum) % FERMI_BANK.length];
-}
 
 // ─── Validation ───────────────────────────────────────────────────────────
 

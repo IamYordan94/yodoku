@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { addDays } from '../utils/calendar';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { sevenDaily, sevenNumber } from '../utils/sevenDaily';
 
-// Past 7 Letters boards. Every board in the data file is playable via
-// /seven/play?board=N (the daily rotation walks all board indices).
+// Past 7 Letters boards, newest first: /seven/play?date=YYYY-MM-DD. Boards that
+// have not been the daily board yet are not listed, so nothing is spoiled.
 
 interface Board {
   id: number;
@@ -14,6 +17,14 @@ interface Board {
 
 export default function SevenArchive() {
   const [boards, setBoards] = useState<Board[] | null>(null);
+  const today = getTodayDateStr();
+  const daily = boards && boards.length > 0 ? sevenDaily(boards) : null;
+  const past = daily
+    ? Array.from({ length: Math.max(sevenNumber(today), 0) }, (_, i) => {
+        const date = addDays(today, -(i + 1));
+        return { date, ...daily.forDate(date) };
+      })
+    : [];
 
   useEffect(() => {
     let cancelled = false;
@@ -38,13 +49,13 @@ export default function SevenArchive() {
       ) : (
         <>
           <p className="text-sm font-semibold mb-4" style={{ color: 'var(--sv-ink-soft)' }}>
-            {boards.length} boards to replay. Practice boards don&apos;t affect your daily progress.
+            {past.length} past boards to replay. They don&apos;t affect your daily progress.
           </p>
           <div className="flex flex-col gap-2">
-            {[...boards].sort((a, b) => b.id - a.id).map((b) => (
+            {past.map(({ date, num, item: b }) => (
               <Link
-                key={b.id}
-                to={`/seven/play?board=${b.id}`}
+                key={date}
+                to={`/seven/play?date=${date}`}
                 className="flex items-center justify-between gap-3 px-4 py-3"
                 style={{
                   background: 'var(--sv-panel)',
@@ -57,7 +68,7 @@ export default function SevenArchive() {
               >
                 <span className="flex flex-col">
                   <span className="font-black text-sm" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                    Board #{b.id}
+                    Board #{num} · {date}
                   </span>
                   <span className="text-xs font-bold" style={{ color: 'var(--sv-ink-soft)' }}>
                     {b.center.toUpperCase()}+{b.letters.filter((l) => l !== b.center).map((l) => l.toUpperCase()).join('')} · {b.words.length} words

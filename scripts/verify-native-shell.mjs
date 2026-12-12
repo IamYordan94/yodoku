@@ -91,9 +91,9 @@ async function main() {
   ok((await evaluate(TAG_PRESENT)) === false, '?native=1 withholds the tag');
   ok((await evaluate(REMINDER_CARD)) === true, '?native=1 shows the reminder card');
 
-  // (c) ?plus=1 subscriber simulation -> no tag
+  // (c) ?plus=1 must NOT switch the ads off for anyone who types it
   await go('/?plus=1');
-  ok((await evaluate(TAG_PRESENT)) === false, '?plus=1 (subscriber) withholds the tag');
+  ok((await evaluate(TAG_PRESENT)) === true, '?plus=1 does not withhold the tag');
 
   // (d) stored Yodoku+ state -> no tag
   await go('/');

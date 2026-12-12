@@ -20,7 +20,7 @@ const WIDTHS = (process.argv[3] || '390').split(',').map(Number);
 const SETTLE_MS = Number(process.env.SETTLE_MS || 2600);
 
 const ROUTES = [
-  '/', '/?native=1', '/privacy', '/terms', '/plus',
+  '/', '/?native=1', '/privacy', '/terms',
   '/lettermix', '/lettermix/play', '/lettermix/calendar', '/lettermix/about',
   '/wordpool', '/wordpool/play', '/wordpool/previous', '/wordpool/settings', '/wordpool/about',
   '/changebyone', '/changebyone/play', '/changebyone/calendar', '/changebyone/about',

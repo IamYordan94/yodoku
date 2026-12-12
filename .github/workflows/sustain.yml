@@ -1,14 +1,13 @@
 name: Content sustainers
 
-# Keeps every one of the seven daily games supplied with puzzles.
+# Every Monday: write down the puzzles of the coming two weeks, add new puzzles
+# where a generator or a facts file has them, test everything, publish.
 #
-# Why this exists: each game draws from a fixed list on a date-derived rotation,
-# so a list that stops growing becomes a game that repeats itself, and the one
-# calendar game (Clear the String) stops serving puzzles entirely once its last
-# dated puzzle passes. The keepers add content from in-repo fact tables, and the
-# runway step fails the job if any game ends up below the floor.
-#
-# A green run that changes nothing means every game was already deep enough.
+# Order matters. Good puzzles are published before the job can turn red, so one
+# game with a problem never holds back the other six. The job is red when:
+#   * a keeper broke (the other games are still published), or
+#   * a test or the build failed (then nothing is published), or
+#   * a game has fewer than 14 days of new puzzles left (somebody has to write some).
 
 on:
   schedule:
@@ -16,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Report only — do not write or push'
+        description: 'Test run: publish nothing'
         type: boolean
         default: false
 
@@ -44,38 +43,39 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Runway before
-        shell: bash -o pipefail {0}
-        run: node scripts/sustain/runway.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Top up every game
-        # pipefail matters: without it `| tee` hides a failing keeper behind tee's
-        # own exit code, so a game that could not be refilled would pass silently.
+      - name: Refill every game
+        id: refill
+        continue-on-error: true   # reported in red further down, after publishing
+        # pipefail: without it `| tee` hides a failure behind tee's own exit code.
         shell: bash -o pipefail {0}
         run: node scripts/sustain/sustain-all.mjs --apply | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Validate the banks the repo owns
-        run: |
-          node scripts/merge-quiz-bank.mjs
-          node scripts/test-quiz-logic.mjs
-          node scripts/sustain/keepers/cbo.mjs
+      - name: Test the puzzles and the games
+        run: npm test
 
-      - name: Build (fails on bad ORDERLE/FERMI data)
+      - name: Build the site
         run: npm run build
 
-      - name: Runway after
-        shell: bash -o pipefail {0}
-        run: node scripts/sustain/runway.mjs --check | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Commit and push when content changed
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run != true || github.event_name == 'schedule' }}
+      - name: Publish what changed
+        if: ${{ github.event_name == 'schedule' || inputs.dry_run != true }}
         run: |
-          if git diff --quiet; then
-            echo "No content changes — every game was already above the floor."
+          git add public scripts/quiz-bank src/data/calendar src/utils/puzzleGenerator.ts
+          if git diff --cached --quiet; then
+            echo "Nothing changed this week."
             exit 0
           fi
           git config user.name  "content-sustainer[bot]"
           git config user.email "content-sustainer@users.noreply.github.com"
-          git add -A
-          git commit -m "content: sustainer top-up (runway extended)"
+          git commit -m "content: weekly puzzles"
           git push
+
+      - name: Did every keeper work?
+        if: ${{ steps.refill.outcome == 'failure' }}
+        run: |
+          echo "A keeper failed. See the step 'Refill every game'. The other games were published."
+          exit 1
+
+      - name: Does every game have enough new puzzles?
+        if: ${{ !cancelled() }}
+        shell: bash -o pipefail {0}
+        run: node scripts/sustain/runway.mjs --check | tee -a "$GITHUB_STEP_SUMMARY"

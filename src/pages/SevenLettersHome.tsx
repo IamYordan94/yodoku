@@ -1,26 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
-
-const LAUNCH_DATE = '2026-08-23';
-const DAY_MS = 86400000;
-const NUM_BOARDS = 180;
-
-/** Daily board rotation — same UTC-day formula the other hub games use. */
-export function getTodayIndex(): number {
-  const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const now = new Date();
-  const days = Math.floor((utcDay(now) - utcDay(new Date(LAUNCH_DATE + 'T00:00:00Z'))) / DAY_MS);
-  return ((days % NUM_BOARDS) + NUM_BOARDS) % NUM_BOARDS;
-}
-
-function getTodayDateStr(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+import { getTodayDateStr } from '../utils/dailySeed';
+import { sevenNumber } from '../utils/sevenDaily';
 
 export default function SevenLettersHome() {
-  const todayIdx = getTodayIndex();
   const today = getTodayDateStr();
   const [showHowToPlay, setShowHowToPlay] = useState(false);
 
@@ -69,7 +53,7 @@ export default function SevenLettersHome() {
               <div className="flex flex-col items-start gap-2 min-w-0">
                 <div className="flex items-baseline gap-[10px] flex-wrap">
                   <div className="font-black" style={{ color: 'var(--sv-ink)' }}>Daily board</div>
-                  <div className="text-sm font-bold" style={{ color: 'var(--sv-ink-soft)' }}>#{todayIdx} · {today}</div>
+                  <div className="text-sm font-bold" style={{ color: 'var(--sv-ink-soft)' }}>#{sevenNumber(today)} · {today}</div>
                 </div>
                 <p className="text-sm font-bold m-0" style={{ color: '#b3870a' }}>
                   Every word needs the center letter

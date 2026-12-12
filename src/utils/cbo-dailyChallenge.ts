@@ -1,9 +1,16 @@
-// Daily challenge generation for Change by One (no database — uses static JSON + date seed)
+// The daily Change by One ladders: word pairs from public/cbo-pairs-N.json, in
+// the order of src/data/calendar/cbo.json.
+
+import calendar from '../data/calendar/cbo.json';
+import { dailyPicker } from './dailyPick';
+import { getTodayDateStr } from './dailySeed';
 
 export interface CboPair {
   start_word: string;
   end_word: string;
   optimal_steps: number;
+  /** Keep for past days, never schedule again. */
+  retired?: boolean;
 }
 
 export interface CboPuzzle {
@@ -19,39 +26,12 @@ export interface CboDailyChallenge {
   puzzles: CboPuzzle[];
 }
 
-// Seeded PRNG (mulberry32)
-function seededRng(seed: number) {
-  let s = seed;
-  return function () {
-    s |= 0;
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export const CBO_START = calendar.start;
 
-function dateToSeed(dateStr: string): number {
-  // Deterministic seed from YYYY-MM-DD
-  let hash = 0;
-  for (let i = 0; i < dateStr.length; i++) {
-    hash = (Math.imul(31, hash) + dateStr.charCodeAt(i)) | 0;
-  }
-  return Math.abs(hash);
-}
-
-export function getTodayCboDateStr(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
+export const getTodayCboDateStr = getTodayDateStr;
 
 export async function loadCboDailyChallenge(dateStr?: string): Promise<CboDailyChallenge> {
   const date = dateStr ?? getTodayCboDateStr();
-  const seed = dateToSeed(date);
-  const rng = seededRng(seed);
 
   const lengths = [4, 5, 6, 7];
   const pairFiles: Record<number, string> = {
@@ -77,8 +57,8 @@ export async function loadCboDailyChallenge(dateStr?: string): Promise<CboDailyC
     if (!Array.isArray(pairs) || pairs.length === 0) {
       throw new Error(`Empty pair list for length ${len}`);
     }
-    const idx = Math.floor(rng() * pairs.length);
-    const pair = pairs[idx];
+    const track = { start: calendar.start, days: calendar.days.map((day) => day[i]) };
+    const pair = dailyPicker(track, pairs, (p) => `${p.start_word}>${p.end_word}`).forDate(date).item;
     return {
       length: len,
       start_word: pair.start_word,

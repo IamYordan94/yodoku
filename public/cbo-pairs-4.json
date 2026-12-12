@@ -12,7 +12,8 @@
   {
     "start_word": "pont",
     "end_word": "shoe",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "smug",
@@ -82,7 +83,8 @@
   {
     "start_word": "been",
     "end_word": "prob",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "rent",
@@ -252,7 +254,8 @@
   {
     "start_word": "sept",
     "end_word": "scam",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "vote",
@@ -297,7 +300,8 @@
   {
     "start_word": "shun",
     "end_word": "exec",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "shin",
@@ -312,7 +316,8 @@
   {
     "start_word": "parr",
     "end_word": "rung",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "jaws",
@@ -327,7 +332,8 @@
   {
     "start_word": "hulu",
     "end_word": "hubs",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "pour",
@@ -347,7 +353,8 @@
   {
     "start_word": "kang",
     "end_word": "talk",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "bits",
@@ -447,12 +454,14 @@
   {
     "start_word": "oops",
     "end_word": "peng",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "chop",
     "end_word": "arab",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "hind",
@@ -467,7 +476,8 @@
   {
     "start_word": "coli",
     "end_word": "wild",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "bulb",
@@ -507,7 +517,8 @@
   {
     "start_word": "situ",
     "end_word": "yawn",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "club",
@@ -632,7 +643,8 @@
   {
     "start_word": "rave",
     "end_word": "meth",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "pile",
@@ -657,17 +669,20 @@
   {
     "start_word": "pico",
     "end_word": "sunk",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "boer",
     "end_word": "belt",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "thai",
     "end_word": "slim",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "mule",
@@ -697,7 +712,8 @@
   {
     "start_word": "peng",
     "end_word": "pots",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "deal",
@@ -757,12 +773,14 @@
   {
     "start_word": "vols",
     "end_word": "dots",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "hits",
     "end_word": "twat",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hail",
@@ -802,7 +820,8 @@
   {
     "start_word": "snag",
     "end_word": "proc",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "hide",
@@ -862,7 +881,8 @@
   {
     "start_word": "bobo",
     "end_word": "momo",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "clap",
@@ -932,7 +952,8 @@
   {
     "start_word": "dear",
     "end_word": "peru",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "fuel",
@@ -947,12 +968,14 @@
   {
     "start_word": "ctrl",
     "end_word": "luck",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "oven",
     "end_word": "aden",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "sets",
@@ -972,7 +995,8 @@
   {
     "start_word": "guam",
     "end_word": "shiv",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "cats",
@@ -1042,7 +1066,8 @@
   {
     "start_word": "char",
     "end_word": "ment",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stop",
@@ -1052,7 +1077,8 @@
   {
     "start_word": "gras",
     "end_word": "junk",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "toot",
@@ -1102,7 +1128,8 @@
   {
     "start_word": "pimp",
     "end_word": "dots",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "tree",
@@ -1132,7 +1159,8 @@
   {
     "start_word": "reno",
     "end_word": "slum",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "jeez",
@@ -1187,7 +1215,8 @@
   {
     "start_word": "knot",
     "end_word": "unix",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "musk",
@@ -1232,7 +1261,8 @@
   {
     "start_word": "tort",
     "end_word": "clit",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "pity",
@@ -1267,7 +1297,8 @@
   {
     "start_word": "unix",
     "end_word": "know",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "some",
@@ -1287,7 +1318,8 @@
   {
     "start_word": "jams",
     "end_word": "tele",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "jail",
@@ -1317,7 +1349,8 @@
   {
     "start_word": "buds",
     "end_word": "modi",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "quid",
@@ -1402,7 +1435,8 @@
   {
     "start_word": "comp",
     "end_word": "dune",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "bats",
@@ -1422,7 +1456,8 @@
   {
     "start_word": "clit",
     "end_word": "scan",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "torn",
@@ -1437,7 +1472,8 @@
   {
     "start_word": "rift",
     "end_word": "comm",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "dips",
@@ -1557,7 +1593,8 @@
   {
     "start_word": "exec",
     "end_word": "gait",
-    "optimal_steps": 10
+    "optimal_steps": 10,
+    "retired": true
   },
   {
     "start_word": "roar",
@@ -1607,7 +1644,8 @@
   {
     "start_word": "slug",
     "end_word": "shan",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "boil",
@@ -1647,7 +1685,8 @@
   {
     "start_word": "prog",
     "end_word": "sues",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "dull",
@@ -1762,7 +1801,8 @@
   {
     "start_word": "open",
     "end_word": "aden",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "heal",
@@ -1792,7 +1832,8 @@
   {
     "start_word": "suez",
     "end_word": "napa",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "plow",
@@ -1842,7 +1883,8 @@
   {
     "start_word": "shia",
     "end_word": "alum",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "calm",
@@ -1857,7 +1899,8 @@
   {
     "start_word": "blvd",
     "end_word": "tour",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "damn",
@@ -1897,12 +1940,14 @@
   {
     "start_word": "fide",
     "end_word": "fats",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "univ",
     "end_word": "knot",
-    "optimal_steps": 3
+    "optimal_steps": 3,
+    "retired": true
   },
   {
     "start_word": "bunk",
@@ -1957,12 +2002,14 @@
   {
     "start_word": "lump",
     "end_word": "gras",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "haul",
     "end_word": "tron",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "cube",

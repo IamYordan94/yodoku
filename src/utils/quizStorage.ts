@@ -1,65 +1,80 @@
 // Quiz Master — localStorage persistence (completion + streak)
+//
+// Results and half-finished quizzes are kept per date, so playing a quiz from
+// the archive never touches today's.
 
-const QUIZ_DONE = 'yodoku_quiz_done';
-const QUIZ_STREAK = 'yodoku_quiz_streak';
+type Answers = (number | null)[];
 
 export interface QuizDone {
   date: string;
-  answers: (number | null)[];
+  answers: Answers;
 }
 
-export function getQuizDone(date: string): QuizDone | null {
+export interface QuizProgress {
+  date: string;
+  answers: Answers;
+  qIndex: number;
+}
+
+const DONE = { byDate: 'yodoku_quiz_done_v2', single: 'yodoku_quiz_done' };
+const PROGRESS = { byDate: 'yodoku_quiz_progress_v2', single: 'yodoku_quiz_progress' };
+const QUIZ_STREAK = 'yodoku_quiz_streak';
+/** The archive reaches back 30 days; older results are never shown again. */
+const KEEP_DATES = 45;
+
+function readJson<T>(key: string): T | null {
   try {
-    const s = localStorage.getItem(QUIZ_DONE);
-    const data: QuizDone | null = s ? (JSON.parse(s) as QuizDone) : null;
-    return data && data.date === date ? data : null;
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
   } catch {
     return null;
   }
+}
+
+function readDay<T extends { date: string }>(keys: typeof DONE, date: string): T | null {
+  const entry = readJson<Record<string, T>>(keys.byDate)?.[date];
+  if (entry) return entry;
+  // Before 19 December 2026 there was one entry for all dates.
+  const old = readJson<T>(keys.single);
+  return old?.date === date ? old : null;
+}
+
+function writeDay<T extends { date: string }>(keys: typeof DONE, entry: T): void {
+  try {
+    const all = readJson<Record<string, T>>(keys.byDate) ?? {};
+    all[entry.date] = entry;
+    const kept = Object.entries(all).sort(([a], [b]) => b.localeCompare(a)).slice(0, KEEP_DATES);
+    localStorage.setItem(keys.byDate, JSON.stringify(Object.fromEntries(kept)));
+  } catch {
+    // ignore
+  }
+}
+
+export function getQuizDone(date: string): QuizDone | null {
+  return readDay<QuizDone>(DONE, date);
+}
+
+export function saveQuizDone(date: string, answers: Answers): void {
+  writeDay<QuizDone>(DONE, { date, answers });
 }
 
 // ── In-progress quiz (resume where you left off) ────────────────────────────
 
-const QUIZ_PROGRESS = 'yodoku_quiz_progress';
-
-export interface QuizProgress {
-  date: string;
-  answers: (number | null)[];
-  qIndex: number;
-}
-
 export function getQuizProgress(date: string): QuizProgress | null {
-  try {
-    const s = localStorage.getItem(QUIZ_PROGRESS);
-    const data: QuizProgress | null = s ? (JSON.parse(s) as QuizProgress) : null;
-    if (!data || data.date !== date) return null;
-    if (!Array.isArray(data.answers) || data.answers.length === 0) return null;
-    return data;
-  } catch {
-    return null;
-  }
+  const data = readDay<QuizProgress>(PROGRESS, date);
+  return data && Array.isArray(data.answers) && data.answers.length > 0 ? data : null;
 }
 
-export function saveQuizProgress(date: string, answers: (number | null)[], qIndex: number): void {
-  try {
-    // Don't persist a finished quiz as "in progress" — completion owns that date.
-    localStorage.setItem(QUIZ_PROGRESS, JSON.stringify({ date, answers, qIndex }));
-  } catch {
-    // ignore
-  }
+export function saveQuizProgress(date: string, answers: Answers, qIndex: number): void {
+  writeDay<QuizProgress>(PROGRESS, { date, answers, qIndex });
 }
 
-export function clearQuizProgress(): void {
+export function clearQuizProgress(date: string): void {
   try {
-    localStorage.removeItem(QUIZ_PROGRESS);
-  } catch {
-    // ignore
-  }
-}
-
-export function saveQuizDone(date: string, answers: (number | null)[]): void {
-  try {
-    localStorage.setItem(QUIZ_DONE, JSON.stringify({ date, answers }));
+    const all = readJson<Record<string, QuizProgress>>(PROGRESS.byDate) ?? {};
+    delete all[date];
+    localStorage.setItem(PROGRESS.byDate, JSON.stringify(all));
+    if (readJson<QuizProgress>(PROGRESS.single)?.date === date) localStorage.removeItem(PROGRESS.single);
   } catch {
     // ignore
   }
@@ -87,7 +102,8 @@ export function bumpStreak(date: string): number {
     const cur: { lastDate: string; streak: number } = s
       ? (JSON.parse(s) as { lastDate: string; streak: number })
       : { lastDate: '', streak: 0 };
-    if (cur.lastDate === date) return cur.streak;
+    // Same day again, or a quiz finished after a later one: nothing to add.
+    if (cur.lastDate >= date) return cur.streak;
     const streak = cur.lastDate === yesterdayOf(date) ? cur.streak + 1 : 1;
     localStorage.setItem(QUIZ_STREAK, JSON.stringify({ lastDate: date, streak }));
     return streak;

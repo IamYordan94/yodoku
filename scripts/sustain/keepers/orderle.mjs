@@ -1,14 +1,10 @@
 // scripts/sustain/keepers/orderle.mjs
 //
-// ORDERLE (game 4) serves ORDERLE_BANK from src/utils/puzzleGenerator.ts on a
-// `days % bank.length` rotation — 60 puzzles today, so a repeat every 60 days.
-//
-// The bank is also tagged by category (cooking / science / history / grammar /
-// everyday / mixed / biology). generateOrderleForDate() — currently unused by the
-// pages, but still exported and therefore easy to wire up later — picks a pool by
-// weekday, and `mixed` holds a single puzzle, which would repeat every Saturday
-// if that path were ever used. Keeping every category's pool deep removes that
-// latent trap for free.
+// ORDERLE (game 4) plays one puzzle a day from ORDERLE_BANK in
+// src/utils/puzzleGenerator.ts: new ones first, then the longest rested
+// (src/data/calendar/orderle.json). This keeper appends the puzzles in
+// scripts/sustain/facts/orderle-facts.json that are not in the bank yet. It does
+// not invent any: when the facts file is used up, somebody has to write more.
 //
 // Usage: node scripts/sustain/keepers/orderle.mjs [--apply]
 
@@ -53,7 +49,7 @@ export function topUp({ dryRun = true } = {}) {
     ok: true,
     added: res.added.length,
     rejected: res.rejected.map((r) => `${r.entry?.rule ?? '?'}: ${r.reason}`),
-    note: `${before} → ${before + res.added.length} puzzles (runway ${before} → ${before + res.added.length} days); thinnest category "${thinnest?.[0]}" = ${thinnest?.[1]}`,
+    note: `${before} → ${before + res.added.length} puzzles; thinnest category "${thinnest?.[0]}" = ${thinnest?.[1]}`,
   };
 }
 

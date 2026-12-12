@@ -37,8 +37,16 @@ deliberately kept. Full method: `docs/vocab-audit/00-vocabulary-standard.md`.
 Names (e.g. `ming`, `john`) are intentionally **kept** in the dictionary so that
 players can still type legitimate words that double as names (`mark`, `rose`),
 but they are **excluded from being puzzle start/end tokens / answers** via
-`scripts/data/names-blocklist.txt` (dominictarr/random-name) — see
-`scripts/gen-cbo-pairs.mjs` and the games' `loadPools`.
+`scripts/data/answer-blocklist.txt` — see `scripts/gen-cbo-pairs.mjs` and the
+games' `loadPools`.
+
+`answer-blocklist.txt` (2026-12-12) is checked by hand: first names, surnames,
+places, brands, nationalities, abbreviations and adult words. It replaced an
+automatic list of 21,978 first names that also refused thousands of ordinary
+words (red, rose, coffee, lion, mars). When a player reports a good word that is
+refused, delete it from this file and run
+`node scripts/generate-seven-boards.mjs --rescore`.
+`scripts/test-answer-words.mjs` guards the ordinary words.
 
 The exhaustive Scrabble-style dump that previously filled `public/words-cbo.json`
 (and produced the junk words `wran`, `aani`, `aaru`, `adad`, `acar`) is no longer

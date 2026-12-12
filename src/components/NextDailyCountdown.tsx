@@ -2,25 +2,23 @@
 // Sticker Pack styling; shared by the hub and game screens.
 
 import { useEffect, useState } from 'react';
-import { msUntilNextReset, formatCountdown, boundaryLabel, type ResetMode } from '../utils/nextReset';
+import { msUntilNextReset, formatCountdown } from '../utils/nextReset';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
 interface Props {
-  /** Which calendar boundary the games in view roll over on. */
-  mode?: ResetMode;
   accent?: string;
   /** Optional override for the caption. */
   caption?: string;
 }
 
-export default function NextDailyCountdown({ mode = 'utc', accent = 'var(--yodoku-lime)', caption }: Props) {
-  const [ms, setMs] = useState(() => msUntilNextReset(mode));
+export default function NextDailyCountdown({ accent = 'var(--yodoku-lime)', caption }: Props) {
+  const [ms, setMs] = useState(() => msUntilNextReset());
 
   useEffect(() => {
-    const id = window.setInterval(() => setMs(msUntilNextReset(mode)), 1000);
+    const id = window.setInterval(() => setMs(msUntilNextReset()), 1000);
     return () => window.clearInterval(id);
-  }, [mode]);
+  }, []);
 
   return (
     <div
@@ -71,7 +69,7 @@ export default function NextDailyCountdown({ mode = 'utc', accent = 'var(--yodok
         {formatCountdown(ms)}
       </span>
       <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--yodoku-ink-soft)', marginLeft: 'auto' }}>
-        resets {boundaryLabel(mode)}
+        at midnight, your time
       </span>
     </div>
   );

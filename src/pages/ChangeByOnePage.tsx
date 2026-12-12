@@ -4,7 +4,8 @@ import OnScreenKeyboard from '../components/OnScreenKeyboard';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { loadCboWords, getCboWordsByLength, isCboWordsLoaded } from '../utils/cbo-words';
-import { loadCboDailyChallenge, getTodayCboDateStr } from '../utils/cbo-dailyChallenge';
+import { playableDate } from '../utils/calendar';
+import { loadCboDailyChallenge, CBO_START, getTodayCboDateStr } from '../utils/cbo-dailyChallenge';
 import {
   initDailyState,
   submitWordToState,
@@ -279,8 +280,9 @@ function ResultsPanel({ state, totalHints, onViewPuzzle }: {
 
 export default function ChangeByOnePage() {
   const { date: dateParam } = useParams<{ date?: string }>();
-  const todayStr = getTodayCboDateStr();
-  const dateStr = dateParam ?? todayStr;
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [todayStr] = useState(() => getTodayCboDateStr());
+  const dateStr = playableDate(dateParam, CBO_START, todayStr);
   const isPastPuzzle = dateStr !== todayStr;
 
   const [, setWordsReady] = useState(isCboWordsLoaded());

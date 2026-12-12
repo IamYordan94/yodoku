@@ -542,7 +542,8 @@
   {
     "start_word": "hawking",
     "end_word": "routing",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "related",
@@ -702,7 +703,8 @@
   {
     "start_word": "redding",
     "end_word": "storing",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "ringing",
@@ -1772,7 +1774,8 @@
   {
     "start_word": "fooling",
     "end_word": "hawking",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "wanting",

@@ -11,7 +11,9 @@ import {
   TIER_LADDER,
   shareSevenText,
 } from '../utils/sevenLettersLogic';
-import { getTodayIndex } from './SevenLettersHome';
+import { playableDate } from '../utils/calendar';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { lastDayOfBoard, sevenDaily, SEVEN_START } from '../utils/sevenDaily';
 import ShareCardModal from '../components/ShareCardModal';
 import ResumeBanner from '../components/ResumeBanner';
 
@@ -42,11 +44,7 @@ function saveWords(date: string, foundWords: string[]) {
   }
 }
 
-interface SevenLettersPageProps {
-  practice?: boolean;
-}
-
-export default function SevenLettersPage({ practice = false }: SevenLettersPageProps) {
+export default function SevenLettersPage() {
   const [boards, setBoards] = useState<SevenLettersBoard[] | null>(null);
   const [board, setBoard] = useState<SevenLettersBoard | null>(null);
   const [loading, setLoading] = useState(true);
@@ -57,11 +55,17 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
   const [showAnswers, setShowAnswers] = useState(false);
   const [copied, setCopied] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const [boardIdx, setBoardIdx] = useState(0);
+  const [boardNum, setBoardNum] = useState(0);
   const [resumed, setResumed] = useState(false);
   const [searchParams] = useSearchParams();
-  const boardParam = searchParams.get('board');
-  const [archive, setArchive] = useState(false);
+  // Fixed while the page is open: a game started before midnight stays that game.
+  const [today] = useState(() => getTodayDateStr());
+  const oldLink = searchParams.get('board');
+  const requested = searchParams.get('date') ?? (oldLink ? lastDayOfBoard(oldLink, today) : null);
+  const date = playableDate(requested, SEVEN_START, today);
+  const [practiceRound, setPracticeRound] = useState(0);
+  const practice = practiceRound > 0;
+  const archive = !practice && date !== today;
 
   // Load board data
   useEffect(() => {
@@ -80,33 +84,23 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
     return () => { cancelled = true; };
   }, []);
 
-  // Pick today's (or a random practice / archive) board and restore progress
+  // Pick the board for the day (or a random practice one) and restore progress
   useEffect(() => {
     if (!boards || boards.length === 0) return;
-    const requested = boardParam !== null ? Number(boardParam) : NaN;
-    const isArchive = Number.isInteger(requested) && requested >= 0 && requested < boards.length;
-    const idx = isArchive
-      ? requested
-      : practice
-        ? Math.floor(Math.random() * boards.length)
-        : getTodayIndex() % boards.length;
-    setArchive(isArchive);
-    const b = boards[idx];
-    setBoard(b);
-    setBoardIdx(idx);
-    if (!practice && !isArchive) {
-      const savedWords = getSavedWords(getTodayDateStr());
-      setFoundWords(savedWords);
-      if (savedWords.length > 0) setResumed(true);
-    } else {
-      setFoundWords([]);
-    }
-  }, [boards, practice, boardParam]);
-
-  function getTodayDateStr(): string {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
+    const daily = sevenDaily(boards);
+    const { num, item } = practiceRound > 0 ? daily.practice(today) : daily.forDate(date);
+    setBoard(item);
+    setBoardNum(num);
+    setInput('');
+    setMessage(null);
+    setShowAnswers(false);
+    // A word that is no longer on the list would push the score above 100%.
+    const saved = practiceRound === 0 && date === today
+      ? getSavedWords(today).filter((w) => item.words.includes(w))
+      : [];
+    setFoundWords(saved);
+    setResumed(saved.length > 0);
+  }, [boards, practiceRound, date, today]);
 
   const score = useMemo(
     () => foundWords.reduce((sum, w) => sum + scoreWord(w, board!), 0),
@@ -134,7 +128,7 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
     } else {
       const next = [...foundWords, w];
       setFoundWords(next);
-      if (!practice && !archive) saveWords(getTodayDateStr(), next);
+      if (!practice && !archive) saveWords(today, next);
       if (isPangram(w, board)) {
         setMessage({ text: `PANGRAM! ${w.toUpperCase()} +7 🎉`, kind: 'pangram' });
       } else {
@@ -143,15 +137,16 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
       }
     }
     setTimeout(() => setMessage(null), 2200);
-  }, [input, board, foundWords, practice, archive]);
+  }, [input, board, foundWords, practice, archive, today]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') handleSubmit();
   }, [handleSubmit]);
 
+  const shareLabel = practice ? 'practice' : `#${boardNum}`;
   const handleShare = useCallback(async () => {
     if (!board) return;
-    const text = shareSevenText(foundWords, boardIdx, score, board.maxScore, board);
+    const text = shareSevenText(foundWords, shareLabel, score, board.maxScore, board);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -160,7 +155,7 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  }, [board, foundWords, score, boardIdx]);
+  }, [board, foundWords, score, shareLabel]);
 
   if (loading) {
     return (
@@ -196,7 +191,7 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
               borderRadius: '4px',
               transform: 'rotate(-1deg)',
             }}>
-            {practice ? 'practice' : archive ? 'archive' : 'daily'}
+            {practice ? 'practice' : archive ? date : 'daily'}
           </span>
         </h2>
         <span className="text-xs font-bold"
@@ -423,33 +418,31 @@ export default function SevenLettersPage({ practice = false }: SevenLettersPageP
           }}>
           Share card
         </button>
-        {!practice && (
-          <button onClick={() => window.location.reload()}
-            style={{
-              background: 'var(--sv-panel)', color: 'var(--sv-ink)',
-              border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-              padding: '8px 16px', fontWeight: 700, fontSize: '13px',
-              boxShadow: '3px 3px 0 rgba(0,0,0,0.15)', cursor: 'pointer',
-            }}>
-            Practice mode
-          </button>
-        )}
+        <button onClick={() => { setPracticeRound((n) => n + 1); window.scrollTo(0, 0); }}
+          style={{
+            background: 'var(--sv-panel)', color: 'var(--sv-ink)',
+            border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
+            padding: '8px 16px', fontWeight: 700, fontSize: '13px',
+            boxShadow: '3px 3px 0 rgba(0,0,0,0.15)', cursor: 'pointer',
+          }}>
+          {practice ? 'Another practice board' : 'Practice board'}
+        </button>
       </div>
 
       <ShareCardModal
         open={cardOpen}
         onClose={() => setCardOpen(false)}
         options={{
-          gameId: `seven-letters-${boardIdx}`,
+          gameId: `seven-letters-${board.id}`,
           title: '7 Letters',
           accentColor: '#e7b10a',
           lines: [
-            `Board #${boardIdx} — ${foundWords.length}/${board?.words.length ?? 0} words found`,
+            `${practice ? 'Practice board' : `Board #${boardNum}`} — ${foundWords.length}/${board?.words.length ?? 0} words found`,
             `Score ${score}/${board?.maxScore ?? 0}${board ? ` — ${tierFor(score, tierCutoffs(board.maxScore))}` : ''}`,
             ...(foundWords.length ? [`Longest: ${[...foundWords].sort((a, b) => b.length - a.length)[0].toUpperCase()}`] : []),
           ],
         }}
-        shareText={board ? shareSevenText(foundWords, boardIdx, score, board.maxScore, board) : ''}
+        shareText={board ? shareSevenText(foundWords, shareLabel, score, board.maxScore, board) : ''}
       />
     </div>
   );

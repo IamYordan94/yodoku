@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
-import { getTodayDateStr, getDailyPuzzleIndex } from '../utils/dailySeed';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { wordpoolDaily } from '../utils/wordpoolDaily';
 import { getWordPoolDailyEntry, isWordPoolDailyAllDone } from '../utils/storage';
 
 type Category = { id: string; name: string; levels: { level: number; name: string }[] };
@@ -19,7 +20,7 @@ export default function WordPoolHome() {
   }, []);
 
   const todayCategory = data
-    ? data.categories[getDailyPuzzleIndex(today, data.categories.length)]
+    ? wordpoolDaily(data.categories).forDate(today).item
     : null;
 
   const dailyEntry = getWordPoolDailyEntry(today);

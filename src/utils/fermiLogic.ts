@@ -31,24 +31,6 @@ export interface FermiState {
   over: boolean;
 }
 
-const DAY_MS = 86400000;
-
-// UTC day from Date or ISO string
-export function utcDay(s: Date | string): number {
-  if (s instanceof Date) {
-    return Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate());
-  }
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
-  return Date.UTC(1970, 0, 1);
-}
-
-// Deterministic puzzle index from date
-export function puzzleIndex(launchISO: string, count: number, now: Date = new Date()): number {
-  const days = Math.floor((utcDay(now) - utcDay(launchISO)) / DAY_MS);
-  return ((days % count) + count) % count;
-}
-
 // Format large numbers nicely
 export function formatNumber(x: number): string {
   if (x >= 1e12) return trimNum(x / 1e12) + ' trillion';
@@ -69,35 +51,84 @@ function trimNum(x: number): string {
   return x.toExponential();
 }
 
+/** Within 5%. The tiny extra keeps exactly 5% a win (105 / 100 - 1 is 0.05000…04). */
+const isWin = (ratio: number): boolean => Math.abs(ratio - 1) <= 0.05 + 1e-9;
+
 export function fermiColor(guess: number, answer: number): 'green' | 'yellow' | 'orange' | 'red' {
   const ratio = guess / answer;
-  if (Math.abs(ratio - 1) <= 0.05) return 'green';
+  if (isWin(ratio)) return 'green';
   if (ratio >= 0.5 && ratio <= 2) return 'yellow';
   if (ratio >= 0.1 && ratio <= 10) return 'orange';
   return 'red';
 }
 
+/**
+ * How far off a guess is, as ranges. `from` and `to` are "times too high/low".
+ * The label says the whole range, so "3× to 10×" never hides a 9× miss.
+ */
+const DISTANCES = [
+  { from: 1.05, to: 1.5, label: 'less than 1.5×' },
+  { from: 1.5, to: 3, label: '1.5× to 3×' },
+  { from: 3, to: 10, label: '3× to 10×' },
+  { from: 10, to: 100, label: '10× to 100×' },
+  { from: 100, to: 1000, label: '100× to 1,000×' },
+  { from: 1000, to: Infinity, label: 'more than 1,000×' },
+];
+
+function distanceFor(times: number) {
+  return DISTANCES.find((d) => times < d.to) ?? DISTANCES[DISTANCES.length - 1];
+}
+
 export function fermiFeedback(guess: number, answer: number): FermiFeedback {
   const ratio = guess / answer;
-  const win = Math.abs(ratio - 1) <= 0.05;
+  const win = isWin(ratio);
   if (win) return { direction: null, times: null, color: 'green', win: true };
-  let direction: 'lower' | 'higher';
-  let x: number;
-  if (ratio > 1) {
-    direction = 'lower';
-    x = ratio;
-  } else {
-    direction = 'higher';
-    x = 1 / ratio;
-  }
-  let times: string;
-  if (x >= 1000) times = '1,000×';
-  else if (x >= 100) times = '100×';
-  else if (x >= 10) times = '10×';
-  else if (x >= 3) times = '3×';
-  else if (x >= 1.5) times = '1.5×';
-  else times = 'under 1.5×';
+  const direction = ratio > 1 ? 'lower' : 'higher';
+  const times = distanceFor(ratio > 1 ? ratio : 1 / ratio).label;
   return { direction, times, color: fermiColor(guess, answer), win: false };
+}
+
+export interface FermiScale {
+  /** Left and right end of the scale, always whole powers of ten. */
+  min: number;
+  max: number;
+  /** Where the answer can still be, worked out only from the feedback given. */
+  low: number;
+  high: number;
+  /** The answer may even lie beyond this end (a guess more than 1,000× off). */
+  openLow: boolean;
+  openHigh: boolean;
+}
+
+/**
+ * The scale under the guesses. It is built from the guesses and the feedback the
+ * player already has, never from the answer itself: an earlier version centred
+ * the scale on the answer, so the middle gave it away.
+ */
+export function fermiScale(guesses: FermiGuess[], answerWhenOver?: number): FermiScale {
+  let low = 0;
+  let high = Infinity;
+  for (const { guess, fb } of guesses) {
+    const d = DISTANCES.find((x) => x.label === fb.times);
+    if (!d) continue;
+    if (fb.direction === 'lower') {
+      high = Math.min(high, guess / d.from);
+      low = Math.max(low, guess / d.to);
+    } else {
+      low = Math.max(low, guess * d.from);
+      high = Math.min(high, guess * d.to);
+    }
+  }
+  const marks = guesses.map((g) => g.guess);
+  if (low > 0) marks.push(low);
+  if (high < Infinity) marks.push(high);
+  if (answerWhenOver) marks.push(answerWhenOver);
+  const from = Math.floor(Math.log10(Math.min(...marks)) - 0.15);
+  const to = Math.ceil(Math.log10(Math.max(...marks)) + 0.15);
+  // Number('1e-7') instead of 10 ** -7, which is 1.0000000000000001e-7.
+  const min = Number(`1e${from}`);
+  const max = Number(`1e${to}`);
+  return { min, max, low: Math.max(low, min), high: Math.min(high, max), openLow: low === 0, openHigh: high === Infinity };
 }
 
 export function initFermiState(puzzle: FermiPuzzle): FermiState {
@@ -113,10 +144,10 @@ export function initFermiState(puzzle: FermiPuzzle): FermiState {
 
 const EMOJI = { green: '🟩', yellow: '🟨', orange: '🟧', red: '🟥' };
 
-export function shareFermiText(guesses: FermiGuess[], puzzleNum: number, score: string, prompt: string): string {
+export function shareFermiText(guesses: FermiGuess[], label: string, score: string, prompt: string): string {
   const line = guesses.map((g) => EMOJI[g.fb.color]).join('');
   return [
-    `FERMI #${puzzleNum} ${score}`,
+    `FERMI ${label} ${score}`,
     prompt,
     line,
     'yodoku.app/fermi — guess the number, learn the scale',

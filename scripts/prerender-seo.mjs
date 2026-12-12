@@ -75,7 +75,6 @@ const ROUTES = [
   { path: '/seven/about', title: 'About 7 Letters — Yodoku', desc: 'Learn how to play 7 Letters, the daily spelling-bee-style word game on Yodoku. Free to play, with a new set of letters every day.', changefreq: 'monthly', priority: '0.5' },
   { path: '/seven/archive', title: '7 Letters Archive — Yodoku', desc: 'Replay past 7 Letters boards on Yodoku — seven letters, one centre, chase the pangram on any board.', changefreq: 'daily', priority: '0.6' },
 
-  { path: '/plus', title: 'Yodoku+ — Yodoku', desc: 'Yodoku+ unlocks the full puzzle archive, an ad-free experience and more. Support Yodoku and play every past daily puzzle.', changefreq: 'monthly', priority: '0.6' },
   { path: '/privacy', title: 'Privacy Policy — Yodoku', desc: 'Read the Yodoku privacy policy — what data we collect, how cookies and advertising work, and your choices.', changefreq: 'yearly', priority: '0.3' },
   { path: '/terms', title: 'Terms of Use — Yodoku', desc: 'Read the Yodoku terms of use for the daily word and trivia games on yodoku.app.', changefreq: 'yearly', priority: '0.3' },
 ];

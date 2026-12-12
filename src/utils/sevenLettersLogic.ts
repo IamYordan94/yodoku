@@ -13,6 +13,8 @@ export interface SevenLettersBoard {
     great: number;
     genius: number;
   };
+  /** Keep for past days, never schedule again. */
+  retired?: boolean;
 }
 
 export interface SevenLettersGameState {
@@ -166,7 +168,7 @@ const WORD_EMOJI = '🟩';
 
 export function shareSevenText(
   foundWords: string[],
-  boardNum: number,
+  label: string,
   score: number,
   maxScore: number,
   board: SevenLettersBoard
@@ -179,7 +181,7 @@ export function shareSevenText(
     .join('');
   const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
   const lines = [
-    `7 LETTERS #${boardNum} ${score}/${maxScore} (${pct}%)`,
+    `7 LETTERS ${label} ${score}/${maxScore} (${pct}%)`,
     `${board.center.toUpperCase()} + ${board.letters.filter((l) => l !== board.center).map((l) => l.toUpperCase()).join(' ')}`,
   ];
   lines.push(grid.slice(0, 60));
