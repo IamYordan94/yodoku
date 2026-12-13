@@ -919,3 +919,18 @@ html.yk-app .yk-hit::after {
   position: absolute;
   inset: -9px -4px;
 }
+/* The "← Home" link and the menu button at the top of every game screen. */
+html.yk-app header a[href="/"],
+html.yk-app header button[aria-label="Menu"] {
+  position: relative;
+}
+html.yk-app header a[href="/"]::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+html.yk-app header button[aria-label="Menu"]::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}

@@ -650,7 +650,7 @@ function ChangeByOneGame() {
               {activePuzzle.status !== 'won' && (
                 <button onClick={handleReset} className="cbo-btn-secondary">Reset</button>
               )}
-              <button onClick={() => setShowRules(true)} className="cbo-btn-secondary" style={{ padding: '8px 12px' }}>?</button>
+              <button onClick={() => setShowRules(true)} className="yk-hit cbo-btn-secondary" style={{ padding: '8px 12px' }}>?</button>
             </div>
           </div>
         </div>

@@ -470,12 +470,12 @@ function LetterMixGame() {
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setRulesOpen(true)}
-              className="px-2.5 py-1 text-xs font-bold rounded"
+              className="yk-hit px-2.5 py-1 text-xs font-bold rounded"
               style={{ background: 'var(--lm-key-face)', border: '1px solid var(--lm-border)', borderBottom: '2px solid var(--lm-border-dark)', color: 'var(--lm-text-muted)', boxShadow: '0 2px 0 var(--lm-key-side)' }}>
               ?
             </button>
             <button onClick={getHint}
-              className="px-2.5 py-1 text-xs font-bold rounded"
+              className="yk-hit px-2.5 py-1 text-xs font-bold rounded"
               style={{ background: 'var(--lm-key-face)', border: '1px solid var(--lm-border)', borderBottom: '2px solid var(--lm-accent-dark)', color: 'var(--lm-accent)', boxShadow: '0 2px 0 var(--lm-key-side)', fontFamily: "'JetBrains Mono', monospace" }}>
               Hint {hintsUsed > 0 ? `(${hintsUsed})` : ''}
             </button>

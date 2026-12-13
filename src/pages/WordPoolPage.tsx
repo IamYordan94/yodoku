@@ -401,7 +401,7 @@ function WordPoolGame() {
               <button key={lvl.level} title={lvl.name}
                 onClick={() => !isLocked && switchLevel(lvl)}
                 disabled={isLocked}
-                className={`wp-tab ${isActive ? 'wp-tab-active' : isDone ? 'wp-tab-done' : ''}`}
+                className={`yk-hit wp-tab ${isActive ? 'wp-tab-active' : isDone ? 'wp-tab-done' : ''}`}
                 style={isLocked ? { opacity: 0.35, cursor: 'not-allowed' } : {}}>
                 L{lvl.level}
               </button>
