@@ -175,6 +175,8 @@ export async function syncDailyReminder(): Promise<void> {
 /**
  * Match the status bar to the sticker theme. Most pages start with a dark
  * masthead/nav (#1E2028), so light icons; /plus starts on paper, so dark icons.
+ * The plugin names the style after the background: Style.Dark means "light
+ * icons for a dark background".
  */
 export async function applyStatusBarForPath(pathname: string): Promise<void> {
   if (!isNativeApp()) return;
@@ -182,7 +184,7 @@ export async function applyStatusBarForPath(pathname: string): Promise<void> {
   try {
     const { StatusBar, Style } = await import('@capacitor/status-bar');
     await StatusBar.setOverlaysWebView({ overlay: true });
-    await StatusBar.setStyle({ style: lightIcons ? Style.Light : Style.Dark });
+    await StatusBar.setStyle({ style: lightIcons ? Style.Dark : Style.Light });
     // No-op on Android 15 edge-to-edge, but correct on older devices.
     await StatusBar.setBackgroundColor({ color: lightIcons ? '#1E2028' : '#f6f3ec' });
   } catch {

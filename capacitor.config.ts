@@ -4,6 +4,9 @@ const config: CapacitorConfig = {
   appId: 'app.yodoku',
   appName: 'Yodoku',
   webDir: 'dist',
+  // The page area is ink before the first picture is drawn, like the start
+  // screen. Without this the app flashes white between the two.
+  backgroundColor: '#141414',
   server: {
     androidScheme: 'https'
   },
