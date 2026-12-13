@@ -12,6 +12,7 @@ import {
   shareSevenText,
 } from '../utils/sevenLettersLogic';
 import { playableDate } from '../utils/calendar';
+import { playSound } from '../utils/sound';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { lastDayOfBoard, sevenDaily, SEVEN_START } from '../utils/sevenDaily';
 import ShareCardModal from '../components/ShareCardModal';
@@ -118,23 +119,30 @@ function SevenLettersGame() {
     if (!w) return;
     if (w.length < 3) {
       setMessage({ text: 'Too short — at least 3 letters.', kind: 'short' });
+      playSound('bad');
     } else if (!w.includes(board.center)) {
       setMessage({ text: `Missing the center letter "${board.center.toUpperCase()}".`, kind: 'bad' });
+      playSound('bad');
     } else if ([...w].some((c) => !board.letters.includes(c))) {
       setMessage({ text: `"${w.toUpperCase()}" uses letters not on the board.`, kind: 'bad' });
+      playSound('bad');
     } else if (foundWords.includes(w)) {
       setMessage({ text: `Already found ${w.toUpperCase()}.`, kind: 'dup' });
+      playSound('bad');
     } else if (!board.words.includes(w)) {
       setMessage({ text: `"${w.toUpperCase()}" is not in our word list.`, kind: 'bad' });
+      playSound('bad');
     } else {
       const next = [...foundWords, w];
       setFoundWords(next);
       if (!practice && !archive) saveWords(today, next);
       if (isPangram(w, board)) {
         setMessage({ text: `PANGRAM! ${w.toUpperCase()} +7 🎉`, kind: 'pangram' });
+        playSound('win');
       } else {
         const pts = scoreWord(w, board);
         setMessage({ text: `+${pts} — ${w.toUpperCase()}`, kind: 'ok' });
+        playSound('good');
       }
     }
     setTimeout(() => setMessage(null), 2200);
@@ -158,7 +166,9 @@ function SevenLettersGame() {
     }
   }, [board, foundWords, score, shareLabel]);
 
-  if (loading) {
+  // The board is chosen one step after the list arrives. Until then this is still
+  // loading, not "Board not found".
+  if (loading || (!error && !board && !!boards && boards.length > 0)) {
     return (
       <div className="flex items-center justify-center py-20" style={{ color: 'var(--sv-ink-soft)' }}>
         <span className="font-bold text-sm">Loading board...</span>
@@ -314,7 +324,7 @@ function SevenLettersGame() {
             <span style={{ color: 'var(--sv-ink-soft)' }}> · {toNext.points} pts away</span>
           </p>
         ) : (
-          <p className="text-xs font-black m-0 mt-2" style={{ color: '#b3870a' }}>🐝 Queen Bee — every word found!</p>
+          <p className="text-xs font-black m-0 mt-2" style={{ color: '#b3870a' }}>⭐ Perfect — every word found!</p>
         )}
       </div>
 

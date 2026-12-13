@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
+import Settings from './pages/Settings';
+import Stats from './pages/Stats';
 import ErrorBoundary from './components/ErrorBoundary';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import NativeShell from './components/NativeShell';
@@ -14,6 +16,7 @@ import { AdConsentBanner } from './components/AdConsent';
 import { isNativeApp } from './utils/platform';
 import { PAID_ENABLED } from './utils/monetization';
 import { refreshPass } from './utils/plusPass';
+import { recordToday } from './utils/playLog';
 
 // Lazy-loaded game pages for code splitting
 const LetterMixHome = lazy(() => import('./pages/LetterMixHome'));
@@ -71,6 +74,8 @@ const GAME_TITLES: Record<string, string> = {
   '/quiz': 'Quiz Master — Yodoku',
   '/seven': '7 Letters — Yodoku',
   '/plus': 'Yodoku+ — Yodoku',
+  '/settings': 'Settings — Yodoku',
+  '/stats': 'Statistics — Yodoku',
 };
 
 function RouteTitle() {
@@ -118,6 +123,29 @@ function PlusRefresh() {
   return null;
 }
 
+// The streak and the statistics are counted from a list of played days
+// (utils/playLog.ts). Today's line is written whenever the player moves to
+// another screen and when the app or the tab goes into the background, so no
+// game has to report anything itself.
+function PlayLogKeeper() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    recordToday();
+  }, [pathname]);
+  useEffect(() => {
+    const save = () => {
+      if (document.visibilityState === 'hidden') recordToday();
+    };
+    document.addEventListener('visibilitychange', save);
+    window.addEventListener('pagehide', save);
+    return () => {
+      document.removeEventListener('visibilitychange', save);
+      window.removeEventListener('pagehide', save);
+    };
+  }, []);
+  return null;
+}
+
 // A buyer comes back from Stripe on /plus?pass=…. That pass is their purchase,
 // so it is not sent along with the page count.
 function hidePass<T extends { url: string }>(event: T): T {
@@ -135,6 +163,7 @@ function App() {
       <RouteTitle />
       <ExternalLinks />
       <PlusRefresh />
+      <PlayLogKeeper />
       <NativeShell />
       <ToastHost />
       <Suspense fallback={<LoadingSkeleton />}>
@@ -143,6 +172,8 @@ function App() {
           <Route index element={<Home />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="stats" element={<Stats />} />
           <Route path="plus" element={PAID_ENABLED ? <PlusPage /> : <Navigate to="/" replace />} />
         </Route>
         <Route path="/lettermix">

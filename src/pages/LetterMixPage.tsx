@@ -20,6 +20,7 @@ import {
   clearHintTargetAsync,
 } from '../utils/storage';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
 
 type LetterMixSaved = { foundWords: string[]; letters: string[]; hintsUsed: number };
 type Puzzle = { date: string; level: string; scrambledLetters: string; solutionWords: string[] };
@@ -242,7 +243,7 @@ function LetterMixGame() {
   };
 
   const handleSubmit = () => {
-    if (!selectedWord || selectedWord.length < 2) { setMessage({ text: 'Select at least 2 letters', type: 'error' }); return; }
+    if (!selectedWord || selectedWord.length < 2) { setMessage({ text: 'Select at least 2 letters', type: 'error' }); playSound('bad'); return; }
     const accepted = puzzle
       ? isAcceptedGuess(selectedWord, {
           isValidDictionaryWord: isCommonEnglishWord,
@@ -250,12 +251,15 @@ function LetterMixGame() {
           solutionWords: puzzle.solutionWords,
         })
       : isCommonEnglishWord(selectedWord);
-    if (!accepted) { setMessage({ text: 'Not a word we recognize — try another.', type: 'error' }); return; }
-    if (foundWords.includes(selectedWord)) { setMessage({ text: 'Already found', type: 'error' }); return; }
+    if (!accepted) { setMessage({ text: 'Not a word we recognize — try another.', type: 'error' }); playSound('bad'); return; }
+    if (foundWords.includes(selectedWord)) { setMessage({ text: 'Already found', type: 'error' }); playSound('bad'); return; }
     setFoundWords(prev => [...prev, selectedWord]);
     setLetters(prev => prev.filter((_, i) => !selectedIndices.includes(i)));
     setSelectedIndices([]);
     setMessage({ text: `Found: ${selectedWord}`, type: 'success' });
+    const solved = !!puzzle
+      && [...foundWords, selectedWord].filter(w => puzzle.solutionWords.includes(w)).length === puzzle.solutionWords.length;
+    playSound(solved ? 'win' : 'good');
   };
 
   const handleClear = () => { setSelectedIndices([]); setMessage(null); };

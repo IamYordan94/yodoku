@@ -882,3 +882,40 @@ body {
    are no-ops on the web. Sticky headers carry their own background, so the
    padding EXTENDS the bar's color through the status-bar area. */
 header.sticky { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ── Inside the Android app ─────────────────────────────────────────────────
+   main.tsx puts .yk-app on <html> in the app only. A web page lets you select
+   its text and flashes grey when touched; an app does neither. */
+html.yk-app {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+html.yk-app input,
+html.yk-app textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html.yk-app a,
+html.yk-app button {
+  touch-action: manipulation;
+  -webkit-user-drag: none;
+}
+
+/* Finger-sized targets (about 44px), in the app only.
+   .yk-tap makes a text button taller.
+   .yk-hit keeps a small control's look and only widens the area that reacts. */
+html.yk-app .yk-tap {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.yk-hit { position: relative; }
+html.yk-app .yk-hit::after {
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}

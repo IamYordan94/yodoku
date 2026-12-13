@@ -27,6 +27,7 @@ import {
   clearHintTargetAsync,
 } from '../utils/storage';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
 
 type Level = { level: number; name: string; words: string[] };
 /** `also`: more words that fit the theme. They are not hidden, but a player who
@@ -228,7 +229,7 @@ function WordPoolGame() {
   const handleSubmit = useCallback(() => {
     const word = input.trim().toLowerCase();
     if (!word || !level || !category) return;
-    if (foundWords.includes(word)) { setMessage({ text: 'Already found', type: 'error' }); setInput(''); return; }
+    if (foundWords.includes(word)) { setMessage({ text: 'Already found', type: 'error' }); playSound('bad'); setInput(''); return; }
     if (!level.words.includes(word)) {
       const other = category.levels.find((l) => l.words.includes(word));
       const text = other
@@ -237,6 +238,7 @@ function WordPoolGame() {
           ? `“${word}” fits ${category.name}, but it isn’t one of the hidden words`
           : 'Not one of the hidden words';
       setMessage({ text, type: 'error' });
+      playSound('bad');
       setInput('');
       return;
     }
@@ -246,6 +248,7 @@ function WordPoolGame() {
     else saveWordPoolSessionWords(category.id, level.level, next);
     setInput('');
     setMessage({ text: `✓ ${word}`, type: 'success' });
+    playSound(next.length === level.words.length ? 'win' : 'good');
     if (hint && hint.word === word) {
       setHint(null);
       clearHintTargetAsync('wordpool', `${isDaily ? puzzleDate : category.id}_${level.level}`);

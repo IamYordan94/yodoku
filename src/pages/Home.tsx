@@ -10,6 +10,9 @@ import NewsletterSignup from '../components/NewsletterSignup';
 import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
 import { getTodayProgress } from '../utils/dailyProgress';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { recordToday } from '../utils/playLog';
+import { currentStreak } from '../utils/playLogCore';
 import { PAID_ENABLED } from '../utils/monetization';
 import { isNativeApp } from '../utils/platform';
 
@@ -163,6 +166,7 @@ function GameCard({
           ) : (
             <Link
               to={playTo}
+              className="yk-tap"
               style={{
                 background: 'var(--yodoku-ink)',
                 color: 'var(--yodoku-bg)',
@@ -180,6 +184,7 @@ function GameCard({
           )}
           <Link
             to={aboutTo}
+            className="yk-tap"
             style={{
               background: 'var(--yodoku-panel)',
               color: 'var(--yodoku-ink)',
@@ -200,10 +205,36 @@ function GameCard({
   );
 }
 
+// The two small buttons on the dark top bar: streak and settings.
+const chip = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '5px',
+  minWidth: '38px',
+  height: '36px',
+  padding: '0 10px',
+  background: 'rgba(255,255,255,0.07)',
+  color: 'var(--yodoku-bg)',
+  border: '2px solid rgba(255,255,255,0.3)',
+  borderRadius: '10px',
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: '13px',
+  fontWeight: 800,
+  textDecoration: 'none',
+} as const;
+
 export default function Home() {
   const progress = useMemo(() => getTodayProgress(), []);
   const doneCount = progress.filter((g) => g.played).length;
   const waiting = useGamesWaitingForUpdate();
+  const native = isNativeApp();
+  // Days in a row with at least one game (utils/playLog.ts).
+  const streak = useMemo(() => currentStreak(recordToday(), getTodayDateStr()), []);
+  // "No signup" is a promise of the website. Inside the app nobody expects one.
+  const ticker = native
+    ? 'seven daily games · one minute each · new puzzles every midnight · share your score'
+    : 'seven daily games · one minute each · free to play · no signup · share your score';
 
   // First-visit "start here" sticker: shown until the visitor has played anything.
   const [showStarter, setShowStarter] = useState(false);
@@ -255,7 +286,7 @@ export default function Home() {
           paddingTop: 'calc(env(safe-area-inset-top, 0px) + 20px)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', flexWrap: 'wrap' }}>
           <h1
             className="text-[22px] md:text-[26px] font-black uppercase tracking-[0.14em] m-0"
             style={{
@@ -280,10 +311,27 @@ export default function Home() {
           }}>
             7 games
           </span>
+          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link
+              to="/stats"
+              className="yk-hit"
+              style={chip}
+              title="Statistics"
+              aria-label={`Statistics. ${streak} ${streak === 1 ? 'day' : 'days'} in a row`}
+            >
+              <span aria-hidden="true">🔥</span>
+              {streak}
+            </Link>
+            <Link to="/settings" className="yk-hit" style={chip} title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+                <circle cx="16" cy="7" r="2.6" />
+                <circle cx="8" cy="17" r="2.6" />
+              </svg>
+            </Link>
           {PAID_ENABLED && (
             <Link
               to="/plus"
-              className="ml-auto"
               style={{
                 background: 'linear-gradient(180deg,#2a2d38,#1E2028)',
                 color: 'var(--yodoku-lime)',
@@ -300,6 +348,7 @@ export default function Home() {
               YODOKU+ ✦
             </Link>
           )}
+          </div>
         </div>
         <p
           className="text-sm font-semibold m-0"
@@ -323,8 +372,8 @@ export default function Home() {
         fontFamily: "'JetBrains Mono', monospace",
       }}>
         <span style={{ display: 'inline-block', animation: 'marquee 22s linear infinite' }}>
-          seven daily games · one minute each · free to play · no signup · share your score &nbsp;&nbsp;&nbsp;
-          seven daily games · one minute each · free to play · no signup · share your score &nbsp;&nbsp;&nbsp;
+          {ticker} &nbsp;&nbsp;&nbsp;
+          {ticker} &nbsp;&nbsp;&nbsp;
         </span>
       </div>
 
@@ -359,6 +408,7 @@ export default function Home() {
               key={g.id}
               to={g.to}
               title={g.label}
+              className="yk-hit"
               style={{
                 display: 'inline-block',
                 width: '26px',
@@ -415,6 +465,7 @@ export default function Home() {
             <button
               onClick={dismissStarter}
               aria-label="Dismiss starter sticker"
+              className="yk-hit"
               style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '14px', color: 'var(--yodoku-dark)', padding: '0 2px' }}
             >
               ✕
@@ -598,21 +649,21 @@ export default function Home() {
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacy"
-              className="text-[11px] font-bold"
+              className="text-[11px] font-bold yk-tap"
               style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
               Privacy Policy
             </Link>
             <span style={{ color: 'var(--yodoku-ink-soft)' }}>·</span>
             <Link to="/terms"
-              className="text-[11px] font-bold"
+              className="text-[11px] font-bold yk-tap"
               style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
               Terms of Service
             </Link>
-            {!isNativeApp() && (
+            {!native && (
               <>
                 <span style={{ color: 'var(--yodoku-ink-soft)' }}>·</span>
                 <Link to="/privacy#ads"
-                  className="text-[11px] font-bold"
+                  className="text-[11px] font-bold yk-tap"
                   style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
                   Ad choice
                 </Link>

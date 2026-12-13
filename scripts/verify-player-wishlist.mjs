@@ -147,8 +147,8 @@ async function main() {
   // ── F. 7 Letters tiers + archive ────────────────────────────────────────────
   await nav(ws, '/seven/play');
   const sevenBody = await evalJs(ws, `document.body.innerText`);
-  check('seven: richer tier legend (Queen Bee)', /QUEEN BEE/i.test(sevenBody));
-  check('seven: "words to next tier" progress line', /word s?to\s+(Good|Solid|Great|Amazing|Genius|Queen Bee)/i.test(sevenBody) || /words? to (Good|Solid|Great|Amazing|Genius|Queen Bee)/i.test(sevenBody));
+  check('seven: richer tier legend (Perfect)', /PERFECT/i.test(sevenBody));
+  check('seven: "words to next tier" progress line', /word s?to\s+(Good|Solid|Great|Amazing|Mastermind|Perfect)/i.test(sevenBody) || /words? to (Good|Solid|Great|Amazing|Mastermind|Perfect)/i.test(sevenBody));
   await pushOverflow('/seven/play');
   await nav(ws, '/seven/archive');
   const sevenArchiveItems = await evalJs(ws, `[...document.querySelectorAll('a')].filter(a=>/\\?board=/.test(a.getAttribute('href')||'')).length`);

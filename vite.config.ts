@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -24,8 +25,22 @@ function freshUntil(): Record<string, string> {
   return dates
 }
 
+// The Android app's version name, shown at the bottom of Settings. Read from the
+// one place it is set, so the screen can never show another number than the store.
+function appVersion(): string {
+  try {
+    const gradle = readFileSync(fileURLToPath(new URL('./android/app/build.gradle', import.meta.url)), 'utf8')
+    return /versionName\s+"([^"]+)"/.exec(gradle)?.[1] ?? ''
+  } catch {
+    return ''
+  }
+}
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  define: { __FRESH_UNTIL__: JSON.stringify(freshUntil()) },
+  define: {
+    __FRESH_UNTIL__: JSON.stringify(freshUntil()),
+    __APP_VERSION__: JSON.stringify(appVersion()),
+  },
   // base defaults to '/' — correct for web hosting
 })

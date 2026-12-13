@@ -1,8 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './fonts.css'
 import './index.css'
 import App from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
+import { isNativeApp } from './utils/platform'
+
+// Inside the Android app the page behaves like an app: no text selection, no
+// grey flash on touch, finger-sized buttons (see "Inside the Android app" in index.css).
+if (isNativeApp()) document.documentElement.classList.add('yk-app')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

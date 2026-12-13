@@ -17,6 +17,7 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { useSoundOnRise } from '../utils/sound';
 
 type OrderleSaved = {
   idx: number;
@@ -85,6 +86,8 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
   useEffect(() => {
     if (state.won && kind === 'daily') markPlayed('orderle', date);
   }, [state.won, kind, date]);
+  useSoundOnRise(Number(state.won), 'win');
+  useSoundOnRise(Number(state.over && !state.won), 'bad');
 
   // Persist in-progress state so leaving the site never resets the board.
   useEffect(() => {

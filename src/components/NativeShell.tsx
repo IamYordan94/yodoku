@@ -5,6 +5,8 @@
 //   • hardware back button: in-app history back, else double-press to exit
 //     with a sticker-style toast
 //   • delegated haptics for any element marked [data-haptic]
+//   • a tap sound for every button and link (website too, if the player
+//     switched sound on)
 //   • re-assert the daily reminder on launch (opt-in only)
 //
 // Everything is a no-op on the web, and with ?native=1 on localhost it can be
@@ -21,6 +23,7 @@ import {
   hapticTap,
   syncDailyReminder,
 } from '../utils/nativeShell';
+import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
 
 const EXIT_WINDOW_MS = 2000;
@@ -59,6 +62,16 @@ export default function NativeShell() {
     return () => {
       sub.then((h) => h.remove()).catch(() => undefined);
     };
+  }, []);
+
+  // Tap sound. Silent unless sound is switched on (utils/settings.ts).
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('button, a, [role="button"], [data-haptic]');
+      if (el && !(el as HTMLButtonElement).disabled) playSound('tap');
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
   }, []);
 
   // Delegated haptics: any element tagged [data-haptic] gives a light tap.

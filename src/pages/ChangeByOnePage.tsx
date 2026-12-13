@@ -17,6 +17,7 @@ import type { CboDailyState, CboPuzzleState } from '../utils/cbo-gameState';
 import { calculateOptimalPath, getDifferingLetterIndex } from '../utils/cbo-gameLogic';
 import { getHintTargetAsync, setHintTargetAsync, clearHintTargetAsync } from '../utils/storage';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -352,6 +353,8 @@ function ChangeByOneGame() {
     const newState = submitWordToState(gameState, activeLength, word);
     setGameState(newState);
     saveCboState(newState);
+    const after = newState.puzzles.find(p => p.length === activeLength);
+    playSound(after?.status === 'won' ? 'win' : after && after.errors.length > 0 ? 'bad' : 'good');
     setInput('');
     setHintText(null);
     // Show results if all done

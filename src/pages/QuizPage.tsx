@@ -26,6 +26,7 @@ import {
 import { getTodayDateStr } from '../utils/dailySeed';
 import { playableDate } from '../utils/calendar';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
 
 function difficultyDots(d: 1 | 2 | 3): string {
   return '●'.repeat(d) + '○'.repeat(3 - d);
@@ -105,7 +106,9 @@ function QuizGame() {
     const next = [...answers];
     next[qIndex] = optionIdx;
     setAnswers(next);
+    playSound(quiz[qIndex].answer === optionIdx ? 'good' : 'bad');
     if (qIndex + 1 >= quiz.length) {
+      window.setTimeout(() => playSound('win'), 420); // after the sound of the last answer
       finish(next);
     } else {
       // Persist in-progress so leaving the site doesn't reset the quiz.
