@@ -196,5 +196,1670 @@
     "reveal": "14 lines in three quatrains plus a couplet, rhymed abab cdcd efef gg. The turn — the argument's reversal — usually lands at line 9 or 13.",
     "citation": "https://www.britannica.com/",
     "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the Eiffel Tower, to its tip?",
+    "answer": 330,
+    "reveal": "The tower was 312 m tall when it opened in 1889. Aerials have raised it to 330 m, and on hot days the iron expands and it grows by up to 15 cm.",
+    "citation": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "difficulty": "easy"
+  },
+  {
+    "category": "space",
+    "units": "km",
+    "prompt": "What is the diameter of the Earth?",
+    "answer": 12742,
+    "reveal": "12,742 km on average. The Earth bulges slightly at the equator, where it is 43 km wider than from pole to pole.",
+    "citation": "https://en.wikipedia.org/wiki/Earth",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "weeks",
+    "prompt": "How long does a human pregnancy last?",
+    "answer": 40,
+    "reveal": "About 40 weeks, counted from the first day of the last period. That is 280 days.",
+    "citation": "https://en.wikipedia.org/wiki/Pregnancy",
+    "difficulty": "easy"
+  },
+  {
+    "category": "sports",
+    "units": "km",
+    "prompt": "How long is a marathon?",
+    "answer": 42.195,
+    "reveal": "42.195 km. The odd distance comes from the 1908 London Olympics, where the race started at Windsor Castle and ended in front of the royal box.",
+    "citation": "https://en.wikipedia.org/wiki/Marathon",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "pieces",
+    "prompt": "How many pieces does each player have at the start of a game of chess?",
+    "answer": 16,
+    "reveal": "Sixteen: eight pawns, two rooks, two knights, two bishops, a queen and a king.",
+    "citation": "https://en.wikipedia.org/wiki/Chess",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How high is Mount Kilimanjaro?",
+    "answer": 5895,
+    "reveal": "5,895 m. It is the highest mountain in Africa and the highest free-standing mountain in the world.",
+    "citation": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "°F",
+    "prompt": "At what temperature does water boil, in degrees Fahrenheit?",
+    "answer": 212,
+    "reveal": "212 °F at sea level. It freezes at 32 °F, so there are 180 degrees between the two.",
+    "citation": "https://en.wikipedia.org/wiki/Fahrenheit",
+    "difficulty": "easy"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "How long did the Hundred Years' War last?",
+    "answer": 116,
+    "reveal": "116 years, from 1337 to 1453, with long truces in between.",
+    "citation": "https://en.wikipedia.org/wiki/Hundred_Years'_War",
+    "difficulty": "medium"
+  },
+  {
+    "category": "technology",
+    "units": "km/h",
+    "prompt": "What was the top speed of Concorde?",
+    "answer": 2180,
+    "reveal": "About 2,180 km/h, twice the speed of sound. London to New York took about three and a half hours.",
+    "citation": "https://en.wikipedia.org/wiki/Concorde",
+    "difficulty": "hard"
+  },
+  {
+    "category": "food",
+    "units": "kcal",
+    "prompt": "How many calories are in one gram of fat?",
+    "answer": 9,
+    "reveal": "Nine kilocalories. That is more than twice as many as in a gram of sugar or protein, which have four.",
+    "citation": "https://en.wikipedia.org/wiki/Food_energy",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "km",
+    "prompt": "What is the diameter of the Moon?",
+    "answer": 3474,
+    "reveal": "3,474 km, a little more than a quarter of the Earth's.",
+    "citation": "https://en.wikipedia.org/wiki/Moon",
+    "difficulty": "medium"
+  },
+  {
+    "category": "music",
+    "units": "Hz",
+    "prompt": "What is the frequency of the note A that orchestras tune to?",
+    "answer": 440,
+    "reveal": "440 hertz, the A above middle C. It became the international standard in 1955.",
+    "citation": "https://en.wikipedia.org/wiki/A440_(pitch_standard)",
+    "difficulty": "medium"
+  },
+  {
+    "category": "maths",
+    "units": "degrees",
+    "prompt": "What do the inside angles of a hexagon add up to?",
+    "answer": 720,
+    "reveal": "720 degrees. Every extra side adds 180: a triangle has 180, a square 360 and a pentagon 540.",
+    "citation": "https://en.wikipedia.org/wiki/Hexagon",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is the Channel Tunnel between England and France?",
+    "answer": 50.5,
+    "reveal": "About 50.5 km, of which 37.9 km lies under the sea: the longest undersea section of any tunnel in the world.",
+    "citation": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "months",
+    "prompt": "How long is an African elephant pregnant?",
+    "answer": 22,
+    "reveal": "About 22 months, the longest pregnancy of any land animal.",
+    "citation": "https://en.wikipedia.org/wiki/Elephant",
+    "difficulty": "hard"
+  },
+  {
+    "category": "art",
+    "units": "sonnets",
+    "prompt": "How many sonnets did Shakespeare publish?",
+    "answer": 154,
+    "reveal": "154, printed together in 1609.",
+    "citation": "https://en.wikipedia.org/wiki/Shakespeare's_sonnets",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "m",
+    "prompt": "How high is a basketball hoop above the floor?",
+    "answer": 3.05,
+    "reveal": "3.05 m, or exactly ten feet, the same as when the game was invented in 1891.",
+    "citation": "https://en.wikipedia.org/wiki/Basketball",
+    "difficulty": "medium"
+  },
+  {
+    "category": "language",
+    "units": "letters",
+    "prompt": "How many letters are in the Greek alphabet?",
+    "answer": 24,
+    "reveal": "24, from alpha to omega.",
+    "citation": "https://en.wikipedia.org/wiki/Greek_alphabet",
+    "difficulty": "medium"
+  },
+  {
+    "category": "time",
+    "units": "hours",
+    "prompt": "How many hours are in a week?",
+    "answer": 168,
+    "reveal": "168, which is 7 × 24.",
+    "citation": "https://en.wikipedia.org/wiki/Week",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "million km²",
+    "prompt": "How large is the Sahara desert?",
+    "answer": 9.2,
+    "reveal": "About 9.2 million square kilometres, nearly the size of the United States or China.",
+    "citation": "https://en.wikipedia.org/wiki/Sahara",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "billion years",
+    "prompt": "How old is the Earth?",
+    "answer": 4.54,
+    "reveal": "About 4.54 billion years. The age is measured from radioactive decay in meteorites and in the oldest rocks.",
+    "citation": "https://en.wikipedia.org/wiki/Age_of_Earth",
+    "difficulty": "hard"
+  },
+  {
+    "category": "biology",
+    "units": "hearts",
+    "prompt": "How many hearts does an octopus have?",
+    "answer": 3,
+    "reveal": "Three. Two pump blood through the gills and one pumps it around the body. The blood is blue.",
+    "citation": "https://en.wikipedia.org/wiki/Octopus",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "dominoes",
+    "prompt": "How many dominoes are in a standard double-six set?",
+    "answer": 28,
+    "reveal": "28, one for every pair of numbers from blank to six, doubles included.",
+    "citation": "https://en.wikipedia.org/wiki/Dominoes",
+    "difficulty": "medium"
+  },
+  {
+    "category": "chemistry",
+    "units": "elements",
+    "prompt": "How many elements are in the periodic table?",
+    "answer": 118,
+    "reveal": "118 elements have been found or made. The heaviest, oganesson, was named in 2016.",
+    "citation": "https://en.wikipedia.org/wiki/Periodic_table",
+    "difficulty": "easy"
+  },
+  {
+    "category": "earth",
+    "units": "degrees below zero",
+    "prompt": "How cold was the lowest air temperature ever recorded on Earth, in °C?",
+    "answer": 89.2,
+    "reveal": "−89.2 °C, at the Vostok research station in Antarctica on 21 July 1983.",
+    "citation": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
+    "difficulty": "hard"
+  },
+  {
+    "category": "society",
+    "units": "members",
+    "prompt": "How many members sit in the British House of Commons?",
+    "answer": 650,
+    "reveal": "650, one for each constituency.",
+    "citation": "https://en.wikipedia.org/wiki/House_of_Commons_of_the_United_Kingdom",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How deep is Lake Baikal, the deepest lake in the world?",
+    "answer": 1642,
+    "reveal": "1,642 m at its deepest point. It holds about a fifth of all the unfrozen fresh water on the Earth's surface.",
+    "citation": "https://en.wikipedia.org/wiki/Lake_Baikal",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "m",
+    "prompt": "How far from the goal line is the penalty spot in football?",
+    "answer": 11,
+    "reveal": "11 m, or twelve yards.",
+    "citation": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "degrees below zero",
+    "prompt": "How far below zero is the temperature at which Celsius and Fahrenheit show the same number?",
+    "answer": 40,
+    "reveal": "At 40 below zero the two scales meet: −40 °C is exactly −40 °F.",
+    "citation": "https://en.wikipedia.org/wiki/Fahrenheit",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "How long did Queen Victoria reign?",
+    "answer": 63,
+    "reveal": "63 years and seven months, from 1837 to 1901.",
+    "citation": "https://en.wikipedia.org/wiki/Queen_Victoria",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "km/h",
+    "prompt": "How fast does the International Space Station travel?",
+    "answer": 28000,
+    "reveal": "About 28,000 km/h. The crew see a sunrise or a sunset every 45 minutes.",
+    "citation": "https://en.wikipedia.org/wiki/International_Space_Station",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "countries",
+    "prompt": "How many countries are there in Africa?",
+    "answer": 54,
+    "reveal": "54 countries are members of the United Nations, more than on any other continent.",
+    "citation": "https://en.wikipedia.org/wiki/Africa",
+    "difficulty": "easy"
+  },
+  {
+    "category": "technology",
+    "units": "pixels",
+    "prompt": "How many pixels wide is a 4K television picture?",
+    "answer": 3840,
+    "reveal": "3,840 pixels wide and 2,160 high: four times as many pixels as Full HD.",
+    "citation": "https://en.wikipedia.org/wiki/4K_resolution",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "ribs",
+    "prompt": "How many ribs does a human have?",
+    "answer": 24,
+    "reveal": "24, in twelve pairs. Men and women have the same number.",
+    "citation": "https://en.wikipedia.org/wiki/Rib_cage",
+    "difficulty": "easy"
+  },
+  {
+    "category": "food",
+    "units": "kcal",
+    "prompt": "How many calories are in one gram of pure alcohol?",
+    "answer": 7,
+    "reveal": "Seven kilocalories, almost as many as in a gram of fat.",
+    "citation": "https://en.wikipedia.org/wiki/Food_energy",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "time zones",
+    "prompt": "How many time zones does Russia have?",
+    "answer": 11,
+    "reveal": "Eleven, from Kaliningrad on the Baltic to Kamchatka on the Pacific. When it is breakfast time at one end, it is evening at the other.",
+    "citation": "https://en.wikipedia.org/wiki/Time_in_Russia",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "minutes",
+    "prompt": "How long does sunlight take to reach the Earth?",
+    "answer": 8.3,
+    "reveal": "About 8 minutes and 20 seconds to cross 150 million km.",
+    "citation": "https://en.wikipedia.org/wiki/Sun",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "holes",
+    "prompt": "How many holes are in a full round of golf?",
+    "answer": 18,
+    "reveal": "18. The number was set at St Andrews in Scotland in 1764.",
+    "citation": "https://en.wikipedia.org/wiki/Golf",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "cards",
+    "prompt": "How many cards are in a standard pack, without the jokers?",
+    "answer": 52,
+    "reveal": "52: thirteen in each of four suits.",
+    "citation": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+    "difficulty": "easy"
+  },
+  {
+    "category": "music",
+    "units": "symphonies",
+    "prompt": "How many symphonies did Beethoven complete?",
+    "answer": 9,
+    "reveal": "Nine. He was almost completely deaf when he wrote the last one.",
+    "citation": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+    "difficulty": "easy"
+  },
+  {
+    "category": "maths",
+    "units": "faces",
+    "prompt": "How many faces does an icosahedron have?",
+    "answer": 20,
+    "reveal": "Twenty, each one a triangle. It is the shape of a twenty-sided die.",
+    "citation": "https://en.wikipedia.org/wiki/Regular_icosahedron",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How high is Angel Falls, the tallest waterfall in the world?",
+    "answer": 979,
+    "reveal": "979 m, in Venezuela, with a single unbroken plunge of 807 m.",
+    "citation": "https://en.wikipedia.org/wiki/Angel_Falls",
+    "difficulty": "hard"
+  },
+  {
+    "category": "biology",
+    "units": "vertebrae",
+    "prompt": "How many vertebrae is a human born with?",
+    "answer": 33,
+    "reveal": "33. Nine of them fuse during growth to form the sacrum and the tailbone, which leaves 24 separate ones in an adult.",
+    "citation": "https://en.wikipedia.org/wiki/Vertebral_column",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "days",
+    "prompt": "How long is a year on Mars, in Earth days?",
+    "answer": 687,
+    "reveal": "687 Earth days, almost two of our years.",
+    "citation": "https://en.wikipedia.org/wiki/Mars",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is the Great Barrier Reef?",
+    "answer": 2300,
+    "reveal": "About 2,300 km along the coast of Queensland. It is the largest structure built by living things.",
+    "citation": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "m/s",
+    "prompt": "How fast does sound travel in water?",
+    "answer": 1480,
+    "reveal": "About 1,480 m/s, more than four times as fast as in air.",
+    "citation": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "How long did Queen Elizabeth II reign?",
+    "answer": 70,
+    "reveal": "70 years and 214 days, the longest reign of any British monarch.",
+    "citation": "https://en.wikipedia.org/wiki/Elizabeth_II",
+    "difficulty": "medium"
+  },
+  {
+    "category": "art",
+    "units": "books",
+    "prompt": "How many books are in the Protestant Bible?",
+    "answer": 66,
+    "reveal": "66: 39 in the Old Testament and 27 in the New.",
+    "citation": "https://en.wikipedia.org/wiki/Protestant_Bible",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "points",
+    "prompt": "What is the highest possible break in snooker?",
+    "answer": 147,
+    "reveal": "147: fifteen reds, each followed by the black, and then all six colours.",
+    "citation": "https://en.wikipedia.org/wiki/Maximum_break",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "bones",
+    "prompt": "How many bones are in a giraffe's neck?",
+    "answer": 7,
+    "reveal": "Seven, the same number as in a human neck. Each one can be more than 25 cm long.",
+    "citation": "https://en.wikipedia.org/wiki/Giraffe",
+    "difficulty": "easy"
+  },
+  {
+    "category": "technology",
+    "units": "characters",
+    "prompt": "How long could a tweet be when Twitter began?",
+    "answer": 140,
+    "reveal": "140 characters, so that a tweet fitted inside one text message with room for the sender's name. The limit was doubled in 2017.",
+    "citation": "https://en.wikipedia.org/wiki/Twitter",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the Statue of Liberty, from the ground to the tip of the torch?",
+    "answer": 93,
+    "reveal": "93 m with its pedestal. The copper statue alone is 46 m tall.",
+    "citation": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "people",
+    "prompt": "How many people have walked on the Moon?",
+    "answer": 12,
+    "reveal": "Twelve, all American men, on six Apollo missions between 1969 and 1972.",
+    "citation": "https://en.wikipedia.org/wiki/List_of_Apollo_astronauts",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "squares",
+    "prompt": "How many squares are on a Scrabble board?",
+    "answer": 225,
+    "reveal": "225, in a grid of 15 by 15.",
+    "citation": "https://en.wikipedia.org/wiki/Scrabble",
+    "difficulty": "hard"
+  },
+  {
+    "category": "language",
+    "units": "letters",
+    "prompt": "How many letters does the Russian language use?",
+    "answer": 33,
+    "reveal": "33: ten vowels, twenty-one consonants and two signs that have no sound of their own.",
+    "citation": "https://en.wikipedia.org/wiki/Russian_alphabet",
+    "difficulty": "hard"
+  },
+  {
+    "category": "time",
+    "units": "seconds",
+    "prompt": "How many seconds are in a day?",
+    "answer": 86400,
+    "reveal": "86,400, which is 24 × 60 × 60.",
+    "citation": "https://en.wikipedia.org/wiki/Day",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is the Panama Canal?",
+    "answer": 82,
+    "reveal": "82 km from the Atlantic to the Pacific. It saves ships a voyage of thousands of kilometres around Cape Horn.",
+    "citation": "https://en.wikipedia.org/wiki/Panama_Canal",
+    "difficulty": "medium"
+  },
+  {
+    "category": "food",
+    "units": "teaspoons",
+    "prompt": "How many teaspoons make one tablespoon?",
+    "answer": 3,
+    "reveal": "Three. A teaspoon holds about 5 ml and a tablespoon about 15 ml.",
+    "citation": "https://en.wikipedia.org/wiki/Tablespoon",
+    "difficulty": "easy"
+  },
+  {
+    "category": "sports",
+    "units": "points",
+    "prompt": "What is a perfect score in ten-pin bowling?",
+    "answer": 300,
+    "reveal": "300, from twelve strikes in a row.",
+    "citation": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "teeth",
+    "prompt": "How many teeth does an adult dog have?",
+    "answer": 42,
+    "reveal": "42. Puppies have 28 milk teeth.",
+    "citation": "https://en.wikipedia.org/wiki/Dog",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "years",
+    "prompt": "How often does Halley's Comet return?",
+    "answer": 76,
+    "reveal": "About every 76 years. It was last seen in 1986 and will be back in 2061.",
+    "citation": "https://en.wikipedia.org/wiki/Halley's_Comet",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is the Suez Canal?",
+    "answer": 193,
+    "reveal": "193 km from the Mediterranean to the Red Sea. It has no locks at all, because the two seas are at almost the same level.",
+    "citation": "https://en.wikipedia.org/wiki/Suez_Canal",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "V",
+    "prompt": "What is the mains voltage in most of Europe?",
+    "answer": 230,
+    "reveal": "230 volts at 50 hertz. North America uses 120 volts at 60 hertz.",
+    "citation": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+    "difficulty": "medium"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "How long did Louis XIV rule France?",
+    "answer": 72,
+    "reveal": "72 years and 110 days, the longest reign of any monarch of a sovereign country. He became king at the age of four.",
+    "citation": "https://en.wikipedia.org/wiki/Louis_XIV",
+    "difficulty": "hard"
+  },
+  {
+    "category": "music",
+    "units": "symphonies",
+    "prompt": "How many numbered symphonies did Haydn write?",
+    "answer": 104,
+    "reveal": "104. He is often called the father of the symphony.",
+    "citation": "https://en.wikipedia.org/wiki/List_of_symphonies_by_Joseph_Haydn",
+    "difficulty": "hard"
+  },
+  {
+    "category": "maths",
+    "units": "edges",
+    "prompt": "How many edges does a cube have?",
+    "answer": 12,
+    "reveal": "Twelve edges, eight corners and six faces.",
+    "citation": "https://en.wikipedia.org/wiki/Cube",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the Great Pyramid of Giza today?",
+    "answer": 138.5,
+    "reveal": "It was 146.6 m tall when it was finished about 4,500 years ago. It has lost its smooth outer casing and its capstone, and now stands 138.5 m tall.",
+    "citation": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "degrees",
+    "prompt": "By how many degrees is the Earth's axis tilted?",
+    "answer": 23.4,
+    "reveal": "About 23.4 degrees. The tilt, not the distance from the Sun, gives us the seasons.",
+    "citation": "https://en.wikipedia.org/wiki/Axial_tilt",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "bones",
+    "prompt": "How many bones are in a human hand, including the wrist?",
+    "answer": 27,
+    "reveal": "27: eight in the wrist, five in the palm and fourteen in the fingers and thumb.",
+    "citation": "https://en.wikipedia.org/wiki/Hand",
+    "difficulty": "medium"
+  },
+  {
+    "category": "games",
+    "units": "tiles",
+    "prompt": "How many letter tiles are in an English Scrabble set?",
+    "answer": 100,
+    "reveal": "100, including two blanks. There are twelve Es but only one Q and one Z.",
+    "citation": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions",
+    "difficulty": "medium"
+  },
+  {
+    "category": "chemistry",
+    "units": "°C",
+    "prompt": "At what temperature does gold melt?",
+    "answer": 1064,
+    "reveal": "1,064 °C. Iron needs 1,538 °C.",
+    "citation": "https://en.wikipedia.org/wiki/Gold",
+    "difficulty": "hard"
+  },
+  {
+    "category": "earth",
+    "units": "°C",
+    "prompt": "How hot was the highest air temperature ever recorded on Earth?",
+    "answer": 56.7,
+    "reveal": "56.7 °C, at Furnace Creek in Death Valley, California, on 10 July 1913.",
+    "citation": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth",
+    "difficulty": "medium"
+  },
+  {
+    "category": "society",
+    "units": "members",
+    "prompt": "How many members sit in the United States House of Representatives?",
+    "answer": 435,
+    "reveal": "435, a number fixed by law in 1911. The Senate has 100.",
+    "citation": "https://en.wikipedia.org/wiki/United_States_House_of_Representatives",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "stages",
+    "prompt": "How many stages does the Tour de France have?",
+    "answer": 21,
+    "reveal": "21 stages over 23 days, covering about 3,500 km.",
+    "citation": "https://en.wikipedia.org/wiki/Tour_de_France",
+    "difficulty": "medium"
+  },
+  {
+    "category": "technology",
+    "units": "km/h",
+    "prompt": "What is the land speed record?",
+    "answer": 1228,
+    "reveal": "1,228 km/h, set by the jet car ThrustSSC in 1997. It was the first car to break the sound barrier.",
+    "citation": "https://en.wikipedia.org/wiki/Land_speed_record",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "countries",
+    "prompt": "How many countries share a land border with China?",
+    "answer": 14,
+    "reveal": "Fourteen, as many as Russia. No other country has more neighbours.",
+    "citation": "https://en.wikipedia.org/wiki/Borders_of_China",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "years",
+    "prompt": "How long does Saturn take to go once around the Sun?",
+    "answer": 29.5,
+    "reveal": "About 29.5 Earth years.",
+    "citation": "https://en.wikipedia.org/wiki/Saturn",
+    "difficulty": "hard"
+  },
+  {
+    "category": "art",
+    "units": "chapters",
+    "prompt": "How many chapters does the Quran have?",
+    "answer": 114,
+    "reveal": "114 chapters, called surahs, of very different lengths.",
+    "citation": "https://en.wikipedia.org/wiki/Quran",
+    "difficulty": "hard"
+  },
+  {
+    "category": "biology",
+    "units": "bones",
+    "prompt": "How many bones are in a human skull?",
+    "answer": 22,
+    "reveal": "22: eight around the brain and fourteen in the face. Only the lower jaw can move.",
+    "citation": "https://en.wikipedia.org/wiki/Skull",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How high is Mount Fuji?",
+    "answer": 3776,
+    "reveal": "3,776 m. Japan's highest mountain is a volcano that last erupted in 1707.",
+    "citation": "https://en.wikipedia.org/wiki/Mount_Fuji",
+    "difficulty": "medium"
+  },
+  {
+    "category": "food",
+    "units": "ml",
+    "prompt": "How much does a standard bottle of wine hold?",
+    "answer": 750,
+    "reveal": "750 ml. A magnum holds twice as much.",
+    "citation": "https://en.wikipedia.org/wiki/Wine_bottle",
+    "difficulty": "easy"
+  },
+  {
+    "category": "sports",
+    "units": "kg",
+    "prompt": "How heavy is the men's shot in the shot put?",
+    "answer": 7.26,
+    "reveal": "7.26 kg, or 16 pounds. The women's shot weighs 4 kg.",
+    "citation": "https://en.wikipedia.org/wiki/Shot_put",
+    "difficulty": "hard"
+  },
+  {
+    "category": "physics",
+    "units": "hPa",
+    "prompt": "What is normal air pressure at sea level?",
+    "answer": 1013,
+    "reveal": "1,013.25 hectopascals, also called one atmosphere.",
+    "citation": "https://en.wikipedia.org/wiki/Atmospheric_pressure",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "wives",
+    "prompt": "How many wives did Henry VIII have?",
+    "answer": 6,
+    "reveal": "Six: divorced, beheaded, died, divorced, beheaded, survived.",
+    "citation": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is the Trans-Siberian Railway from Moscow to Vladivostok?",
+    "answer": 9289,
+    "reveal": "9,289 km, the longest railway line in the world. The journey takes about seven days.",
+    "citation": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "%",
+    "prompt": "How strong is gravity on the Moon, compared with gravity on Earth?",
+    "answer": 16.5,
+    "reveal": "About 16.5%, or one sixth. A person who weighs 60 kg on Earth would feel like 10 kg.",
+    "citation": "https://en.wikipedia.org/wiki/Moon",
+    "difficulty": "medium"
+  },
+  {
+    "category": "games",
+    "units": "spaces",
+    "prompt": "How many spaces are on a Monopoly board?",
+    "answer": 40,
+    "reveal": "40: 28 properties and 12 others such as Go, Jail and Chance.",
+    "citation": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "billion base pairs",
+    "prompt": "How many base pairs are in the human genome?",
+    "answer": 3.1,
+    "reveal": "About 3.1 billion pairs of the letters A, T, C and G in one set of chromosomes. Stretched out, the DNA in a single cell would be about two metres long.",
+    "citation": "https://en.wikipedia.org/wiki/Human_genome",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "stations",
+    "prompt": "How many stations are there on the London Underground?",
+    "answer": 272,
+    "reveal": "272 stations on eleven lines. Less than half of the network is actually underground.",
+    "citation": "https://en.wikipedia.org/wiki/London_Underground",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "constellations",
+    "prompt": "How many constellations are officially recognised?",
+    "answer": 88,
+    "reveal": "88, fixed by the International Astronomical Union in 1922. Together they cover the whole sky.",
+    "citation": "https://en.wikipedia.org/wiki/IAU_designated_constellations",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "m",
+    "prompt": "How long is a cricket pitch between the wickets?",
+    "answer": 20.12,
+    "reveal": "20.12 m, or 22 yards. That is one chain, an old unit for measuring land.",
+    "citation": "https://en.wikipedia.org/wiki/Cricket_pitch",
+    "difficulty": "hard"
+  },
+  {
+    "category": "technology",
+    "units": "km/h",
+    "prompt": "How fast was the fastest train ever, a Japanese maglev?",
+    "answer": 603,
+    "reveal": "603 km/h, reached on a test track in 2015.",
+    "citation": "https://en.wikipedia.org/wiki/Railway_speed_record",
+    "difficulty": "hard"
+  },
+  {
+    "category": "music",
+    "units": "strings",
+    "prompt": "How many strings does a concert harp have?",
+    "answer": 47,
+    "reveal": "47 strings and seven pedals. The C strings are red and the F strings black or blue, so that the player can find them.",
+    "citation": "https://en.wikipedia.org/wiki/Pedal_harp",
+    "difficulty": "hard"
+  },
+  {
+    "category": "maths",
+    "units": "zeros",
+    "prompt": "How many zeros are in a googol?",
+    "answer": 100,
+    "reveal": "One hundred. The search engine Google was named after it, with a different spelling.",
+    "citation": "https://en.wikipedia.org/wiki/Googol",
+    "difficulty": "medium"
+  },
+  {
+    "category": "language",
+    "units": "letters",
+    "prompt": "Hawaiian is written with how many letters?",
+    "answer": 13,
+    "reveal": "13: five vowels and eight consonants. One of the consonants is the ʻokina, a mark for a catch in the throat.",
+    "citation": "https://en.wikipedia.org/wiki/Hawaiian_alphabet",
+    "difficulty": "hard"
+  },
+  {
+    "category": "time",
+    "units": "minutes",
+    "prompt": "A week lasts how many minutes?",
+    "answer": 10080,
+    "reveal": "10,080, which is 7 × 24 × 60.",
+    "citation": "https://en.wikipedia.org/wiki/Week",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the Leaning Tower of Pisa?",
+    "answer": 56,
+    "reveal": "About 56 m. It began to lean while it was being built in the 1170s, and now tilts by about four degrees.",
+    "citation": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "wings",
+    "prompt": "How many wings does a bee have?",
+    "answer": 4,
+    "reveal": "Four. The front and back wing on each side hook together in flight, so they look like two.",
+    "citation": "https://en.wikipedia.org/wiki/Bee",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "pockets",
+    "prompt": "How many numbered pockets does a European roulette wheel have?",
+    "answer": 37,
+    "reveal": "37: the numbers 1 to 36 and a single zero. American wheels add a double zero.",
+    "citation": "https://en.wikipedia.org/wiki/Roulette",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "°C",
+    "prompt": "How hot is the surface of the Sun?",
+    "answer": 5500,
+    "reveal": "About 5,500 °C. Its core is far hotter: about 15 million degrees.",
+    "citation": "https://en.wikipedia.org/wiki/Sun",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the clock tower of Big Ben in London?",
+    "answer": 96,
+    "reveal": "96 m. The tower is officially called the Elizabeth Tower. Big Ben is the name of its great bell.",
+    "citation": "https://en.wikipedia.org/wiki/Big_Ben",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "W",
+    "prompt": "How many watts are in one horsepower?",
+    "answer": 746,
+    "reveal": "About 746 watts. James Watt invented the unit to compare his steam engines with horses.",
+    "citation": "https://en.wikipedia.org/wiki/Horsepower",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "For how many years did the Berlin Wall stand?",
+    "answer": 28,
+    "reveal": "28 years, from August 1961 to November 1989.",
+    "citation": "https://en.wikipedia.org/wiki/Berlin_Wall",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "laps",
+    "prompt": "How many laps is the Indianapolis 500 race?",
+    "answer": 200,
+    "reveal": "200 laps of a 2.5-mile oval, which makes 500 miles.",
+    "citation": "https://en.wikipedia.org/wiki/Indianapolis_500",
+    "difficulty": "medium"
+  },
+  {
+    "category": "food",
+    "units": "ml",
+    "prompt": "How many millilitres are in a US cup?",
+    "answer": 237,
+    "reveal": "About 237 ml. Metric cups, used in Australia and elsewhere, are 250 ml.",
+    "citation": "https://en.wikipedia.org/wiki/Cup_(unit)",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How tall is the CN Tower in Toronto?",
+    "answer": 553,
+    "reveal": "553 m. It was the tallest free-standing structure in the world from 1975 until 2007.",
+    "citation": "https://en.wikipedia.org/wiki/CN_Tower",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "pH",
+    "prompt": "What is the pH of healthy human blood?",
+    "answer": 7.4,
+    "reveal": "About 7.4, slightly alkaline. The body keeps it between 7.35 and 7.45.",
+    "citation": "https://en.wikipedia.org/wiki/Blood",
+    "difficulty": "medium"
+  },
+  {
+    "category": "art",
+    "units": "m",
+    "prompt": "How tall is Michelangelo's statue of David?",
+    "answer": 5.17,
+    "reveal": "5.17 m, carved from a single block of marble between 1501 and 1504.",
+    "citation": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "days",
+    "prompt": "How long did the Apollo 11 mission last, from launch to splashdown?",
+    "answer": 8,
+    "reveal": "Just over 8 days. Armstrong and Aldrin spent 21 and a half hours of that on the Moon.",
+    "citation": "https://en.wikipedia.org/wiki/Apollo_11",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "countries",
+    "prompt": "How many countries are there in South America?",
+    "answer": 12,
+    "reveal": "Twelve independent countries, from Colombia in the north to Chile and Argentina in the south.",
+    "citation": "https://en.wikipedia.org/wiki/South_America",
+    "difficulty": "easy"
+  },
+  {
+    "category": "technology",
+    "units": "m",
+    "prompt": "How long was the Titanic?",
+    "answer": 269,
+    "reveal": "269 m. She was the largest ship afloat when she sailed in 1912.",
+    "citation": "https://en.wikipedia.org/wiki/Titanic",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "rounds",
+    "prompt": "How many rounds is a world championship boxing match?",
+    "answer": 12,
+    "reveal": "Twelve rounds of three minutes. Until the 1980s, title fights lasted fifteen.",
+    "citation": "https://en.wikipedia.org/wiki/Boxing",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "days",
+    "prompt": "How long does a red blood cell live?",
+    "answer": 120,
+    "reveal": "About 120 days. The body makes around two million new ones every second.",
+    "citation": "https://en.wikipedia.org/wiki/Red_blood_cell",
+    "difficulty": "medium"
+  },
+  {
+    "category": "games",
+    "units": "squares",
+    "prompt": "How many coloured squares are on a Rubik's Cube?",
+    "answer": 54,
+    "reveal": "54: nine on each of its six faces.",
+    "citation": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+    "difficulty": "medium"
+  },
+  {
+    "category": "chemistry",
+    "units": "protons",
+    "prompt": "How many protons does an atom of gold have?",
+    "answer": 79,
+    "reveal": "79. The number of protons is the atomic number, and it decides which element an atom is.",
+    "citation": "https://en.wikipedia.org/wiki/Gold",
+    "difficulty": "medium"
+  },
+  {
+    "category": "earth",
+    "units": "%",
+    "prompt": "How much of the air is oxygen?",
+    "answer": 21,
+    "reveal": "About 21%. Nearly all the rest, 78%, is nitrogen.",
+    "citation": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+    "difficulty": "easy"
+  },
+  {
+    "category": "society",
+    "units": "stars",
+    "prompt": "How many stars are on the flag of the European Union?",
+    "answer": 12,
+    "reveal": "Twelve gold stars in a circle. The number has nothing to do with the number of member countries.",
+    "citation": "https://en.wikipedia.org/wiki/Flag_of_Europe",
+    "difficulty": "easy"
+  },
+  {
+    "category": "space",
+    "units": "km",
+    "prompt": "What is the diameter of Jupiter?",
+    "answer": 139800,
+    "reveal": "About 139,800 km, eleven times the Earth's. More than 1,300 Earths would fit inside it.",
+    "citation": "https://en.wikipedia.org/wiki/Jupiter",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How wide is the English Channel at its narrowest point?",
+    "answer": 33,
+    "reveal": "About 33 km at the Strait of Dover. On a clear day you can see France from the English cliffs.",
+    "citation": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+    "difficulty": "hard"
+  },
+  {
+    "category": "music",
+    "units": "lines",
+    "prompt": "How many lines are in a musical stave?",
+    "answer": 5,
+    "reveal": "Five lines and four spaces.",
+    "citation": "https://en.wikipedia.org/wiki/Staff_(music)",
+    "difficulty": "easy"
+  },
+  {
+    "category": "maths",
+    "units": "orders",
+    "prompt": "In how many different orders can five books stand on a shelf?",
+    "answer": 120,
+    "reveal": "120, which is 5 × 4 × 3 × 2 × 1. With ten books it would be more than 3.6 million.",
+    "citation": "https://en.wikipedia.org/wiki/Factorial",
+    "difficulty": "hard"
+  },
+  {
+    "category": "physics",
+    "units": "m",
+    "prompt": "How many metres are in a mile?",
+    "answer": 1609,
+    "reveal": "1,609.344 m. A nautical mile is longer: 1,852 m.",
+    "citation": "https://en.wikipedia.org/wiki/Mile",
+    "difficulty": "medium"
+  },
+  {
+    "category": "history",
+    "units": "people",
+    "prompt": "How many people signed the United States Declaration of Independence?",
+    "answer": 56,
+    "reveal": "56 delegates. John Hancock signed first, and largest.",
+    "citation": "https://en.wikipedia.org/wiki/Signing_of_the_United_States_Declaration_of_Independence",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How long is the main span of the Golden Gate Bridge?",
+    "answer": 1280,
+    "reveal": "1,280 m between the two towers. It was the longest suspension span in the world from 1937 to 1964.",
+    "citation": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "years",
+    "prompt": "How many Earth years is one year on Neptune?",
+    "answer": 165,
+    "reveal": "About 165 Earth years. Since its discovery in 1846 it has completed only one orbit.",
+    "citation": "https://en.wikipedia.org/wiki/Neptune",
+    "difficulty": "hard"
+  },
+  {
+    "category": "biology",
+    "units": "pairs",
+    "prompt": "How many pairs of cranial nerves does a human have?",
+    "answer": 12,
+    "reveal": "Twelve pairs. They come straight from the brain and serve the eyes, ears, nose, tongue and face.",
+    "citation": "https://en.wikipedia.org/wiki/Cranial_nerves",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "players",
+    "prompt": "How many players does a rugby union team have on the field?",
+    "answer": 15,
+    "reveal": "Fifteen: eight forwards and seven backs. Rugby league has thirteen.",
+    "citation": "https://en.wikipedia.org/wiki/Rugby_union",
+    "difficulty": "easy"
+  },
+  {
+    "category": "food",
+    "units": "%",
+    "prompt": "How much of a cucumber is water?",
+    "answer": 95,
+    "reveal": "About 95%. Lettuce and celery are almost as watery.",
+    "citation": "https://en.wikipedia.org/wiki/Cucumber",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "cantons",
+    "prompt": "How many cantons does Switzerland have?",
+    "answer": 26,
+    "reveal": "26 cantons, each with its own constitution, parliament and courts.",
+    "citation": "https://en.wikipedia.org/wiki/Cantons_of_Switzerland",
+    "difficulty": "medium"
+  },
+  {
+    "category": "language",
+    "units": "languages",
+    "prompt": "How many official languages does the European Union have?",
+    "answer": 24,
+    "reveal": "24. Every law is published in all of them.",
+    "citation": "https://en.wikipedia.org/wiki/Languages_of_the_European_Union",
+    "difficulty": "medium"
+  },
+  {
+    "category": "time",
+    "units": "weeks",
+    "prompt": "How many weeks are in a year?",
+    "answer": 52,
+    "reveal": "52 weeks and one day, or two days in a leap year.",
+    "citation": "https://en.wikipedia.org/wiki/Week",
+    "difficulty": "easy"
+  },
+  {
+    "category": "games",
+    "units": "dots",
+    "prompt": "How many dots are on a standard six-sided die?",
+    "answer": 21,
+    "reveal": "21, because 1 + 2 + 3 + 4 + 5 + 6 = 21. Opposite faces always add up to seven.",
+    "citation": "https://en.wikipedia.org/wiki/Dice",
+    "difficulty": "easy"
+  },
+  {
+    "category": "space",
+    "units": "trillion km",
+    "prompt": "How far does light travel in one year?",
+    "answer": 9.46,
+    "reveal": "About 9.46 trillion km. That distance is called a light-year.",
+    "citation": "https://en.wikipedia.org/wiki/Light-year",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "million km²",
+    "prompt": "How large is Australia?",
+    "answer": 7.7,
+    "reveal": "About 7.7 million square kilometres. It is the sixth largest country and the only one that covers a whole continent.",
+    "citation": "https://en.wikipedia.org/wiki/Australia",
+    "difficulty": "hard"
+  },
+  {
+    "category": "technology",
+    "units": "wheels",
+    "prompt": "How many wheels does a Boeing 747 have?",
+    "answer": 18,
+    "reveal": "Eighteen: two under the nose and sixteen on the four main legs.",
+    "citation": "https://en.wikipedia.org/wiki/Boeing_747",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "amino acids",
+    "prompt": "How many different amino acids does the standard genetic code spell out?",
+    "answer": 20,
+    "reveal": "Twenty. Nine of them must come from food, because the human body cannot make them.",
+    "citation": "https://en.wikipedia.org/wiki/Amino_acid",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "points",
+    "prompt": "How many points is a try worth in rugby union?",
+    "answer": 5,
+    "reveal": "Five points. The kick that follows can add two more.",
+    "citation": "https://en.wikipedia.org/wiki/Rugby_union",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "%",
+    "prompt": "What share of the Earth's surface is covered by water?",
+    "answer": 71,
+    "reveal": "About 71%. Almost all of it is salt water in the oceans.",
+    "citation": "https://en.wikipedia.org/wiki/Earth",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "feet",
+    "prompt": "A mile is how many feet?",
+    "answer": 5280,
+    "reveal": "5,280 feet, or 1,760 yards.",
+    "citation": "https://en.wikipedia.org/wiki/Mile",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "years",
+    "prompt": "How old was Mozart when he died?",
+    "answer": 35,
+    "reveal": "35. He had written more than 600 works, the first of them when he was five.",
+    "citation": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+    "difficulty": "medium"
+  },
+  {
+    "category": "art",
+    "units": "cm",
+    "prompt": "How wide is the Mona Lisa?",
+    "answer": 53,
+    "reveal": "Only 53 cm wide and 77 cm tall. It is painted on a panel of poplar wood, not on canvas.",
+    "citation": "https://en.wikipedia.org/wiki/Mona_Lisa",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "missions",
+    "prompt": "How many Space Shuttle missions were flown?",
+    "answer": 135,
+    "reveal": "135 missions between 1981 and 2011, by five orbiters.",
+    "citation": "https://en.wikipedia.org/wiki/Space_Shuttle_program",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "codons",
+    "prompt": "How many different three-letter words are there in the genetic code?",
+    "answer": 64,
+    "reveal": "64, because there are four letters and 4 × 4 × 4 = 64. Three of them mean stop.",
+    "citation": "https://en.wikipedia.org/wiki/Genetic_code",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How deep is the ocean on average?",
+    "answer": 3700,
+    "reveal": "About 3,700 m. The deepest point, in the Mariana Trench, is nearly three times as deep.",
+    "citation": "https://en.wikipedia.org/wiki/Ocean",
+    "difficulty": "hard"
+  },
+  {
+    "category": "music",
+    "units": "semitones",
+    "prompt": "How many semitones are in an octave?",
+    "answer": 12,
+    "reveal": "Twelve. On a piano that is seven white keys and five black ones.",
+    "citation": "https://en.wikipedia.org/wiki/Semitone",
+    "difficulty": "medium"
+  },
+  {
+    "category": "maths",
+    "units": "in total",
+    "prompt": "What do the numbers from 1 to 100 add up to?",
+    "answer": 5050,
+    "reveal": "5,050. The story goes that Gauss worked it out in seconds as a schoolboy: 50 pairs that each make 101.",
+    "citation": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+    "difficulty": "medium"
+  },
+  {
+    "category": "games",
+    "units": "balls",
+    "prompt": "How many balls are on a snooker table at the start of a frame, counting the white?",
+    "answer": 22,
+    "reveal": "22: fifteen reds, six colours and the white cue ball.",
+    "citation": "https://en.wikipedia.org/wiki/Snooker",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "cm",
+    "prompt": "How high is a tennis net in the middle?",
+    "answer": 91.4,
+    "reveal": "91.4 cm, or exactly three feet. It is higher at the posts: 107 cm.",
+    "citation": "https://en.wikipedia.org/wiki/Tennis_court",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "m",
+    "prompt": "How wide is the main mirror of the Hubble Space Telescope?",
+    "answer": 2.4,
+    "reveal": "2.4 m. The mirror of the James Webb telescope is 6.5 m wide.",
+    "citation": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "m",
+    "prompt": "How deep is the deepest hole ever drilled, the Kola Superdeep Borehole?",
+    "answer": 12262,
+    "reveal": "12,262 m, reached in 1989 in northern Russia. Even so, it went only about a third of the way through the Earth's crust there.",
+    "citation": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+    "difficulty": "hard"
+  },
+  {
+    "category": "food",
+    "units": "%",
+    "prompt": "What share of a watermelon is water?",
+    "answer": 91,
+    "reveal": "About 91%. Most of the rest is sugar.",
+    "citation": "https://en.wikipedia.org/wiki/Watermelon",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "m",
+    "prompt": "How tall is the tallest living tree?",
+    "answer": 116,
+    "reveal": "About 116 m. It is a coast redwood in California called Hyperion, found in 2006.",
+    "citation": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
+    "difficulty": "hard"
+  },
+  {
+    "category": "technology",
+    "units": "keys",
+    "prompt": "How many keys are on a full-size American computer keyboard?",
+    "answer": 104,
+    "reveal": "104 keys. Keyboards in Europe usually have 105.",
+    "citation": "https://en.wikipedia.org/wiki/Computer_keyboard",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "km",
+    "prompt": "How long is Route 66 from Chicago to the Pacific coast?",
+    "answer": 3940,
+    "reveal": "About 3,940 km through eight states, from Chicago to Santa Monica in California.",
+    "citation": "https://en.wikipedia.org/wiki/U.S._Route_66",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "km",
+    "prompt": "How tall is Olympus Mons on Mars, the tallest volcano in the Solar System?",
+    "answer": 21.9,
+    "reveal": "About 21.9 km, two and a half times the height of Mount Everest above sea level.",
+    "citation": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "difficulty": "hard"
+  },
+  {
+    "category": "physics",
+    "units": "g",
+    "prompt": "How many grams are in one ounce?",
+    "answer": 28.35,
+    "reveal": "28.35 g. Sixteen ounces make a pound of 453.6 g.",
+    "citation": "https://en.wikipedia.org/wiki/Ounce",
+    "difficulty": "medium"
+  },
+  {
+    "category": "history",
+    "units": "articles",
+    "prompt": "How many articles are in the Universal Declaration of Human Rights?",
+    "answer": 30,
+    "reveal": "30 articles, adopted by the United Nations in Paris on 10 December 1948.",
+    "citation": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "minutes",
+    "prompt": "How long is a football match, without stoppage time?",
+    "answer": 90,
+    "reveal": "90 minutes, in two halves of 45.",
+    "citation": "https://en.wikipedia.org/wiki/Association_football",
+    "difficulty": "easy"
+  },
+  {
+    "category": "geography",
+    "units": "countries",
+    "prompt": "How many countries does the River Danube flow through?",
+    "answer": 10,
+    "reveal": "Ten, more than any other river in the world. It rises in Germany and reaches the Black Sea in Romania and Ukraine.",
+    "citation": "https://en.wikipedia.org/wiki/Danube",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "legs",
+    "prompt": "How many legs does a lobster have?",
+    "answer": 10,
+    "reveal": "Ten. Lobsters, crabs and prawns are decapods, which means ten feet. The big claws are the first pair.",
+    "citation": "https://en.wikipedia.org/wiki/Decapoda",
+    "difficulty": "medium"
+  },
+  {
+    "category": "games",
+    "units": "moves",
+    "prompt": "How many different first moves can White make in chess?",
+    "answer": 20,
+    "reveal": "Twenty. Each of the eight pawns can move one or two squares, and each knight has two squares to go to.",
+    "citation": "https://en.wikipedia.org/wiki/Chess_opening",
+    "difficulty": "hard"
+  },
+  {
+    "category": "chemistry",
+    "units": "g/cm³",
+    "prompt": "How dense is gold?",
+    "answer": 19.3,
+    "reveal": "19.3 grams per cubic centimetre. A one-litre carton filled with gold would weigh more than 19 kg.",
+    "citation": "https://en.wikipedia.org/wiki/Gold",
+    "difficulty": "hard"
+  },
+  {
+    "category": "earth",
+    "units": "g",
+    "prompt": "How many grams of salt are in one litre of sea water?",
+    "answer": 35,
+    "reveal": "About 35 g. That is why sea water is said to be 3.5% salt.",
+    "citation": "https://en.wikipedia.org/wiki/Seawater",
+    "difficulty": "medium"
+  },
+  {
+    "category": "society",
+    "units": "stripes",
+    "prompt": "How many stripes are on the flag of the United States?",
+    "answer": 13,
+    "reveal": "Thirteen, for the thirteen colonies that declared independence in 1776.",
+    "citation": "https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+    "difficulty": "easy"
+  },
+  {
+    "category": "space",
+    "units": "km",
+    "prompt": "How high is the Kármán line, where space is said to begin?",
+    "answer": 100,
+    "reveal": "100 km above sea level. It is the boundary used for records in flying and spaceflight.",
+    "citation": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "states",
+    "prompt": "How many states does Germany have?",
+    "answer": 16,
+    "reveal": "Sixteen. Three of them are cities: Berlin, Hamburg and Bremen.",
+    "citation": "https://en.wikipedia.org/wiki/States_of_Germany",
+    "difficulty": "medium"
+  },
+  {
+    "category": "language",
+    "units": "languages",
+    "prompt": "About how many languages are spoken in the world today?",
+    "answer": 7170,
+    "reveal": "About 7,170, according to the Ethnologue catalogue. Nearly half of them are in danger of dying out.",
+    "citation": "https://en.wikipedia.org/wiki/Ethnologue",
+    "difficulty": "medium"
+  },
+  {
+    "category": "time",
+    "units": "degrees",
+    "prompt": "How many degrees does the hour hand of a clock move in one hour?",
+    "answer": 30,
+    "reveal": "30 degrees, a twelfth of a full circle. In the same hour the minute hand moves 360.",
+    "citation": "https://en.wikipedia.org/wiki/Clock_angle_problem",
+    "difficulty": "medium"
+  },
+  {
+    "category": "sports",
+    "units": "m",
+    "prompt": "How long is an Olympic swimming pool?",
+    "answer": 50,
+    "reveal": "50 m long and 25 m wide, with ten lanes.",
+    "citation": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+    "difficulty": "easy"
+  },
+  {
+    "category": "art",
+    "units": "years",
+    "prompt": "How long did Michelangelo take to paint the ceiling of the Sistine Chapel?",
+    "answer": 4,
+    "reveal": "Four years, from 1508 to 1512, working high on a scaffold.",
+    "citation": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
+    "difficulty": "medium"
+  },
+  {
+    "category": "biology",
+    "units": "cm",
+    "prompt": "How tall was the tallest person ever measured?",
+    "answer": 272,
+    "reveal": "272 cm. Robert Wadlow of Illinois was still growing when he died in 1940, aged 22.",
+    "citation": "https://en.wikipedia.org/wiki/Robert_Wadlow",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "prefectures",
+    "prompt": "How many prefectures does Japan have?",
+    "answer": 47,
+    "reveal": "47, from Hokkaido in the north to Okinawa in the south.",
+    "citation": "https://en.wikipedia.org/wiki/Prefectures_of_Japan",
+    "difficulty": "hard"
+  },
+  {
+    "category": "music",
+    "units": "valves",
+    "prompt": "How many valves does a trumpet have?",
+    "answer": 3,
+    "reveal": "Three. Pressing them in different combinations changes the length of the tube, and so the note.",
+    "citation": "https://en.wikipedia.org/wiki/Trumpet",
+    "difficulty": "easy"
+  },
+  {
+    "category": "maths",
+    "units": "primes",
+    "prompt": "How many prime numbers are there below 100?",
+    "answer": 25,
+    "reveal": "25, from 2 up to 97.",
+    "citation": "https://en.wikipedia.org/wiki/Prime_number",
+    "difficulty": "hard"
+  },
+  {
+    "category": "space",
+    "units": "km/s",
+    "prompt": "How fast does the Earth move around the Sun?",
+    "answer": 29.8,
+    "reveal": "About 29.8 km every second, or 107,000 km/h.",
+    "citation": "https://en.wikipedia.org/wiki/Earth",
+    "difficulty": "hard"
+  },
+  {
+    "category": "food",
+    "units": "ml",
+    "prompt": "How much does a standard drinks can hold in Europe?",
+    "answer": 330,
+    "reveal": "330 ml. The standard American can is slightly bigger: 355 ml.",
+    "citation": "https://en.wikipedia.org/wiki/Drink_can",
+    "difficulty": "medium"
+  },
+  {
+    "category": "technology",
+    "units": "MB",
+    "prompt": "How much data does a standard CD hold?",
+    "answer": 700,
+    "reveal": "About 700 megabytes, or 80 minutes of music.",
+    "citation": "https://en.wikipedia.org/wiki/Compact_disc",
+    "difficulty": "medium"
+  },
+  {
+    "category": "physics",
+    "units": "litres",
+    "prompt": "How many litres are in a US gallon?",
+    "answer": 3.785,
+    "reveal": "3.785 litres. The British gallon is bigger: 4.546 litres.",
+    "citation": "https://en.wikipedia.org/wiki/Gallon",
+    "difficulty": "hard"
+  },
+  {
+    "category": "history",
+    "units": "theses",
+    "prompt": "How many theses did Martin Luther publish in 1517?",
+    "answer": 95,
+    "reveal": "95. They attacked the sale of indulgences and began the Reformation.",
+    "citation": "https://en.wikipedia.org/wiki/Ninety-five_Theses",
+    "difficulty": "medium"
+  },
+  {
+    "category": "geography",
+    "units": "islands",
+    "prompt": "How many islands make up the Philippines?",
+    "answer": 7641,
+    "reveal": "7,641 islands, according to the official count. Only about 2,000 of them are inhabited.",
+    "citation": "https://en.wikipedia.org/wiki/Philippines",
+    "difficulty": "hard"
+  },
+  {
+    "category": "games",
+    "units": "squares",
+    "prompt": "How many squares of all sizes are there on a chessboard?",
+    "answer": 204,
+    "reveal": "204. There are 64 small ones, 49 that are two by two, 36 that are three by three, and so on up to the whole board.",
+    "citation": "https://en.wikipedia.org/wiki/Chessboard",
+    "difficulty": "hard"
+  },
+  {
+    "category": "sports",
+    "units": "litres",
+    "prompt": "How much water does an Olympic swimming pool hold?",
+    "answer": 2500000,
+    "reveal": "At least 2.5 million litres: 50 m by 25 m, and at least 2 m deep.",
+    "citation": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+    "difficulty": "hard"
+  },
+  {
+    "category": "biology",
+    "units": "years",
+    "prompt": "How old was the oldest person whose age has been verified?",
+    "answer": 122,
+    "reveal": "122 years and 164 days. Jeanne Calment of France was born in 1875 and died in 1997.",
+    "citation": "https://en.wikipedia.org/wiki/Jeanne_Calment",
+    "difficulty": "medium"
+  },
+  {
+    "category": "space",
+    "units": "km/h",
+    "prompt": "How fast does the Earth spin at the equator?",
+    "answer": 1670,
+    "reveal": "About 1,670 km/h. We do not feel it, because everything around us moves at the same speed.",
+    "citation": "https://en.wikipedia.org/wiki/Earth's_rotation",
+    "difficulty": "hard"
+  },
+  {
+    "category": "geography",
+    "units": "floors",
+    "prompt": "How many floors does the Empire State Building have?",
+    "answer": 102,
+    "reveal": "102 floors. It was the tallest building in the world from 1931 until 1970.",
+    "citation": "https://en.wikipedia.org/wiki/Empire_State_Building",
+    "difficulty": "easy"
   }
 ]

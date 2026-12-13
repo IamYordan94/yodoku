@@ -14,7 +14,7 @@ import { appendToBank, readBank } from '../tsbank.mjs';
 export const game = 'ORDERLE';
 export const BANK_FILE = () => p('src', 'utils', 'puzzleGenerator.ts');
 export const FIELD_ORDER = ['category', 'rule', 'items', 'reveal', 'citation', 'difficulty', 'reverse'];
-const CATEGORIES = ['cooking', 'science', 'history', 'grammar', 'everyday', 'mixed', 'biology'];
+const CATEGORIES = ['cooking', 'science', 'history', 'grammar', 'everyday', 'mixed', 'biology', 'geography', 'arts', 'sports', 'maths'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
 
 /** Mirrors validateOrderlePuzzle() in the game itself. */

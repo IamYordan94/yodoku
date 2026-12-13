@@ -93,7 +93,10 @@ CBO_LENGTHS.forEach((len, i) => {
 const last = calendars.orderle.days.length;
 const bigger = [...pools.orderle, 'NEW 1', 'NEW 2'];
 assert(Array.from({ length: last }, (_, n) => idForDay(calendars.orderle.days, bigger, n)).every((id, n) => id === calendars.orderle.days[n]), 'adding changed a written day');
-assert(idForDay(calendars.orderle.days, bigger, last) === 'NEW 1' && idForDay(calendars.orderle.days, bigger, last + 1) === 'NEW 2', 'new puzzles should play first');
+// Every puzzle that has never been played comes first, in the order of the list
+// (so puzzles added earlier and not played yet still go before 'NEW 1').
+const fresh = bigger.filter((id) => !calendars.orderle.days.includes(id));
+assert(fresh.slice(-2).join() === 'NEW 1,NEW 2' && fresh.every((id, i) => idForDay(calendars.orderle.days, bigger, last + i) === id), 'new puzzles should play first');
 console.log('adding puzzles: written days stay, new ones play next');
 
 // ── the app works out later days exactly like the planner does ─────────────

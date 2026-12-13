@@ -3,7 +3,7 @@
 //   node scripts/validate-wordpool.mjs
 //
 // Fails (exit 1) if any of these do not hold for public/data/wordpool-categories.json:
-//   - top-level shape is { categories: [...] } with exactly 45 categories
+//   - top-level shape is { categories: [...] } with at least 45 categories, no id twice
 //   - every category has an id, a name and exactly 6 levels (level numbers 1..6)
 //   - every level has a name and a words array
 //   - every word is a single lowercase alphabetic token, 3-8 characters, [a-z] only
@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 
 const CAP = { 1: 12, 2: 12, 3: 10, 4: 8, 5: 7, 6: 6 };
-const CATEGORY_COUNT = 45;
+const MIN_CATEGORIES = 45;
 const TOKEN = /^[a-z]{3,8}$/;
 
 const readSet = (path) =>
@@ -52,9 +52,10 @@ if (!data || typeof data !== 'object' || !Array.isArray(data.categories)) {
   fail('wordpool-categories.json: expected { categories: [...] }');
 }
 const cats = data.categories;
-if (cats.length !== CATEGORY_COUNT) {
-  fail(`expected ${CATEGORY_COUNT} categories, found ${cats.length}`);
+if (cats.length < MIN_CATEGORIES) {
+  fail(`expected at least ${MIN_CATEGORIES} categories, found ${cats.length}`);
 }
+if (new Set(cats.map((c) => c.id)).size !== cats.length) fail('two categories share an id');
 
 let levelCount = 0;
 let wordCount = 0;
