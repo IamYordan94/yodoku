@@ -28,17 +28,19 @@ export default function Terms() {
 
       <main className="max-w-[680px] mx-auto px-5 py-10" style={{ color: 'var(--yodoku-ink)' }}>
         <p className="text-xs font-semibold mb-8" style={{ color: 'var(--yodoku-ink-soft)' }}>
-          Last updated: March 2026
+          Last updated: 13 December 2026
         </p>
 
         <Section title="Acceptance">
-          By using Yodoku and its games, you agree to these terms. If you do not agree,
-          please do not use the site. These terms apply to all visitors.
+          By using the Yodoku website or Android app, you agree to these terms. If you do not agree,
+          please do not use them. These terms apply to everyone who plays.
         </Section>
 
         <Section title="What Yodoku is">
-          Yodoku is a free, browser-based collection of word puzzle games. No account, subscription,
-          or payment is required to play any game. The games are provided for personal, non-commercial entertainment.
+          Yodoku is a free collection of daily word and trivia games, on the web and as an Android app, made by
+          Yordan Creatives. There is no account, subscription or payment. The website may show ads if you allow
+          them; the <Link to="/privacy" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>Privacy Policy</Link>{' '}
+          explains how that works. The games are provided for personal, non-commercial entertainment.
         </Section>
 
         <Section title="Availability">
@@ -89,8 +91,8 @@ export default function Terms() {
 
         <Section title="Contact">
           Questions about these terms? Email{' '}
-          <a href="mailto:cashfortheteam@gmail.com" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>
-            cashfortheteam@gmail.com
+          <a href="mailto:hello@yodoku.app" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>
+            hello@yodoku.app
           </a>
           .
         </Section>

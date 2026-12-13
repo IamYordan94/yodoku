@@ -1,20 +1,20 @@
 // adFree.ts — the single source of truth for the ad-free gate.
 //
-// DORMANT-SAFE: web free users keep the exact same Monetag In-Page tag as
-// before. The gate returns LOAD for every signal combination that is false —
-// i.e. ordinary web traffic. It returns BLOCK only for:
-//   • the native Android app (always), and
-//   • a web visitor with a stored Yodoku+ state. There is deliberately no
-//     address switch for it: ?plus=1 used to turn the ads off for anyone.
+// Ads are for website visitors who said yes to them (utils/adConsent.ts). This
+// file covers who never gets them, whatever they answered:
+//   • the native Android app, and
+//   • a web visitor with a stored Yodoku+ state.
+// There is deliberately no address switch for it on the live site: ?plus=1 and
+// ?native=1 used to turn the ads off for anyone. ?native=1 still imitates the
+// app on your own computer (localhost).
 //
-// index.html mirrors this table in a tiny inline <head> guard so the Monetag
-// tag never even requests for those visitors. scripts/test-ad-guard.mjs
-// asserts THIS file's truth table.
+// index.html repeats both rules in a small <head> script, so nothing is even
+// requested from the ad company. scripts/test-ad-guard.mjs compares the two.
 
 export const PLUS_STORAGE_KEY = 'yodoku_plus_local';
 
 export interface AdGuardSignals {
-  /** ?native=1 — debug override that simulates the native app in a browser. */
+  /** ?native=1 on localhost — imitates the native app in a browser. */
   nativeParam: boolean;
   /** window.Capacitor.isNativePlatform() (or platform !== 'web'). */
   capacitorNative: boolean;
@@ -40,15 +40,20 @@ export function hasSearchFlag(search: string, name: string): boolean {
   }
 }
 
+/** ?native=1 counts only on the computer that serves the site itself. */
+export function isNativeSwitch(hostname: string, search: string): boolean {
+  return (hostname === 'localhost' || hostname === '127.0.0.1') && hasSearchFlag(search, 'native');
+}
+
 /** Native WebView origin check that does NOT depend on Capacitor bridge timing. */
 export function isNativeOrigin(protocol: string, hostname: string, port: string): boolean {
   return protocol === 'https:' && hostname === 'localhost' && port === '';
 }
 
-/** True when the current window is the native app (or ?native=1 simulation). */
+/** True when the current window is the native app (or ?native=1 on localhost). */
 export function isNativeShell(win: GuardWindow): boolean {
   const loc = win.location ?? {};
-  if (hasSearchFlag(loc.search ?? '', 'native')) return true; // ?native=1 override
+  if (isNativeSwitch(loc.hostname ?? '', loc.search ?? '')) return true;
   const cap = win.Capacitor;
   if (cap) {
     if (typeof cap.isNativePlatform === 'function') {
@@ -66,7 +71,7 @@ export function isAdFree(s: AdGuardSignals): boolean {
 }
 
 /**
- * The whole truth table: should the Monetag In-Page tag load for this visitor?
+ * May this visitor get ads at all? (They still have to say yes first.)
  * Pure function — no window access — so it is exhaustively unit-tested.
  */
 export function shouldLoadAdTag(s: AdGuardSignals): boolean {
@@ -95,7 +100,7 @@ export function currentSignals(win: GuardWindow): AdGuardSignals {
     }
   }
   return {
-    nativeParam: hasSearchFlag(search, 'native'),
+    nativeParam: isNativeSwitch(loc.hostname ?? '', search),
     capacitorNative,
     nativeOrigin: isNativeOrigin(loc.protocol ?? '', loc.hostname ?? '', loc.port ?? ''),
     storedPlus: readStoredPlus(win),

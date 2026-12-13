@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { NEWSLETTER_ENABLED } from '../utils/monetization';
+import { isNativeApp } from '../utils/platform';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
 
@@ -28,7 +29,8 @@ export default function NewsletterSignup() {
   const [message, setMessage] = useState('');
   const [dismissed, setDismissed] = useState(() => isDismissed());
 
-  if (!NEWSLETTER_ENABLED || dismissed) return null;
+  // The app has its own daily reminder, and the sign-up address exists only on the website.
+  if (!NEWSLETTER_ENABLED || dismissed || isNativeApp()) return null;
 
   const dismiss = () => {
     setDismissed(true);

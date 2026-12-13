@@ -1,6 +1,15 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { AdChoiceSettings } from '../components/AdConsent';
+
+const CONTACT = 'hello@yodoku.app';
 
 export default function Privacy() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <div className="yodoku-plate min-h-screen">
       {/* Nav */}
@@ -28,89 +37,126 @@ export default function Privacy() {
 
       <main className="max-w-[680px] mx-auto px-5 py-10" style={{ color: 'var(--yodoku-ink)' }}>
         <p className="text-xs font-semibold mb-8" style={{ color: 'var(--yodoku-ink-soft)' }}>
-          Last updated: August 2026
+          Last updated: 13 December 2026
         </p>
 
-        <Section title="Overview">
-          Yodoku is a free collection of daily word and trivia games. We have designed this site with your
-          privacy as a priority. We do not sell your data and we do not build profiles on you. The site is free to
-          play and may be supported by advertising — see the Advertising section below.
+        <Section title="The short version">
+          <ul className="list-disc pl-5 m-0">
+            <li>You can play without an account, and your scores stay on your device.</li>
+            <li>On the website, ads load only if you say yes. The Android app has no ads.</li>
+            <li>We have your email address only if you sign up for the daily email.</li>
+            <li>We do not sell your email address or your scores.</li>
+          </ul>
         </Section>
 
-        <Section title="What data do we collect?">
-          <strong>Nothing that leaves your device.</strong>
-          <br /><br />
-          Your game progress, solved puzzles, and settings are stored exclusively in your browser's{' '}
-          <code className="px-1 rounded text-xs" style={{ background: 'var(--yodoku-bg)', border: '1px solid var(--yodoku-ink)' }}>localStorage</code>.
-          This data never leaves your device and we have no access to it. (Game progress stays local; aggregate visit
-          counts and ad delivery do involve third parties — see Third-party services and Advertising below.) If you clear your browser data or use a
-          different device, your progress will not carry over — because it is stored only on your device.
+        <Section title="Who we are">
+          Yodoku is made by Yordan Creatives, a small independent publisher. This page covers the website
+          yodoku.app and the Yodoku Android app. For any question about your data, write to{' '}
+          <Mail />.
         </Section>
 
-        <Section title="Cookies">
-          We do not use cookies for the games themselves. We use browser <code className="px-1 rounded text-xs" style={{ background: 'var(--yodoku-bg)', border: '1px solid var(--yodoku-ink)' }}>localStorage</code> solely
-          to remember your in-progress games and preferences — strictly necessary for the games to function and
-          not requiring your consent under any privacy regulation (GDPR, ePrivacy, CCPA, or similar). Our advertising
-          partner (see Advertising below) may set cookies or similar technologies to deliver and measure ads.
+        <Section title="What stays on your device">
+          Your progress, results, streaks and settings are saved in the storage of your browser or app. They are not sent to
+          us, and we cannot see them. If you clear that storage or change device, they are gone. On Android,
+          your phone's own backup may keep a copy in your Google account if you have backup switched on.
         </Section>
 
-        <Section title="Third-party services">
-          We use <a href="https://vercel.com/analytics" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>Vercel Analytics</a>{' '}
-          to count visits in aggregate. It is cookieless and does not identify individual visitors.
-          We also load the{' '}
-          <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>Google Fonts</a>{' '}
-          CSS stylesheet (for the Inter and JetBrains Mono typefaces). Google Fonts may log your IP address and
-          browser type as part of serving the font files, subject to{' '}
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>Google's privacy policy</a>. Ads are served by a third-party ad network — see Advertising below.
+        <Section title="Ads (website only)" id="ads">
+          <p className="m-0">
+            The website asks if it may show ads. Until you say yes, nothing from the ad company is loaded and
+            none of its cookies are set. The games work the same if you say no.
+          </p>
+          <p className="m-0 mt-3">
+            If you say yes, our ad partner{' '}
+            <Out href="https://monetag.com/privacy/">Monetag</Out> (Propeller Ads Ltd, Cyprus) loads the ads.
+            Monetag and the advertisers and companies it works with receive your IP address, details about your browser and device, and the page you
+            are on. They save cookies and IDs on your device, some for up to a year, to choose, limit and count
+            ads. We do not give them your scores or your email address.
+          </p>
+          <p className="m-0 mt-3">
+            We remember your answer for 180 days, then ask again. You can change it here at any time. After you
+            change to no, no new ads are loaded. Cookies that were already saved stay until they expire or you
+            delete them in your browser. To ask Monetag about its data, write to dpo@monetag.com.
+          </p>
+          <AdChoiceSettings />
         </Section>
 
-        <Section title="Advertising">
-          The site is free to play and is supported by advertising. Ads may be served by a third-party ad network
-          (for example Monetag or Google AdSense). These providers may use cookies or similar technologies to serve
-          and measure ads, subject to their own privacy policies. Your game progress and scores are stored only on
-          your device and are never shared with advertisers.
+        <Section title="The daily email">
+          If you sign up on the website, we use your email address only to send you the daily puzzle email. It is
+          stored by <Out href="https://www.brevo.com/legal/privacypolicy/">Brevo</Out>, the company that sends
+          the emails for us. We keep it until you unsubscribe with the link in any email, or ask us to
+          delete it.
+        </Section>
+
+        <Section title="Companies that help run Yodoku">
+          <ul className="list-disc pl-5 m-0">
+            <li>
+              <Out href="https://vercel.com/legal/privacy-policy">Vercel</Out> runs the website. Like every web
+              server, it receives your IP address when you open a page. It also counts page visits and
+              uses of the share button for us. This counting uses no cookies and does not tell us who you are.
+            </li>
+            <li className="mt-2">
+              <Out href="https://policies.google.com/privacy">Google Fonts</Out> supplies the lettering, on the
+              website and in the app. Google receives your IP address and browser details when the lettering loads.
+            </li>
+          </ul>
+          <p className="m-0 mt-3">These companies may handle data outside your country, including in the United States.</p>
+        </Section>
+
+        <Section title="The Android app">
+          The app has no ads, no account and no sign-up form. If you switch on the daily reminder, your phone
+          creates it by itself and nothing is sent to us. If you share a result, it goes only where you send it.
+        </Section>
+
+        <Section title="Why we may use this data">
+          For ads and for the daily email, we rely on your permission, and you can take it back at any time. For running the
+          website, keeping it safe and counting visits, we rely on our legitimate interest in a site that works.
+        </Section>
+
+        <Section title="Your rights and deleting your data">
+          You can ask us what we hold about you, and have it corrected or deleted. Write to <Mail /> from the
+          address you signed up with, and we will answer within 30 days. To remove your game data, clear this
+          site's data in your browser, or uninstall the app. If you live in the European Union or the United
+          Kingdom, you can also complain to your data protection authority.
         </Section>
 
         <Section title="Children">
-          Yodoku is a general-audience word game site. We do not knowingly collect any information from
-          anyone, including children under the age of 13.
+          Yodoku is meant for people aged 13 and over. We do not knowingly collect data from younger children. If
+          you think a child has signed up for the daily email, write to us and we will delete the address.
         </Section>
 
-        <Section title="Your rights">
-          Because we do not collect, store, or process any personal data on our end, there is nothing for us to
-          delete, export, or correct on your behalf. If you want to erase your locally stored game data, simply
-          clear your browser's site data for this domain.
-        </Section>
-
-        <Section title="Changes to this policy">
-          If we ever add features that change how data is handled (for example, accounts, leaderboards, or
-          analytics), we will update this page and note the date of change at the top.
-        </Section>
-
-        <Section title="Contact">
-          Questions? Email us at{' '}
-          <a href="mailto:cashfortheteam@gmail.com" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>
-            cashfortheteam@gmail.com
-          </a>
-          . We are a tiny independent project and will respond when we can.
+        <Section title="Changes to this page">
+          If Yodoku starts to use data in a new way, we will change this page first and update the date at the top.
         </Section>
       </main>
     </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Mail() {
   return (
-    <section className="mb-8">
+    <a href={`mailto:${CONTACT}`} style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>{CONTACT}</a>
+  );
+}
+
+function Out({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>{children}</a>
+  );
+}
+
+function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="mb-8" style={{ scrollMarginTop: '68px' }}>
       <h2
         className="text-sm font-black uppercase tracking-widest mb-3"
         style={{ color: 'var(--yodoku-ink)', fontFamily: "'JetBrains Mono', monospace", borderBottom: '1px solid var(--yodoku-ink)', paddingBottom: '8px' }}
       >
         {title}
       </h2>
-      <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--yodoku-ink)' }}>
+      <div className="text-sm leading-relaxed" style={{ color: 'var(--yodoku-ink)' }}>
         {children}
-      </p>
+      </div>
     </section>
   );
 }

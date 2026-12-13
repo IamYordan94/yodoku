@@ -10,6 +10,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import NativeShell from './components/NativeShell';
 import { ToastHost } from './components/Toast';
+import { AdConsentBanner } from './components/AdConsent';
 import { isNativeApp } from './utils/platform';
 import { App as CapApp } from '@capacitor/app';
 import { handleAuthCallback } from './utils/account';
@@ -141,7 +142,8 @@ function App() {
   return (
     <ErrorBoundary>
     <BrowserRouter>
-      <Analytics />
+      {/* Visit counts come from the web server, so the app has none. */}
+      {!isNativeApp() && <Analytics />}
       <RouteTitle />
       <ExternalLinks />
       <NativeDeepLinks />
@@ -221,6 +223,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
+      <AdConsentBanner />
     </BrowserRouter>
     </ErrorBoundary>
   );

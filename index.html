@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Monetag In-Page Push (zone 11640179) — DORMANT-SAFE ad-free gate.
-         Mirrors src/utils/adFree.ts (asserted by scripts/test-ad-guard.mjs).
-         The tag loads ONLY for web visitors without an active Yodoku+ state.
-         The native app (window.Capacitor / https://localhost origin) and
-         ?native=1 never load it. Ordinary web traffic is
-         unchanged — the same tag, the same zone, at the same point in <head>. -->
+    <!-- Monetag In-Page Push (zone 11640179). It loads ONLY when all of this is true:
+           1. the visitor said yes to ads (src/utils/adConsent.ts), and
+           2. this is the website, not the Android app, and there is no Yodoku+ state
+              (src/utils/adFree.ts).
+         Before a "yes" nothing is requested from the ad company.
+         scripts/test-ad-guard.mjs runs this script and compares it with those files. -->
     <script>(function () {
   var ZONE = '11640179';
   var SRC = 'https://nap5k.com/tag.min.js';
+  var loaded = false;
   function adFree() {
+    var host = location.hostname;
     try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('native') === '1') return true;                              // ?native=1 simulation
+      // ?native=1 imitates the app. It works on your own computer only.
+      if ((host === 'localhost' || host === '127.0.0.1') &&
+          new URLSearchParams(location.search).get('native') === '1') return true;
       if (localStorage.getItem('yodoku_plus_local') === '1') return true;    // stored Yodoku+
-    } catch (e) { /* no window APIs — treat as plain web */ }
+    } catch (e) { /* no window APIs: treat as plain web */ }
     var cap = window.Capacitor;
     if (cap) {
       if (typeof cap.isNativePlatform === 'function') {
@@ -24,13 +27,24 @@
         return true;
       }
     }
-    if (location.protocol === 'https:' && location.hostname === 'localhost' && location.port === '') return true; // native WebView origin
+    if (location.protocol === 'https:' && host === 'localhost' && location.port === '') return true; // native WebView origin
     return false;
   }
-  if (adFree()) return;
-  var s = document.createElement('script');
-  s.dataset.zone = ZONE, s.src = SRC;
-  ([document.documentElement, document.body].filter(Boolean).pop() || document.head).appendChild(s);
+  function saidYes() {
+    try {
+      var m = /^yes:(\d{1,15})$/.exec(localStorage.getItem('yodoku_ad_consent') || '');
+      var age = m ? Date.now() - Number(m[1]) : NaN;
+      return age >= -86400000 && age <= 180 * 86400000;
+    } catch (e) { return false; }
+  }
+  window.__yodokuLoadAds = function () {
+    if (loaded || adFree() || !saidYes()) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.dataset.zone = ZONE, s.src = SRC;
+    ([document.documentElement, document.body].filter(Boolean).pop() || document.head).appendChild(s);
+  };
+  window.__yodokuLoadAds();
 })();</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/images/yodoku-logo.png" />
@@ -39,6 +53,16 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
+          // The Android app carries its own files. An offline copy there could keep
+          // showing an old version after an app update, so remove one if it exists.
+          if (location.protocol === 'https:' && location.hostname === 'localhost' && location.port === '') {
+            navigator.serviceWorker.getRegistrations()
+              .then((all) => Promise.all(all.map((r) => r.unregister())))
+              .then(() => caches.keys())
+              .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+              .catch(() => {});
+            return;
+          }
           navigator.serviceWorker.register('/sw.js').catch(() => {});
         });
       }
@@ -118,7 +142,8 @@
         var show = false;
         try {
           var q = new URLSearchParams(location.search);
-          if (q.get('loader') === '1' || q.get('native') === '1') show = true;
+          var own = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+          if (q.get('loader') === '1' || (own && q.get('native') === '1')) show = true;
           window.__bootKeep = q.get('loader') === '1';
         } catch (e) { }
         var cap = window.Capacitor;

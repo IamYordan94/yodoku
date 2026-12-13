@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 
-// Release signing — android/keystore.properties is gitignored.
+// Release signing: android/keystore.properties is never uploaded to GitHub.
+// scripts/android-signing.ps1 writes it.
 def keystorePropertiesFile = rootProject.file('keystore.properties')
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
@@ -14,8 +15,9 @@ android {
         applicationId "app.yodoku"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+        // Google Play refuses a number it has seen before: add 1 for every upload.
+        versionCode 3
+        versionName "1.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -41,6 +43,15 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+// Without the signing file Gradle used to report success and deliver an unsigned
+// app that Google Play refuses. Stop instead.
+gradle.taskGraph.whenReady { graph ->
+    def release = graph.allTasks.any { it.project == project && it.name in ['bundleRelease', 'assembleRelease', 'packageRelease', 'packageReleaseBundle'] }
+    if (release && !keystorePropertiesFile.exists()) {
+        throw new GradleException('This release cannot be signed: android/keystore.properties is missing. Run scripts/android-signing.ps1 first.')
     }
 }
 

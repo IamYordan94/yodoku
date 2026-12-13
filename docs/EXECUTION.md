@@ -45,7 +45,7 @@ Updated: 2026-10-03 (evening — Yodoku+ build in progress)
 - Helper module: `src/utils/monetization.ts` — use `isArchiveUnlocked()` at each tile; the copy "Puzzles cycle every 45 days" needs a "last 7 days free" line when the paywall flips on
 
 ## Working notes
-- Android build: `bash scripts/build-android.sh` (auto-uses Android Studio JBR as JAVA_HOME; SDK from `android/local.properties`). Release keystore: `~/yodoku-release.keystore` (the password lives in the owner's password manager, never in this project — `android/keystore.properties` is gitignored.
+- Android build: `bash scripts/build-android.sh`. It runs the tests, builds the website, copies it into the app, signs, and checks the result; it stops if it cannot sign. First time on a computer, or to change the signing password: `powershell -ExecutionPolicy Bypass -File scripts/android-signing.ps1` (asks for the password and writes `android/keystore.properties`, which is never uploaded). Raise `versionCode` in `android/app/build.gradle` for every Google Play upload.
 - Repo = deploy: push `main` → Vercel auto-deploys. Branch pushes are safe.
 - Strategy docs: `docs/MASTER-PLAN.md`, `docs/COMPETITIVE-ANALYSIS.md`, `docs/marketing/*`
 - After the paywall flips: bump `CACHE` in `public/sw.js` (service-worker shell change)

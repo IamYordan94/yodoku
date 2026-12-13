@@ -9,6 +9,7 @@ import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
 import { getTodayProgress } from '../utils/dailyProgress';
 import { PLUS_VISIBLE } from '../utils/monetization';
+import { isNativeApp } from '../utils/platform';
 
 type GameCardProps = {
   delay?: number;
@@ -561,7 +562,7 @@ export default function Home() {
         <AdSlot slot="yodoku-grid-footer" minHeight={120} />
 
         {/* Footer */}
-        <footer className="mt-10 pt-6 flex flex-col items-center gap-2" style={{ borderTop: '2px solid var(--yodoku-ink)', opacity: 0.3 }}>
+        <footer className="mt-10 pt-6 flex flex-col items-center gap-2" style={{ borderTop: '2px solid var(--yodoku-ink)' }}>
           <p className="text-[11px] font-bold m-0" style={{ color: 'var(--yodoku-ink-soft)', letterSpacing: '0.04em' }}>
             All games are free to play.
           </p>
@@ -577,6 +578,16 @@ export default function Home() {
               style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
               Terms of Service
             </Link>
+            {!isNativeApp() && (
+              <>
+                <span style={{ color: 'var(--yodoku-ink-soft)' }}>·</span>
+                <Link to="/privacy#ads"
+                  className="text-[11px] font-bold"
+                  style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
+                  Ad choice
+                </Link>
+              </>
+            )}
           </div>
         </footer>
         </main>

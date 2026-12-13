@@ -7,7 +7,7 @@
 //   • delegated haptics for any element marked [data-haptic]
 //   • re-assert the daily reminder on launch (opt-in only)
 //
-// Everything is a no-op on the web, and with ?native=1 in a browser it can be
+// Everything is a no-op on the web, and with ?native=1 on localhost it can be
 // exercised end-to-end (the toast + back handling are safe to test on desktop).
 
 import { useEffect } from 'react';

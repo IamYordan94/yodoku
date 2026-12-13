@@ -1,7 +1,7 @@
 // verify-native-shell.mjs — real-browser evidence for the native app-shell pass.
 //
 // Static assertions on the source PLUS a headless-Chrome (CDP) check that the
-// Monetag tag is injected for ordinary web traffic and withheld for the native
+// Monetag tag loads only after the visitor says yes, and never for the native
 // app / Yodoku+ state — including a window.Capacitor bridge injected before
 // page scripts (exactly what Capacitor does), which is the true native path.
 //
@@ -53,7 +53,9 @@ function send(ws, id, method, params) {
 }
 
 async function main() {
-  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`,
+    // Only this computer: a test must not reach the ad company or count as a visitor.
+    '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost', 'about:blank'], { stdio: 'ignore' });
   await sleep(2800);
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
   const page = list.find((t) => t.type === 'page');
@@ -81,9 +83,26 @@ async function main() {
   await send(ws, ++id, 'Page.enable');
   await send(ws, ++id, 'Runtime.enable');
 
-  // (a) ordinary web free user -> tag MUST load (behavior unchanged)
+  // (a) ordinary web visitor: asked first, nothing from the ad company before a yes
+  const ASKED = `!!document.querySelector('section[aria-label="Ads on Yodoku"]')`;
+  const press = (label) => evaluate(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === '${label}')?.click()`);
   await go('/');
-  ok((await evaluate(TAG_PRESENT)) === true, 'web free user loads the Monetag tag');
+  ok((await evaluate(TAG_PRESENT)) === false, 'no ad tag before an answer');
+  ok((await evaluate(ASKED)) === true, 'the ad question is shown on the first visit');
+  await go('/fermi/play');
+  ok((await evaluate(ASKED)) === false, 'the ad question stays away from a board');
+  await go('/');
+  await press('No thanks');
+  await sleep(300);
+  ok((await evaluate(ASKED)) === false && (await evaluate(TAG_PRESENT)) === false, 'after no: question gone, no tag');
+  await go('/');
+  ok((await evaluate(ASKED)) === false && (await evaluate(TAG_PRESENT)) === false, 'no is remembered on the next visit');
+  await go('/privacy');
+  await press('Allow ads');
+  await sleep(300);
+  ok((await evaluate(TAG_PRESENT)) === true, 'yes on the privacy page loads the tag');
+  await go('/');
+  ok((await evaluate(TAG_PRESENT)) === true, 'yes is remembered on the next visit');
   ok((await evaluate(REMINDER_CARD)) === false, 'web user does NOT see the reminder card');
 
   // (b) ?native=1 simulation -> no tag, reminder card present
