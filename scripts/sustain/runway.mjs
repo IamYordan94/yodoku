@@ -8,6 +8,11 @@
 //             written days
 //   planned   days already written down in src/data/calendar
 //
+// --json also gives `freshUntil` per game: the last date that still plays a puzzle
+// nobody has had before. vite.config.ts stores those dates in the site, and the
+// Android app uses them to say "new puzzles come with the next update"
+// (src/utils/supply.ts).
+//
 //   node scripts/sustain/runway.mjs            # table
 //   node scripts/sustain/runway.mjs --check    # exit 1 when a game needs new puzzles
 //   node scripts/sustain/runway.mjs --json     # machine-readable
@@ -35,20 +40,25 @@ const statusOf = (fresh) => (fresh < CRIT_DAYS ? STATUS.FAIL : fresh < FLOOR_DAY
  * Looks at the showings from day `from` up to (not including) day `to`.
  * fresh = days on which every puzzle is one nobody has had before.
  * rest  = shortest wait between two showings, from day `restFrom` on.
+ * lastFresh = the last such day of all (before or after `from`), -1 when there is none.
  */
 export function repeats(days, from, to, restFrom = from) {
   const last = new Map();
   let fresh = 0;
   let rest = null;
+  let lastFresh = -1;
   days.slice(0, to).forEach((entry, n) => {
     const ids = [entry].flat();
-    if (n >= from && ids.every((id) => !last.has(id))) fresh++;
+    if (ids.every((id) => !last.has(id))) {
+      lastFresh = n;
+      if (n >= from) fresh++;
+    }
     for (const id of ids) {
       if (n >= restFrom && last.has(id)) rest = Math.min(rest ?? Infinity, n - last.get(id));
       last.set(id, n);
     }
   });
-  return { fresh, rest };
+  return { fresh, rest, lastFresh };
 }
 
 /** The live state of all seven games, games that need puzzles first in line. */
@@ -66,6 +76,7 @@ export async function measure(today = todayUtcStr()) {
   const left = Math.max(0, daysBetween(today, lastDate));
   const games = [{
     key: 'lettermix', game: NAMES.lettermix, items: puzzles.length, fresh: left, rest: null, planned: left, status: statusOf(left),
+    freshUntil: lastDate,
   }];
 
   for (const key of ['cbo', 'wordpool', 'orderle', 'fermi', 'quiz', 'seven']) {
@@ -80,6 +91,8 @@ export async function measure(today = todayUtcStr()) {
     games.push({
       key, game: NAMES[key], items: items[key], fresh, rest: rests.length ? Math.min(...rests) : null,
       planned: Math.max(0, calendars[key].days.length - from), status: statusOf(fresh),
+      // Change by One: the first word length to run out counts.
+      freshUntil: addDays(start, Math.min(...found.map((f) => f.lastFresh))),
     });
   }
   return games;

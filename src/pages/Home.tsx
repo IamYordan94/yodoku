@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import AdSlot from '../components/AdSlot';
 import InstallSticker from '../components/InstallSticker';
 import NativeReminderCard from '../components/NativeReminderCard';
+import UpdateNotice from '../components/UpdateNotice';
+import { useGamesWaitingForUpdate } from '../utils/appSupply';
 import NewsletterSignup from '../components/NewsletterSignup';
 import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
@@ -24,6 +26,8 @@ type GameCardProps = {
   playTo: string;
   aboutTo: string;
   disabled?: boolean;
+  /** Android app only: this copy of the app has no new puzzles left for the game. */
+  waiting?: boolean;
 };
 
 function GameCard({
@@ -39,6 +43,7 @@ function GameCard({
   playTo,
   aboutTo,
   disabled = false,
+  waiting = false,
 }: GameCardProps) {
   return (
     <motion.article
@@ -121,6 +126,20 @@ function GameCard({
               {t}
             </span>
           ))}
+          {waiting && (
+            <span style={{
+              background: 'var(--yodoku-lime)',
+              color: 'var(--yodoku-ink)',
+              border: '2px solid var(--yodoku-ink)',
+              borderRadius: '4px',
+              padding: '2px 8px',
+              fontSize: '10px',
+              fontWeight: 700,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}>
+              new after update
+            </span>
+          )}
         </div>
 
         {/* Actions */}
@@ -184,6 +203,7 @@ function GameCard({
 export default function Home() {
   const progress = useMemo(() => getTodayProgress(), []);
   const doneCount = progress.filter((g) => g.played).length;
+  const waiting = useGamesWaitingForUpdate();
 
   // First-visit "start here" sticker: shown until the visitor has played anything.
   const [showStarter, setShowStarter] = useState(false);
@@ -366,6 +386,9 @@ export default function Home() {
         <NewsletterSignup />
       </div>
 
+      {/* "New puzzles come with the next update" (native app only) */}
+      <UpdateNotice games={waiting} />
+
       {/* Daily reminder (native app only) */}
       <NativeReminderCard />
 
@@ -464,6 +487,7 @@ export default function Home() {
             description="Find the solution words tucked inside a scrambled string — and clear every single letter."
             tags={['daily', 'word', 'puzzle']}
             playTo="/lettermix"
+            waiting={waiting.includes('lettermix')}
             aboutTo="/lettermix/about"
           />
 
@@ -479,6 +503,7 @@ export default function Home() {
             description="Transform a word into another, one letter at a time. Every step must be a real word."
             tags={['daily', 'ladder', 'words']}
             playTo="/changebyone"
+            waiting={waiting.includes('cbo')}
             aboutTo="/changebyone/about"
           />
 
@@ -494,6 +519,7 @@ export default function Home() {
             description="Name every word in the category. Each level narrows the constraint until only a handful qualify."
             tags={['category', 'vocab', 'levels']}
             playTo="/wordpool"
+            waiting={waiting.includes('wordpool')}
             aboutTo="/wordpool/about"
           />
 
@@ -509,6 +535,7 @@ export default function Home() {
             description="Put a handful of items in the correct order — one swap at a time. Then learn why the order matters."
             tags={['daily', 'sequence', 'logic']}
             playTo="/orderle"
+            waiting={waiting.includes('orderle')}
             aboutTo="/orderle/about"
           />
 
@@ -524,6 +551,7 @@ export default function Home() {
             description="Guess the real-world number. Learn orders of magnitude. Calibrate your intuition — one question a day."
             tags={['daily', 'quantity', 'science']}
             playTo="/fermi"
+            waiting={waiting.includes('fermi')}
             aboutTo="/fermi/about"
           />
 
@@ -539,6 +567,7 @@ export default function Home() {
             description="Ten questions a day across eleven categories. One shared score — bragging rights included."
             tags={['daily', 'trivia', 'quiz']}
             playTo="/quiz"
+            waiting={waiting.includes('quiz')}
             aboutTo="/quiz/about"
           />
 
@@ -554,6 +583,7 @@ export default function Home() {
             description="Seven letters, one center. Build words, chase the pangram."
             tags={['daily', 'words', 'pangram']}
             playTo="/seven"
+            waiting={waiting.includes('seven')}
             aboutTo="/seven/about"
           />
 
