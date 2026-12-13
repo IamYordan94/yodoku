@@ -144,10 +144,10 @@ by the "already subscribed? sign in" path, and Play subscriptions will run throu
 **App name:** Yodoku
 
 **Short description (≤80 chars):**
-Seven daily word & logic games. One minute each. Free forever.
+Seven daily word & logic games. One minute each. Free to play.
 
 **Full description:**
-Seven daily games. One minute each. Free forever.
+Seven daily games. One minute each. Free to play.
 
 Yodoku is a daily puzzle pack: seven small games, each playable in about a minute, one fresh
 puzzle per day — the same puzzle for everyone.

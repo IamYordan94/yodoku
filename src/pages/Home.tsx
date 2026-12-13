@@ -285,7 +285,7 @@ export default function Home() {
           className="text-sm font-semibold m-0"
           style={{ color: 'rgba(255,255,255,0.42)', letterSpacing: '0.02em' }}
         >
-          Seven daily games. One minute each. Free forever.
+          Seven daily games. One minute each. Free to play.
         </p>
       </header>
 
@@ -303,8 +303,8 @@ export default function Home() {
         fontFamily: "'JetBrains Mono', monospace",
       }}>
         <span style={{ display: 'inline-block', animation: 'marquee 22s linear infinite' }}>
-          seven daily games · one minute each · free forever · no signup · share your score &nbsp;&nbsp;&nbsp;
-          seven daily games · one minute each · free forever · no signup · share your score &nbsp;&nbsp;&nbsp;
+          seven daily games · one minute each · free to play · no signup · share your score &nbsp;&nbsp;&nbsp;
+          seven daily games · one minute each · free to play · no signup · share your score &nbsp;&nbsp;&nbsp;
         </span>
       </div>
 
