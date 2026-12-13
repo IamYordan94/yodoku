@@ -162,7 +162,8 @@ puzzle per day — the same puzzle for everyone.
 
 Why people stick with it:
 - No signup. Open it and play.
-- No streaks, no points, no guilt trips — just a good minute a day.
+- A daily streak and your own statistics, kept on your phone.
+- Short sounds and a light vibration. Both can be switched off.
 - Past puzzles stay available.
 - Share your result as a clean card — no spoilers.
 

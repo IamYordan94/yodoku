@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- The banner picture of the Google Play listing (1024 x 500).
+     To make the PNG again, from the project folder:
+       "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --hide-scrollbars
+         --force-device-scale-factor=1 --window-size=1024,500
+         --screenshot=docs/play-store/feature-graphic.png docs/play-store/feature-graphic.html
+     The lettering is read from node_modules, so run "npm install" first. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); }
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    position: relative; background-color: #1E2028; color: #f6f3ec; font-family: 'Inter', sans-serif;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .left { position: absolute; left: 64px; top: 70px; width: 560px; }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .word { font-weight: 800; font-size: 82px; letter-spacing: 0.12em; line-height: 1; }
+  .line { margin-top: 30px; font-size: 23px; font-weight: 600; color: rgba(255,255,255,0.66); }
+  .chips { margin-top: 34px; display: flex; gap: 12px; }
+  .chip { font-weight: 800; font-size: 14px; letter-spacing: 0.1em; padding: 10px 18px; border-radius: 999px; border: 2.5px solid #d9f24b; color: #d9f24b; }
+  .chip.full { background: #d9f24b; color: #141414; }
+  .cards { position: absolute; right: 60px; top: 74px; width: 300px; display: flex; flex-direction: column; gap: 20px; }
+  .card { border: 3px solid #141414; border-radius: 14px; box-shadow: 7px 7px 0 #141414; padding: 15px 20px; color: #141414; }
+  .card b { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; }
+  .card span { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; opacity: 0.72; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="27 27 54 54" width="150" height="150" aria-hidden="true">
+        <g transform="translate(-1.6 -1.6) rotate(-7 54 54)">
+          <path d="M43.2,37.2 H71.2 A6,6 0 0 1 77.2,43.2 V71.2 A6,6 0 0 1 71.2,77.2 H43.2 A6,6 0 0 1 37.2,71.2 V43.2 A6,6 0 0 1 43.2,37.2 Z" fill="#d9f24b"/>
+          <path d="M40,34 H68 A6,6 0 0 1 74,40 V68 A6,6 0 0 1 68,74 H40 A6,6 0 0 1 34,68 V40 A6,6 0 0 1 40,34 Z" fill="#f6f3ec" stroke="#141414" stroke-width="2.2"/>
+          <path d="M43,42.45 L49.6,42.45 L54,51.25 L58.4,42.45 L65,42.45 L57.025,56.2 L57.025,65.55 L50.975,65.55 L50.975,56.2 Z" fill="#141414"/>
+        </g>
+      </svg>
+      <div class="word mono">YODOKU</div>
+    </div>
+    <div class="line">Seven daily games. One minute each. Free to play.</div>
+    <div class="chips mono">
+      <span class="chip full">7 GAMES</span>
+      <span class="chip">NEW EVERY DAY</span>
+      <span class="chip">60 SECONDS</span>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" style="background:#d9f24b; transform: rotate(-2deg);"><b>ORDERLE</b><span>Put five things in the right order</span></div>
+    <div class="card" style="background:#9FC3DA; transform: rotate(1.5deg);"><b>QUIZ MASTER</b><span>Ten questions a day</span></div>
+    <div class="card" style="background:#f6f3ec; transform: rotate(-1deg);"><b>7 LETTERS</b><span>Seven letters, many words</span></div>
+  </div>
+</body>
+</html>
