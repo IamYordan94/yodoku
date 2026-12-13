@@ -8,7 +8,7 @@ import NewsletterSignup from '../components/NewsletterSignup';
 import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
 import { getTodayProgress } from '../utils/dailyProgress';
-import { PLUS_VISIBLE } from '../utils/monetization';
+import { PAID_ENABLED } from '../utils/monetization';
 import { isNativeApp } from '../utils/platform';
 
 type GameCardProps = {
@@ -260,7 +260,7 @@ export default function Home() {
           }}>
             7 games
           </span>
-          {PLUS_VISIBLE && (
+          {PAID_ENABLED && (
             <Link
               to="/plus"
               className="ml-auto"

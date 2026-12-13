@@ -19,6 +19,7 @@ import { markPlayed } from '../utils/dailyProgress';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 type FermiSaved = {
   idx: number;
@@ -64,7 +65,7 @@ function spellOut(n: number): string {
   return `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} (${formatNumber(n)})`;
 }
 
-export default function FermiPage() {
+function FermiGame() {
   const [params] = useSearchParams();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [today] = useState(() => getTodayDateStr());
@@ -544,5 +545,15 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
         shareText={shareFermiText(state.guesses, label, state.won ? `${state.attempts}/6` : 'X/6', puzzle.prompt)}
       />
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function FermiPage() {
+  return (
+    <ArchiveGate game="FERMI" todayPath="/fermi/play">
+      <FermiGame />
+    </ArchiveGate>
   );
 }

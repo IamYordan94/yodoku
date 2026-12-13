@@ -16,6 +16,7 @@ import { markPlayed } from '../utils/dailyProgress';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 type OrderleSaved = {
   idx: number;
@@ -54,7 +55,7 @@ function startRound(kind: RoundProps['kind'], date: string) {
   return { pick, state, resumed };
 }
 
-export default function OrderlePage() {
+function OrderleGame() {
   const [params] = useSearchParams();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [today] = useState(() => getTodayDateStr());
@@ -432,5 +433,15 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
         )}
       />
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function OrderlePage() {
+  return (
+    <ArchiveGate game="ORDERLE" todayPath="/orderle/play">
+      <OrderleGame />
+    </ArchiveGate>
   );
 }

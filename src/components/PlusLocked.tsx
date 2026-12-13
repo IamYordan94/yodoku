@@ -1,8 +1,10 @@
-// PlusLocked.tsx — the archive lock: small badge + the unlock sheet.
+// PlusLocked.tsx — the library lock on calendars: small badge + the unlock sheet.
+// (The lock in front of a game board is components/ArchiveGate.tsx.)
 // Design reference: docs/design/yodoku-plus-preview.html (approved 2026-10-03).
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { PLUS_PRICE } from '../utils/monetization';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -70,10 +72,10 @@ export function PlusSheet({
             }}
           >
             <div style={{ fontSize: 34, lineHeight: 1.1 }}>🔒</div>
-            <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This one&rsquo;s in the archive</h4>
+            <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This one&rsquo;s in the library</h4>
             <p style={{ color: 'rgba(20,20,20,0.62)', fontSize: 14, margin: '0 0 18px' }}>
-              {context ? `${context} puzzles` : 'Puzzles'} older than 7 days live in the full archive.
-              Yodoku+ opens every puzzle since launch — all seven games.
+              {context ? `${context} puzzles` : 'Puzzles'} older than 7 days are in the library.
+              Yodoku+ opens every past puzzle of all seven games: one payment, no subscription.
             </p>
             <Link
               to="/plus"
@@ -93,7 +95,7 @@ export function PlusSheet({
                 color: '#141414',
               }}
             >
-              Unlock the archive — €19.99/yr
+              See Yodoku+ — {PLUS_PRICE} once
             </Link>
             <button
               type="button"

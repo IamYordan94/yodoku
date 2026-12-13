@@ -26,6 +26,7 @@ import {
   setHintTargetAsync,
   clearHintTargetAsync,
 } from '../utils/storage';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 type Level = { level: number; name: string; words: string[] };
 /** `also`: more words that fit the theme. They are not hidden, but a player who
@@ -143,7 +144,7 @@ function DailyResultsPanel({
   );
 }
 
-export default function WordPoolPage() {
+function WordPoolGame() {
   const { date, categoryId } = useParams();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [today] = useState(() => getTodayDateStr());
@@ -576,5 +577,15 @@ export default function WordPoolPage() {
         </section>
       )}
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function WordPoolPage() {
+  return (
+    <ArchiveGate game="Word Pool" todayPath="/wordpool/play">
+      <WordPoolGame />
+    </ArchiveGate>
   );
 }

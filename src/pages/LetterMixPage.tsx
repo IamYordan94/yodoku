@@ -19,6 +19,7 @@ import {
   setHintTargetAsync,
   clearHintTargetAsync,
 } from '../utils/storage';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 type LetterMixSaved = { foundWords: string[]; letters: string[]; hintsUsed: number };
 type Puzzle = { date: string; level: string; scrambledLetters: string; solutionWords: string[] };
@@ -166,7 +167,7 @@ function ResultsPanel({
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
-export default function LetterMixPage() {
+function LetterMixGame() {
   const { date: dateParam, level: levelParam } = useParams();
   const navigate = useNavigate();
   const { setResetHandler } = useOutletContext<LayoutContextType>();
@@ -619,5 +620,15 @@ export default function LetterMixPage() {
           : ''}
       />
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function LetterMixPage() {
+  return (
+    <ArchiveGate game="Clear the String" todayPath="/lettermix/play">
+      <LetterMixGame />
+    </ArchiveGate>
   );
 }

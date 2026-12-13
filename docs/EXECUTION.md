@@ -3,7 +3,54 @@
 **Build branch for Yodoku+: `yodoku-plus`** (merge to main = deploy; branch pushes do not deploy).
 Updated: 2026-10-03 (evening — Yodoku+ build in progress)
 
+## Yodoku+ since 2026-12-13: one payment through Stripe (built, SWITCHED OFF)
+
+The first Yodoku+ (monthly/yearly, Lemon Squeezy + Supabase login) can no longer work: the Supabase
+project was deleted and Lemon Squeezy takes no new shops since 2026-11-16 and stops all payments on
+2027-03-31. That code was removed. What replaced it (approved by Yordan on 2026-12-13):
+
+- **The offer:** one payment (shown as €9.99, an example; the real amount is the one set in Stripe),
+  no subscription, no login. It opens every puzzle older than 7 days in all seven games and removes
+  the ads on the website. Today and the 7 days before it stay free.
+- **How it works:** the buyer pays on Stripe's page ("Managed Payments": Stripe/Link is the seller and
+  handles VAT and receipts). Stripe sends them back to `/plus?pass=<id of the payment>`. `api/pass.js`
+  asks Stripe whether that pass is paid; the browser remembers it and asks again every 3 days, so a
+  refund ends it. The buyer's personal link `/plus#pass=<id>` opens Yodoku+ on their other devices.
+  There is no database: Stripe is the record.
+- **Files:** rules `src/utils/plusCore.ts`, switch `src/utils/monetization.ts`, browser `src/utils/plusPass.ts`,
+  server `api/pass.js` + `lib/passCheck.js`, lock in front of the boards `src/components/ArchiveGate.tsx`,
+  page `src/pages/PlusPage.tsx`, tests `scripts/test-plus.mjs` (part of `npm test`).
+- **Android app:** never locked and nothing to buy (Google requires its own payment system inside apps).
+
+### Switching it on (nothing is locked or sold until all of this is done)
+1. Yordan opens a Stripe account and activates Managed Payments (Settings > Managed Payments). Stripe reviews it.
+2. In Stripe: a product "Yodoku+" with a one-time price, tax set to "included in the price", and a tax
+   category that Managed Payments accepts for digital products.
+3. In Stripe: a Payment Link for that product with "Enable Managed Payments" ticked, and under
+   "After the payment": redirect to `https://www.yodoku.app/plus?pass={CHECKOUT_SESSION_ID}` (exactly like that).
+4. In Stripe: a restricted key that may only READ Checkout Sessions, PaymentIntents and Charges.
+5. In Vercel (Settings > Environment Variables, Production): `STRIPE_SECRET_KEY` = that key,
+   `VITE_PLUS_CHECKOUT_URL` = the payment link, `VITE_PLUS_PRICE` = the price as text if it is not €9.99.
+   Deploy, then open `https://www.yodoku.app/api/pass`: it must say `{"configured":true}`.
+6. Do steps 2-5 in Stripe's test mode first and buy once with a Stripe test card.
+7. Last: `VITE_PAID_ENABLED` = `true` in Vercel and deploy. Change the date on the terms and privacy pages
+   that day (their Yodoku+ paragraphs appear by themselves).
+Never put the Stripe key in a file, a chat or the repository: it goes only into the Vercel settings.
+
+### Helping a buyer who lost their link
+Stripe Dashboard > Payments > search the buyer's email > open the payment > "Events and logs" >
+`checkout.session.completed` > copy the id that starts with `cs_live_`. Their link is
+`https://www.yodoku.app/plus#pass=` followed by that id.
+
+### Known limits
+- The lock stops ordinary visitors, not a technical one: the puzzles are inside the website's files.
+- A personal link works on any number of devices. A link that was shared can only be stopped by refunding that purchase.
+- `api/pass.js` has no limit on how often it may be called (it only refuses badly formed passes).
+- Word Pool, FERMI and ORDERLE have few different past puzzles (44, 62, 74 on 2026-12-13): fill them before selling.
+- `android/app/src/main/AndroidManifest.xml` still lists the old sign-in link `yodoku://auth/callback`; nothing uses it.
+
 ## Locked decisions
+(The pricing and payment lines below are from October 2026 and were replaced by the section above.)
 - Pricing: **€2.99/mo · €19.99/yr** (approved by Yordan)
 - Brand: publisher = **Yordan Creatives**; product name = **Yodoku**
 - Shop window: **ALL 7 games**; Quiz Master additionally gets the strategic standalone push

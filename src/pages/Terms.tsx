@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PAID_ENABLED } from '../utils/monetization';
 
 export default function Terms() {
   return (
@@ -38,10 +39,26 @@ export default function Terms() {
 
         <Section title="What Yodoku is">
           Yodoku is a free collection of daily word and trivia games, on the web and as an Android app, made by
-          Yordan Creatives. There is no account, subscription or payment. The website may show ads if you allow
+          Yordan Creatives.{' '}
+          {PAID_ENABLED
+            ? 'There is no account and no subscription, and the daily games are free. One thing is for sale on the website: Yodoku+, described below.'
+            : 'There is no account, subscription or payment.'}{' '}
+          The website may show ads if you allow
           them; the <Link to="/privacy" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>Privacy Policy</Link>{' '}
           explains how that works. The games are provided for personal, non-commercial entertainment.
         </Section>
+
+        {PAID_ENABLED && (
+          <Section title="Yodoku+">
+            Yodoku+ is a one-time purchase on the website. It opens the library of past puzzles (puzzles older
+            than 7 days) of all seven games and removes the ads on the website. It is not a subscription, so
+            there is nothing to cancel. Yodoku+ is sold through Link, a Stripe company, which is the seller: it
+            takes the payment, adds any tax and sends your receipt. To ask for a refund, use the link in your
+            receipt or write to hello@yodoku.app. After paying you get a personal link that opens Yodoku+ on
+            your devices. The link is for you alone: one that is shared or published may be switched off.
+            Yodoku+ is for the website; the Android app does not use it.
+          </Section>
+        )}
 
         <Section title="Availability">
           We provide this service on a best-effort basis. We make no guarantee of continuous uptime,

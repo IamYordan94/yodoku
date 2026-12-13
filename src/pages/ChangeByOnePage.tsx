@@ -16,6 +16,7 @@ import {
 import type { CboDailyState, CboPuzzleState } from '../utils/cbo-gameState';
 import { calculateOptimalPath, getDifferingLetterIndex } from '../utils/cbo-gameLogic';
 import { getHintTargetAsync, setHintTargetAsync, clearHintTargetAsync } from '../utils/storage';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -278,7 +279,7 @@ function ResultsPanel({ state, totalHints, onViewPuzzle }: {
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 
-export default function ChangeByOnePage() {
+function ChangeByOneGame() {
   const { date: dateParam } = useParams<{ date?: string }>();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [todayStr] = useState(() => getTodayCboDateStr());
@@ -657,5 +658,15 @@ export default function ChangeByOnePage() {
         {showRules && <RulesModal onClose={() => setShowRules(false)} />}
       </AnimatePresence>
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function ChangeByOnePage() {
+  return (
+    <ArchiveGate game="Change by One" todayPath="/changebyone/play">
+      <ChangeByOneGame />
+    </ArchiveGate>
   );
 }

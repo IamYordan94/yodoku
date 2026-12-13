@@ -25,12 +25,13 @@ import {
 } from '../utils/quizStorage';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { playableDate } from '../utils/calendar';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 function difficultyDots(d: 1 | 2 | 3): string {
   return '●'.repeat(d) + '○'.repeat(3 - d);
 }
 
-export default function QuizPage() {
+function QuizGame() {
   const [quiz, setQuiz] = useState<DailyQuestion[] | null>(null);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [qIndex, setQIndex] = useState(0);
@@ -498,5 +499,15 @@ export default function QuizPage() {
         </div>
       )}
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts.
+export default function QuizPage() {
+  return (
+    <ArchiveGate game="Quiz Master" todayPath="/quiz/play">
+      <QuizGame />
+    </ArchiveGate>
   );
 }

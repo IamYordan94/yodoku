@@ -12,10 +12,8 @@ import NativeShell from './components/NativeShell';
 import { ToastHost } from './components/Toast';
 import { AdConsentBanner } from './components/AdConsent';
 import { isNativeApp } from './utils/platform';
-import { App as CapApp } from '@capacitor/app';
-import { handleAuthCallback } from './utils/account';
-import { syncEntitlement } from './utils/entitlement';
-import { PLUS_VISIBLE } from './utils/monetization';
+import { PAID_ENABLED } from './utils/monetization';
+import { refreshPass } from './utils/plusPass';
 
 // Lazy-loaded game pages for code splitting
 const LetterMixHome = lazy(() => import('./pages/LetterMixHome'));
@@ -111,31 +109,21 @@ function ExternalLinks() {
   return null;
 }
 
-// Completes magic-link sign-ins that come back into the native app via the
-// yodoku://auth/callback deep link (see AndroidManifest intent filter).
-function NativeDeepLinks() {
+// Yodoku+: checks the buyer's stored pass again now and then (a refund ends it).
+// Does nothing while selling is switched off.
+function PlusRefresh() {
   useEffect(() => {
-    if (!PLUS_VISIBLE || !isNativeApp()) return;
-    const sub = CapApp.addListener('appUrlOpen', async ({ url }) => {
-      if (!url || !url.startsWith('yodoku://')) return;
-      const res = await handleAuthCallback(url);
-      if (res.ok) window.location.assign('/plus');
-    });
-    return () => {
-      sub.then((h) => h.remove()).catch(() => undefined);
-    };
+    void refreshPass();
   }, []);
   return null;
 }
 
-// Keeps the browser's idea of "is this person a Yodoku+ subscriber" in sync with
-// the Supabase entitlements the Lemon Squeezy webhook writes. Cheap: one cached
-// call, and only for a visitor who actually has a session.
-function EntitlementSync() {
-  useEffect(() => {
-    if (PLUS_VISIBLE) void syncEntitlement();
-  }, []);
-  return null;
+// A buyer comes back from Stripe on /plus?pass=…. That pass is their purchase,
+// so it is not sent along with the page count.
+function hidePass<T extends { url: string }>(event: T): T {
+  return event.url.includes('pass=')
+    ? { ...event, url: event.url.replace(/([?#&]pass=)[^&#]*/g, '$1hidden') }
+    : event;
 }
 
 function App() {
@@ -143,11 +131,10 @@ function App() {
     <ErrorBoundary>
     <BrowserRouter>
       {/* Visit counts come from the web server, so the app has none. */}
-      {!isNativeApp() && <Analytics />}
+      {!isNativeApp() && <Analytics beforeSend={hidePass} />}
       <RouteTitle />
       <ExternalLinks />
-      <NativeDeepLinks />
-      <EntitlementSync />
+      <PlusRefresh />
       <NativeShell />
       <ToastHost />
       <Suspense fallback={<LoadingSkeleton />}>
@@ -156,7 +143,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
-          <Route path="plus" element={PLUS_VISIBLE ? <PlusPage /> : <Navigate to="/" replace />} />
+          <Route path="plus" element={PAID_ENABLED ? <PlusPage /> : <Navigate to="/" replace />} />
         </Route>
         <Route path="/lettermix">
           <Route index element={<LetterMixHome />} />

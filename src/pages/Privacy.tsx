@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AdChoiceSettings } from '../components/AdConsent';
+import { PAID_ENABLED } from '../utils/monetization';
 
 const CONTACT = 'hello@yodoku.app';
 
@@ -45,6 +46,7 @@ export default function Privacy() {
             <li>You can play without an account, and your scores stay on your device.</li>
             <li>On the website, ads load only if you say yes. The Android app has no ads.</li>
             <li>We have your email address only if you sign up for the daily email.</li>
+            {PAID_ENABLED && <li>If you buy Yodoku+, Stripe handles the payment. We never see your card details.</li>}
             <li>We do not sell your email address or your scores.</li>
           </ul>
         </Section>
@@ -88,6 +90,17 @@ export default function Privacy() {
           delete it.
         </Section>
 
+        {PAID_ENABLED && (
+          <Section title="Yodoku+ (if you buy it)">
+            You pay on a page run by <Out href="https://stripe.com/privacy">Stripe</Out>. Your card or bank
+            details go to Stripe and never to us. Stripe, through its company Link (the seller), tells us that
+            you paid and shows us your email address, your country and the amount. We use these only to help
+            you with your purchase and for our bookkeeping. After you pay, your browser stores a personal code
+            that proves the purchase. When the website checks that code, it is sent to our server, which asks
+            Stripe whether the purchase is still valid. We keep no list of buyers of our own.
+          </Section>
+        )}
+
         <Section title="Companies that help run Yodoku">
           <ul className="list-disc pl-5 m-0">
             <li>
@@ -111,6 +124,7 @@ export default function Privacy() {
         <Section title="Why we may use this data">
           For ads and for the daily email, we rely on your permission, and you can take it back at any time. For running the
           website, keeping it safe and counting visits, we rely on our legitimate interest in a site that works.
+          {PAID_ENABLED && ' For a Yodoku+ purchase, we use your data to carry out that purchase.'}
         </Section>
 
         <Section title="Your rights and deleting your data">

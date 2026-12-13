@@ -16,6 +16,7 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { lastDayOfBoard, sevenDaily, SEVEN_START } from '../utils/sevenDaily';
 import ShareCardModal from '../components/ShareCardModal';
 import ResumeBanner from '../components/ResumeBanner';
+import { ArchiveGate } from '../components/ArchiveGate';
 
 const STORAGE_KEY = 'yodoku_seven_letters';
 
@@ -44,7 +45,7 @@ function saveWords(date: string, foundWords: string[]) {
   }
 }
 
-export default function SevenLettersPage() {
+function SevenLettersGame() {
   const [boards, setBoards] = useState<SevenLettersBoard[] | null>(null);
   const [board, setBoard] = useState<SevenLettersBoard | null>(null);
   const [loading, setLoading] = useState(true);
@@ -445,5 +446,18 @@ export default function SevenLettersPage() {
         shareText={board ? shareSevenText(foundWords, shareLabel, score, board.maxScore, board) : ''}
       />
     </div>
+  );
+}
+
+// A puzzle older than 7 days is in the paid library: the gate decides before the
+// board starts. An old "?board=" link counts as the last day that board was played.
+export default function SevenLettersPage() {
+  const [searchParams] = useSearchParams();
+  const oldLink = searchParams.get('board');
+  const requested = searchParams.get('date') ?? (oldLink ? lastDayOfBoard(oldLink, getTodayDateStr()) : null);
+  return (
+    <ArchiveGate game="7 Letters" todayPath="/seven/play" requested={requested}>
+      <SevenLettersGame />
+    </ArchiveGate>
   );
 }
