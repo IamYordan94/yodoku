@@ -402,6 +402,126 @@ async function orderleWeb(ws) {
   await pageHealthy(ws, 'orderle web result');
 }
 
+
+// ── FERMI ───────────────────────────────────────────────────────────────────
+const FERMI_ROWS = `document.querySelectorAll('[data-yk-board] [data-yk-guess]').length`;
+const KEY_DOWN = (key, mods = {}) => `window.dispatchEvent(new KeyboardEvent('keydown', Object.assign({ key: ${JSON.stringify(key)}, bubbles: true }, ${JSON.stringify(mods)}))); true`;
+const CLICK_DECK = (label) => `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.click(); return true; })()`;
+const TYPED = `(document.querySelector('[data-yk-typed]') || {}).textContent || ''`;
+
+async function fermiApp(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/fermi/play');
+  check('fermi app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('fermi help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  check('fermi has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('fermi: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('fermi: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  const tooSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => { const r = b.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; }).map((b) => b.textContent.trim())`);
+  check('fermi: every deck button is at least 44 px', tooSmall.length === 0, tooSmall.join(','));
+  const clipped = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent.trim())`);
+  check('fermi: no deck button text cut off at 360 px', clipped.length === 0, clipped.join(','));
+  // The typed number and the question stay above the deck on a small phone.
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    if (!t || !d) return null; return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('fermi: typed number visible above the deck at 360 x 640', !!geo && geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await pageHealthy(ws, 'fermi first visit');
+
+  const before = await evalJs(ws, TYPED);
+  await evalJs(ws, KEY_DOWN('3', { ctrlKey: true }));
+  await sleep(150);
+  check('fermi: Ctrl+3 adds nothing to the typed number', (await evalJs(ws, TYPED)) === before, JSON.stringify(await evalJs(ws, TYPED)));
+  await evalJs(ws, KEY_DOWN('3'));
+  await sleep(150);
+  check('fermi: key 3 shows in the typed number', (await evalJs(ws, TYPED)).includes('3'), JSON.stringify(await evalJs(ws, TYPED)));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(500);
+  check('fermi: key 3 then Enter gives one guess row', (await evalJs(ws, FERMI_ROWS)) === 1, String(await evalJs(ws, FERMI_ROWS)));
+  const row = await evalJs(ws, `(document.querySelector('[data-yk-board] [data-yk-guess]') || {}).textContent || ''`);
+  check('fermi: the guess row shows Higher or Lower', /(Higher ↑|Lower ↓)/.test(row), row);
+
+  check('fermi: pad key 7', await evalJs(ws, CLICK_DECK('7')));
+  check('fermi: pad key million', await evalJs(ws, CLICK_DECK('million')));
+  check('fermi: pad shows 7 million', (await evalJs(ws, TYPED)).includes('7 million'), await evalJs(ws, TYPED));
+  check('fermi: Guess button', await evalJs(ws, CLICK_DECK('Guess')));
+  await sleep(500);
+  check('fermi: pad guess gives a second row', (await evalJs(ws, FERMI_ROWS)) === 2, String(await evalJs(ws, FERMI_ROWS)));
+  check('fermi: pill counts tries left', /4 tries left/.test(await evalJs(ws, `document.querySelector('.yk-pill').textContent`)));
+
+  // Keys do nothing while the help sheet is open.
+  await evalJs(ws, `document.querySelector('[data-yk-help]').click()`);
+  await sleep(400);
+  await evalJs(ws, KEY_DOWN('5'));
+  await pressEscape(ws);
+  check('fermi: keys ignored while a sheet is open', (await evalJs(ws, TYPED)) === before, JSON.stringify(await evalJs(ws, TYPED)));
+
+  // Nothing typed, then Guess: a message, no row.
+  await evalJs(ws, CLICK_DECK('Guess'));
+  await sleep(300);
+  check('fermi: empty Guess says so and adds no row', (await evalJs(ws, FERMI_ROWS)) === 2 && /number/i.test(await evalJs(ws, `(document.querySelector('.yk-feedback') || {}).textContent || ''`)));
+
+  // Play to the end: result panel, done mark, See result.
+  for (let i = 0; i < 6 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))); i++) {
+    await evalJs(ws, KEY_DOWN('1')); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500);
+  }
+  check('fermi: result panel opens when the game is over', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const panel = await evalJs(ws, PANEL_TEXT);
+  check('fermi panel: guess count in the result line', /(Solved in \d+ of 6 guesses|Not solved)/.test(panel), panel.slice(0, 160));
+  check('fermi panel: explanation and Source link', await evalJs(ws, `((document.querySelector('[data-yk-sheet="result"] .yk-result__note') || {}).textContent || '').trim().length > 20`));
+  check('fermi panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  const doneToday = JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(await evalJs(ws, DAY_JS(0))))));
+  check('fermi: marked done for today', doneToday.includes('fermi'), JSON.stringify(doneToday));
+  await pageHealthy(ws, 'fermi result panel');
+  await pressEscape(ws);
+  check('fermi: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  await evalJs(ws, KEY_DOWN('4'));
+  check('fermi: finished board takes no more keys', (await evalJs(ws, FERMI_ROWS)) >= 6 || !(await evalJs(ws, HAS('[data-yk-typed]'))) || !(await evalJs(ws, TYPED)).includes('4'));
+  await evalJs(ws, `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'See result')?.click()`);
+  await sleep(450);
+  check('fermi: See result reopens the panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  check('fermi: Practice another starts a practice round', await evalJs(ws, CLICK_IN_PANEL('Practice another')));
+  await sleep(700);
+  check('fermi practice: fresh board with the number pad', (await evalJs(ws, FERMI_ROWS)) === 0 && await evalJs(ws, HAS('[data-yk-deck]')));
+  await pageHealthy(ws, 'fermi practice');
+}
+
+async function fermiWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/fermi/play');
+  check('fermi web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('fermi web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  await evalJs(ws, KEY_DOWN('5'));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(500);
+  check('fermi web: key 5 then Enter gives one guess row', (await evalJs(ws, FERMI_ROWS)) === 1, String(await evalJs(ws, FERMI_ROWS)));
+  check('fermi web: no ad place while playing', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  for (let i = 0; i < 6 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))); i++) {
+    await evalJs(ws, KEY_DOWN('1')); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500);
+  }
+  await pressEscape(ws);
+  check('fermi web: ad place under the board once over', await evalJs(ws, `(() => { const a = document.querySelector('[data-yk-ad="fermi-results"]'); return !!a && !a.closest('[data-yk-sheet]') && a.previousElementSibling.hasAttribute('data-yk-board'); })()`));
+  await pageHealthy(ws, 'fermi web');
+}
+
+/** Pictures to compare with the drawing: help, a few guesses, win panel. */
+async function fermiShots(ws) {
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/fermi/play');
+  await shot(ws, 'fermi-help');
+  await pressEscape(ws);
+  for (const k of ['3', 'Enter', '7', 'Enter']) { await evalJs(ws, KEY_DOWN(k)); await sleep(300); }
+  await evalJs(ws, KEY_DOWN('4'));
+  await shot(ws, 'fermi-game');
+  for (let i = 0; i < 6 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))); i++) {
+    await evalJs(ws, KEY_DOWN('1')); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500);
+  }
+  await shot(ws, 'fermi-result');
+  await setViewport(ws, PHONE);
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -429,16 +549,20 @@ async function main() {
     const bridge = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: APP_BRIDGE });
     console.log('── app pass');
     await orderleApp(ws);
+    await fermiApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
       await pageHealthy(ws, 'orderle pictures, last page');
+      await fermiShots(ws);
+      await pageHealthy(ws, 'fermi pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
     // Web pass.
     console.log('── web pass');
     await orderleWeb(ws);
+    await fermiWeb(ws);
 
     ws.close();
   } finally {
