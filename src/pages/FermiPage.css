@@ -149,3 +149,55 @@
   border: 1.5px solid #141414;
   border-radius: 50%;
 }
+
+/* The strip: where the answer can still be (orange band) and each guess (dot). */
+.yk-fstrip {
+  margin-top: 12px;
+}
+.yk-fstrip__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 12px;
+  color: #5f5e5a;
+}
+.yk-fstrip__track {
+  position: relative;
+  height: 18px;
+  margin-top: 2px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.yk-fstrip__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #ff6b35;
+  opacity: 0.4;
+}
+.yk-fstrip__dot {
+  position: absolute;
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+  border: 1.5px solid #141414;
+  border-radius: 50%;
+  z-index: 2;
+}
+.yk-fstrip__answer {
+  position: absolute;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: #141414;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #f6f3ec;
+  z-index: 3;
+}

@@ -5,6 +5,7 @@ import {
   type FermiGuess,
   initFermiState,
   fermiFeedback,
+  fermiScale,
   formatNumber,
 } from '../utils/fermiLogic';
 import { readNumber } from '../utils/numberInput';
@@ -57,6 +58,7 @@ const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
       <span><i style={{ background: MARK_COLORS.orange }} />within 10×</span>
       <span><i style={{ background: MARK_COLORS.red }} />way off</span>
     </span>
+    <span style={{ display: 'block', marginTop: 8 }}>The orange band shows where the answer can still be.</span>
   </>,
 ];
 
@@ -233,6 +235,12 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
   const readsAs = typed !== null && typed > 0 && /^[\d.,\s]+$/.test(inputVal) ? spellOut(typed) : '';
   const reads = readsAs !== inputVal ? readsAs : '';
 
+  const scale = state.guesses.length > 0 ? fermiScale(state.guesses, state.over ? answer : undefined) : null;
+  // Log positioning, as the old chart: the same share of the track per power of ten.
+  const pos = (x: number) => scale
+    ? Math.max(2, Math.min(98, (Math.log10(x / scale.min) / Math.log10(scale.max / scale.min)) * 100))
+    : 0;
+
   const best = state.guesses.reduce<FermiGuess | null>((b, g) =>
     !b || Math.abs(Math.log(g.guess / answer)) < Math.abs(Math.log(b.guess / answer)) ? g : b, null);
   const note = (
@@ -330,6 +338,26 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
             </div>
           ))}
         </div>
+        {scale && (
+          <div className="yk-fstrip" data-yk-strip>
+            <div className="yk-fstrip__ends">
+              <span>{formatNumber(scale.min)}{scale.openLow && !state.over ? ' or less' : ''}</span>
+              <span>{formatNumber(scale.max)}{scale.openHigh && !state.over ? ' or more' : ''}</span>
+            </div>
+            <div className="yk-fstrip__track" role="img"
+              aria-label={state.over ? 'Your guesses and the answer on a scale' : 'Your guesses, and the range where the answer can still be'}>
+              {!state.over && (
+                <span className="yk-fstrip__band" data-yk-band
+                  style={{ left: `${pos(scale.low)}%`, width: `${Math.max(1, pos(scale.high) - pos(scale.low))}%` }} />
+              )}
+              {state.over && <span className="yk-fstrip__answer" data-yk-answer style={{ left: `${pos(answer)}%` }} />}
+              {state.guesses.map((g, i) => (
+                <span key={i} className="yk-fstrip__dot" data-yk-dot
+                  style={{ left: `${pos(g.guess)}%`, background: MARK_COLORS[g.fb.color] }} />
+              ))}
+            </div>
+          </div>
+        )}
         {!state.over && (
           <div className="yk-ftyped" data-yk-typed ref={typedRef} aria-label="Your guess">
             {inputVal ? (

@@ -439,6 +439,9 @@ async function fermiApp(ws) {
   await sleep(500);
   check('fermi: key 3 then Enter gives one guess row', (await evalJs(ws, FERMI_ROWS)) === 1, String(await evalJs(ws, FERMI_ROWS)));
   const row = await evalJs(ws, `(document.querySelector('[data-yk-board] [data-yk-guess]') || {}).textContent || ''`);
+  check('fermi strip: one orange band and one dot after one guess', await evalJs(ws, `document.querySelectorAll('[data-yk-board] [data-yk-strip] [data-yk-band]').length === 1 && document.querySelectorAll('[data-yk-strip] [data-yk-dot]').length === 1`));
+  const stripH = await evalJs(ws, `document.querySelector('[data-yk-strip]').getBoundingClientRect().height`);
+  check('fermi strip: compact (36 px or less)', stripH <= 36, String(stripH));
   check('fermi: the guess row shows Higher or Lower', /(Higher ↑|Lower ↓)/.test(row), row);
 
   check('fermi: pad key 7', await evalJs(ws, CLICK_DECK('7')));
@@ -447,6 +450,10 @@ async function fermiApp(ws) {
   check('fermi: Guess button', await evalJs(ws, CLICK_DECK('Guess')));
   await sleep(500);
   check('fermi: pad guess gives a second row', (await evalJs(ws, FERMI_ROWS)) === 2, String(await evalJs(ws, FERMI_ROWS)));
+  check('fermi strip: two dots after two guesses', (await evalJs(ws, `document.querySelectorAll('[data-yk-strip] [data-yk-dot]').length`)) === 2);
+  const geo2 = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('fermi: typed number still above the deck after two guesses', geo2.typedBottom <= geo2.deckTop + 0.5, JSON.stringify(geo2));
   check('fermi: pill counts tries left', /4 tries left/.test(await evalJs(ws, `document.querySelector('.yk-pill').textContent`)));
 
   // Keys do nothing while the help sheet is open.
