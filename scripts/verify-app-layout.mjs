@@ -14,6 +14,10 @@
 // localStorage is cleared between groups. Every page is checked for sideways
 // scrolling and script errors. Prints "ok"/"FAIL" per check, then
 // ALL CHECKS PASSED or the failed labels (exit code 1).
+//   PIN_DATE=YYYY-MM-DD node scripts/verify-app-layout.mjs ...  pins the page's clock
+//   to that day (noon), so a check can be run against any day's puzzles.
+//   ONLY=wordpool  runs only that game's group (needed with PIN_DATE, since the
+//   other groups work out today's puzzle with this computer's own clock).
 //
 // Groups are added per game (one per task of the app-layout plan).
 
@@ -25,6 +29,7 @@ const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applic
 const PORT = Number(process.env.CDP_PORT || 9231);
 const BASE = process.argv[2] || 'http://127.0.0.1:4176';
 const SHOTS = process.argv[3] || '';
+const ONLY = process.env.ONLY || '';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Capacitor's own core (bundled in the page) rebuilds window.Capacitor when it
@@ -1303,7 +1308,7 @@ async function wordpoolApp(ws) {
 
   // Nine found words on a small phone: the typed row and found words both stay in view.
   await clearStorage(ws);
-  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, 9))} true`);
+  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, Math.min(9, total - 1)))} true`);
   await nav(ws, '/wordpool/play');
   await wpTapWord(ws, 'plan');
   const vis = await evalJs(ws, `(() => { const mid = document.querySelector('.yk-game__middle').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect();
@@ -1491,21 +1496,30 @@ async function main() {
     await send(ws, 'Page.enable');
     await send(ws, 'Runtime.enable');
     await send(ws, 'Emulation.setFocusEmulationEnabled', { enabled: true });
+    if (process.env.PIN_DATE) {
+      await send(ws, 'Page.addScriptToEvaluateOnNewDocument', {
+        source: `(() => { const R = Date; const off = new R('${process.env.PIN_DATE}T12:00:00').getTime() - R.now();
+          class D extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+          window.Date = D; })();`,
+      });
+    }
     await send(ws, 'Page.addScriptToEvaluateOnNewDocument', {
       source: "window.__errs=[];window.addEventListener('error',e=>window.__errs.push({m:String(e.message),f:String(e.filename||'')}));window.addEventListener('unhandledrejection',e=>window.__errs.push({m:'rej:'+String(e.reason),f:''}));",
     });
     await setViewport(ws, PHONE);
+    // The first page must be a real one, so the pinned clock (PIN_DATE) is already in it when a group reads today's date.
+    if (process.env.PIN_DATE) await nav(ws, '/', 1200);
 
     // App pass.
     const bridge = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: APP_BRIDGE });
     console.log('── app pass');
-    await orderleApp(ws);
-    await fermiApp(ws);
-    await quizApp(ws);
-    await lettermixApp(ws);
-    await lettermixHard(ws);
-    await changebyoneApp(ws);
-    await wordpoolApp(ws);
+    if (!ONLY || ONLY === 'orderle') await orderleApp(ws);
+    if (!ONLY || ONLY === 'fermi') await fermiApp(ws);
+    if (!ONLY || ONLY === 'quiz') await quizApp(ws);
+    if (!ONLY || ONLY === 'lettermix') await lettermixApp(ws);
+    if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
+    if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
+    if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -1525,12 +1539,12 @@ async function main() {
 
     // Web pass.
     console.log('── web pass');
-    await orderleWeb(ws);
-    await fermiWeb(ws);
-    await quizWeb(ws);
-    await lettermixWeb(ws);
-    await changebyoneWeb(ws);
-    await wordpoolWeb(ws);
+    if (!ONLY || ONLY === 'orderle') await orderleWeb(ws);
+    if (!ONLY || ONLY === 'fermi') await fermiWeb(ws);
+    if (!ONLY || ONLY === 'quiz') await quizWeb(ws);
+    if (!ONLY || ONLY === 'lettermix') await lettermixWeb(ws);
+    if (!ONLY || ONLY === 'changebyone') await changebyoneWeb(ws);
+    if (!ONLY || ONLY === 'wordpool') await wordpoolWeb(ws);
 
     ws.close();
   } finally {
