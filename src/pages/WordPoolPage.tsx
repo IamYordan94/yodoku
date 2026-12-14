@@ -215,10 +215,12 @@ function WordPoolGame() {
     }
   }, [input, level, category, foundWords, hint, isDaily, isComplete, puzzleDate, say]);
 
-  // A long run of found words never pushes the typed word below the deck.
+  // The found words sit above the typed word; when they grow, the card scrolls up
+  // and the typed word stays in view above the deck.
+  const foundCount = foundWords.length;
   useEffect(() => {
-    if (input.length > 0) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [input.length]);
+    if (input.length > 0 || foundCount > 0) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [input.length, foundCount]);
 
   // ── Physical keyboard listener ────────────────────────────────────────────
   // Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held, or when a
@@ -376,15 +378,15 @@ function WordPoolGame() {
         )}
       >
         <div>
-          {isComplete ? (
-            <p className="yk-wnote">Level cleared.</p>
-          ) : (
-            <div className="yk-wtyped" data-yk-typed ref={typedRef} aria-label="Your word">{input.toUpperCase()}</div>
-          )}
           {foundWords.length > 0 && (
             <div className="yk-wfounds">
               {foundWords.map((w) => <span key={w} className="yk-wfound">{w}</span>)}
             </div>
+          )}
+          {isComplete ? (
+            <p className="yk-wnote">Level cleared.</p>
+          ) : (
+            <div className="yk-wtyped" data-yk-typed ref={typedRef} aria-label="Your word">{input.toUpperCase()}</div>
           )}
         </div>
       </GameScreen>

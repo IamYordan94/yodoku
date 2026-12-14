@@ -54,7 +54,7 @@
   overflow-wrap: anywhere;
 }
 
-/* The board: the typed word on top (it never hides below the deck), then the found words. */
+/* The board: the found words, then the typed word last, directly above the deck. */
 .yk-wtyped {
   display: flex;
   align-items: center;
@@ -85,7 +85,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-bottom: 12px;
 }
 .yk-wfound {
   padding: 5px 10px;

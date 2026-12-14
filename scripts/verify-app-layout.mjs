@@ -1301,6 +1301,21 @@ async function wordpoolApp(ws) {
   check('wordpool: the next hint still reveals a letter position', /💡/.test(await evalJs(ws, WP_HINT)) && /·|The word is/.test(await evalJs(ws, WP_HINT)), await evalJs(ws, WP_HINT));
   await pageHealthy(ws, 'wordpool mid-level');
 
+  // Nine found words on a small phone: the typed row and found words both stay in view.
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, 9))} true`);
+  await nav(ws, '/wordpool/play');
+  await wpTapWord(ws, 'plan');
+  const vis = await evalJs(ws, `(() => { const mid = document.querySelector('.yk-game__middle').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+    const t = document.querySelector('[data-yk-typed]').getBoundingClientRect();
+    const top = Math.max(mid.top, 0), bot = Math.min(mid.bottom, d.top);
+    const chips = [...document.querySelectorAll('.yk-wfound')].filter((c) => { const r = c.getBoundingClientRect(); return r.top >= top - 0.5 && r.bottom <= bot + 0.5; }).length;
+    const order = document.querySelector('.yk-wfounds').compareDocumentPosition(document.querySelector('[data-yk-typed]')) & Node.DOCUMENT_POSITION_FOLLOWING;
+    return { typedBottom: t.bottom, deckTop: d.top, chips, chipsBeforeTyped: !!order }; })()`);
+  check('wordpool 9 found: typed row above the deck at 360 x 640', vis.typedBottom <= vis.deckTop + 0.5, JSON.stringify(vis));
+  check('wordpool 9 found: at least one found-word chip fully visible', vis.chips >= 1, JSON.stringify(vis));
+  check('wordpool 9 found: found words come before the typed row', vis.chipsBeforeTyped, JSON.stringify(vis));
+
   // Win level 1: all but one word and one hint saved, then the last word.
   await clearStorage(ws);
   await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, -1))} localStorage.setItem('yodoku_wordpool_daily_hints', JSON.stringify({ '${today}_1': 1 })); true`);
@@ -1432,6 +1447,10 @@ async function wordpoolShots(ws) {
   await evalJs(ws, CLICK_DECK('Hint'));
   await sleep(500);
   await wpTapWord(ws, L1.words[L1.words.length - 1].slice(0, 3));
+  const v3 = await evalJs(ws, `(() => { const mid = document.querySelector('.yk-game__middle').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+    const inside = (r) => r.top >= Math.max(mid.top, 0) - 0.5 && r.bottom <= Math.min(mid.bottom, d.top) + 0.5;
+    return { chips: [...document.querySelectorAll('.yk-wfound')].filter((c) => inside(c.getBoundingClientRect())).length, title: inside(document.querySelector('.yk-card__main').getBoundingClientRect()) }; })()`);
+  check('wordpool 390 x 844 with 3 found: all three chips and the card title visible', v3.chips === 3 && v3.title, JSON.stringify(v3));
   await shot(ws, 'wordpool-game');
   await evalJs(ws, `${wpSession(today, 1, L1.words.slice(0, -1))} true`);
   await nav(ws, '/wordpool/play');
