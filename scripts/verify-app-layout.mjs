@@ -456,6 +456,16 @@ async function fermiApp(ws) {
   check('fermi: typed number still above the deck after two guesses', geo2.typedBottom <= geo2.deckTop + 0.5, JSON.stringify(geo2));
   check('fermi: pill counts tries left', /4 tries left/.test(await evalJs(ws, `document.querySelector('.yk-pill').textContent`)));
 
+  // Enter on a focused control belongs to that control: ? opens help, no guess is made.
+  const rowsBefore = await evalJs(ws, FERMI_ROWS);
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('fermi: Enter on the focused ? button opens help and adds no guess',
+    (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await evalJs(ws, FERMI_ROWS)) === rowsBefore, `rows ${rowsBefore} -> ${await evalJs(ws, FERMI_ROWS)}`);
+  await pressEscape(ws);
+
   // Keys do nothing while the help sheet is open.
   await evalJs(ws, `document.querySelector('[data-yk-help]').click()`);
   await sleep(400);
@@ -503,6 +513,13 @@ async function fermiWeb(ws) {
   await evalJs(ws, KEY_DOWN('Enter'));
   await sleep(500);
   check('fermi web: key 5 then Enter gives one guess row', (await evalJs(ws, FERMI_ROWS)) === 1, String(await evalJs(ws, FERMI_ROWS)));
+  for (const k of ['1', ',', '5', '0', '0']) await evalJs(ws, KEY_DOWN(k));
+  await sleep(150);
+  check('fermi web: typed comma stays a comma', (await evalJs(ws, TYPED)).includes('1,500'), JSON.stringify(await evalJs(ws, TYPED)));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(500);
+  const lastRow = await evalJs(ws, `[...document.querySelectorAll('[data-yk-board] [data-yk-guess]')].pop()?.textContent || ''`);
+  check('fermi web: 1,500 is read as 1.5 thousand, not 1.5', (await evalJs(ws, FERMI_ROWS)) === 2 && lastRow.includes('1.5 thousand'), lastRow);
   check('fermi web: no ad place while playing', !(await evalJs(ws, HAS('[data-yk-ad]'))));
   for (let i = 0; i < 6 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))); i++) {
     await evalJs(ws, KEY_DOWN('1')); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500);

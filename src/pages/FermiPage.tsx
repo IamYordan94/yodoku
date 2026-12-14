@@ -213,11 +213,14 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
       if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (state.over) return;
       if (/^[0-9.,]$/.test(e.key)) {
-        type(e.key === ',' ? '.' : e.key);
+        // A comma stays a comma: readNumber decides what "1,500" means.
+        type(e.key);
       } else if (e.key === 'Backspace') {
         type('⌫');
       } else if (e.key === 'Enter') {
-        // Stops a focused pad button from also being pressed by this Enter.
+        // On a button or link, Enter belongs to that control (help, back, a pad key).
+        const t = e.target;
+        if (t instanceof Element && t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]')) return;
         e.preventDefault();
         submit();
       }
@@ -303,6 +306,8 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
                 data-haptic
                 className={`yk-fkey-btn${key.length > 1 ? ' is-word' : ''}${key === '⌫' ? ' is-back' : ''}`}
                 aria-label={key === '⌫' ? 'Delete' : undefined}
+                // A mouse click must not leave focus here, or Enter would press this key again.
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => type(key)}
               >
                 {key.trim()}
