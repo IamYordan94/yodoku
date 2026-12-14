@@ -12,7 +12,7 @@
     "serve:dist": "node scripts/serve-dist.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node scripts/test-calendar.mjs && node scripts/plan-calendar.mjs --check && node scripts/test-quiz-logic.mjs && node scripts/test-quiz-storage.mjs && node scripts/test-ad-guard.mjs && node scripts/test-answer-words.mjs && node scripts/test-lettermix-logic.mjs && node scripts/validate-cbo.mjs && node scripts/test-fermi-logic.mjs && node scripts/test-seven-boards.mjs && node scripts/test-seven-tiers.mjs && node scripts/test-wordpool-hints.mjs && node scripts/validate-wordpool.mjs && node scripts/test-next-reset.mjs && node scripts/test-plus.mjs && node scripts/test-supply.mjs && node scripts/test-play-log.mjs",
+    "test": "node scripts/test-calendar.mjs && node scripts/plan-calendar.mjs --check && node scripts/test-quiz-logic.mjs && node scripts/test-quiz-storage.mjs && node scripts/test-ad-guard.mjs && node scripts/test-answer-words.mjs && node scripts/test-lettermix-logic.mjs && node scripts/validate-cbo.mjs && node scripts/test-fermi-logic.mjs && node scripts/test-seven-boards.mjs && node scripts/test-seven-tiers.mjs && node scripts/test-wordpool-hints.mjs && node scripts/validate-wordpool.mjs && node scripts/test-next-reset.mjs && node scripts/test-plus.mjs && node scripts/test-supply.mjs && node scripts/test-play-log.mjs && node scripts/test-app-core.mjs",
     "test:cbo": "node scripts/validate-cbo.mjs",
     "test:lettermix": "node scripts/test-lettermix-logic.mjs",
     "cbo:words": "node scripts/build-cbo-words.mjs",
