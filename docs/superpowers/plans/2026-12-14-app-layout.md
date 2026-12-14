@@ -15,7 +15,7 @@
 - Branch `feat/app-polish`. Never push, never merge to `main`, never build a release or upload to Play: each needs the owner's new yes.
 - `git add` with explicit paths only. Never commit `YODOKU-ONE-YEAR-PLAN.md`, `docs/AUDIT-2026-12-12.md`, `docs/PRE-PRODUCTION-FIXES-2026-12-12.md`, `docs/review/`, `docs/reviews/`. Never open `.env*`, keystores or `android/keystore.properties`.
 - Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-- No `<input>` or `<textarea>` anywhere inside a game screen. Physical keys work through a `window` `keydown` listener that ignores events with Ctrl, Meta or Alt held and does nothing while a sheet or panel is open.
+- No `<input>` or `<textarea>` anywhere inside a game screen. Physical keys work through a `window` `keydown` listener that ignores events with Ctrl, Meta or Alt held and does nothing while a sheet or panel is open (`hasOverlay()` from `src/utils/overlayStack.ts`); this also applies to the existing listeners in ORDERLE, Change by One and Word Pool.
 - Colours: ink `#141414`, paper `#f6f3ec`, lime `#d9f24b`, muted `#5f5e5a`. Game accents: lettermix `#ff5a5f`, changebyone `#5bc9ff`, wordpool `#7aa7ff`, orderle `#39c96b`, fermi `#ff6b35`, quiz `#a78bfa`, seven `#e7b10a`. A game's accent is used only for its name, card tag, progress segment and small accents.
 - Cards: white, 2.5 px ink border, hard `4px 4px 0 #141414` shadow. Inter for text, JetBrains Mono for labels (both already bundled).
 - Every button at least 44 × 44 px; letter keys may be narrower but at least 44 px tall. Nothing cut off or scrolling sideways at 360 px width.
@@ -69,7 +69,8 @@
   - `stars.ts`: `type Stars = 0|1|2|3`; `starsByHints(hints: number): Stars`; `starsChangeByOne(moves: number, optimal: number): Stars`; `starsOrderle(won: boolean, attempts: number, optimal: number): Stars`; `starsFermi(won: boolean, attempts: number): Stars`; `starsQuiz(correct: number, total: number): Stars`; `starsSeven(tierLabel: string): Stars`.
   - `shareText.ts`: `formatShareDate(date: string): string`; `buildShareText(o: { gameName: string; date: string; stars: number; resultLine: string; streak: number }): string`.
   - `doneLog.ts`: `DONE_KEY = 'yodoku_done_v1'`, `HELP_KEY = 'yodoku_help_seen_v1'`, `DONE_EVENT = 'yk-done-change'`; `type DoneLog = Record<string, string[]>`; `readDoneLog(raw: string | null): DoneLog`; `addDone(log: DoneLog, date: string, id: string): DoneLog | null` (null when already present); `doneIdsFor(playLog: Record<string, string[]>, doneLog: DoneLog, date: string): string[]`; `nextUndone(order: readonly string[], done: readonly string[], after?: string): string | null`; `loadDoneLog(): DoneLog`; `isDone(id: string, date: string): boolean`; `markDone(id: string, date: string): void`; `helpSeen(id: string): boolean`; `markHelpSeen(id: string): void`.
-  - `overlayStack.ts`: `pushOverlay(close: () => void): () => void` (returns a remover); `closeTopOverlay(): boolean`.
+  - `overlayStack.ts`: `pushOverlay(close: () => void): () => void` (returns a remover); `closeTopOverlay(): boolean`; `hasOverlay(): boolean` (game keydown listeners use it to do nothing while a sheet or panel is open).
+  - `nextUndone` searches the order starting just after `after` and wrapping round; `after` itself is never returned.
 
 - [ ] **Step 1: Write the failing test `scripts/test-app-core.mjs`**
 
@@ -113,8 +114,10 @@ eq(eventsDispatched, 1); markDone('orderle', '2026-12-13'); eq(eventsDispatched,
 eq(helpSeen('fermi'), false); markHelpSeen('fermi'); eq(helpSeen('fermi'), true)
 // overlayStack
 const closed = []; const rmA = pushOverlay(() => closed.push('a')); pushOverlay(() => closed.push('b'))
+eq(hasOverlay(), true)
 eq(closeTopOverlay(), true); eq(closed, ['b'])     // closes only the top one
-rmA(); eq(closeTopOverlay(), false)                // nothing left
+rmA(); eq(closeTopOverlay(), false); eq(hasOverlay(), false)   // nothing left
+eq(nextUndone(GAME_ORDER, [], 'seven'), 'lettermix'); eq(nextUndone(['a','b'], ['b'], 'a'), null)   // never returns `after`
 ```
 
 - [ ] **Step 2: Run it to make sure it fails**
@@ -124,7 +127,7 @@ Expected: error `Cannot find module …/src/utils/gameMeta.ts`.
 
 - [ ] **Step 3: Implement the five modules**
 
-Values: names `Clear the String`, `Change by One`, `Word Pool`, `ORDERLE`, `FERMI`, `Quiz Master`, `7 Letters`; kinds `Words`, `Word ladder`, `Categories`, `Put in order`, `Estimate`, `Trivia`, `Make words`; initials `C`, `C`, `W`, `O`, `F`, `Q`, `7`. `starsQuiz` works on `correct / total` (≥ 0.9 → 3, ≥ 0.6 → 2, ≥ 0.3 → 1). `starsSeven` matches the labels in `TIER_LADDER` of `src/utils/sevenLettersLogic.ts`. `formatShareDate` splits the string (no `Date` parsing, so no time-zone shift). `markDone` keeps the newest 800 dates, writes `DONE_KEY`, and calls `window.dispatchEvent(new Event(DONE_EVENT))` only when the log changed and `window` exists. Bad JSON or wrong shapes read as empty.
+Values: names `Clear the String`, `Change by One`, `Word Pool`, `ORDERLE`, `FERMI`, `Quiz Master`, `7 Letters`; kinds `Words`, `Word ladder`, `Categories`, `Put in order`, `Estimate`, `Trivia`, `Make words`; initials `C`, `C`, `W`, `O`, `F`, `Q`, `7`. `starsQuiz` works on `correct / total` (≥ 0.9 → 3, ≥ 0.6 → 2, ≥ 0.3 → 1), compared in whole numbers (`correct * 10 >= total * 9`, and so on) so no rounding slips in. `starsSeven` matches the labels in `TIER_LADDER` of `src/utils/sevenLettersLogic.ts`. `formatShareDate` splits the string (no `Date` parsing, so no time-zone shift). `markDone` keeps the newest 800 dates, writes `DONE_KEY`, and calls `window.dispatchEvent(new Event(DONE_EVENT))` only when the log changed and `window` exists. Bad JSON or wrong shapes read as empty.
 
 - [ ] **Step 4: Run the tests**
 
@@ -159,7 +162,7 @@ git commit -m "App layout: shared rules for stars, share text, done games and pa
 
 - [ ] **Step 1: Write the failing check `scripts/verify-app-layout.mjs`**
 
-Copy the CDP helpers (`send`, `check`, `evalJs`, `nav`, `drainErrors`, `overflow`) from `scripts/verify-player-wishlist.mjs`. Usage `node scripts/verify-app-layout.mjs http://127.0.0.1:4176`; CDP port 9231; viewport 360 × 640. Two passes: **app mode** injects the Capacitor bridge before page scripts exactly as `scripts/verify-native-shell.mjs` part (e) does with `Page.addScriptToEvaluateOnNewDocument` (do not use `?native=1`: it is lost on the first in-app navigation); **web mode** injects nothing. Clear localStorage between groups. Groups are added per task; this task adds `orderle`:
+Copy the CDP helpers (`send`, `check`, `evalJs`, `nav`, `drainErrors`, `overflow`) from `scripts/verify-player-wishlist.mjs`. Usage `node scripts/verify-app-layout.mjs http://127.0.0.1:4176`; CDP port 9231; viewport 360 × 640. Two passes: **app mode** injects the Capacitor bridge before page scripts exactly as `scripts/verify-native-shell.mjs` part (e) does with `Page.addScriptToEvaluateOnNewDocument` (do not use `?native=1`: it is lost on the first in-app navigation); if the injected bridge makes Capacitor plugin calls throw, extend the stub so those calls resolve quietly rather than filtering errors out, and if that cannot be done, filter only errors that name a Capacitor plugin and list them in the report; **web mode** injects nothing. Clear localStorage between groups. Groups are added per task; this task adds `orderle`:
 
 - app `/orderle/play`, fresh storage: `[data-yk-sheet="help"]` present; `[data-yk-topbar]` present; `document.querySelectorAll('button[aria-label="Menu"], input, textarea').length === 0` (the old layout header is gone); press Escape → sheet gone and `JSON.parse(localStorage.yodoku_help_seen_v1)` includes `orderle`; reload → no help sheet.
 - swap tiles 1 and 2 by clicking until `[data-yk-sheet="result"]` appears (at most 8 swaps) → `loadDoneLog` storage for today includes `orderle`; reload → result panel shown again; press Escape → board visible, no panel.
