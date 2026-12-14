@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import '../../components/app/app.css';
 import NextDailyCountdown from '../../components/NextDailyCountdown';
 import NativeReminderCard from '../../components/NativeReminderCard';
+import UpdateNotice from '../../components/UpdateNotice';
+import { useGamesWaitingForUpdate } from '../../utils/appSupply';
+import type { SupplyGame } from '../../utils/supply';
 import { useDoneIds } from '../../components/game/useDoneIds';
 import { useToday } from '../../components/app/useToday';
 import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMeta';
@@ -13,6 +16,11 @@ import { currentStreak } from '../../utils/playLogCore';
 const dateLine = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
 
+// The supply list names Change by One 'cbo'.
+const SUPPLY_KEY: Record<GameId, SupplyGame> = {
+  lettermix: 'lettermix', changebyone: 'cbo', wordpool: 'wordpool', orderle: 'orderle', fermi: 'fermi', quiz: 'quiz', seven: 'seven',
+};
+
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export default function TodayTab() {
@@ -20,6 +28,7 @@ export default function TodayTab() {
   const done = useDoneIds(today);
   // Counted on every redraw, and the page redraws when the done list changes.
   const streak = currentStreak(recordToday(), today);
+  const waiting = useGamesWaitingForUpdate();
   const next = nextUndone(GAME_ORDER, done) as GameId | null;
 
   return (
@@ -70,6 +79,7 @@ export default function TodayTab() {
           {GAME_ORDER.map((id) => {
             const meta = GAME_META[id];
             const isDone = done.includes(id);
+            const isWaiting = waiting.includes(SUPPLY_KEY[id]);
             return (
               <Link
                 key={id}
@@ -77,12 +87,13 @@ export default function TodayTab() {
                 className="yk-arow"
                 data-yk-row
                 data-done={isDone ? '' : undefined}
-                aria-label={`${meta.name}, ${meta.kind}${isDone ? ', done' : ''}`}
+                aria-label={`${meta.name}, ${meta.kind}${isDone ? ', done' : ''}${isWaiting ? ', new after update' : ''}`}
               >
                 <span className="yk-row__tile" style={{ background: meta.accent }} aria-hidden="true">{meta.initial}</span>
                 <span className="yk-row__text">
                   <span className="yk-row__name">{meta.name}</span>
                   <span className="yk-row__kind">{meta.kind}</span>
+                  {isWaiting && <span className="yk-row__new" data-yk-new>new after update</span>}
                 </span>
                 <span className="yk-row__end" aria-hidden="true">
                   {isDone ? (
@@ -97,6 +108,9 @@ export default function TodayTab() {
             );
           })}
         </div>
+
+        {/* New puzzles come with the next update (as on the old Home). */}
+        <UpdateNotice games={waiting} />
 
         {/* Daily reminder nudge: shown until the reminder is switched on (it stays in Settings). */}
         <NativeReminderCard />

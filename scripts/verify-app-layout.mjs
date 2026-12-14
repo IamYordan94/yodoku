@@ -1898,6 +1898,74 @@ async function tabsApp(ws) {
   check('tabs: no tab bar on /privacy', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
 }
 
+// ── Android Back on the tabs, and the "new after update" notice ──────────────
+// The injected bridge makes @capacitor/app use its web version, whose listeners
+// can be fired by hand: that is the phone's Back button here.
+const BACK = `(Capacitor.Plugins.App.notifyListeners('backButton', {}), true)`;
+const PATH = 'location.pathname';
+const EXIT_TOAST = `/press back again to exit/i.test(document.body.innerText)`;
+const clickTab = (href) => `(document.querySelector('[data-yk-tabbar] a[href="${href}"]').click(), true)`;
+
+async function tabsBack(ws) {
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await nav(ws, '/');
+  const back = async () => { await evalJs(ws, BACK); await sleep(450); };
+
+  // Today -> Past -> Today -> Back: the exit toast, still on Today.
+  await evalJs(ws, clickTab('/past')); await sleep(400);
+  await evalJs(ws, clickTab('/')); await sleep(400);
+  const histBefore = await evalJs(ws, 'history.length');
+  await evalJs(ws, clickTab('/past')); await sleep(300);
+  await evalJs(ws, clickTab('/')); await sleep(300);
+  check('tabs back: switching tabs does not grow the history', (await evalJs(ws, 'history.length')) === histBefore, String(histBefore));
+  await back();
+  check('tabs back: Back on Today shows the exit toast', await evalJs(ws, EXIT_TOAST));
+  check('tabs back: Back on Today stays on /', (await evalJs(ws, PATH)) === '/', await evalJs(ws, PATH));
+
+  // Past -> Back -> Today.
+  await evalJs(ws, clickTab('/past')); await sleep(400);
+  await back();
+  check('tabs back: Back on Past goes to /', (await evalJs(ws, PATH)) === '/', await evalJs(ws, PATH));
+  // Stats and More too.
+  await evalJs(ws, clickTab('/stats')); await sleep(400);
+  await back();
+  check('tabs back: Back on Stats goes to /', (await evalJs(ws, PATH)) === '/', await evalJs(ws, PATH));
+  await evalJs(ws, clickTab('/settings')); await sleep(400);
+  await back();
+  check('tabs back: Back on More goes to /', (await evalJs(ws, PATH)) === '/', await evalJs(ws, PATH));
+
+  // Game -> help sheet -> Back closes the sheet; Back again leaves the game for Today.
+  await evalJs(ws, `(document.querySelector('[data-yk-row]').click(), true)`); await sleep(1500);
+  check('tabs back: a row opens its game', /\/play/.test(await evalJs(ws, PATH)), await evalJs(ws, PATH));
+  await evalJs(ws, `(document.querySelector('[data-yk-help]').click(), true)`); await sleep(500);
+  check('tabs back: the help sheet is open', await evalJs(ws, HAS('[data-yk-sheet]')));
+  await back();
+  check('tabs back: Back closes the sheet and the game stays', !(await evalJs(ws, HAS('[data-yk-sheet]'))) && /\/play/.test(await evalJs(ws, PATH)), await evalJs(ws, PATH));
+  await back();
+  check('tabs back: Back on the game goes to /', (await evalJs(ws, PATH)) === '/', await evalJs(ws, PATH));
+}
+
+// expectWaiting false: today is inside every game's built-in supply, so nothing shows.
+// expectWaiting true: run with PIN_DATE past the supply (ONLY=supply), so games are waiting.
+async function tabsSupply(ws, expectWaiting) {
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await nav(ws, '/');
+  const notice = await evalJs(ws, `!!document.querySelector('a[href*="play.google"]')`);
+  const tags = await evalJs(ws, `document.querySelectorAll('[data-yk-new]').length`);
+  if (expectWaiting) {
+    check('supply: waiting games show the notice', notice === true);
+    check('supply: waiting games have the tag on their row', tags > 0, String(tags));
+    const fit = await evalJs(ws, `[...document.querySelectorAll('[data-yk-row]')].filter((r) => r.querySelector('[data-yk-new]')).every((r) => { const n = r.querySelector('.yk-row__name'); const b = r.getBoundingClientRect(); return n.getBoundingClientRect().height < 30 && r.scrollWidth <= b.width + 1; })`);
+    check('supply: the tag does not wrap the name or overflow the row', fit === true);
+  } else {
+    check('supply: nothing waiting, no notice', notice === false);
+    check('supply: nothing waiting, no tag', tags === 0, String(tags));
+  }
+  await nav(ws, '/');
+}
+
 async function tabsWeb(ws) {
   await clearStorage(ws);
   await nav(ws, '/');
@@ -1968,6 +2036,9 @@ async function main() {
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
     if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
+    if (!ONLY || ONLY === 'tabs') await tabsBack(ws);
+    if (!ONLY || ONLY === 'tabs') await tabsSupply(ws, false);
+    if (ONLY === 'supply') await tabsSupply(ws, true);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);

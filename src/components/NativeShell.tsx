@@ -12,8 +12,8 @@
 // Everything is a no-op on the web, and with ?native=1 on localhost it can be
 // exercised end-to-end (the toast + back handling are safe to test on desktop).
 
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { isNativeApp } from '../utils/platform';
 import {
@@ -31,6 +31,12 @@ const EXIT_WINDOW_MS = 2000;
 
 export default function NativeShell() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // The Back listener is registered once; it reads the current page from here.
+  const pathRef = useRef(pathname);
+  useEffect(() => {
+    pathRef.current = pathname;
+  }, [pathname]);
 
   // Status bar: dark-header pages get light icons, /plus (paper top) dark icons.
   useEffect(() => {
@@ -49,7 +55,13 @@ export default function NativeShell() {
     const sub = CapApp.addListener('backButton', () => {
       // An open sheet or panel closes first; Back never leaves the game under it.
       if (closeTopOverlay()) return;
-      if (canGoBackInApp()) {
+      // Tabs: Back from Past, Stats or More goes to Today; Back on Today leaves the app (double press).
+      const here = pathRef.current;
+      if (here === '/past' || here === '/stats' || here === '/settings') {
+        navigate('/', { replace: true });
+        return;
+      }
+      if (here !== '/' && canGoBackInApp()) {
         window.history.back();
         return;
       }
@@ -65,7 +77,7 @@ export default function NativeShell() {
     return () => {
       sub.then((h) => h.remove()).catch(() => undefined);
     };
-  }, []);
+  }, [navigate]);
 
   // Tap sound. Silent unless sound is switched on (utils/settings.ts).
   useEffect(() => {

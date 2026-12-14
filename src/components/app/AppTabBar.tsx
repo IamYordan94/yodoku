@@ -41,7 +41,7 @@ export default function AppTabBar() {
       {TABS.map((t) => {
         const active = pathname === t.to;
         return (
-          <Link key={t.to} to={t.to} className="yk-tab" aria-current={active ? 'page' : undefined}>
+          <Link key={t.to} to={t.to} replace className="yk-tab" aria-current={active ? 'page' : undefined}>
             <span className="yk-tab__pill">
               <svg className="yk-app-ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[t.to]}</svg>
             </span>
