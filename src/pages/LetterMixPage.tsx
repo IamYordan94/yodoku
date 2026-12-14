@@ -43,7 +43,7 @@ const resumeKey = (p: Puzzle, today: string): string =>
 const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
   'A string of scrambled letters hides several words. Find them all to clear the string.',
   'Tap letters to pick them in any order, then press Submit. Any valid English word is accepted. Matched letters disappear, so the order you remove words matters: some letters are shared.',
-  'Stuck? Press Hint for a progressive clue about a word that is still hidden. Lime words on the card are hidden words you found, pale ones are bonus words, dashed boxes are words still to find.',
+  'Stuck? Press Hint for a progressive clue about a word that is still hidden. Lime words on the card are hidden words you found, pale ones are bonus words, dashed boxes are words still to find. Start over puts the level back to its full string.',
 ];
 
 const HELP_STARS = [
@@ -54,9 +54,10 @@ const HELP_STARS = [
 
 const pluralHints = (n: number) => `${n} ${n === 1 ? 'hint' : 'hints'}`;
 
-/** Enter, Backspace and letters belong to a focused button, link or the like. */
-const onControl = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]');
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
 
 /** Loading and error states sit in a padded box with a way back (no layout header in the app). */
 function State({ children }: { children: ReactNode }) {
@@ -153,16 +154,19 @@ function LetterMixGame() {
   const isWon = !!(puzzle && foundSolutionWords.length === puzzle.solutionWords.length);
 
   // "Stuck" is only honest when NO remaining valid word can be formed from the
-  // leftover letters (solution words or any other common word).
+  // leftover letters (solution words or any other common word). Fewer than 2
+  // letters left on an unwon level is always stuck (every bonus word eats letters
+  // a hidden word needs). Not decided until the puzzle and the word list are loaded.
   const isStuck = useMemo(() => {
-    if (isWon || letters.length < 2) return false;
+    if (!puzzle || !puzzleLoaded || commonLoading || isWon) return false;
+    if (letters.length < 2) return true;
     return !hasFormableWord(
       letters.join(''),
       foundWords,
       puzzle?.solutionWords ?? [],
       (len) => getCommonEnglishWordsByLength(len)
     );
-  }, [letters, puzzle, foundWords, isWon]);
+  }, [letters, puzzle, puzzleLoaded, commonLoading, foundWords, isWon]);
   const over = isWon || isStuck;
 
   const toggleLetter = (index: number) => {
@@ -295,12 +299,12 @@ function LetterMixGame() {
   }, [selectedIndices.length]);
 
   // Physical keys: a letter picks the first matching free tile, Backspace drops
-  // the last pick, Enter submits. Nothing while a sheet or panel is open, with
-  // Ctrl/Meta/Alt held, or when a button or link has the focus (the key is theirs).
+  // the last pick, Enter submits. Nothing while a sheet or panel is open or with
+  // Ctrl/Meta/Alt held; Enter on a focused button or link is that control's.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (over || onControl(e.target)) return;
+      if (over || yieldsToControl(e)) return;
       if (e.key === 'Enter') {
         e.preventDefault();
         submit();
@@ -378,13 +382,16 @@ function LetterMixGame() {
   const unfound = puzzle.solutionWords.filter(w => !foundWords.includes(w));
   const nextLevel = level === 'easy' ? 'medium' : level === 'medium' ? 'hard' : null;
 
+  // Only Easy counts the game: a share for another level names that level.
+  const levelTag = puzzle.level === 'easy' ? '' : `${puzzle.level === 'medium' ? 'Medium' : 'Hard'} · `;
+
   const summary: ResultSummary = isWon
     ? {
         game: 'lettermix',
         outcome: 'solved',
         stars: starsByHints(hintsUsed),
         title: 'String cleared',
-        resultLine: `All ${total} words found${hintsUsed > 0 ? `, ${pluralHints(hintsUsed)}` : ''}`,
+        resultLine: `${levelTag}All ${total} words found${hintsUsed > 0 ? `, ${pluralHints(hintsUsed)}` : ''}`,
         note: bonusWords.length > 0
           ? <p>{bonusWords.length === 1 ? '1 bonus word' : `${bonusWords.length} bonus words`}: {bonusWords.join(', ')}</p>
           : undefined,
@@ -394,7 +401,7 @@ function LetterMixGame() {
         outcome: 'stuck',
         stars: 0,
         title: 'No moves left',
-        resultLine: `Stuck with ${foundCount} of ${total} found`,
+        resultLine: `${levelTag}Stuck with ${foundCount} of ${total} found`,
         answer: unfound.map(w => w.toUpperCase()).join(', '),
         bestAttempt: bonusWords.length > 0 ? `${foundWords.length} words found in total` : undefined,
       };
@@ -442,20 +449,33 @@ function LetterMixGame() {
           </>
         }
         status={
-          <div className="yk-lchips">
-            {LEVELS.map((l) => (
+          <div className="yk-lleft">
+            <div className="yk-lchips">
+              {LEVELS.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  className={`yk-lchip${l === puzzle.level ? ' is-on' : ''}`}
+                  data-yk-level={l}
+                  aria-pressed={l === puzzle.level}
+                  onMouseDown={keep}
+                  onClick={() => switchLevel(l)}
+                >
+                  {l === 'easy' ? 'Easy' : l === 'medium' ? 'Medium' : 'Hard'}
+                </button>
+              ))}
+            </div>
+            {!isWon && foundWords.length > 0 && (
               <button
-                key={l}
                 type="button"
-                className={`yk-lchip${l === puzzle.level ? ' is-on' : ''}`}
-                data-yk-level={l}
-                aria-pressed={l === puzzle.level}
+                className="yk-lstart"
+                data-yk-startover
                 onMouseDown={keep}
-                onClick={() => switchLevel(l)}
+                onClick={handleReset}
               >
-                {l === 'easy' ? 'Easy' : l === 'medium' ? 'Medium' : 'Hard'}
+                Start over
               </button>
-            ))}
+            )}
           </div>
         }
         pill={`${foundCount} of ${total} found`}
