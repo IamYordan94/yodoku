@@ -660,6 +660,206 @@ async function quizShots(ws) {
   await setViewport(ws, PHONE);
 }
 
+// ── Clear the String ────────────────────────────────────────────────────────
+/** Today's puzzles, read from the data file (not from the app). */
+function todayLetterMix() {
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const all = JSON.parse(readFileSync(new URL('../public/data/lettermix-puzzles.json', import.meta.url), 'utf8'));
+  return { today, byLevel: Object.fromEntries(all.filter((p) => p.date === today).map((p) => [p.level, p])) };
+}
+const LM_TILES = `[...document.querySelectorAll('[data-yk-deck] [data-yk-letter]')]`;
+const LM_STATUS_BTNS = `[...document.querySelectorAll('.yk-status button:not([data-yk-help])')].map((b) => b.textContent.trim()).join('|')`;
+const LM_FEEDBACK = `(document.querySelector('.yk-feedback') || {}).textContent || ''`;
+const LM_PILL = `document.querySelector('.yk-pill').textContent.trim()`;
+const LM_STARS = `document.querySelectorAll('[data-yk-sheet="result"] .yk-star:not(.yk-star--empty)').length`;
+const typedLetters = async (ws) => (await evalJs(ws, `((document.querySelector('[data-yk-typed] .yk-ltyped__val') || {}).textContent || '')`)).length;
+
+async function lettermixApp(ws) {
+  const { today, byLevel } = todayLetterMix();
+  const easy = byLevel.easy;
+  const n = easy.solutionWords.length;
+  await clearStorage(ws);
+  await nav(ws, '/lettermix/play');
+  check('lettermix app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('lettermix help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  check('lettermix has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('lettermix: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('lettermix: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  check('lettermix: level chips Easy, Medium, Hard', (await evalJs(ws, LM_STATUS_BTNS)) === 'Easy|Medium|Hard', await evalJs(ws, LM_STATUS_BTNS));
+  check(`lettermix: pill reads 0 of ${n} found`, (await evalJs(ws, LM_PILL)) === `0 of ${n} found`, await evalJs(ws, LM_PILL));
+  check('lettermix: card tag HIDDEN WORDS', (await evalJs(ws, `document.querySelector('.yk-tag').textContent.trim()`)) === 'HIDDEN WORDS');
+  check(`lettermix: ${n} empty slots, one per hidden word`, (await evalJs(ws, `document.querySelectorAll('.yk-card [data-yk-slot]').length`)) === n);
+  const lens = await evalJs(ws, `[...document.querySelectorAll('.yk-card [data-yk-slot]')].map((s) => s.querySelectorAll('i').length).join(',')`);
+  check('lettermix: each empty slot is as long as its word', lens === easy.solutionWords.map((w) => w.length).join(','), lens);
+  check('lettermix: one tile per letter in the deck', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length);
+  const rows = await evalJs(ws, `new Set(${LM_TILES}.slice(0, 6).map((b) => Math.round(b.getBoundingClientRect().top))).size`);
+  check('lettermix: the first six tiles share a row (6-column grid)', rows === 1, String(rows));
+  const row2 = await evalJs(ws, `Math.round(${LM_TILES}[6].getBoundingClientRect().top) > Math.round(${LM_TILES}[0].getBoundingClientRect().top)`);
+  check('lettermix: the seventh tile starts a new row', row2 === true);
+  const names = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button')].map((b) => b.textContent.trim()).join('|')`);
+  check('lettermix: actions are Hint, ⌫, Submit', names === 'Hint|⌫|Submit', names);
+  const tooSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim())`);
+  check('lettermix: every deck button is at least 44 px tall', tooSmall.length === 0, tooSmall.join(','));
+  const actionSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button, .yk-status button')].filter((b) => { const r = b.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; }).map((b) => b.textContent.trim())`);
+  check('lettermix: action and level buttons are at least 44 x 44', actionSmall.length === 0, actionSmall.join(','));
+  const clipped = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button, .yk-status button')].filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent.trim())`);
+  check('lettermix: no button text cut off at 360 px', clipped.length === 0, clipped.join(','));
+  await pageHealthy(ws, 'lettermix first visit');
+
+  // Tap three tiles, then ⌫ removes one.
+  for (let i = 0; i < 3; i++) await evalJs(ws, `${LM_TILES}[${i}].click(); true`);
+  await sleep(200);
+  check('lettermix: three tapped tiles show three letters', (await typedLetters(ws)) === 3, JSON.stringify(await evalJs(ws, TYPED)));
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('lettermix: typed word visible above the deck at 360 x 640', geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  check('lettermix: ⌫ press', await evalJs(ws, CLICK_DECK('⌫')));
+  await sleep(150);
+  check('lettermix: ⌫ removes one letter', (await typedLetters(ws)) === 2, JSON.stringify(await evalJs(ws, TYPED)));
+  // The first two tiles are not a word.
+  await evalJs(ws, CLICK_DECK('Submit'));
+  await sleep(100);
+  check('lettermix: Submit of a non-word shows a message strip', /word|recogni/i.test(await evalJs(ws, LM_FEEDBACK)), await evalJs(ws, LM_FEEDBACK));
+  check('lettermix: Submit of a non-word shakes the board', await evalJs(ws, `document.querySelector('[data-yk-board]').classList.contains('yk-shake')`));
+  check('lettermix: a non-word leaves the tiles in place', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length);
+  // One letter then Submit: too short.
+  await evalJs(ws, CLICK_DECK('⌫')); await evalJs(ws, CLICK_DECK('⌫'));
+  await evalJs(ws, `${LM_TILES}[0].click(); true`);
+  await evalJs(ws, CLICK_DECK('Submit'));
+  await sleep(300);
+  check('lettermix: one letter then Submit says to pick more', /at least 2/i.test(await evalJs(ws, LM_FEEDBACK)), await evalJs(ws, LM_FEEDBACK));
+  await evalJs(ws, CLICK_DECK('⌫'));
+
+  // Physical keys: Ctrl+C types nothing, letters select tiles, Backspace removes.
+  await evalJs(ws, KEY_DOWN('c', { ctrlKey: true }));
+  await sleep(100);
+  check('lettermix: Ctrl+C types nothing', (await typedLetters(ws)) === 0);
+  await evalJs(ws, KEY_DOWN(easy.scrambledLetters[0]));
+  await sleep(100);
+  check('lettermix: a letter key selects a tile', (await typedLetters(ws)) === 1);
+  await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+  check('lettermix: Backspace key removes it', (await typedLetters(ws)) === 0);
+
+  // Hint: one hint, shown in the card.
+  check('lettermix: Hint press', await evalJs(ws, CLICK_DECK('Hint')));
+  await sleep(400);
+  check('lettermix: the hint stays in the card', /letter word/i.test(await evalJs(ws, `(document.querySelector('[data-yk-hint]') || {}).textContent || ''`)));
+
+  // Keys do nothing while the help sheet is open.
+  await evalJs(ws, `document.querySelector('[data-yk-help]').click()`);
+  await sleep(400);
+  await evalJs(ws, KEY_DOWN(easy.scrambledLetters[0]));
+  await pressEscape(ws);
+  check('lettermix: keys ignored while a sheet is open', (await typedLetters(ws)) === 0);
+
+  // Win by typing every hidden word.
+  for (const w of easy.solutionWords) {
+    for (const ch of w) await evalJs(ws, KEY_DOWN(ch));
+    await evalJs(ws, KEY_DOWN('Enter'));
+    await sleep(350);
+  }
+  await sleep(400);
+  check('lettermix: result panel opens when every word is found', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const panel = await evalJs(ws, PANEL_TEXT);
+  check('lettermix panel: tag SOLVED', /SOLVED/.test(panel));
+  check('lettermix panel: result line with one hint', panel.includes(`All ${n} words found, 1 hint`), panel.slice(0, 200));
+  check('lettermix panel: 2 stars after one hint', (await evalJs(ws, LM_STARS)) === 2);
+  check('lettermix panel: Next level: Medium', await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => b.textContent.trim() === 'Next level: Medium')`));
+  check('lettermix panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  const doneToday = JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today))));
+  check('lettermix: marked done for today', doneToday.includes('lettermix'), JSON.stringify(doneToday));
+  const stored = JSON.parse((await evalJs(ws, `localStorage.getItem('yodoku_lettermix_completed')`)) || '{}')[`lettermix_${today}_easy`];
+  check('lettermix: completion keeps the hint count', !!stored && stored.hintsUsed === 1 && stored.words.length >= n, JSON.stringify(stored));
+  await pageHealthy(ws, 'lettermix result panel');
+  await pressEscape(ws);
+  check('lettermix: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  check('lettermix: See result reopens the panel', (await evalJs(ws, `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === 'See result'); if (!b) return false; b.click(); return true; })()`)) && await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await evalJs(ws, CLICK_IN_PANEL('Next level: Medium'));
+  await sleep(1500);
+  check('lettermix: Next level opens Medium', /medium/.test(await evalJs(ws, 'location.pathname')) && (await evalJs(ws, LM_PILL)).startsWith('0 of '), await evalJs(ws, LM_PILL));
+  check('lettermix: Medium starts a fresh board with tiles', (await evalJs(ws, `${LM_TILES}.length`)) === byLevel.medium.scrambledLetters.length);
+  await pageHealthy(ws, 'lettermix medium');
+  // Reopening the won level shows its panel again, hints kept.
+  await nav(ws, '/lettermix/play');
+  check('lettermix: reopening the won Easy level shows the panel with 2 stars', (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, LM_STARS)) === 2);
+  await pageHealthy(ws, 'lettermix reopened');
+
+  // Stuck: leftover letters that make no word.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); localStorage.setItem('yodoku_resume_v1', JSON.stringify({ 'lettermix:easy': { d: ${JSON.stringify(today)}, t: Date.now(), s: { foundWords: ['zzz'], letters: ['q', 'q'], hintsUsed: 0 } } })); true`);
+  await nav(ws, '/lettermix/play');
+  const tag = await evalJs(ws, `((document.querySelector('[data-yk-sheet="result"] .yk-result__tag') || {}).textContent || '').trim()`);
+  check('lettermix stuck: panel opens with tag STUCK and 0 stars', tag === 'STUCK' && (await evalJs(ws, LM_STARS)) === 0, `${tag} / ${(await evalJs(ws, PANEL_TEXT)).slice(0, 120)}`);
+  check('lettermix stuck: not marked done', !JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('lettermix'));
+  check('lettermix stuck: Try again restarts the puzzle', await evalJs(ws, CLICK_IN_PANEL('Try again')));
+  await sleep(500);
+  check('lettermix stuck: fresh board after Try again', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length && (await evalJs(ws, LM_PILL)) === `0 of ${n} found`);
+  await pageHealthy(ws, 'lettermix stuck');
+
+  // Old data: a completion saved before this update has no hint count.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); localStorage.setItem('yodoku_lettermix_completed', JSON.stringify({ ${JSON.stringify(`lettermix_${today}_easy`)}: { words: ${JSON.stringify(easy.solutionWords)} } })); true`);
+  await nav(ws, '/lettermix/play');
+  check('lettermix old data: panel opens', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  check('lettermix old data: 3 filled stars', (await evalJs(ws, LM_STARS)) === 3);
+  check('lettermix old data: counted as done today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('lettermix'));
+  await pageHealthy(ws, 'lettermix old data');
+}
+
+async function lettermixWeb(ws) {
+  const easy = todayLetterMix().byLevel.easy;
+  await clearStorage(ws);
+  await nav(ws, '/lettermix/play');
+  check('lettermix web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('lettermix web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  await evalJs(ws, KEY_DOWN(easy.scrambledLetters[0]));
+  await sleep(150);
+  check('lettermix web: a letter key selects a tile', (await typedLetters(ws)) === 1);
+  check('lettermix web: Menu opens', await evalJs(ws, `(() => { const m = document.querySelector('button[aria-label="Menu"]'); if (!m) return false; m.click(); return true; })()`));
+  await sleep(400);
+  check('lettermix web: Menu still lists Reset puzzle', await evalJs(ws, `[...document.querySelectorAll('nav button')].some((b) => b.textContent.trim() === 'Reset puzzle')`));
+  await evalJs(ws, `[...document.querySelectorAll('nav button')].find((b) => b.textContent.trim() === 'Reset puzzle')?.click(); true`);
+  await sleep(300);
+  check('lettermix web: Reset puzzle empties the typed word', (await typedLetters(ws)) === 0);
+  check('lettermix web: no ad place (this game has none)', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  await pageHealthy(ws, 'lettermix web');
+}
+
+/** Pictures to compare with the drawing: help, a hint and a typed word, win panel, hard. */
+async function lettermixShots(ws) {
+  const { byLevel } = todayLetterMix();
+  const easy = byLevel.easy;
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/lettermix/play');
+  await shot(ws, 'lettermix-help');
+  await pressEscape(ws);
+  for (const ch of easy.solutionWords[0]) await evalJs(ws, KEY_DOWN(ch));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(300);
+  await evalJs(ws, CLICK_DECK('Hint'));
+  await sleep(300);
+  for (const ch of easy.solutionWords[1].slice(0, 3)) await evalJs(ws, KEY_DOWN(ch));
+  await shot(ws, 'lettermix-game');
+  for (const ch of easy.solutionWords[1].slice(3)) await evalJs(ws, KEY_DOWN(ch));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(350);
+  for (const w of easy.solutionWords.slice(2)) {
+    for (const ch of w) await evalJs(ws, KEY_DOWN(ch));
+    await evalJs(ws, KEY_DOWN('Enter'));
+    await sleep(350);
+  }
+  await shot(ws, 'lettermix-result');
+  await nav(ws, '/lettermix/play/hard');
+  for (const ch of byLevel.hard.solutionWords[0].slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
+  await shot(ws, 'lettermix-hard');
+  await setViewport(ws, PHONE);
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -689,6 +889,7 @@ async function main() {
     await orderleApp(ws);
     await fermiApp(ws);
     await quizApp(ws);
+    await lettermixApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -697,6 +898,8 @@ async function main() {
       await pageHealthy(ws, 'fermi pictures, last page');
       await quizShots(ws);
       await pageHealthy(ws, 'quiz pictures, last page');
+      await lettermixShots(ws);
+      await pageHealthy(ws, 'lettermix pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -705,6 +908,7 @@ async function main() {
     await orderleWeb(ws);
     await fermiWeb(ws);
     await quizWeb(ws);
+    await lettermixWeb(ws);
 
     ws.close();
   } finally {

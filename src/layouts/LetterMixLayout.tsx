@@ -1,11 +1,13 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { isNativeApp } from '../utils/platform';
 
 export default function LetterMixLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resetHandler, setResetHandler] = useState<(() => void) | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -14,6 +16,13 @@ export default function LetterMixLayout() {
     if (menuOpen) document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [menuOpen]);
+
+  // In the app the game screen brings its own top bar (Back, ?), so every play
+  // route (with a date and level too) gets no header and no padding. The About and
+  // Calendar pages keep the header. The outlet context keeps Reset working.
+  if (isNativeApp() && /^\/lettermix\/play(\/|$)/.test(pathname)) {
+    return <Outlet context={{ setResetHandler }} />;
+  }
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--lm-bg)', color: 'var(--lm-text)' }}>

@@ -6,7 +6,7 @@ const WP_SESSION = 'yodoku_wordpool_session';
 const HINT_TARGET = 'yodoku_hint_target';
 
 export type HintTarget = { targetWord: string; hintLevel: number };
-export type LetterMixCompleted = Record<string, { words: string[] }>;
+export type LetterMixCompleted = Record<string, { words: string[]; hintsUsed?: number }>;
 export type WordPoolProgress = Record<string, number>; // categoryId -> highest unlocked level
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -34,13 +34,13 @@ export function getLetterMixCompleted(): LetterMixCompleted {
   }
 }
 
-export function getLetterMixCompletedFor(date: string, level: string): { words: string[] } | undefined {
+export function getLetterMixCompletedFor(date: string, level: string): { words: string[]; hintsUsed?: number } | undefined {
   return getLetterMixCompleted()[letterMixKey(date, level)];
 }
 
-export function setLetterMixCompleted(date: string, level: string, words: string[]) {
+export function setLetterMixCompleted(date: string, level: string, words: string[], hintsUsed?: number) {
   const data = getLetterMixCompleted();
-  data[letterMixKey(date, level)] = { words };
+  data[letterMixKey(date, level)] = hintsUsed === undefined ? { words } : { words, hintsUsed };
   localStorage.setItem(LM_COMPLETED, JSON.stringify(data));
 }
 
