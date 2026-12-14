@@ -23,6 +23,7 @@ import {
   hapticTap,
   syncDailyReminder,
 } from '../utils/nativeShell';
+import { closeTopOverlay } from '../utils/overlayStack';
 import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
 
@@ -46,6 +47,8 @@ export default function NativeShell() {
     if (!isNativeApp()) return;
     let lastBack = 0;
     const sub = CapApp.addListener('backButton', () => {
+      // An open sheet or panel closes first; Back never leaves the game under it.
+      if (closeTopOverlay()) return;
       if (canGoBackInApp()) {
         window.history.back();
         return;

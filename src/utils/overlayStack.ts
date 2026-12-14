@@ -12,6 +12,7 @@ export function pushOverlay(close: () => void): () => void {
 }
 
 /** Close the top sheet or panel. False when none is open. */
+// The entry leaves the stack before its close runs, so a registered close must always really close.
 export function closeTopOverlay(): boolean {
   const top = stack.pop();
   if (!top) return false;
