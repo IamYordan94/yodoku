@@ -524,6 +524,20 @@
   font-size: 14px;
   color: #5f5e5a;
 }
+.yk-result__note {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5f5e5a;
+}
+.yk-result__note p {
+  margin: 0 0 4px;
+}
+.yk-result__note a {
+  color: #141414;
+  font-weight: 700;
+  text-decoration: underline;
+}
 .yk-answer {
   margin-top: 16px;
   padding: 14px;

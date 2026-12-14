@@ -180,6 +180,16 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
   const lastFb = state.history[state.history.length - 1] || null;
   const total = state.current.length;
   const triesLeft = state.maxAttempts - state.attempts;
+  // What the old results card explained: why this order, the fewest swaps, the source.
+  const note = (
+    <>
+      {puzzle.reveal && <p>{puzzle.reveal}</p>}
+      <p>Fewest swaps possible: {state.optimal}</p>
+      {puzzle.citation && (
+        <a href={puzzle.citation} target="_blank" rel="noopener">Source</a>
+      )}
+    </>
+  );
 
   const summary: ResultSummary = state.won
     ? {
@@ -188,6 +198,7 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
         stars: starsOrderle(true, state.attempts, state.optimal),
         title: state.attempts === state.optimal ? 'Perfect order' : 'In order',
         resultLine: `Solved in ${state.attempts} of ${state.maxAttempts} tries`,
+        note,
       }
     : {
         game: 'orderle',
@@ -201,6 +212,7 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
           </ol>
         ),
         bestAttempt: `${state.history.reduce((best, fb) => Math.max(best, greens(fb)), 0)} of ${total} in the right spot`,
+        note,
       };
 
   return (
@@ -224,6 +236,7 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
         pill={`${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left`}
         feedback={null}
         onHelp={openHelp}
+        adSlot={state.over ? 'orderle-results' : undefined}
       >
         {resumed && <ResumeBanner date={`${state.attempts} swap${state.attempts === 1 ? '' : 's'} in`} accent="var(--ol-lime)" />}
         <div className="yk-orows">
@@ -288,8 +301,8 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
           date={date}
           onClose={() => setPanelClosed(true)}
           shareCard={{ gameId: `orderle-${pick.num}`, title: 'ORDERLE', accentColor: '#39c96b' }}
-          adSlot="orderle-results"
           secondary={{ label: 'Practice another', onClick: onPractice }}
+          practice={kind === 'practice'}
         />
       )}
       <HowToPlaySheet game="orderle" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />

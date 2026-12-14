@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { Link } from 'react-router-dom';
 import Sheet from './Sheet';
 import { useDoneIds } from './useDoneIds';
-import AdSlot from '../AdSlot';
 import ShareCardModal from '../ShareCardModal';
 import type { ShareCardOptions } from '../../utils/shareCard';
 import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMeta';
@@ -14,7 +13,6 @@ import { doneIdsFor, loadDoneLog, nextUndone } from '../../utils/doneLog';
 import { loadPlayLog, recordToday } from '../../utils/playLog';
 import { currentStreak, type PlayLog } from '../../utils/playLogCore';
 import { getTodayDateStr } from '../../utils/dailySeed';
-import { isNativeApp } from '../../utils/platform';
 import { pushOverlay } from '../../utils/overlayStack';
 
 export type ResultSummary = {
@@ -25,6 +23,8 @@ export type ResultSummary = {
   resultLine: string;
   answer?: ReactNode;
   bestAttempt?: string;
+  /** Small text under the result line, e.g. the puzzle's explanation and source. */
+  note?: ReactNode;
 };
 
 export interface ResultPanelProps {
@@ -32,8 +32,9 @@ export interface ResultPanelProps {
   date: string;
   onClose: () => void;
   shareCard: Omit<ShareCardOptions, 'lines'>;
-  adSlot?: string;
   secondary?: { label: string; onClick: () => void };
+  /** A practice round: shared as "practice", no +1 and no next game. */
+  practice?: boolean;
 }
 
 const TAGS: Record<ResultSummary['outcome'], { text: string; lime: boolean }> = {
@@ -53,8 +54,8 @@ function StarIcon({ size }: { size: number }) {
   );
 }
 
-export default function ResultPanel({ summary, date, onClose, shareCard, adSlot, secondary }: ResultPanelProps) {
-  const { game, outcome, stars, title, resultLine, answer, bestAttempt } = summary;
+export default function ResultPanel({ summary, date, onClose, shareCard, secondary, practice = false }: ResultPanelProps) {
+  const { game, outcome, stars, title, resultLine, answer, bestAttempt, note } = summary;
   const meta = GAME_META[game];
   const tag = TAGS[outcome];
   const lost = outcome === 'notSolved' || outcome === 'stuck';
@@ -77,9 +78,9 @@ export default function ResultPanel({ summary, date, onClose, shareCard, adSlot,
     return () => window.clearTimeout(t);
   }, []);
   const streak = currentStreak(playLog, today);
-  const plusOne = !lost && !isPast && todayDone[0] === game;
+  const plusOne = !lost && !isPast && !practice && todayDone[0] === game;
 
-  const next = nextUndone(GAME_ORDER, done, game) as GameId | null;
+  const next = practice ? null : (nextUndone(GAME_ORDER, done, game) as GameId | null);
   const doneCount = GAME_ORDER.filter((id) => done.includes(id)).length;
 
   const [shareOpen, setShareOpen] = useState(false);
@@ -94,105 +95,112 @@ export default function ResultPanel({ summary, date, onClose, shareCard, adSlot,
     () => ({ gameId, title: cardTitle, accentColor, footer, lines: [starsText, resultLine] }),
     [gameId, cardTitle, accentColor, footer, starsText, resultLine],
   );
-  const shareText = buildShareText({ gameName: meta.name.toUpperCase(), date, stars, resultLine, streak });
+  // formatShareDate leaves text that is not a date as it is, so a practice
+  // round's first line reads "Yodoku · ORDERLE · practice".
+  const shareText = buildShareText({
+    gameName: meta.name.toUpperCase(),
+    date: practice ? 'practice' : date,
+    stars,
+    resultLine,
+    streak,
+  });
 
   return (
-    <>
-      <Sheet
-        open
-        onClose={onClose}
-        kind="result"
-        label={`${meta.name}: ${tag.text.toLowerCase()}`}
-        style={{ '--yk-accent': meta.accent, '--yk-shadow': lost ? meta.accent : '#d9f24b' } as CSSProperties}
-      >
-        <span className={`yk-result__tag ${tag.lime ? 'yk-result__tag--lime' : 'yk-result__tag--white'}`}>{tag.text}</span>
-        <div className="yk-result__body">
-          <div className="yk-lbl yk-result__game">{meta.name}</div>
-          <h2 className="yk-result__title">{title}</h2>
-          <div className="yk-result__line">{resultLine}</div>
+    <Sheet
+      open
+      onClose={onClose}
+      kind="result"
+      label={`${meta.name}: ${tag.text.toLowerCase()}`}
+      style={{ '--yk-accent': meta.accent, '--yk-shadow': lost ? meta.accent : '#d9f24b' } as CSSProperties}
+    >
+      <span className={`yk-result__tag ${tag.lime ? 'yk-result__tag--lime' : 'yk-result__tag--white'}`}>{tag.text}</span>
+      <div className="yk-result__body">
+        <div className="yk-lbl yk-result__game">{meta.name}</div>
+        <h2 className="yk-result__title">{title}</h2>
+        <div className="yk-result__line">{resultLine}</div>
+        {note !== undefined && <div className="yk-result__note">{note}</div>}
 
-          {lost && (answer !== undefined || bestAttempt) && (
-            <div className="yk-answer">
-              {answer !== undefined && (
-                <>
-                  <div className="yk-lbl" style={{ fontSize: 11 }}>The answer</div>
-                  <div className="yk-answer__value">{answer}</div>
-                </>
-              )}
-              {bestAttempt && <div className="yk-answer__best">{bestAttempt}</div>}
-            </div>
-          )}
-
-          <div className="yk-stars" role="img" aria-label={`${stars} of 3 stars`}>
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                className={`yk-star${i === 1 ? ' yk-star--big' : ''}${i < stars ? '' : ' yk-star--empty'}`}
-              >
-                <StarIcon size={i === 1 ? 34 : 26} />
-              </span>
-            ))}
+        {lost && (answer !== undefined || bestAttempt) && (
+          <div className="yk-answer">
+            {answer !== undefined && (
+              <>
+                <div className="yk-lbl" style={{ fontSize: 11 }}>The answer</div>
+                <div className="yk-answer__value">{answer}</div>
+              </>
+            )}
+            {bestAttempt && <div className="yk-answer__best">{bestAttempt}</div>}
           </div>
+        )}
 
-          <div className="yk-streak">
-            <span className="yk-streak__icon" aria-hidden="true">
-              <svg className="yk-ic" viewBox="0 0 24 24">
-                <path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z" />
-              </svg>
+        <div className="yk-stars" role="img" aria-label={`${stars} of 3 stars`}>
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className={`yk-star${i === 1 ? ' yk-star--big' : ''}${i < stars ? '' : ' yk-star--empty'}`}
+            >
+              <StarIcon size={i === 1 ? 34 : 26} />
             </span>
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span className="yk-streak__main">{lost ? `Streak safe: ${days(streak)}` : `${days(streak)} in a row`}</span>
-              <span className="yk-streak__sub">
-                {lost
-                  ? 'Playing counts, winning is a bonus'
-                  : `${isPast ? formatShareDate(date) : 'Today'}: ${doneCount} of 7 done`}
-              </span>
-            </span>
-            {plusOne && <span className="yk-streak__plus">+1</span>}
-          </div>
-
-          <div className="yk-daybar" aria-label={`${doneCount} of 7 games done`} role="img">
-            {GAME_ORDER.map((id) => (
-              <span key={id} className={done.includes(id) ? 'is-done' : undefined} />
-            ))}
-          </div>
-
-          {next && (
-            <Link to={isPast ? gamePath(next, date) : gamePath(next)} className="yk-btn yk-btn--lime yk-btn--big">
-              Next game: {GAME_META[next].name}
-              <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-          )}
-          {secondary && (
-            <button type="button" className="yk-btn" style={{ marginTop: 10 }} onClick={secondary.onClick}>
-              {secondary.label}
-            </button>
-          )}
-          <div className="yk-row">
-            <button type="button" className="yk-btn" onClick={() => setShareOpen(true)}>
-              <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
-              </svg>
-              Share
-            </button>
-            <Link to="/" className="yk-btn">
-              <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" />
-              </svg>
-              Today
-            </Link>
-          </div>
-          {!isNativeApp() && adSlot && <AdSlot slot={adSlot} />}
+          ))}
         </div>
-      </Sheet>
+
+        <div className="yk-streak">
+          <span className="yk-streak__icon" aria-hidden="true">
+            <svg className="yk-ic" viewBox="0 0 24 24">
+              <path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z" />
+            </svg>
+          </span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span className="yk-streak__main">{lost ? `Streak safe: ${days(streak)}` : `${days(streak)} in a row`}</span>
+            <span className="yk-streak__sub">
+              {lost
+                ? 'Playing counts, winning is a bonus'
+                : `${isPast ? formatShareDate(date) : 'Today'}: ${doneCount} of 7 done`}
+            </span>
+          </span>
+          {plusOne && <span className="yk-streak__plus">+1</span>}
+        </div>
+
+        <div className="yk-daybar" aria-label={`${doneCount} of 7 games done`} role="img">
+          {GAME_ORDER.map((id) => (
+            <span key={id} className={done.includes(id) ? 'is-done' : undefined} />
+          ))}
+        </div>
+
+        {next && (
+          <Link to={isPast ? gamePath(next, date) : gamePath(next)} className="yk-btn yk-btn--lime yk-btn--big">
+            Next game: {GAME_META[next].name}
+            <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        )}
+        {secondary && (
+          <button type="button" className="yk-btn" style={{ marginTop: 10 }} onClick={secondary.onClick}>
+            {secondary.label}
+          </button>
+        )}
+        <div className="yk-row">
+          <button type="button" className="yk-btn" onClick={() => setShareOpen(true)}>
+            <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
+            </svg>
+            Share
+          </button>
+          <Link to="/" className="yk-btn">
+            <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" />
+            </svg>
+            Today
+          </Link>
+        </div>
+      </div>
+      {/* Inside the sheet, so its buttons are part of the dialog for Tab. */}
       <ShareCardModal
         open={shareOpen}
         onClose={() => setShareOpen(false)}
         options={shareOptions}
         shareText={shareText}
       />
-    </>
+    </Sheet>
   );
 }

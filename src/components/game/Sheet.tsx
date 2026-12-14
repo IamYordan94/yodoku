@@ -18,6 +18,31 @@ export interface SheetProps {
   children: ReactNode;
 }
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Tab and Shift+Tab go round the sheet's own buttons and links, never behind it. */
+function keepFocusInside(box: HTMLElement, e: KeyboardEvent): void {
+  const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
+  const active = document.activeElement;
+  if (items.length === 0) {
+    e.preventDefault();
+    box.focus({ preventScroll: true });
+    return;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (!box.contains(active)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && (active === first || active === box)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && active === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 export default function Sheet({ open, onClose, kind, label, className = '', style, children }: SheetProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const close = useEffectEvent(() => onClose());
@@ -27,13 +52,20 @@ export default function Sheet({ open, onClose, kind, label, className = '', styl
     const before = document.activeElement as HTMLElement | null;
     boxRef.current?.focus({ preventScroll: true });
     const pop = pushOverlay(() => close());
-    // Capture phase, so this runs before any game's own key listener; only the
-    // top sheet closes, and the key goes no further.
+    // Capture phase, so this runs before any game's own key listener. Escape
+    // closes only the top sheet and goes no further; Tab stays in the top sheet
+    // (the last one in the page).
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      closeTopOverlay();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeTopOverlay();
+        return;
+      }
+      const box = boxRef.current;
+      if (e.key !== 'Tab' || !box) return;
+      const sheets = document.querySelectorAll('[data-yk-sheet]');
+      if (sheets[sheets.length - 1] === box) keepFocusInside(box, e);
     };
     window.addEventListener('keydown', onKey, true);
     return () => {

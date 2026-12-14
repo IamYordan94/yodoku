@@ -8,6 +8,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import FeedbackStrip from './FeedbackStrip';
+import AdSlot from '../AdSlot';
 import { useDoneIds } from './useDoneIds';
 import type { Feedback } from './useFeedback';
 import { GAME_META, GAME_ORDER, gameNumber, type GameId } from '../../utils/gameMeta';
@@ -25,6 +26,8 @@ export interface GameScreenProps {
   onHelp: () => void;
   deck?: ReactNode;
   actions?: ReactNode;
+  /** Website only: an ad placement in the page flow, directly under the board. */
+  adSlot?: string;
   children: ReactNode;
 }
 
@@ -38,7 +41,7 @@ function HelpIcon() {
 }
 
 export default function GameScreen({
-  game, date, cardTag, card, status, pill, feedback, onHelp, deck, actions, children,
+  game, date, cardTag, card, status, pill, feedback, onHelp, deck, actions, adSlot, children,
 }: GameScreenProps) {
   const app = isNativeApp();
   const meta = GAME_META[game];
@@ -116,6 +119,12 @@ export default function GameScreen({
         >
           {children}
         </div>
+        {/* Ads stay in the page, never inside a pop-up; never in the app. */}
+        {!app && adSlot && (
+          <div data-yk-ad={adSlot}>
+            <AdSlot slot={adSlot} minHeight={110} />
+          </div>
+        )}
       </div>
 
       <div className={`yk-game__bottom${hasDeck ? '' : ' yk-game__bottom--empty'}`}>
