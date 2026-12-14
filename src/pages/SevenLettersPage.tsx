@@ -1,6 +1,5 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   type SevenLettersBoard,
   scoreWord,
@@ -9,41 +8,104 @@ import {
   tierCutoffs,
   wordsToNextTier,
   TIER_LADDER,
-  shareSevenText,
 } from '../utils/sevenLettersLogic';
 import { playableDate } from '../utils/calendar';
 import { playSound } from '../utils/sound';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { lastDayOfBoard, sevenDaily, SEVEN_START } from '../utils/sevenDaily';
-import ShareCardModal from '../components/ShareCardModal';
-import ResumeBanner from '../components/ResumeBanner';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { isNativeApp } from '../utils/platform';
+import GameScreen from '../components/game/GameScreen';
+import ResultPanel, { type ResultSummary } from '../components/game/ResultPanel';
+import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
+import { useFeedback } from '../components/game/useFeedback';
+import { markDone } from '../utils/doneLog';
+import { hasOverlay } from '../utils/overlayStack';
+import { starsSeven } from '../utils/stars';
+import { formatShareDate } from '../utils/shareText';
+import './SevenLettersPage.css';
 
 const STORAGE_KEY = 'yodoku_seven_letters';
+const MAX_TYPED = 16;
 
+// `done` is new: entries saved before it existed have only `foundWords` and still load.
 interface SavedSevenState {
-  [date: string]: { foundWords: string[] };
+  [date: string]: { foundWords: string[]; done?: true };
 }
 
-function getSavedWords(date: string): string[] {
+function getSaved(date: string): { foundWords: string[]; done: boolean } {
   try {
     const s = localStorage.getItem(STORAGE_KEY);
     const data: SavedSevenState = s ? JSON.parse(s) : {};
-    return data[date]?.foundWords ?? [];
+    const entry = data[date];
+    return { foundWords: Array.isArray(entry?.foundWords) ? entry.foundWords : [], done: entry?.done === true };
   } catch {
-    return [];
+    return { foundWords: [], done: false };
   }
 }
 
-function saveWords(date: string, foundWords: string[]) {
+function saveEntry(date: string, foundWords: string[], done: boolean) {
   try {
     const s = localStorage.getItem(STORAGE_KEY);
     const data: SavedSevenState = s ? JSON.parse(s) : {};
-    data[date] = { foundWords };
+    data[date] = done ? { foundWords, done: true } : { foundWords };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch {
     // ignore
   }
+}
+
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+
+const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
+  'Make words from the seven letters. Type with your keys or tap the letters, then press Enter. Words need at least 3 letters, and a letter can be used more than once.',
+  'Every word must use the gold letter in the middle. Words you find show up as tags above the letters. Shuffle moves the outer six letters around and Delete removes the last letter.',
+  'A word that uses all seven letters scores a bonus and gets a ★ on its tag. The rank card shows your rank and how far away the next one is. Press Done for today when you want to count the game; you can keep playing after.',
+];
+
+const HELP_STARS = [
+  { label: 'Mastermind or Perfect', value: '3 stars' },
+  { label: 'Great or Amazing', value: '2 stars' },
+  { label: 'Good or Solid', value: '1 star' },
+];
+
+/** Enter, Backspace and letters belong to a focused button, link or the like. */
+const onControl = (t: EventTarget | null) =>
+  t instanceof Element && !!t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]');
+
+/** Loading and error states sit in a padded box with a way back (no layout header in the app). */
+function State({ children }: { children: ReactNode }) {
+  return (
+    <div className="yk-sstate">
+      {isNativeApp() && <Link to="/" className="yk-sstate__back">← Back</Link>}
+      {children}
+    </div>
+  );
+}
+
+function ShuffleIcon() {
+  return (
+    <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 7h3.5c4 0 5.5 10 9.5 10H21M3 17h3.5c1.5 0 2.6-1.1 3.6-2.6M21 7h-5c-1.5 0-2.6 1.1-3.6 2.6M18 4l3 3-3 3M18 14l3 3-3 3" />
+    </svg>
+  );
+}
+
+function DeleteIcon() {
+  return (
+    <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7zM13 9.5l5 5M18 9.5l-5 5" />
+    </svg>
+  );
+}
+
+function shuffled<T>(list: T[]): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
 function SevenLettersGame() {
@@ -52,13 +114,13 @@ function SevenLettersGame() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [input, setInput] = useState('');
+  const [outer, setOuter] = useState<string[]>([]);
   const [foundWords, setFoundWords] = useState<string[]>([]);
-  const [message, setMessage] = useState<{ text: string; kind: 'ok' | 'dup' | 'short' | 'bad' | 'pangram' } | null>(null);
-  const [showAnswers, setShowAnswers] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
+  // Done for today (or Mastermind reached): the panel shows, and closing it
+  // leaves the board playable.
+  const [done, setDone] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
   const [boardNum, setBoardNum] = useState(0);
-  const [resumed, setResumed] = useState(false);
   const [searchParams] = useSearchParams();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [today] = useState(() => getTodayDateStr());
@@ -68,6 +130,9 @@ function SevenLettersGame() {
   const [practiceRound, setPracticeRound] = useState(0);
   const practice = practiceRound > 0;
   const archive = !practice && date !== today;
+  const { helpOpen, openHelp, closeHelp } = useHelp('seven');
+  const { feedback, say } = useFeedback();
+  const typedRef = useRef<HTMLDivElement>(null);
 
   // Load board data
   useEffect(() => {
@@ -93,369 +158,257 @@ function SevenLettersGame() {
     const { num, item } = practiceRound > 0 ? daily.practice(today) : daily.forDate(date);
     setBoard(item);
     setBoardNum(num);
+    setOuter(item.letters.filter((l) => l !== item.center));
     setInput('');
-    setMessage(null);
-    setShowAnswers(false);
     // A word that is no longer on the list would push the score above 100%.
-    const saved = practiceRound === 0 && date === today
-      ? getSavedWords(today).filter((w) => item.words.includes(w))
-      : [];
-    setFoundWords(saved);
-    setResumed(saved.length > 0);
+    const saved = practiceRound === 0 && date === today ? getSaved(today) : { foundWords: [], done: false };
+    setFoundWords(saved.foundWords.filter((w) => item.words.includes(w)));
+    setDone(saved.done);
+    setPanelOpen(saved.done);
   }, [boards, practiceRound, date, today]);
 
   const score = useMemo(
-    () => foundWords.reduce((sum, w) => sum + scoreWord(w, board!), 0),
+    () => (board ? foundWords.reduce((sum, w) => sum + scoreWord(w, board), 0) : 0),
     [foundWords, board]
   );
   const cutoffs = board ? tierCutoffs(board.maxScore) : { good: 0, solid: 0, great: 0, amazing: 0, genius: 0, queen: 0 };
   const tier = tierFor(score, cutoffs);
   const toNext = board ? wordsToNextTier(score, board) : null;
 
-  const handleSubmit = useCallback(() => {
+  // The player says "done" (or reaches Mastermind): count the game and show the panel.
+  // A past day is counted for that day; practice is never counted. Only today's
+  // board keeps a saved entry (a past day's progress is not saved at all).
+  const finish = useCallback((words: string[]) => {
+    setDone(true);
+    setPanelOpen(true);
+    if (practice) return;
+    markDone('seven', date);
+    if (!archive) saveEntry(today, words, true);
+  }, [practice, archive, date, today]);
+
+  const typeLetter = useCallback((ch: string) => {
+    setInput((prev) => (prev.length < MAX_TYPED ? prev + ch : prev));
+  }, []);
+
+  const backspace = useCallback(() => setInput((prev) => prev.slice(0, -1)), []);
+
+  const submit = useCallback(() => {
     if (!board) return;
     const w = input.trim().toLowerCase();
     setInput('');
     if (!w) return;
     if (w.length < 3) {
-      setMessage({ text: 'Too short — at least 3 letters.', kind: 'short' });
-      playSound('bad');
+      say('Too short — at least 3 letters.', 'bad');
     } else if (!w.includes(board.center)) {
-      setMessage({ text: `Missing the center letter "${board.center.toUpperCase()}".`, kind: 'bad' });
-      playSound('bad');
+      say(`Missing the gold letter "${board.center.toUpperCase()}".`, 'bad');
     } else if ([...w].some((c) => !board.letters.includes(c))) {
-      setMessage({ text: `"${w.toUpperCase()}" uses letters not on the board.`, kind: 'bad' });
-      playSound('bad');
+      say(`"${w.toUpperCase()}" uses letters not on the board.`, 'bad');
     } else if (foundWords.includes(w)) {
-      setMessage({ text: `Already found ${w.toUpperCase()}.`, kind: 'dup' });
-      playSound('bad');
+      say(`Already found ${w.toUpperCase()}.`, 'bad');
     } else if (!board.words.includes(w)) {
-      setMessage({ text: `"${w.toUpperCase()}" is not in our word list.`, kind: 'bad' });
-      playSound('bad');
+      say(`"${w.toUpperCase()}" is not in our word list.`, 'bad');
     } else {
       const next = [...foundWords, w];
+      const pts = scoreWord(w, board);
       setFoundWords(next);
-      if (!practice && !archive) saveWords(today, next);
       if (isPangram(w, board)) {
-        setMessage({ text: `PANGRAM! ${w.toUpperCase()} +7 🎉`, kind: 'pangram' });
         playSound('win');
+        say(`Pangram! ${w.toUpperCase()} +${pts}`, 'info');
       } else {
-        const pts = scoreWord(w, board);
-        setMessage({ text: `+${pts} — ${w.toUpperCase()}`, kind: 'ok' });
-        playSound('good');
+        say(`+${pts} — ${w.toUpperCase()}`, 'good');
       }
+      const reached = score < cutoffs.genius && score + pts >= cutoffs.genius;
+      if (reached) finish(next);
+      else if (!practice && !archive) saveEntry(today, next, done);
     }
-    setTimeout(() => setMessage(null), 2200);
-  }, [input, board, foundWords, practice, archive, today]);
+  }, [input, board, foundWords, score, cutoffs.genius, practice, archive, today, done, say, finish]);
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') handleSubmit();
-  }, [handleSubmit]);
+  const shuffle = useCallback(() => {
+    setOuter((prev) => {
+      let next = shuffled(prev);
+      for (let i = 0; i < 10 && next.join('') === prev.join(''); i++) next = shuffled(prev);
+      return next;
+    });
+  }, []);
 
-  const shareLabel = practice ? 'practice' : `#${boardNum}`;
-  const handleShare = useCallback(async () => {
+  // Physical keys. Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held,
+  // or when a button or link has the focus (the key is theirs).
+  useEffect(() => {
     if (!board) return;
-    const text = shareSevenText(foundWords, shareLabel, score, board.maxScore, board);
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  }, [board, foundWords, score, shareLabel]);
+    const onKey = (e: KeyboardEvent) => {
+      if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (onControl(e.target)) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submit();
+      } else if (e.key === 'Backspace') {
+        backspace();
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        typeLetter(e.key.toLowerCase());
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [board, submit, backspace, typeLetter]);
+
+  // A long list of found words never hides the typed word below the deck.
+  useEffect(() => {
+    if (input.length > 0) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [input.length]);
 
   // The board is chosen one step after the list arrives. Until then this is still
   // loading, not "Board not found".
   if (loading || (!error && !board && !!boards && boards.length > 0)) {
     return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--sv-ink-soft)' }}>
-        <span className="font-bold text-sm">Loading board...</span>
-      </div>
+      <State>
+        <span className="font-bold text-sm" style={{ color: '#5f5e5a' }}>Loading board...</span>
+      </State>
     );
   }
 
   if (error || !board) {
     return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--sv-ink-soft)' }}>
-        <span className="font-bold text-sm">{error ?? 'Board not found.'}</span>
-      </div>
+      <State>
+        <span className="font-bold text-sm" style={{ color: '#5f5e5a' }}>{error ?? 'Board not found.'}</span>
+      </State>
     );
   }
 
   const sortedFound = [...foundWords].sort((a, b) => b.length - a.length || a.localeCompare(b));
+  const missed = board.words.filter((w) => !foundWords.includes(w));
+
+  // The bar runs from the start of the current rank to the next one.
+  const rungs = [0, ...TIER_LADDER.map((t) => cutoffs[t.key])];
+  const upper = rungs.find((c) => c > score);
+  const lower = [...rungs].reverse().find((c) => c <= score) ?? 0;
+  const pct = upper === undefined ? 100 : Math.round(((score - lower) / Math.max(1, upper - lower)) * 100);
+
+  const summary: ResultSummary = {
+    game: 'seven',
+    outcome: 'done',
+    stars: starsSeven(tier),
+    title: tier,
+    resultLine: `${tier} · ${plural(score, 'point')} · ${plural(foundWords.length, 'word')}`,
+    note: missed.length > 0 ? (
+      <details className="yk-sanswers">
+        <summary>Show the {plural(missed.length, 'word')} you missed</summary>
+        <div className="yk-sanswers__list">
+          {missed.map((w) => <span key={w} className="yk-sfound is-missed">{w}</span>)}
+        </div>
+      </details>
+    ) : undefined,
+  };
+
+  const keep = (e: React.MouseEvent) => e.preventDefault();
+  const tiles = [...outer.slice(0, 3), board.center, ...outer.slice(3)];
+  const tag = practice ? 'PRACTICE BOARD' : `BOARD #${boardNum}`;
 
   return (
-    <div>
-      {resumed && <ResumeBanner date={`${foundWords.length} words found`} accent="var(--sv-accent)" />}
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-black m-0 flex items-center gap-2"
-          style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--sv-ink)' }}>
-          7 LETTERS
-          <span className="text-xs px-2 py-0.5 font-bold"
-            style={{
-              background: 'var(--sv-accent)',
-              color: '#fff',
-              border: '2px solid var(--sv-ink)',
-              borderRadius: '4px',
-              transform: 'rotate(-1deg)',
-            }}>
-            {practice ? 'practice' : archive ? date : 'daily'}
-          </span>
-        </h2>
-        <span className="text-xs font-bold"
-          style={{
-            background: 'var(--sv-accent)',
-            color: '#fff',
-            padding: '3px 10px',
-            border: '2px solid var(--sv-ink)',
-            borderRadius: '4px',
-            transform: 'rotate(1deg)',
-          }}>
-          {score}/{board.maxScore} pts
-        </span>
-      </div>
-
-      {/* Letter tiles */}
-      <div className="flex flex-wrap gap-2 justify-center mb-4">
-        {board.letters.map((l) => {
-          const isCenter = l === board.center;
-          return (
-            <button
-              key={l}
-              onClick={() => setInput((prev) => prev + l)}
-              style={{
-                background: isCenter ? 'var(--sv-accent)' : 'var(--sv-panel)',
-                border: '2.5px solid var(--sv-ink)',
-                borderRadius: '12px',
-                width: '48px', height: '52px',
-                fontWeight: 900,
-                fontSize: '20px',
-                textTransform: 'uppercase',
-                color: isCenter ? '#fff' : 'var(--sv-ink)',
-                boxShadow: '4px 4px 0 var(--sv-ink)',
-                cursor: 'pointer',
-              }}
-              aria-label={isCenter ? `${l} (center letter)` : l}
-            >
-              {l}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Input */}
-      <div className="flex gap-2 mb-2">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value.replace(/[^a-zA-Z]/g, ''))}
-          onKeyDown={handleKeyDown}
-          placeholder="Type or tap a word…"
-          aria-label="Word input"
-          className="flex-1 px-3 py-2 font-black text-sm"
-          style={{
-            background: 'var(--sv-panel)',
-            border: '2.5px solid var(--sv-ink)',
-            borderRadius: '8px',
-            color: 'var(--sv-ink)',
-            outline: 'none',
-            minWidth: 0,
-          }}
-        />
-        <button onClick={handleSubmit} data-haptic
-          style={{
-            background: 'var(--sv-ink)', color: 'var(--sv-bg)',
-            border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-            padding: '8px 16px', fontWeight: 700, fontSize: '13px',
-            boxShadow: '3px 3px 0 rgba(0,0,0,0.25)', cursor: 'pointer',
-          }}>
-          Enter
-        </button>
-      </div>
-
-      {/* Feedback message */}
-      <div className="h-6 mb-1">
-        {message && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            className="text-xs font-black m-0 text-center"
-            style={{ color: message.kind === 'ok' || message.kind === 'pangram' ? '#b3870a' : 'var(--sv-ink-soft)' }}>
-            {message.text}
-          </motion.p>
-        )}
-      </div>
-
-      {/* Progress / tiers */}
-      <div className="mb-4" style={{
-        background: 'var(--sv-panel)', border: '2.5px solid var(--sv-ink)',
-        borderRadius: '12px', padding: '14px 16px', boxShadow: '4px 4px 0 var(--sv-ink)',
-      }}>
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-black" style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--sv-ink)' }}>
-            {tier.toUpperCase()}
-          </span>
-          <span className="text-xs font-bold" style={{ color: 'var(--sv-ink-soft)' }}>
-            {foundWords.length} words · max {board.maxScore}
-          </span>
-        </div>
-        {/* Tier bar */}
-        <div className="relative h-5 rounded overflow-hidden"
-          style={{ background: 'var(--sv-bg)', border: '2px solid var(--sv-ink)' }}>
-          <div className="absolute inset-y-0 left-0 transition-all"
-            style={{
-              width: `${Math.min(100, (score / board.maxScore) * 100)}%`,
-              background: 'var(--sv-accent)',
-            }} />
-          {TIER_LADDER.map((t) => (
-            <div key={t.key} className="absolute inset-y-0" style={{ left: `${t.pct * 100}%`, width: '2px', background: 'var(--sv-ink)', opacity: 0.5 }} />
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--sv-ink-soft)' }}>
-          {TIER_LADDER.map((t) => (
-            <span key={t.key} style={{ opacity: score >= cutoffs[t.key] ? 1 : 0.55 }}>
-              {t.label} {cutoffs[t.key]}
-            </span>
-          ))}
-        </div>
-        {toNext ? (
-          <p className="text-xs font-bold m-0 mt-2" style={{ color: 'var(--sv-ink)' }}>
-            <span style={{ color: '#b3870a' }}>{toNext.words} word{toNext.words === 1 ? '' : 's'}</span> to <strong>{toNext.label}</strong>
-            <span style={{ color: 'var(--sv-ink-soft)' }}> · {toNext.points} pts away</span>
-          </p>
-        ) : (
-          <p className="text-xs font-black m-0 mt-2" style={{ color: '#b3870a' }}>⭐ Perfect — every word found!</p>
-        )}
-      </div>
-
-      {/* Found words */}
-      {sortedFound.length > 0 && (
-        <div className="mb-4" style={{
-          background: 'var(--sv-panel)', border: '2.5px solid var(--sv-ink)',
-          borderRadius: '12px', padding: '14px 16px', boxShadow: '4px 4px 0 var(--sv-ink)',
-        }}>
-          <h3 className="text-xs font-black uppercase tracking-widest m-0 mb-2" style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--sv-ink)' }}>
-            Your words ({sortedFound.length})
-          </h3>
-          <div className="flex flex-wrap gap-1.5">
-            {sortedFound.map((w) => (
-              <span key={w}
-                style={{
-                  padding: '3px 8px',
-                  background: isPangram(w, board) ? 'var(--sv-accent)' : 'var(--sv-bg)',
-                  border: '2px solid var(--sv-ink)',
-                  borderRadius: '6px',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  color: 'var(--sv-ink)',
-                }}>
-                {w}{isPangram(w, board) ? ' ★' : ''}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Done state */}
-      {score >= cutoffs.genius && !practice && !archive && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-          className="mb-4 p-5 relative"
-          style={{
-            background: 'var(--sv-panel)', border: '3px solid var(--sv-ink)',
-            borderRadius: '12px', boxShadow: '6px 6px 0 var(--sv-ink)',
-          }}>
-          <span style={{
-            position: 'absolute', top: '-14px', right: '16px',
-            background: 'var(--sv-accent)', color: '#fff',
-            padding: '4px 12px', border: '2.5px solid var(--sv-ink)',
-            borderRadius: '6px', fontWeight: 900, fontSize: '12px',
-            transform: 'rotate(2deg)', fontFamily: "'JetBrains Mono', monospace",
-          }}>
-            {tier.toUpperCase()} ✓
-          </span>
-          <p className="text-sm font-bold m-0 mb-3" style={{ color: 'var(--sv-ink)' }}>
-            You reached {tier} with {foundWords.length} words and {score}/{board.maxScore} points.
-          </p>
-          <button onClick={() => setShowAnswers(!showAnswers)}
-            style={{
-              background: 'var(--sv-panel)', color: 'var(--sv-ink)',
-              border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-              padding: '8px 16px', fontWeight: 700, fontSize: '13px', cursor: 'pointer',
-            }}>
-            {showAnswers ? 'Hide answers' : 'Show all answers'}
+    <>
+      <GameScreen
+        game="seven"
+        date={practice ? today : date}
+        cardTag={tag}
+        card={
+          <>
+            <div className="yk-card__main" data-yk-tier>{tier}</div>
+            <div className="yk-sbar" role="img" aria-label={`${pct}% of the way to the next rank`}>
+              <span style={{ width: `${pct}%` }} />
+            </div>
+            <div className="yk-slegend">
+              {TIER_LADDER.map((t) => (
+                <span key={t.key} className={score >= cutoffs[t.key] ? 'is-reached' : undefined}>{t.label}</span>
+              ))}
+            </div>
+            {toNext ? (
+              <p className="yk-snext">
+                <b>{plural(toNext.words, 'word')}</b> to <strong>{toNext.label}</strong>
+                <span> · {toNext.points} {toNext.points === 1 ? 'pt' : 'pts'} away</span>
+              </p>
+            ) : (
+              <p className="yk-snext"><b>⭐ Perfect — every word found!</b></p>
+            )}
+            <p className="yk-sgold"><i aria-hidden="true" />Every word uses the gold letter</p>
+            {archive && (
+              <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
+                Puzzle of {formatShareDate(date)}
+              </div>
+            )}
+          </>
+        }
+        status={
+          <button
+            type="button"
+            className={`yk-btn yk-sdone${done ? ' yk-btn--lime' : ''}`}
+            onMouseDown={keep}
+            onClick={() => (done ? setPanelOpen(true) : finish(foundWords))}
+          >
+            {done ? 'See result' : practice ? 'Done' : 'Done for today'}
           </button>
-        </motion.div>
-      )}
-
-      {showAnswers && (
-        <div className="mb-4 p-4" style={{
-          background: 'var(--sv-panel)', border: '2.5px solid var(--sv-ink)',
-          borderRadius: '12px', boxShadow: '4px 4px 0 var(--sv-ink)',
-        }}>
-          <div className="flex flex-wrap gap-1.5">
-            {board.words.filter((w) => !foundWords.includes(w)).map((w) => (
-              <span key={w}
-                style={{
-                  padding: '3px 8px', background: 'var(--sv-bg)',
-                  border: '2px dashed var(--sv-ink)', borderRadius: '6px',
-                  fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', opacity: 0.7,
-                  color: 'var(--sv-ink)',
-                }}>
-                {w}
-              </span>
+        }
+        pill={`${score} pts`}
+        feedback={feedback}
+        onHelp={openHelp}
+        deck={
+          <div className="yk-stiles" role="group" aria-label="Letters">
+            {tiles.map((l) => (
+              <button
+                key={l}
+                type="button"
+                data-haptic
+                data-yk-letter
+                className={`yk-stile${l === board.center ? ' is-gold' : ''}`}
+                aria-label={l === board.center ? `${l.toUpperCase()} (gold letter)` : l.toUpperCase()}
+                // A mouse click must not leave focus here, or typing would stop working.
+                onMouseDown={keep}
+                onClick={() => typeLetter(l)}
+               
+              >
+                {l.toUpperCase()}
+              </button>
             ))}
           </div>
+        }
+        actions={
+          <>
+            <button type="button" className="yk-btn yk-sact yk-sact--icon" aria-label="Shuffle letters" onMouseDown={keep} onClick={shuffle}>
+              <ShuffleIcon />
+            </button>
+            <button type="button" data-haptic className="yk-btn yk-sact yk-sact--icon" aria-label="Delete last letter" onMouseDown={keep} onClick={backspace}>
+              <DeleteIcon />
+            </button>
+            <button type="button" data-haptic className="yk-btn yk-btn--lime yk-sact yk-sact--enter" onMouseDown={keep} onClick={submit}>
+              Enter
+            </button>
+          </>
+        }
+      >
+        <div>
+          <div className="yk-lbl yk-sfoundlbl">FOUND {foundWords.length}</div>
+          {sortedFound.length > 0 && (
+            <div className="yk-sfounds">
+              {sortedFound.map((w) => {
+                const pan = isPangram(w, board);
+                return <span key={w} className={`yk-sfound${pan ? ' is-pan' : ''}`}>{w}{pan ? ' ★' : ''}</span>;
+              })}
+            </div>
+          )}
+          <div className="yk-stype" data-yk-typed ref={typedRef} aria-label="Your word">{input.toUpperCase()}</div>
         </div>
+      </GameScreen>
+
+      {panelOpen && (
+        <ResultPanel
+          summary={summary}
+          date={practice ? today : date}
+          practice={practice}
+          onClose={() => setPanelOpen(false)}
+          shareCard={{ gameId: `seven-letters-${board.id}`, title: '7 LETTERS', accentColor: '#e7b10a' }}
+          secondary={{ label: practice ? 'Another practice board' : 'Practice board', onClick: () => setPracticeRound((n) => n + 1) }}
+        />
       )}
-
-      {/* Actions */}
-      <div className="flex gap-2 mt-3">
-        <button onClick={handleShare}
-          style={{
-            background: 'var(--sv-ink)', color: 'var(--sv-bg)',
-            border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-            padding: '8px 16px', fontWeight: 700, fontSize: '13px',
-            boxShadow: '3px 3px 0 rgba(0,0,0,0.25)', cursor: 'pointer',
-          }}>
-          {copied ? 'Copied!' : 'Copy share'}
-        </button>
-        <button onClick={() => setCardOpen(true)}
-          style={{
-            background: 'var(--sv-accent)', color: 'var(--sv-ink)',
-            border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-            padding: '8px 16px', fontWeight: 700, fontSize: '13px',
-            boxShadow: '3px 3px 0 rgba(0,0,0,0.25)', cursor: 'pointer',
-          }}>
-          Share card
-        </button>
-        <button onClick={() => { setPracticeRound((n) => n + 1); window.scrollTo(0, 0); }}
-          style={{
-            background: 'var(--sv-panel)', color: 'var(--sv-ink)',
-            border: '2.5px solid var(--sv-ink)', borderRadius: '8px',
-            padding: '8px 16px', fontWeight: 700, fontSize: '13px',
-            boxShadow: '3px 3px 0 rgba(0,0,0,0.15)', cursor: 'pointer',
-          }}>
-          {practice ? 'Another practice board' : 'Practice board'}
-        </button>
-      </div>
-
-      <ShareCardModal
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        options={{
-          gameId: `seven-letters-${board.id}`,
-          title: '7 Letters',
-          accentColor: '#e7b10a',
-          lines: [
-            `${practice ? 'Practice board' : `Board #${boardNum}`} — ${foundWords.length}/${board?.words.length ?? 0} words found`,
-            `Score ${score}/${board?.maxScore ?? 0}${board ? ` — ${tierFor(score, tierCutoffs(board.maxScore))}` : ''}`,
-            ...(foundWords.length ? [`Longest: ${[...foundWords].sort((a, b) => b.length - a.length)[0].toUpperCase()}`] : []),
-          ],
-        }}
-        shareText={board ? shareSevenText(foundWords, shareLabel, score, board.maxScore, board) : ''}
-      />
-    </div>
+      <HowToPlaySheet game="seven" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />
+    </>
   );
 }
 

@@ -1478,6 +1478,302 @@ async function wordpoolShots(ws) {
   await shot(ws, 'wordpool-many-360');
 }
 
+// ── 7 Letters ───────────────────────────────────────────────────────────────
+const SV_BOARDS = () => JSON.parse(readFileSync(new URL('../public/data/seven-boards.json', import.meta.url), 'utf8')).boards;
+const SV_TILES = `[...document.querySelectorAll('[data-yk-deck] [data-yk-letter]')]`;
+const SV_LETTERS = `${SV_TILES}.map((b) => b.textContent.trim().toLowerCase())`;
+const SV_PILL = `document.querySelector('.yk-pill').textContent.trim()`;
+const SV_FOUND = `[...document.querySelectorAll('[data-yk-board] .yk-sfound')].map((b) => b.textContent.replace('★', '').trim().toLowerCase())`;
+const SV_ACT = (label) => `(() => { const b = document.querySelector('[data-yk-deck] button[aria-label=${JSON.stringify(label)}]'); if (!b) return false; b.click(); return true; })()`;
+const SV_STATUS_BTN = `(document.querySelector('.yk-status__left button') || {}).textContent || ''`;
+const SV_CLICK_STATUS = `(() => { const b = document.querySelector('.yk-status__left button'); if (!b) return false; b.click(); return true; })()`;
+const svSeen = `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['seven']));`;
+const svSeed = (date, words, done) => `localStorage.setItem('yodoku_seven_letters', JSON.stringify({ '${date}': ${JSON.stringify(done ? { foundWords: words, done: true } : { foundWords: words })} }));`;
+/** Same rule as sevenLettersLogic.ts, written out here so the check does not trust the app's own helper. */
+const svPts = (w, b) => { const pan = w.length === 7 && [...w].every((c) => b.letters.includes(c)); return (w.length === 3 ? 1 : w.length) + (pan ? 7 : 0); };
+/** Today's board, found in the data file by the seven tiles on the screen (gold one in the middle). */
+async function svBoard(ws) {
+  const t = await evalJs(ws, SV_LETTERS);
+  if (!t || t.length !== 7) return null;
+  const key = [...t].sort().join('');
+  return SV_BOARDS().find((b) => b.center === t[3] && [...b.letters].sort().join('') === key) || null;
+}
+async function svKeyWord(ws, word) { for (const ch of word) await evalJs(ws, KEY_DOWN(ch)); await sleep(150); }
+async function svSubmit(ws, word) { await svKeyWord(ws, word); await evalJs(ws, KEY_DOWN('Enter')); await sleep(250); }
+const svTyped = async (ws) => ((await evalJs(ws, TYPED)) || '').trim();
+
+async function sevenApp(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  const yesterday = await evalJs(ws, DAY_JS(-1));
+  await clearStorage(ws);
+  await nav(ws, '/seven/play');
+  check('seven app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('seven help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  const board = await svBoard(ws);
+  check('seven: deck has 7 letter tiles that match a board in the data file', !!board, JSON.stringify(await evalJs(ws, SV_LETTERS)));
+  if (!board) return;
+  check('seven has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('seven: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('seven: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  check('seven: no ad place in the app', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  const gold = await evalJs(ws, `${SV_TILES}.map((b) => getComputedStyle(b).backgroundColor)`);
+  check('seven: the gold letter is the middle tile, the other six are not gold', gold.length === 7 && gold[3] === 'rgb(231, 177, 10)' && gold.filter((c) => c === 'rgb(231, 177, 10)').length === 1, JSON.stringify(gold));
+  const cardText = await evalJs(ws, `document.querySelector('.yk-card').textContent`);
+  check('seven: card says every word uses the gold letter', cardText.includes('Every word uses the gold letter'), cardText);
+  check('seven: card shows the words-to-next-tier line and the tier ladder', /words? to (Good|Solid|Great|Amazing|Mastermind|Perfect)/.test(cardText) && /Perfect/.test(cardText) && /Beginner/.test(cardText), cardText);
+  check('seven: board starts with FOUND 0', /FOUND\s*0/.test(await evalJs(ws, `document.querySelector('[data-yk-board]').textContent`)));
+  check('seven: status button reads Done for today and the pill reads 0 pts', (await evalJs(ws, SV_STATUS_BTN)).trim() === 'Done for today' && (await evalJs(ws, SV_PILL)) === '0 pts', `${await evalJs(ws, SV_STATUS_BTN)} / ${await evalJs(ws, SV_PILL)}`);
+  const acts = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button')].map((b) => (b.getAttribute('aria-label') || '') + ':' + b.textContent.trim()).join('|')`);
+  check('seven: actions are Shuffle, Delete, Enter', acts === 'Shuffle letters:|Delete last letter:|:Enter', acts);
+  const small = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button, .yk-status button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim() || b.getAttribute('aria-label')).join(',')`);
+  check('seven: every deck and status button is at least 44 px tall', small === '', small);
+  const narrow = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button, .yk-status button')].filter((b) => b.getBoundingClientRect().width < 43.5).map((b) => b.textContent.trim() || b.getAttribute('aria-label')).join(',')`);
+  check('seven: action and status buttons are at least 44 x 44', narrow === '', narrow);
+  await pageHealthy(ws, 'seven first visit');
+
+  // Tiles, Delete, Shuffle.
+  await evalJs(ws, `${SV_TILES}[0].click(); ${SV_TILES}[1].click(); true`);
+  await sleep(150);
+  const two = (await evalJs(ws, SV_LETTERS)).slice(0, 2).join('').toUpperCase();
+  check('seven: tapping two tiles shows two letters in the typed row', (await svTyped(ws)) === two, await svTyped(ws));
+  check('seven: Delete press', await evalJs(ws, SV_ACT('Delete last letter')));
+  await sleep(150);
+  check('seven: Delete removes one letter', (await svTyped(ws)).length === 1, await svTyped(ws));
+  await evalJs(ws, SV_ACT('Delete last letter'));
+  const before = await evalJs(ws, SV_LETTERS);
+  let after = before;
+  for (let i = 0; i < 3 && after.join('') === before.join(''); i++) { await evalJs(ws, SV_ACT('Shuffle letters')); await sleep(150); after = await evalJs(ws, SV_LETTERS); }
+  const outer = (a) => [a[0], a[1], a[2], a[4], a[5], a[6]];
+  check('seven: Shuffle changes the order of the six outer tiles', outer(after).join('') !== outer(before).join(''), `${before.join('')} -> ${after.join('')}`);
+  check('seven: Shuffle keeps the gold letter in the middle and the same seven letters', after[3] === before[3] && [...after].sort().join('') === [...before].sort().join(''), `${before.join('')} -> ${after.join('')}`);
+
+  // Physical keys.
+  await svKeyWord(ws, 'ca');
+  check('seven: letter keys type', (await svTyped(ws)) === 'CA', await svTyped(ws));
+  await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+  check('seven: Backspace deletes one letter', (await svTyped(ws)) === 'C', await svTyped(ws));
+  await evalJs(ws, KEY_DOWN('a', { ctrlKey: true }));
+  await evalJs(ws, KEY_DOWN('a', { metaKey: true }));
+  await sleep(100);
+  check('seven: Ctrl+a and Cmd+a type nothing', (await svTyped(ws)) === 'C', await svTyped(ws));
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('seven: Enter on the focused ? button opens help and submits nothing', (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await svTyped(ws)) === 'C', await svTyped(ws));
+  await evalJs(ws, KEY_DOWN('y'));
+  await pressEscape(ws);
+  check('seven: keys ignored while a sheet is open', (await svTyped(ws)) === 'C', await svTyped(ws));
+
+  // Wrong words say why.
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(200);
+  check('seven: a too-short word shows a message strip', /short|3 letters/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('seven: a wrong word shakes the board', await evalJs(ws, `document.querySelector('[data-yk-board]').classList.contains('yk-shake')`));
+  const noCenter = 'zzz';
+  await svSubmit(ws, noCenter);
+  check('seven: a word without the gold letter says so', /missing the gold letter/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('seven: the typed word clears after Enter', (await svTyped(ws)) === '');
+  const offLetter = [...'qzxjk'].find((c) => !board.letters.includes(c));
+  await svSubmit(ws, board.center + board.center + offLetter);
+  check('seven: a word with letters off the board says so', /not on the board|letters/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('seven: wrong words do not score', (await evalJs(ws, SV_PILL)) === '0 pts');
+
+  // A right word, then the same word again.
+  const ordered = [...board.words].sort((a, b) => svPts(a, board) - svPts(b, board) || a.localeCompare(b));
+  const first = ordered[0];
+  await svSubmit(ws, first);
+  check('seven: a right word adds its points to the pill', (await evalJs(ws, SV_PILL)) === `${svPts(first, board)} pts`, `${await evalJs(ws, SV_PILL)} vs ${svPts(first, board)}`);
+  check('seven: a right word shows as a found chip and FOUND 1', JSON.stringify(await evalJs(ws, SV_FOUND)) === JSON.stringify([first]) && /FOUND\s*1/.test(await evalJs(ws, `document.querySelector('[data-yk-board]').textContent`)), JSON.stringify(await evalJs(ws, SV_FOUND)));
+  check('seven: a right word shows a lime message', await evalJs(ws, HAS('.yk-feedback--good')));
+  await svSubmit(ws, first);
+  check('seven: a word found twice says already found', /already/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('seven: progress is saved for today', JSON.stringify(await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}']`)) === JSON.stringify({ foundWords: [first] }));
+  await pageHealthy(ws, 'seven mid-game');
+
+  // Done for today.
+  check('seven: not marked done before Done for today', !JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven'));
+  check('seven: Done for today press', await evalJs(ws, SV_CLICK_STATUS));
+  await sleep(900);
+  check('seven: result panel opens on Done for today', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  let panel = await evalJs(ws, PANEL_TEXT);
+  check('seven panel: tag DONE', /DONE/.test(panel));
+  check('seven panel: result line is tier, points and words', new RegExp(`Beginner · ${svPts(first, board)} point${svPts(first, board) === 1 ? '' : 's'} · 1 word(?!s)`).test(panel), panel.slice(0, 200));
+  check('seven panel: no stars below Good', (await evalJs(ws, LM_STARS)) === 0, String(await evalJs(ws, LM_STARS)));
+  check('seven panel: practice round offered', await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => /practice board/i.test(b.textContent))`));
+  check('seven panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  check('seven: marked done for today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven'));
+  check('seven: today\'s saved entry has done: true and keeps the words', JSON.stringify(await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}']`)) === JSON.stringify({ foundWords: [first], done: true }));
+  await pageHealthy(ws, 'seven result panel');
+  await pressEscape(ws);
+  check('seven: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  check('seven: after the panel closes the game is still playable (keys and tiles stay)', (await evalJs(ws, `${SV_TILES}.length`)) === 7 && (await evalJs(ws, SV_STATUS_BTN)).trim() === 'See result', await evalJs(ws, SV_STATUS_BTN));
+  const second = ordered[1];
+  await svSubmit(ws, second);
+  check('seven: a new word can be entered after closing the panel', (await evalJs(ws, SV_PILL)) === `${svPts(first, board) + svPts(second, board)} pts`, await evalJs(ws, SV_PILL));
+  check('seven: a word found after Done keeps the done flag', JSON.stringify(await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}']`)) === JSON.stringify({ foundWords: [first, second], done: true }));
+  check('seven: See result reopens the panel', (await evalJs(ws, SV_CLICK_STATUS)) && await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+
+  // Reopening a day marked done shows the panel; closing leaves the game playable.
+  await nav(ws, '/seven/play');
+  check('seven: reopening a day that was marked done shows the panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+  check('seven: reopened game resumes with its two words', (await evalJs(ws, SV_PILL)) === `${svPts(first, board) + svPts(second, board)} pts` && (await evalJs(ws, SV_FOUND)).length === 2);
+
+  // Practice round from the panel: no done mark, practice share line.
+  await evalJs(ws, SV_CLICK_STATUS);
+  await sleep(500);
+  await evalJs(ws, CLICK_IN_PANEL('Practice board'));
+  await sleep(700);
+  check('seven practice: panel closes and a fresh board starts at 0 pts', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, SV_PILL)) === '0 pts', await evalJs(ws, SV_PILL));
+  check('seven practice: card says practice', /practice/i.test(await evalJs(ws, `document.querySelector('.yk-tag').textContent`)), await evalJs(ws, `document.querySelector('.yk-tag').textContent`));
+  const pboard = await svBoard(ws);
+  check('seven practice: a board from the data file', !!pboard);
+  if (pboard) {
+    await svSubmit(ws, pboard.words[0]);
+    check('seven practice: progress is not saved', JSON.stringify(await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}']`)) === JSON.stringify({ foundWords: [first, second], done: true }));
+  }
+  await pageHealthy(ws, 'seven practice');
+
+  // Many found words on a small phone: typed row stays above the deck.
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} true`);
+  await nav(ws, '/seven/play');
+  const b2 = await svBoard(ws);
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, b2.words.slice(0, 14), false)} true`);
+  await nav(ws, '/seven/play');
+  await svKeyWord(ws, 'plan');
+  const vis = await evalJs(ws, `(() => { const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); const t = document.querySelector('[data-yk-typed]').getBoundingClientRect();
+    const order = document.querySelector('.yk-sfounds').compareDocumentPosition(document.querySelector('[data-yk-typed]')) & Node.DOCUMENT_POSITION_FOLLOWING;
+    return { typedBottom: t.bottom, typedTop: t.top, deckTop: d.top, foundBeforeTyped: !!order }; })()`);
+  check('seven: typedVisible — typed word above the deck at 360 x 640 with 14 words found', vis.typedBottom <= vis.deckTop + 0.5 && vis.typedTop >= 0, JSON.stringify(vis));
+  check('seven: found words come before the typed row', vis.foundBeforeTyped, JSON.stringify(vis));
+  check('seven: 14 found words show 14 chips', (await evalJs(ws, SV_FOUND)).length === 14);
+
+  // Mastermind reached during the visit opens the panel by itself, once.
+  const cut = Math.ceil(b2.maxScore * 0.8);
+  const desc = [...b2.words].sort((a, c) => svPts(c, b2) - svPts(a, b2) || a.localeCompare(c));
+  const seed = []; let total = 0;
+  for (const w of desc) if (total + svPts(w, b2) < cut) { seed.push(w); total += svPts(w, b2); }
+  const closer = desc.find((w) => !seed.includes(w));
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, seed, false)} true`);
+  await nav(ws, '/seven/play');
+  check('seven mastermind: a board just below Mastermind opens no panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, SV_PILL)) === `${total} pts`, await evalJs(ws, SV_PILL));
+  await svSubmit(ws, closer);
+  await sleep(700);
+  check('seven mastermind: reaching Mastermind opens the panel by itself', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  panel = await evalJs(ws, PANEL_TEXT);
+  check('seven mastermind panel: tag DONE, Mastermind, 3 stars', /DONE/.test(panel) && /Mastermind/.test(panel) && (await evalJs(ws, LM_STARS)) === 3, panel.slice(0, 160));
+  check('seven mastermind: marked done and saved with done: true', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven') && (await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}'].done`)) === true);
+  await pressEscape(ws);
+  const extra = desc.find((w) => w !== closer && !seed.includes(w));
+  if (extra) {
+    await svSubmit(ws, extra);
+    await sleep(500);
+    check('seven mastermind: the panel does not open again on the next word', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  }
+
+  // Every word found: Perfect, 3 stars, no next tier line.
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, b2.words, false)} true`);
+  await nav(ws, '/seven/play');
+  check('seven perfect: the card says Perfect and no next tier is offered', /Perfect/.test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)) && !/words? to /.test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)));
+  await evalJs(ws, SV_CLICK_STATUS);
+  await sleep(700);
+  check('seven perfect: panel says Perfect with 3 stars', /Perfect/.test(await evalJs(ws, PANEL_TEXT)) && (await evalJs(ws, LM_STARS)) === 3, (await evalJs(ws, PANEL_TEXT)).slice(0, 160));
+  await pressEscape(ws);
+
+  // Old saved data (no done field): resumes with its words, no panel, no errors.
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} true`);
+  await nav(ws, '/seven/play');
+  const b3 = await svBoard(ws);
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, b3.words.slice(0, 2), false)} true`);
+  await drainErrors(ws);
+  await nav(ws, '/seven/play');
+  const want2 = b3.words.slice(0, 2).map((w) => svPts(w, b3)).reduce((a, c) => a + c, 0);
+  check('seven old data: a saved entry with no done flag resumes with two words, no panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, SV_PILL)) === `${want2} pts` && JSON.stringify((await evalJs(ws, SV_FOUND)).sort()) === JSON.stringify([...b3.words.slice(0, 2)].sort()), await evalJs(ws, SV_PILL));
+  check('seven old data: not counted as done', !JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven'));
+  await pageHealthy(ws, 'seven old data');
+
+  // A past day marks that day, not today.
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} true`);
+  await nav(ws, `/seven/play?date=${yesterday}`);
+  const pb = await svBoard(ws);
+  check('seven past day: opens a board', !!pb);
+  if (pb) {
+    check('seven past day: layout header is gone in the app', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))) && (await evalJs(ws, HAS('[data-yk-topbar]'))));
+    await svSubmit(ws, pb.words[0]);
+    check('seven past day: a right word scores', (await evalJs(ws, SV_PILL)) === `${svPts(pb.words[0], pb)} pts`, await evalJs(ws, SV_PILL));
+    await evalJs(ws, SV_CLICK_STATUS);
+    await sleep(800);
+    check('seven past day: panel opens', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+    const d = JSON.parse(await evalJs(ws, `JSON.stringify(JSON.parse(localStorage.getItem('yodoku_done_v1') || '{}'))`));
+    check('seven past day: marks that day, not today', (d[yesterday] || []).includes('seven') && !(d[today] || []).includes('seven'), JSON.stringify(d));
+    await pageHealthy(ws, 'seven past day');
+  }
+
+  // Pages that keep the layout header in the app.
+  await nav(ws, '/seven/about');
+  check('seven: About keeps the layout header in the app', await evalJs(ws, HAS('button[aria-label="Menu"]')));
+
+  // Loading state is padded with a Back link.
+  await nav(ws, '/seven/play', 50);
+  const early = await evalJs(ws, `(() => { const s = document.querySelector('.yk-sstate'); return s ? { back: !!s.querySelector('a[href="/"]'), pad: parseFloat(getComputedStyle(s).paddingLeft) } : null; })()`);
+  check('seven: loading state sits in a padded box with a Back link (or loaded already)', early === null || (early.back && early.pad >= 12), JSON.stringify(early));
+}
+
+async function sevenWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/seven/play');
+  check('seven web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('seven web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  const board = await svBoard(ws);
+  check('seven web: board with 7 tiles', !!board);
+  if (!board) return;
+  const first = [...board.words].sort((a, b) => svPts(a, board) - svPts(b, board) || a.localeCompare(b))[0];
+  await svSubmit(ws, first);
+  check('seven web: letter keys and Enter submit a word', (await evalJs(ws, SV_PILL)) === `${svPts(first, board)} pts`, await evalJs(ws, SV_PILL));
+  check('seven web: Menu button present', await evalJs(ws, HAS('button[aria-label="Menu"]')));
+  check('seven web: no ad place on this page (it has none)', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  await pageHealthy(ws, 'seven web');
+}
+
+/** Pictures to compare with the drawing: help, game, Done panel, finished game at 360, many words at 360. */
+async function sevenShots(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/seven/play');
+  await shot(ws, 'seven-help');
+  await pressEscape(ws);
+  const board = await svBoard(ws);
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, board.words.slice(0, 5), false)} true`);
+  await nav(ws, '/seven/play');
+  await svKeyWord(ws, board.words[8].slice(0, 3));
+  await shot(ws, 'seven-game');
+  await evalJs(ws, SV_CLICK_STATUS);
+  await sleep(900);
+  await shot(ws, 'seven-result');
+  await setViewport(ws, PHONE);
+  await pressEscape(ws);
+  await shot(ws, 'seven-finished-360');
+  await clearStorage(ws);
+  await evalJs(ws, `${svSeen} ${svSeed(today, board.words.slice(0, 14), false)} true`);
+  await nav(ws, '/seven/play');
+  await svKeyWord(ws, 'plan');
+  await shot(ws, 'seven-many-360');
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -1520,6 +1816,7 @@ async function main() {
     if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
+    if (!ONLY || ONLY === 'seven') await sevenApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -1534,6 +1831,8 @@ async function main() {
       await pageHealthy(ws, 'changebyone pictures, last page');
       await wordpoolShots(ws);
       await pageHealthy(ws, 'wordpool pictures, last page');
+      await sevenShots(ws);
+      await pageHealthy(ws, 'seven pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -1545,6 +1844,7 @@ async function main() {
     if (!ONLY || ONLY === 'lettermix') await lettermixWeb(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneWeb(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolWeb(ws);
+    if (!ONLY || ONLY === 'seven') await sevenWeb(ws);
 
     ws.close();
   } finally {
