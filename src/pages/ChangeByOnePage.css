@@ -11,6 +11,29 @@
   display: flex;
   gap: 6px;
 }
+.yk-cleft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.yk-cstart {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: #141414;
+  cursor: pointer;
+}
+.yk-cstart:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 .yk-cchip {
   min-width: 44px;
   min-height: 44px;

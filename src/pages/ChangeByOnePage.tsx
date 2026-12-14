@@ -40,7 +40,7 @@ const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
   'You get a start word and a target word of the same length. Change one letter at a time, and every step must be a real English word. Example: CAT, COT, DOT, DOG.',
   'Type each new word with your keys and press Enter. Reach the target in as few moves as you can. Go past the move limit and the ladder resets to the start.',
-  'Stuck? Press Hint: each press reveals a little more about the next best step. In your ladder, the lime letter is the one you changed.',
+  'Stuck? Press Hint: each press reveals a little more about the next best step. In your ladder, the lime letter is the one you changed. Start over puts the ladder back to its first word.',
 ];
 
 const HELP_STARS = [
@@ -261,7 +261,7 @@ function ChangeByOneGame() {
       const diffIdx = getDifferingLetterIndex(activePuzzle.currentWord, activePuzzle.end_word);
       hintTextToShow = diffIdx !== null
         ? `Try changing the ${ordinal(diffIdx + 1)} letter — it differs from the target.`
-        : 'No path found from here — try resetting and taking a different route.';
+        : 'No path found from here — tap Start over and try a different route.';
     }
 
     setHintText(hintTextToShow);
@@ -347,6 +347,7 @@ function ChangeByOneGame() {
           </>
         }
         status={
+          <div className="yk-cleft">
           <div className="yk-cchips">
             {gameState.puzzles.map(ps => (
               <button
@@ -362,6 +363,19 @@ function ChangeByOneGame() {
                 {ps.length}
               </button>
             ))}
+          </div>
+          {!solved && (
+            <button
+              type="button"
+              className="yk-cstart"
+              data-yk-startover
+              disabled={moves === 0 && chain.length < 2}
+              onMouseDown={keep}
+              onClick={handleReset}
+            >
+              Start over
+            </button>
+          )}
           </div>
         }
         pill={`${moves} of ${maxMoves} moves`}
