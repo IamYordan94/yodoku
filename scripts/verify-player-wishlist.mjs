@@ -131,7 +131,7 @@ async function main() {
   check('quiz archive: lists past-date play links', quizArchiveItems > 0, `${quizArchiveItems} entries`);
   const archivePlay = await evalJs(ws, `(() => { const a=document.querySelector('a[href*="?date="]'); if(a){a.click();return true;} return false; })()`);
   await sleep(2200);
-  const archiveLoaded = await evalJs(ws, `document.body.innerText.includes('Q 1/10')`);
+  const archiveLoaded = await evalJs(ws, `document.body.innerText.includes('Question 1 of 10')`);
   check('quiz archive: past-date play page loads', !!archivePlay && archiveLoaded);
   await pushOverflow('/quiz/archive');
 

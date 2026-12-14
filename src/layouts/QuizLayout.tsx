@@ -1,10 +1,12 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { isNativeApp } from '../utils/platform';
 
 export default function QuizLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -15,6 +17,10 @@ export default function QuizLayout() {
     if (menuOpen) document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [menuOpen]);
+
+  // In the app the game screen brings its own top bar (Back, ?), so it gets no
+  // header and no padding. The About and Archive pages keep the header.
+  if (isNativeApp() && pathname.replace(/\/+$/, '') === '/quiz/play') return <Outlet />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--qz-bg)', color: 'var(--qz-text)' }}>

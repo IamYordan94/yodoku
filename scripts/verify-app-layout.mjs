@@ -546,6 +546,113 @@ async function fermiShots(ws) {
   await setViewport(ws, PHONE);
 }
 
+// ── Quiz Master ─────────────────────────────────────────────────────────────
+const QZ_STATUS = `(document.querySelector('.yk-status__left') || {}).textContent || ''`;
+const QZ_SEED = '{"lastDate":"2020-01-01","streak":5}';
+const QZ_PICK = (i) => `(() => { const b = document.querySelectorAll('[data-yk-deck] [data-yk-opt]')[${i}]; if (!b) return false; b.click(); return true; })()`;
+const QZ_NEXT = `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => /^(Next question|See result)/.test(x.textContent.trim())); if (!b || b.disabled) return false; b.click(); return true; })()`;
+
+/** Answer A on every question until the last one is answered, then press See result. */
+async function quizAnswerAll(ws, from = 1) {
+  for (let n = from; n <= 10; n++) {
+    await evalJs(ws, QZ_PICK(0));
+    await sleep(250);
+    await evalJs(ws, QZ_NEXT);
+    await sleep(350);
+  }
+}
+
+async function quizApp(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_quiz_streak', ${JSON.stringify(QZ_SEED)}); true`);
+  await nav(ws, '/quiz/play');
+  check('quiz app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('quiz help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  check('quiz has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('quiz: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('quiz: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  check('quiz: page text has no Streak:', !/Streak:/.test(await evalJs(ws, 'document.body.innerText')));
+  check('quiz: status reads Question 1 of 10', (await evalJs(ws, QZ_STATUS)).trim() === 'Question 1 of 10', await evalJs(ws, QZ_STATUS));
+  check('quiz: pill starts at 0 right', /^0 right$/.test((await evalJs(ws, `document.querySelector('.yk-pill').textContent`)).trim()));
+  check('quiz: four answer buttons A to D in the deck', (await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] [data-yk-opt]')].map((b) => b.querySelector('span').textContent.trim()).join('')`)) === 'ABCD');
+  const small = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => { const r = b.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; }).map((b) => b.textContent.trim())`);
+  check('quiz: every deck button is at least 44 px', small.length === 0, small.join(','));
+  const clipped = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent.trim())`);
+  check('quiz: no deck button text cut off at 360 px', clipped.length === 0, clipped.join(','));
+  const geo = await evalJs(ws, `(() => { const q = document.querySelector('.yk-card').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { cardTop: q.top, cardBottom: q.bottom, deckTop: d.top }; })()`);
+  check('quiz: question card starts above the deck at 360 x 640', geo.cardTop < geo.deckTop - 60, JSON.stringify(geo));
+  await pageHealthy(ws, 'quiz first visit');
+
+  await evalJs(ws, QZ_PICK(0));
+  await sleep(500);
+  const expl = await evalJs(ws, `((document.querySelector('.yk-card [data-yk-explain]') || {}).textContent || '')`);
+  check('quiz: answering A shows the answer strip inside the card', /the answer/i.test(expl), expl);
+  check('quiz: the picked option is marked with a tick or cross', await evalJs(ws, `/[✓✗]/.test(document.querySelector('[data-yk-deck] [data-yk-opt]').textContent)`));
+  check('quiz: all four options are locked after answering', await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] [data-yk-opt]')].every((b) => b.disabled)`));
+  check('quiz: Next question button present and lime', await evalJs(ws, `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => /^Next question/.test(x.textContent.trim())); return !!b && !b.disabled && b.classList.contains('yk-btn--lime'); })()`));
+  await pageHealthy(ws, 'quiz after one answer');
+  check('quiz: Next question press', await evalJs(ws, QZ_NEXT));
+  await sleep(400);
+  check('quiz: status reads Question 2 of 10', (await evalJs(ws, QZ_STATUS)).trim() === 'Question 2 of 10', await evalJs(ws, QZ_STATUS));
+  check('quiz: new question has no answer strip yet', !(await evalJs(ws, HAS('[data-yk-explain]'))));
+
+  // Resume: leave in the middle and come back.
+  await reload(ws);
+  check('quiz: resume banner after leaving and returning', /Continued where you left off/.test(await evalJs(ws, 'document.body.innerText')));
+  check('quiz: still on Question 2 of 10 after reload', (await evalJs(ws, QZ_STATUS)).trim() === 'Question 2 of 10', await evalJs(ws, QZ_STATUS));
+
+  await quizAnswerAll(ws, 2);
+  check('quiz: result panel opens after all 10 answers', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const tag = await evalJs(ws, `((document.querySelector('[data-yk-sheet="result"] .yk-result__tag') || {}).textContent || '').trim()`);
+  check('quiz panel: tag DONE', tag === 'DONE', tag);
+  const line = await evalJs(ws, `((document.querySelector('[data-yk-sheet="result"] .yk-result__line') || {}).textContent || '').trim()`);
+  check('quiz panel: result line "n of 10 right"', /^\d+ of 10 right$/.test(line), line);
+  check('quiz panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  const doneToday = await evalJs(ws, DONE_FOR(DAY_JS(0)));
+  check('quiz: marked done for today', doneToday.includes('quiz'), doneToday);
+  check('quiz: quiz streak left alone', (await evalJs(ws, `localStorage.getItem('yodoku_quiz_streak')`)) === QZ_SEED, await evalJs(ws, `localStorage.getItem('yodoku_quiz_streak')`));
+  check('quiz: page text still has no Streak:', !/Streak:/.test(await evalJs(ws, 'document.body.innerText')));
+  await pageHealthy(ws, 'quiz result panel');
+  await pressEscape(ws);
+  check('quiz: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  check('quiz: See result reopens the panel', (await evalJs(ws, `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === 'See result'); if (!b) return false; b.click(); return true; })()`)) && await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  check('quiz: Play again starts a fresh quiz', await evalJs(ws, CLICK_IN_PANEL('Play again')));
+  await sleep(500);
+  check('quiz: fresh quiz is on Question 1 of 10', (await evalJs(ws, QZ_STATUS)).trim() === 'Question 1 of 10' && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  await pageHealthy(ws, 'quiz play again');
+}
+
+async function quizWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/quiz/play');
+  check('quiz web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('quiz web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  check('quiz web: no ad place while playing', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  await quizAnswerAll(ws, 1);
+  await pressEscape(ws);
+  check('quiz web: ad place under the board once over', await evalJs(ws, `(() => { const a = document.querySelector('[data-yk-ad="quiz-results"]'); return !!a && !a.closest('[data-yk-sheet]') && a.previousElementSibling.hasAttribute('data-yk-board'); })()`));
+  await pageHealthy(ws, 'quiz web');
+}
+
+/** Pictures to compare with the drawing: help, a wrong answer, win panel. */
+async function quizShots(ws) {
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/quiz/play');
+  await shot(ws, 'quiz-help');
+  await pressEscape(ws);
+  await shot(ws, 'quiz-question');
+  await evalJs(ws, QZ_PICK(0));
+  await sleep(300);
+  await shot(ws, 'quiz-answered');
+  await evalJs(ws, QZ_NEXT);
+  await quizAnswerAll(ws, 2);
+  await shot(ws, 'quiz-result');
+  await setViewport(ws, PHONE);
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -574,12 +681,15 @@ async function main() {
     console.log('── app pass');
     await orderleApp(ws);
     await fermiApp(ws);
+    await quizApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
       await pageHealthy(ws, 'orderle pictures, last page');
       await fermiShots(ws);
       await pageHealthy(ws, 'fermi pictures, last page');
+      await quizShots(ws);
+      await pageHealthy(ws, 'quiz pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -587,6 +697,7 @@ async function main() {
     console.log('── web pass');
     await orderleWeb(ws);
     await fermiWeb(ws);
+    await quizWeb(ws);
 
     ws.close();
   } finally {

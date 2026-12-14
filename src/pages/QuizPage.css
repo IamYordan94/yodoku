@@ -1,0 +1,95 @@
+/* Quiz Master's own bits on the shared game screen: the four answer buttons
+   and the lime answer strip. Ink #141414, paper #f6f3ec, lime #d9f24b, muted #5f5e5a. */
+
+.yk-qopts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yk-qopt {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #fff;
+  border: 2.5px solid #141414;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #141414;
+  text-align: left;
+  cursor: pointer;
+}
+.yk-qopt:disabled {
+  cursor: default;
+}
+.yk-qletter {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f3ec;
+  border: 2px solid #141414;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 12px;
+}
+.yk-qtext {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.yk-qmark {
+  flex: none;
+  font-weight: 900;
+  font-size: 17px;
+}
+.yk-qopt.is-right {
+  background: #d9f24b;
+  box-shadow: 3px 3px 0 #141414;
+}
+.yk-qopt.is-wrong {
+  background: #ffd9d6;
+}
+.yk-qopt.is-faded {
+  color: #5f5e5a;
+  border-color: #b9b6ac;
+}
+.yk-qopt.is-faded .yk-qletter {
+  border-color: #b9b6ac;
+}
+.yk-actions .yk-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+
+.yk-qhint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #5f5e5a;
+}
+.yk-qexplain {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #d9f24b;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.yk-qexplain .yk-lbl {
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+.yk-qmissed {
+  margin: 0 0 6px;
+}
