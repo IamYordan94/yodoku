@@ -621,6 +621,13 @@ async function quizApp(ws) {
   await sleep(500);
   check('quiz: fresh quiz is on Question 1 of 10', (await evalJs(ws, QZ_STATUS)).trim() === 'Question 1 of 10' && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
   await pageHealthy(ws, 'quiz play again');
+  // The quiz-only streak is gone: a seeded value must not show on the /quiz page.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_quiz_streak', JSON.stringify({ lastDate: ${DAY_JS(0)}, streak: 5 })); true`);
+  await nav(ws, '/quiz');
+  const home = await evalJs(ws, 'document.body.innerText');
+  check('quiz home: no quiz-only streak shown', !/streak:?\s*5|5\s*days?\s*(in a row|streak)|5-day/i.test(home), home.slice(0, 200));
+  await pageHealthy(ws, 'quiz home');
 }
 
 async function quizWeb(ws) {
