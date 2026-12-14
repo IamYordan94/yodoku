@@ -1,0 +1,132 @@
+/* Change by One's own bits on the shared game screen: length chips, the card's
+   goal and hint, the ladder rows, the typed row and the deck buttons.
+   Ink #141414, paper #f6f3ec, lime #d9f24b, muted #5f5e5a. */
+
+/* Length chips in the status row. The row may wrap on a narrow screen. */
+.yk-status:has(.yk-cchips) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.yk-cchips {
+  display: flex;
+  gap: 6px;
+}
+.yk-cchip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 15px;
+  color: #141414;
+  cursor: pointer;
+}
+.yk-cchip.is-won {
+  background: #d9f24b;
+}
+.yk-cchip.is-on {
+  background: #141414;
+  color: #f6f3ec;
+}
+
+/* The goal on the card: START → END. */
+.yk-cgoal {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+.yk-chint {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #f6f3ec;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* The ladder: one row per word, the typed row at the bottom. */
+.yk-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.yk-crow,
+.yk-ctyped {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.yk-ccell,
+.yk-cslot {
+  flex: 0 1 44px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  color: #141414;
+}
+.yk-ccell {
+  height: 36px;
+  background: #fff;
+  font-size: 17px;
+}
+.yk-ccell.is-changed {
+  background: #d9f24b;
+}
+.yk-cslot {
+  height: 48px;
+  background: #fff;
+  box-shadow: 2px 2px 0 #141414;
+  font-size: 22px;
+}
+.yk-cslot.is-cursor {
+  background: #f6f3ec;
+  border-style: dashed;
+}
+.yk-cnote {
+  margin: 4px 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #5f5e5a;
+}
+
+/* Deck buttons: Hint, Enter. */
+.yk-actions .yk-cact {
+  width: auto;
+}
+.yk-cact--hint {
+  flex: 1 1 0;
+}
+.yk-cact--enter {
+  flex: 1.6 1 0;
+}
+
+/* Loading and error states, and the Back link in the app. */
+.yk-cstate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 16px;
+  max-width: 672px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.yk-cstate__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+}

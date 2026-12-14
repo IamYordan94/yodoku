@@ -932,6 +932,248 @@ async function lettermixShots(ws) {
   await setViewport(ws, PHONE);
 }
 
+// ── Change by One ───────────────────────────────────────────────────────────
+const CBO_PILL = `document.querySelector('.yk-pill').textContent.trim()`;
+const CBO_CHIPS = `[...document.querySelectorAll('.yk-status button:not([data-yk-help])')].map((b) => b.textContent.trim()).join('|')`;
+const CBO_GOAL = `((document.querySelector('[data-yk-goal]') || {}).textContent || '').trim()`;
+const CBO_KEYS = `[...document.querySelectorAll('[data-yk-deck] .osk-key')].map((b) => b.textContent.trim())`;
+const CBO_ACTIONS = `[...document.querySelectorAll('[data-yk-deck] .yk-actions button')].map((b) => b.textContent.trim()).join('|')`;
+const CBO_FEEDBACK = `(document.querySelector('.yk-feedback') || {}).textContent || ''`;
+const CBO_CHAIN = `[...document.querySelectorAll('[data-yk-row]')].map((r) => r.textContent.trim())`;
+const CBO_HINTS = `(document.querySelector('[data-yk-hint]') || {}).textContent || ''`;
+/** A tap on an on-screen key: these keys act on pointerdown, so a click would do nothing (see verify-player-wishlist.mjs). */
+const KEY_PD = (label) => `(() => { const b = [...document.querySelectorAll('[data-yk-deck] .osk-key')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch' })); return true; })()`;
+const cboChip = (len) => `(() => { const b = [...document.querySelectorAll('.yk-status button:not([data-yk-help])')].find((x) => x.textContent.trim() === '${len}'); if (!b) return false; b.click(); return true; })()`;
+const cboTypedText = async (ws) => ((await evalJs(ws, TYPED)) || '').trim();
+async function cboTapWord(ws, word) { for (const ch of word.toUpperCase()) await evalJs(ws, KEY_PD(ch)); await sleep(150); }
+async function cboKeyWord(ws, word) { for (const ch of word) await evalJs(ws, KEY_DOWN(ch)); await sleep(150); }
+const CBO_MAX = { 4: 10, 5: 12, 6: 12, 7: 14 };
+const CBO_WORDS = () => JSON.parse(readFileSync(new URL('../public/words-cbo.json', import.meta.url), 'utf8'));
+const cboOptimal = (len, start, end) => {
+  const pairs = JSON.parse(readFileSync(new URL(`../public/cbo-pairs-${len}.json`, import.meta.url), 'utf8'));
+  return pairs.find((p) => p.start_word === start && p.end_word === end).optimal_steps;
+};
+const oneApart = (a, b) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
+/** Today's four ladders, read off the screen by tapping each length chip. */
+async function cboReadGoals(ws) {
+  const goals = {};
+  for (const len of [4, 5, 6, 7]) {
+    await evalJs(ws, cboChip(len));
+    await sleep(250);
+    const [start, end] = (await evalJs(ws, CBO_GOAL)).toLowerCase().split('→').map((s) => s.trim());
+    goals[len] = { start, end };
+  }
+  await evalJs(ws, cboChip(4));
+  await sleep(250);
+  return goals;
+}
+/** The saved game for today as the page keeps it; `won` lists the lengths already solved, `oneBefore` puts the 4-letter ladder one move from the end. */
+function cboSeed(today, goals, { won = [], oneBefore = false } = {}) {
+  const words = CBO_WORDS();
+  const puzzles = [4, 5, 6, 7].map((len) => {
+    const { start, end } = goals[len];
+    const base = { length: len, start_word: start, end_word: end, maxMoves: CBO_MAX[len], optimal_steps: cboOptimal(len, start, end), errors: [] };
+    if (won.includes(len)) return { ...base, currentWord: end, wordChain: [start, end], moves: 5, status: 'won' };
+    if (oneBefore && len === 4) {
+      const nb = words['4'].find((w) => w !== start && w !== end && oneApart(w, end));
+      return { ...base, currentWord: nb, wordChain: [start, nb], moves: 1, status: 'playing' };
+    }
+    return { ...base, currentWord: start, wordChain: [start], moves: 0, status: 'not_started' };
+  });
+  return JSON.stringify({ date: today, puzzles });
+}
+
+async function changebyoneApp(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await clearStorage(ws);
+  await nav(ws, '/changebyone/play');
+  check('changebyone app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('changebyone help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  check('changebyone has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('changebyone: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('changebyone: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  check('changebyone: length chips 4, 5, 6, 7', (await evalJs(ws, CBO_CHIPS)) === '4|5|6|7', await evalJs(ws, CBO_CHIPS));
+  check('changebyone: pill reads 0 of 10 moves', (await evalJs(ws, CBO_PILL)) === '0 of 10 moves', await evalJs(ws, CBO_PILL));
+  check('changebyone: card tag 4 LETTERS', (await evalJs(ws, `document.querySelector('.yk-tag').textContent.trim()`)) === '4 LETTERS');
+  check('changebyone: goal reads START → END', /^[A-Z]{4} → [A-Z]{4}$/.test(await evalJs(ws, CBO_GOAL)), await evalJs(ws, CBO_GOAL));
+  const keys = await evalJs(ws, CBO_KEYS);
+  check('changebyone: keyboard has 26 letters and ⌫ but no Enter key', keys.length === 27 && keys.includes('⌫') && !keys.some((k) => /^(ENTER|GO)$/.test(k)), keys.join(''));
+  check('changebyone: actions are Hint, Enter', (await evalJs(ws, CBO_ACTIONS)) === 'Hint|Enter', await evalJs(ws, CBO_ACTIONS));
+  const small = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button, .yk-status button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim()).join(',')`);
+  check('changebyone: every deck and chip button is at least 44 px tall', small === '', small);
+  const narrow = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button, .yk-status button')].filter((b) => b.getBoundingClientRect().width < 43.5).map((b) => b.textContent.trim()).join(',')`);
+  check('changebyone: action and chip buttons are at least 44 x 44', narrow === '', narrow);
+  await pageHealthy(ws, 'changebyone first visit');
+
+  // Tapping keys (pointerdown) fills the typed row.
+  const goals = await cboReadGoals(ws);
+  const start = goals[4].start;
+  await cboTapWord(ws, 'qwer');
+  check('changebyone: four tapped keys show QWER', (await cboTypedText(ws)) === 'QWER', await cboTypedText(ws));
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('changebyone: typed row visible above the deck at 360 x 640', geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await cboTapWord(ws, 't');
+  check('changebyone: a fifth key adds nothing to a four-letter ladder', (await cboTypedText(ws)) === 'QWER');
+  check('changebyone: ⌫ press', await evalJs(ws, KEY_PD('⌫')));
+  await sleep(150);
+  check('changebyone: ⌫ removes one letter', (await cboTypedText(ws)) === 'QWE', await cboTypedText(ws));
+  await cboTapWord(ws, 'r');
+
+  // A non-word, then a real word that changes two letters.
+  await evalJs(ws, CLICK_DECK('Enter'));
+  await sleep(300);
+  check('changebyone: a non-word shows a message strip', /word/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('changebyone: a non-word shakes the board', await evalJs(ws, `document.querySelector('[data-yk-board]').classList.contains('yk-shake')`));
+  check('changebyone: the typed row clears after Enter', (await cboTypedText(ws)) === '');
+  check('changebyone: a non-word costs no move', (await evalJs(ws, CBO_PILL)) === '0 of 10 moves');
+  const far = CBO_WORDS()['4'].find((w) => [...w].filter((c, i) => c !== start[i]).length >= 2);
+  await cboTapWord(ws, far);
+  await evalJs(ws, CLICK_DECK('Enter'));
+  await sleep(300);
+  check('changebyone: two letters changed says exactly one', /one letter/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+
+  // Physical keys.
+  await evalJs(ws, KEY_DOWN('c', { ctrlKey: true }));
+  await sleep(100);
+  check('changebyone: Ctrl+C types nothing', (await cboTypedText(ws)) === '');
+  await cboKeyWord(ws, 'a');
+  check('changebyone: a letter key types it', (await cboTypedText(ws)) === 'A');
+  await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+  check('changebyone: Backspace key removes it', (await cboTypedText(ws)) === '');
+  await cboKeyWord(ws, 'qwer');
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('changebyone: Enter on the focused ? button opens help and submits nothing',
+    (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await cboTypedText(ws)) === 'QWER', await cboTypedText(ws));
+  await evalJs(ws, KEY_DOWN('x'));
+  await pressEscape(ws);
+  check('changebyone: keys ignored while a sheet is open', (await cboTypedText(ws)) === 'QWER', await cboTypedText(ws));
+  for (let i = 0; i < 4; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+
+  // Hint.
+  check('changebyone: Hint press', await evalJs(ws, CLICK_DECK('Hint')));
+  await sleep(500);
+  check('changebyone: the hint shows in the card', /letter/i.test(await evalJs(ws, CBO_HINTS)), await evalJs(ws, CBO_HINTS));
+
+  // Win: the 4-letter ladder one move from its end.
+  await evalJs(ws, `localStorage.setItem('cbo_daily_${today}', ${JSON.stringify(cboSeed(today, goals, { oneBefore: true }))}); true`);
+  await nav(ws, '/changebyone/play');
+  check('changebyone: a saved game shows its moves in the pill', (await evalJs(ws, CBO_PILL)) === '1 of 10 moves', await evalJs(ws, CBO_PILL));
+  check('changebyone: the ladder rows show the saved chain', (await evalJs(ws, CBO_CHAIN)).length === 2, JSON.stringify(await evalJs(ws, CBO_CHAIN)));
+  await cboKeyWord(ws, goals[4].end);
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(900);
+  const best = cboOptimal(4, goals[4].start, goals[4].end);
+  check('changebyone: result panel opens when the ladder is solved', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const panel = await evalJs(ws, PANEL_TEXT);
+  check('changebyone panel: tag SOLVED', /SOLVED/.test(panel));
+  check('changebyone panel: result line', panel.includes(`Solved in 2 moves (best ${best})`), panel.slice(0, 200));
+  check('changebyone panel: 3 stars', (await evalJs(ws, LM_STARS)) === 3, String(await evalJs(ws, LM_STARS)));
+  check('changebyone panel: Next ladder: 5 letters', await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => b.textContent.trim() === 'Next ladder: 5 letters')`));
+  check('changebyone panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  check('changebyone: marked done for today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('changebyone'));
+  await pageHealthy(ws, 'changebyone result panel');
+  await pressEscape(ws);
+  check('changebyone: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  check('changebyone: finished board shows See result and no keyboard', (await evalJs(ws, CBO_ACTIONS)) === 'See result' && !(await evalJs(ws, HAS('[data-yk-deck] .osk-key'))), await evalJs(ws, CBO_ACTIONS));
+  check('changebyone: See result reopens the panel', (await evalJs(ws, CLICK_DECK('See result'))) && await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await evalJs(ws, CLICK_IN_PANEL('Next ladder: 5 letters'));
+  await sleep(500);
+  check('changebyone: Next ladder opens the 5-letter ladder', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, CBO_PILL)) === '0 of 12 moves' && (await evalJs(ws, `document.querySelector('.yk-tag').textContent.trim()`)) === '5 LETTERS', await evalJs(ws, CBO_PILL));
+  await pageHealthy(ws, 'changebyone 5 letters');
+
+  // Reopening: the first unsolved ladder is open, no panel; tapping the solved 4 shows its panel.
+  await nav(ws, '/changebyone/play');
+  check('changebyone: reopening opens the first unsolved ladder without a panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, `document.querySelector('.yk-tag').textContent.trim()`)) === '5 LETTERS');
+  await evalJs(ws, cboChip(4));
+  await sleep(500);
+  check('changebyone: tapping the solved 4-letter chip shows its panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+
+  // All four solved before the update: the 7-letter panel, and the game counts as done.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['changebyone'])); localStorage.setItem('cbo_daily_${today}', ${JSON.stringify(cboSeed(today, goals, { won: [4, 5, 6, 7] }))}); true`);
+  await nav(ws, '/changebyone/play');
+  check('changebyone old data: all four solved opens the 7-letter panel', (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, PANEL_TEXT)).includes('Solved in 5 moves'), (await evalJs(ws, PANEL_TEXT)).slice(0, 160));
+  check('changebyone old data: counted as done today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('changebyone'));
+  await pageHealthy(ws, 'changebyone old data');
+  await pressEscape(ws);
+  check('changebyone old data: 7 LETTERS card behind the panel', (await evalJs(ws, `document.querySelector('.yk-tag').textContent.trim()`)) === '7 LETTERS');
+
+  // The 7-letter ladder on a small phone: typed row above the deck.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['changebyone'])); true`);
+  await nav(ws, '/changebyone/play');
+  await evalJs(ws, cboChip(7));
+  await sleep(300);
+  await cboTapWord(ws, 'abcdefg');
+  check('changebyone 7: seven tapped keys show seven letters', (await cboTypedText(ws)) === 'ABCDEFG', await cboTypedText(ws));
+  const geo7 = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('changebyone 7: typed row visible above the deck at 360 x 640', geo7.typedBottom <= geo7.deckTop + 0.5, JSON.stringify(geo7));
+  check('changebyone 7: typed row not wider than the screen', await evalJs(ws, `document.querySelector('[data-yk-typed]').getBoundingClientRect().right <= window.innerWidth`));
+  await pageHealthy(ws, 'changebyone 7 letters');
+}
+
+async function changebyoneWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/changebyone/play');
+  check('changebyone web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('changebyone web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  await cboKeyWord(ws, 'q');
+  check('changebyone web: a letter key types it', (await cboTypedText(ws)) === 'Q', await cboTypedText(ws));
+  check('changebyone web: Menu opens', await evalJs(ws, `(() => { const m = document.querySelector('button[aria-label="Menu"]'); if (!m) return false; m.click(); return true; })()`));
+  await sleep(400);
+  check('changebyone web: Menu lists Reset puzzle', await evalJs(ws, `[...document.querySelectorAll('nav button')].some((b) => b.textContent.trim() === 'Reset puzzle')`));
+  await evalJs(ws, `[...document.querySelectorAll('nav button')].find((b) => b.textContent.trim() === 'Reset puzzle')?.click(); true`);
+  await sleep(300);
+  check('changebyone web: Reset puzzle empties the typed row', (await cboTypedText(ws)) === '');
+  check('changebyone web: no ad place before the ladder is over', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  await pageHealthy(ws, 'changebyone web');
+}
+
+/** Pictures to compare with the drawing: help, game with a chain and a hint, win panel, 7 letters. */
+async function changebyoneShots(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/changebyone/play');
+  await shot(ws, 'changebyone-help');
+  await pressEscape(ws);
+  const goals = await cboReadGoals(ws);
+  await evalJs(ws, `localStorage.setItem('cbo_daily_${today}', ${JSON.stringify(cboSeed(today, goals, { oneBefore: true }))}); true`);
+  await nav(ws, '/changebyone/play');
+  await evalJs(ws, CLICK_DECK('Hint'));
+  await sleep(500);
+  await cboTapWord(ws, goals[4].end.slice(0, 2));
+  await shot(ws, 'changebyone-game');
+  await cboKeyWord(ws, goals[4].end.slice(2));
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(900);
+  await shot(ws, 'changebyone-result');
+  await pressEscape(ws);
+  await evalJs(ws, CLICK_DECK('See result'));
+  await evalJs(ws, CLICK_IN_PANEL('Next ladder: 5 letters'));
+  await sleep(400);
+  await evalJs(ws, cboChip(7));
+  await sleep(300);
+  await cboTapWord(ws, 'plan');
+  await shot(ws, 'changebyone-7');
+  await setViewport(ws, PHONE);
+  await nav(ws, '/changebyone/play');
+  await evalJs(ws, cboChip(7));
+  await sleep(300);
+  await cboTapWord(ws, 'abcdefg');
+  await shot(ws, 'changebyone-7-360');
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -963,6 +1205,7 @@ async function main() {
     await quizApp(ws);
     await lettermixApp(ws);
     await lettermixHard(ws);
+    await changebyoneApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -973,6 +1216,8 @@ async function main() {
       await pageHealthy(ws, 'quiz pictures, last page');
       await lettermixShots(ws);
       await pageHealthy(ws, 'lettermix pictures, last page');
+      await changebyoneShots(ws);
+      await pageHealthy(ws, 'changebyone pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -982,6 +1227,7 @@ async function main() {
     await fermiWeb(ws);
     await quizWeb(ws);
     await lettermixWeb(ws);
+    await changebyoneWeb(ws);
 
     ws.close();
   } finally {

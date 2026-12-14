@@ -1,10 +1,13 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { isNativeApp } from '../utils/platform';
 
 export default function ChangeByOneLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resetHandler, setResetHandler] = useState<(() => void) | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -13,6 +16,13 @@ export default function ChangeByOneLayout() {
     if (menuOpen) document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [menuOpen]);
+
+  // In the app the game screen brings its own top bar (Back, ?), so every play
+  // route (with a date too) gets no header and no padding. The About and Calendar
+  // pages keep the header. The outlet context keeps Reset working.
+  if (isNativeApp() && /^\/changebyone\/play(\/|$)/.test(pathname)) {
+    return <Outlet context={{ setResetHandler }} />;
+  }
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--cbo-bg)', color: 'var(--cbo-text)' }}>
@@ -51,6 +61,14 @@ export default function ChangeByOneLayout() {
                   <span className="text-xs font-black uppercase tracking-widest" style={{ color: '#6f6a5e', fontFamily: "'JetBrains Mono', monospace" }}>Game</span>
                 </div>
                 <div className="p-1.5 flex flex-col gap-0.5">
+                  {resetHandler && (
+                    <button onClick={() => { resetHandler(); setMenuOpen(false); }}
+                      className="w-full text-left px-3 py-2 rounded text-sm font-bold" style={{ color: '#141414' }}
+                      onMouseEnter={e => { e.currentTarget.style.background = '#d9f24b'; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}>
+                      Reset puzzle
+                    </button>
+                  )}
                   <Link to="/changebyone/calendar" onClick={() => setMenuOpen(false)}
                     className="block px-3 py-2 rounded text-sm font-bold" style={{ color: '#141414', textDecoration: 'none' }}
                     onMouseEnter={e => { e.currentTarget.style.background = '#d9f24b'; }}
@@ -72,7 +90,7 @@ export default function ChangeByOneLayout() {
         </div>
       </header>
       <main className="p-4 md:p-6 max-w-2xl mx-auto">
-        <Outlet />
+        <Outlet context={{ setResetHandler }} />
       </main>
     </div>
   );

@@ -720,6 +720,37 @@ body {
   box-shadow: 0 3px 0 var(--wp-accent-blue-side) !important;
 }
 
+/* — YK theme keys (the shared game screen): white keys, 2 px ink border — */
+.osk-container--yk {
+  padding: 0;
+  gap: 6px;
+}
+.osk-container--yk .osk-row {
+  gap: 4px;
+}
+.osk-container--yk .osk-key {
+  height: 46px;
+  max-width: 40px;
+  border-width: 2px;
+  border-radius: 8px;
+}
+.osk-container--yk .osk-key-wide {
+  max-width: 64px;
+}
+.osk-key-yk {
+  background: #fff;
+  color: #141414;
+  border-color: #141414;
+  box-shadow: 0 2px 0 #141414;
+}
+.osk-key-yk:hover {
+  background: #f6f3ec;
+}
+.osk-container--yk .osk-key-yk:active {
+  border-bottom-width: 2px !important;
+  background: #d9f24b;
+}
+
 /* — CBO letter slots (typed word display) — */
 .cbo-letter-slots {
   display: flex;
