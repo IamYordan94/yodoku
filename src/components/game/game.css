@@ -689,6 +689,23 @@
 .yk-odot.is-right {
   background: #39c96b;
 }
+/* A tile in the wrong spot: which way it belongs (same size as the dot). */
+.yk-oarrow {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5b400;
+  border: 1.5px solid #141414;
+  border-radius: 3px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 9px;
+  line-height: 1;
+  color: #141414;
+}
 .yk-oswap {
   flex: none;
   font-family: 'JetBrains Mono', ui-monospace, monospace;

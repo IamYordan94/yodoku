@@ -123,12 +123,12 @@ async function swapUntilResult(ws, max = 8) {
   for (let i = 0; i < max; i++) {
     if (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) return i;
     const clicked = await evalJs(ws, `(() => {
-      const t = [...document.querySelectorAll('[data-yk-board] button')];
+      const t = [...document.querySelectorAll('[data-yk-board] [data-yk-tile]')];
       if (t.length < 2 || t[0].disabled) return false;
       t[0].click(); return true; })()`);
     if (!clicked) return -1;
     await sleep(150);
-    await evalJs(ws, `(() => { const t = [...document.querySelectorAll('[data-yk-board] button')]; t[1] && t[1].click(); })()`);
+    await evalJs(ws, `(() => { const t = [...document.querySelectorAll('[data-yk-board] [data-yk-tile]')]; t[1] && t[1].click(); })()`);
     await sleep(500);
   }
   return (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) ? max : -1;
@@ -155,8 +155,21 @@ async function orderleApp(ws) {
   check('orderle: no help sheet after reload', !(await evalJs(ws, HAS('[data-yk-sheet="help"]'))));
   await pageHealthy(ws, 'orderle after reload');
 
+  // One swap: every tile now shows the green dot or which way it belongs.
+  await evalJs(ws, `document.querySelectorAll('[data-yk-board] [data-yk-tile]')[0].click()`);
+  await sleep(150);
+  await evalJs(ws, `document.querySelectorAll('[data-yk-board] [data-yk-tile]')[1].click()`);
+  await sleep(500);
+  const marks = await evalJs(ws, `(() => {
+    const t = [...document.querySelectorAll('[data-yk-board] [data-yk-tile]')];
+    const right = t.filter((b) => b.querySelector('[aria-label="in the right spot"]')).length;
+    const arrows = t.filter((b) => b.querySelector('[aria-label="belongs earlier"], [aria-label="belongs later"]')).length;
+    return { tiles: t.length, right, arrows }; })()`);
+  check('orderle: after a swap every tile has a green dot or an arrow', marks.tiles > 0 && marks.right + marks.arrows === marks.tiles,
+    `${marks.tiles} tiles, ${marks.right} right, ${marks.arrows} arrows`);
+
   const swaps = await swapUntilResult(ws);
-  check('orderle: result panel opens when the game is over', swaps >= 0, `after ${swaps} swaps`);
+  check('orderle: result panel opens when the game is over', swaps >= 0, `after ${swaps + 1} swaps`);
   const today = await evalJs(ws, DAY_JS(0));
   const doneToday = JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today))));
   check('orderle: marked done for today', doneToday.includes('orderle'), JSON.stringify(doneToday));
@@ -168,7 +181,11 @@ async function orderleApp(ws) {
   check('orderle: Escape closes the result panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
   const boardVisible = await evalJs(ws, `(() => { const b = document.querySelector('[data-yk-board]'); if (!b) return false; const r = b.getBoundingClientRect(); return r.height > 0 && r.width > 0; })()`);
   check('orderle: finished board visible after closing the panel', boardVisible);
-  check('orderle: finished board is read-only', await evalJs(ws, `(() => { const t = [...document.querySelectorAll('[data-yk-board] button')]; return t.length > 0 && t.every((b) => b.disabled); })()`));
+  check('orderle: finished board is read-only', await evalJs(ws, `(() => { const t = [...document.querySelectorAll('[data-yk-board] [data-yk-tile]')]; return t.length > 0 && t.every((b) => b.disabled); })()`));
+  await evalJs(ws, `[...document.querySelectorAll('[data-yk-board] button')].find((b) => b.textContent.trim() === 'See result')?.click()`);
+  await sleep(450);
+  check('orderle: See result reopens the panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
   await pageHealthy(ws, 'orderle reopened');
 
   // A past day: marks that day, never today.
@@ -184,17 +201,16 @@ async function orderleApp(ws) {
   await pageHealthy(ws, 'orderle past day');
 }
 
-/** Pictures to compare with the drawings: help, board mid-game, win, not solved. */
+/** Pictures to compare with the drawings: help, board after one swap, win, not solved. */
 async function orderleShots(ws) {
   await setViewport(ws, { width: 390, height: 844 });
   await clearStorage(ws);
   await nav(ws, '/orderle/play');
   await shot(ws, 'orderle-help');
   await pressEscape(ws);
-  const tile = (i) => evalJs(ws, `document.querySelectorAll('[data-yk-board] button')[${i}].click()`);
-  await tile(0); await sleep(150); await tile(1); await sleep(300); await tile(2);
+  const tile = (i) => evalJs(ws, `document.querySelectorAll('[data-yk-board] [data-yk-tile]')[${i}].click()`);
+  await tile(0); await sleep(150); await tile(1); await sleep(300);
   await shot(ws, 'orderle-game');
-  await tile(2);
   // Solve it: the right order is the puzzle's own order (0, 1, 2, ...).
   for (let n = 0; n < 12 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))); n++) {
     const cur = await evalJs(ws, `JSON.parse(localStorage.getItem('yodoku_resume_v1')).orderle.s.current`);

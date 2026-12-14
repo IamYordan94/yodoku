@@ -229,13 +229,17 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
         <div className="yk-orows">
           {state.current.map((id, i) => {
             const selected = i === state.selected;
-            const right = lastFb?.[i]?.state === 'green';
+            const fb = lastFb?.[i];
+            const right = fb?.state === 'green';
+            // While playing, a tile in the wrong spot says which way it belongs.
+            const arrow = !state.over && fb && !right ? fb.arrow : null;
             return (
               <div key={i} className="yk-orow">
                 <span className="yk-onum" aria-hidden="true">{i + 1}</span>
                 <button
                   type="button"
                   className={`yk-otile${selected ? ' is-selected' : ''}`}
+                  data-yk-tile
                   onClick={() => handleTileClick(i)}
                   disabled={state.over}
                   aria-pressed={selected}
@@ -243,7 +247,15 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
                   <span>{state.labels[id]}</span>
                   {selected ? (
                     <span className="yk-oswap">SWAP</span>
-                  ) : lastFb ? (
+                  ) : arrow ? (
+                    <span
+                      className="yk-oarrow"
+                      role="img"
+                      aria-label={arrow === 'earlier' ? 'belongs earlier' : 'belongs later'}
+                    >
+                      {arrow === 'earlier' ? '↑' : '↓'}
+                    </span>
+                  ) : fb ? (
                     <span
                       className={`yk-odot${right ? ' is-right' : ''}`}
                       role="img"
@@ -261,7 +273,13 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
             <span>After your last swap: {greens(lastFb)} of {total} are in the right spot</span>
           </div>
         )}
-        <p className="yk-onote">Every swap is one try and is checked at once.</p>
+        {state.over && panelClosed ? (
+          <button type="button" className="yk-btn yk-btn--lime" style={{ marginTop: 16 }} onClick={() => setPanelClosed(false)}>
+            See result
+          </button>
+        ) : (
+          <p className="yk-onote">Every swap is one try and is checked at once.</p>
+        )}
       </GameScreen>
 
       {state.over && !panelClosed && (
