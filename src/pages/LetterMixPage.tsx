@@ -269,6 +269,25 @@ function LetterMixGame() {
     window.addEventListener('resize', measureGrid);
     return () => window.removeEventListener('resize', measureGrid);
   }, [measureGrid]);
+  // Heights that change without this page re-rendering (a late font swap re-wrapping
+  // the card, the resume banner going away, a larger system font) are watched too.
+  // No loop: measureGrid only sets a whole number that does not depend on the grid's
+  // own height, so the second measure after a change finds the same value and stops.
+  useEffect(() => {
+    const grid = gridRef.current;
+    const game = grid?.closest<HTMLElement>('.yk-game--app');
+    if (!game || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measureGrid());
+    ro.observe(game);
+    const middle = game.querySelector<HTMLElement>('.yk-game__middle');
+    if (middle) {
+      ro.observe(middle);
+      for (const child of Array.from(middle.children)) ro.observe(child);
+      const board = game.querySelector<HTMLElement>('[data-yk-board]');
+      if (board) for (const child of Array.from(board.children)) ro.observe(child);
+    }
+    return () => ro.disconnect();
+  }, [measureGrid, puzzleLoaded, over, resumed, hint]);
 
   // A longer typed word never hides below the deck.
   useEffect(() => {

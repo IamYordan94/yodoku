@@ -851,6 +851,22 @@ async function lettermixHard(ws) {
     check(`lettermix hard ${label}: every tile at least 44 px tall`, small === 0, String(small));
     check(`lettermix hard ${label}: the grid scrolls and the More letters cue shows`, (await evalJs(ws, `${GRID}.scrollHeight > ${GRID}.clientHeight + 4`)) && await evalJs(ws, HAS('[data-yk-more]')));
     if (vp.width === 390) check('lettermix hard 390 x 844: no empty gap over 48 px above the deck', geo.deckTop - geo.typedBottom <= 48, JSON.stringify(geo));
+    if (vp.width === 390) {
+      // The board grows without a React re-render: the grid's room must follow, both ways.
+      const MAXH = `parseInt(${GRID}.style.maxHeight, 10)`;
+      const FRAMES = `new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))`;
+      const before = await evalJs(ws, MAXH);
+      await evalJs(ws, `(() => { const d = document.createElement('div'); d.id = '__probe'; d.style.height = '120px'; document.querySelector('[data-yk-board]').appendChild(d); return true; })()`);
+      await evalJs(ws, FRAMES); await sleep(300);
+      const during = await evalJs(ws, MAXH);
+      const geoDuring = await evalJs(ws, GEO);
+      check('lettermix hard 390 x 844: grid room shrinks when the board grows without a re-render', during <= before - 100, `${before} -> ${during}`);
+      check('lettermix hard 390 x 844: typed word still above the deck while the board is taller', geoDuring.typedBottom <= geoDuring.deckTop + 0.5, JSON.stringify(geoDuring));
+      await evalJs(ws, `document.getElementById('__probe').remove(); true`);
+      await evalJs(ws, FRAMES); await sleep(300);
+      const after = await evalJs(ws, MAXH);
+      check('lettermix hard 390 x 844: grid room grows back when the board shrinks', after === before, `${during} -> ${after}`);
+    }
     await evalJs(ws, `${GRID}.scrollTop = ${GRID}.scrollHeight; true`);
     await sleep(400);
     check(`lettermix hard ${label}: scrolling reaches the last tile`, await evalJs(ws, `(() => { const g = ${GRID}.getBoundingClientRect(); const t = ${LM_TILES}.pop().getBoundingClientRect(); return t.bottom <= g.bottom + 0.5 && t.top >= g.top - 0.5; })()`));
