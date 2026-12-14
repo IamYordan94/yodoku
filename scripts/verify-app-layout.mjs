@@ -673,6 +673,13 @@ const LM_STATUS_BTNS = `[...document.querySelectorAll('.yk-status button:not([da
 const LM_FEEDBACK = `(document.querySelector('.yk-feedback') || {}).textContent || ''`;
 const LM_PILL = `document.querySelector('.yk-pill').textContent.trim()`;
 const LM_STARS = `document.querySelectorAll('[data-yk-sheet="result"] .yk-star:not(.yk-star--empty)').length`;
+/** The hard puzzle with the most letters among the free days (today and the six before). */
+function bigHardLetterMix() {
+  const all = JSON.parse(readFileSync(new URL('../public/data/lettermix-puzzles.json', import.meta.url), 'utf8'));
+  const days = new Set();
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); days.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
+  return all.filter((p) => p.level === 'hard' && days.has(p.date)).sort((a, b) => b.scrambledLetters.length - a.scrambledLetters.length)[0];
+}
 const typedLetters = async (ws) => (await evalJs(ws, `((document.querySelector('[data-yk-typed] .yk-ltyped__val') || {}).textContent || '')`)).length;
 
 async function lettermixApp(ws) {
@@ -743,6 +750,18 @@ async function lettermixApp(ws) {
   await sleep(100);
   check('lettermix: Backspace key removes it', (await typedLetters(ws)) === 0);
 
+  // Enter on a focused control belongs to that control: ? opens help, nothing is submitted.
+  for (const ch of easy.solutionWords[0]) await evalJs(ws, KEY_DOWN(ch));
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('lettermix: Enter on the focused ? button opens help and submits nothing',
+    (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await evalJs(ws, LM_PILL)) === `0 of ${n} found` && (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length, await evalJs(ws, LM_PILL));
+  await pressEscape(ws);
+  for (let i = 0; i < easy.solutionWords[0].length; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+
   // Hint: one hint, shown in the card.
   check('lettermix: Hint press', await evalJs(ws, CLICK_DECK('Hint')));
   await sleep(400);
@@ -809,6 +828,38 @@ async function lettermixApp(ws) {
   await pageHealthy(ws, 'lettermix old data');
 }
 
+/** The longest hard string: the letters get the free room, then scroll with a cue. */
+async function lettermixHard(ws) {
+  const big = bigHardLetterMix();
+  const word = big.solutionWords[0];
+  const GRID = `document.querySelector('.yk-ltiles')`;
+  const FULL_ROWS = `(() => { const g = ${GRID}.getBoundingClientRect(); return [...document.querySelectorAll('[data-yk-letter]')].filter((b) => { const r = b.getBoundingClientRect(); return r.top >= g.top - 0.5 && r.bottom <= g.bottom + 0.5; }).length; })()`;
+  const GEO = `(() => { const t = document.querySelector('[data-yk-typed]').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { typedBottom: t.bottom, deckTop: d.top }; })()`;
+  for (const [vp, label] of [[PHONE, '360 x 640'], [{ width: 390, height: 844 }, '390 x 844']]) {
+    await setViewport(ws, vp);
+    await clearStorage(ws);
+    await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+    await nav(ws, `/lettermix/play/${big.date}/hard`);
+    check(`lettermix hard ${label}: board loaded with every tile`, (await evalJs(ws, `${LM_TILES}.length`)) === big.scrambledLetters.length, `${big.date} ${big.scrambledLetters.length}`);
+    for (const ch of word.slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
+    await sleep(300);
+    const geo = await evalJs(ws, GEO);
+    check(`lettermix hard ${label}: typed word above the deck`, geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+    const rows = (await evalJs(ws, FULL_ROWS)) / 6;
+    check(`lettermix hard ${label}: at least 3 full rows of tiles visible`, rows >= 3, String(rows));
+    const small = await evalJs(ws, `${LM_TILES}.filter((b) => b.getBoundingClientRect().height < 43.5).length`);
+    check(`lettermix hard ${label}: every tile at least 44 px tall`, small === 0, String(small));
+    check(`lettermix hard ${label}: the grid scrolls and the More letters cue shows`, (await evalJs(ws, `${GRID}.scrollHeight > ${GRID}.clientHeight + 4`)) && await evalJs(ws, HAS('[data-yk-more]')));
+    if (vp.width === 390) check('lettermix hard 390 x 844: no empty gap over 48 px above the deck', geo.deckTop - geo.typedBottom <= 48, JSON.stringify(geo));
+    await evalJs(ws, `${GRID}.scrollTop = ${GRID}.scrollHeight; true`);
+    await sleep(400);
+    check(`lettermix hard ${label}: scrolling reaches the last tile`, await evalJs(ws, `(() => { const g = ${GRID}.getBoundingClientRect(); const t = ${LM_TILES}.pop().getBoundingClientRect(); return t.bottom <= g.bottom + 0.5 && t.top >= g.top - 0.5; })()`));
+    check(`lettermix hard ${label}: the cue is gone at the end`, !(await evalJs(ws, HAS('[data-yk-more]'))));
+    await pageHealthy(ws, `lettermix hard ${label}`);
+  }
+  await setViewport(ws, PHONE);
+}
+
 async function lettermixWeb(ws) {
   const easy = todayLetterMix().byLevel.easy;
   await clearStorage(ws);
@@ -854,9 +905,14 @@ async function lettermixShots(ws) {
     await sleep(350);
   }
   await shot(ws, 'lettermix-result');
-  await nav(ws, '/lettermix/play/hard');
-  for (const ch of byLevel.hard.solutionWords[0].slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
+  const big = bigHardLetterMix();
+  await nav(ws, `/lettermix/play/${big.date}/hard`);
+  for (const ch of big.solutionWords[0].slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
   await shot(ws, 'lettermix-hard');
+  await setViewport(ws, PHONE);
+  await nav(ws, `/lettermix/play/${big.date}/hard`);
+  for (const ch of big.solutionWords[0].slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
+  await shot(ws, 'lettermix-hard-360');
   await setViewport(ws, PHONE);
 }
 
@@ -890,6 +946,7 @@ async function main() {
     await fermiApp(ws);
     await quizApp(ws);
     await lettermixApp(ws);
+    await lettermixHard(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);

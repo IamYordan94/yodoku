@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { useParams, useNavigate, Link, useOutletContext } from 'react-router-dom';
 import ResumeBanner from '../components/ResumeBanner';
 import { getTodayDateStr } from '../utils/dailySeed';
@@ -106,6 +106,9 @@ function LetterMixGame() {
   const { helpOpen, openHelp, closeHelp } = useHelp('lettermix');
   const { feedback, say } = useFeedback();
   const typedRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [gridMax, setGridMax] = useState<number | undefined>(undefined);
+  const [moreBelow, setMoreBelow] = useState(false);
 
   // Opening another level or day starts loading again: the board resets first.
   useEffect(() => {
@@ -237,6 +240,35 @@ function LetterMixGame() {
   }, [puzzle, foundWords]);
 
   useEffect(() => { setResetHandler(() => handleReset); return () => setResetHandler(null); }, [setResetHandler, handleReset]);
+
+  // In the app the letters are the puzzle, so the tile grid takes all the room the
+  // card and typed word leave free before it scrolls (never fewer than 3 full rows).
+  // On the website the page scrolls, so the grid shows every tile.
+  const measureGrid = useCallback(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const game = grid.closest<HTMLElement>('.yk-game--app');
+    if (game) {
+      const board = game.querySelector<HTMLElement>('[data-yk-board]');
+      const middle = board?.parentElement;
+      const deck = grid.closest<HTMLElement>('[data-yk-deck]');
+      const top = game.querySelector<HTMLElement>('[data-yk-topbar]');
+      if (board && middle && deck) {
+        const boardBottom = board.getBoundingClientRect().bottom - middle.getBoundingClientRect().top + middle.scrollTop;
+        const chrome = deck.offsetHeight - grid.offsetHeight;
+        const room = Math.floor(game.clientHeight - (top?.offsetHeight ?? 0) - boardBottom - 20 - chrome);
+        const max = Math.max(172, room);
+        setGridMax(prev => (prev === max ? prev : max));
+      }
+    }
+    const more = grid.scrollHeight - grid.scrollTop - grid.clientHeight > 4;
+    setMoreBelow(prev => (prev === more ? prev : more));
+  }, []);
+  useLayoutEffect(() => { measureGrid(); });
+  useEffect(() => {
+    window.addEventListener('resize', measureGrid);
+    return () => window.removeEventListener('resize', measureGrid);
+  }, [measureGrid]);
 
   // A longer typed word never hides below the deck.
   useEffect(() => {
@@ -411,7 +443,15 @@ function LetterMixGame() {
         feedback={feedback}
         onHelp={openHelp}
         deck={over ? undefined : (
-          <div className="yk-ltiles" role="group" aria-label="Letters">
+          <div className="yk-ltiles-wrap">
+          <div
+            className="yk-ltiles"
+            role="group"
+            aria-label="Letters"
+            ref={gridRef}
+            style={gridMax === undefined ? undefined : { maxHeight: gridMax }}
+            onScroll={measureGrid}
+          >
             {letters.map((letter, i) => (
               <button
                 key={`${i}-${letter}`}
@@ -427,6 +467,10 @@ function LetterMixGame() {
                 {letter.toUpperCase()}
               </button>
             ))}
+          </div>
+          {moreBelow && (
+            <div className="yk-lmore" data-yk-more aria-hidden="true"><span>More letters ↓</span></div>
+          )}
           </div>
         )}
         actions={over ? (panelClosed ? (
