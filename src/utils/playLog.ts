@@ -5,9 +5,15 @@
 
 import { getDailySummary } from './dailySummary';
 import { getTodayDateStr } from './dailySeed';
-import { addPlayed, readPlayLog, type PlayLog } from './playLogCore';
+import { addPlayed, dayBefore, readPlayLog, type PlayLog } from './playLogCore';
 
 const KEY = 'yodoku_play_log';
+
+// The day the log was last written while the app has been open. When the app
+// stays open past midnight, the next write also records that day, so a game
+// opened before midnight and played on after it still counts for its own day
+// (and the streak keeps it). A session that starts after midnight does not.
+let lastDay: string | null = null;
 
 export function loadPlayLog(): PlayLog {
   try {
@@ -21,9 +27,15 @@ export function loadPlayLog(): PlayLog {
 export function recordToday(): PlayLog {
   const log = loadPlayLog();
   try {
-    const ids = getDailySummary().items.filter((item) => item.played).map((item) => item.id);
-    const next = addPlayed(log, getTodayDateStr(), ids);
-    if (!next) return log;
+    const today = getTodayDateStr();
+    const days = lastDay !== null && lastDay === dayBefore(today) ? [lastDay, today] : [today];
+    lastDay = today;
+    let next = log;
+    for (const day of days) {
+      const ids = getDailySummary(day).items.filter((item) => item.played).map((item) => item.id);
+      next = addPlayed(next, day, ids) ?? next;
+    }
+    if (next === log) return log;
     localStorage.setItem(KEY, JSON.stringify(next));
     return next;
   } catch {

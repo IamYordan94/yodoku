@@ -1,4 +1,5 @@
 // The app's home: today's progress and the seven games. App only (App.tsx).
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../../components/app/app.css';
 import NextDailyCountdown from '../../components/NextDailyCountdown';
@@ -9,7 +10,8 @@ import type { SupplyGame } from '../../utils/supply';
 import { useDoneIds } from '../../components/game/useDoneIds';
 import { useToday } from '../../components/app/useToday';
 import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMeta';
-import { nextUndone } from '../../utils/doneLog';
+import { markDone, nextUndone } from '../../utils/doneLog';
+import { finishedInSavedGames } from '../../utils/savedDone';
 import { recordToday } from '../../utils/playLog';
 import { currentStreak } from '../../utils/playLogCore';
 
@@ -26,6 +28,11 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export default function TodayTab() {
   const today = useToday();
   const done = useDoneIds(today);
+  // Games finished before the done list existed (update day) are added from
+  // their own saved data; markDone redraws the page and ignores repeats.
+  useEffect(() => {
+    for (const id of finishedInSavedGames(today)) markDone(id, today);
+  }, [today]);
   // Counted on every redraw, and the page redraws when the done list changes.
   const streak = currentStreak(recordToday(), today);
   const waiting = useGamesWaitingForUpdate();

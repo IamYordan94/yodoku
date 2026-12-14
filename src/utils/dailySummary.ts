@@ -31,8 +31,9 @@ export interface DailySummary {
 type OrderleSaved = { won: boolean; attempts: number };
 type FermiSaved = { won: boolean; attempts: number };
 
-export function getDailySummary(): DailySummary {
-  const today = getTodayDateStr();
+/** `date` defaults to today; the play log also asks for the day before (playLog.ts). */
+export function getDailySummary(date: string = getTodayDateStr()): DailySummary {
+  const today = date;
 
   // Clear the String
   const lm = ['easy', 'medium', 'hard'].some((lvl) => !!getLetterMixCompletedFor(today, lvl));

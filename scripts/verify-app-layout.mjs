@@ -1968,6 +1968,68 @@ async function tabsSupply(ws, expectWaiting) {
   await nav(ws, '/');
 }
 
+// Update day: games finished before the update live only in each game's own
+// saved data, not in yodoku_done_v1. Today must count them without opening them.
+async function tabsUpdateDay(ws) {
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  const today = await evalJs(ws, DAY_JS(0));
+  const seed = {
+    yodoku_lettermix_completed: { [`lettermix_${today}_easy`]: { words: ['seed'] } },
+    yodoku_wordpool_daily: { [today]: { levels: { 1: { words: ['seed'], hintsUsed: 0 } }, unlockedLevel: 2 } },
+    // ORDERLE over (counts), FERMI still going (does not).
+    yodoku_resume_v1: { orderle: { d: today, t: 0, s: { over: true, won: true, attempts: 3 } }, fermi: { d: today, t: 0, s: { over: false, won: false, attempts: 2 } } },
+    yodoku_quiz_done_v2: { [today]: { date: today, answers: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] } },
+    // 7 Letters with words but not done (does not count).
+    yodoku_seven_letters: { [today]: { foundWords: ['seed'] } },
+  };
+  await evalJs(ws, `(() => { const s = ${JSON.stringify(seed)}; for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v)); return true; })()`);
+  await nav(ws, '/');
+  const count = await evalJs(ws, `document.querySelector('[data-yk-today-count]')?.textContent || ''`);
+  check('update day: games finished before the update count on Today (4 of 7)', /4 of 7/.test(count), count);
+  check('update day: PLAY NEXT skips them and points to /changebyone/play', (await evalJs(ws, `document.querySelector('[data-yk-playnext]')?.getAttribute('href')`)) === '/changebyone/play');
+  const logged = JSON.parse(await evalJs(ws, DONE_FOR(`'${today}'`))).sort();
+  check('update day: they are written into the done list', JSON.stringify(logged) === JSON.stringify(['lettermix', 'orderle', 'quiz', 'wordpool']), JSON.stringify(logged));
+  // A 7 Letters day ended with Done for today counts too.
+  await evalJs(ws, `(() => { localStorage.setItem('yodoku_seven_letters', JSON.stringify({ '${today}': { foundWords: ['seed'], done: true } })); return true; })()`);
+  await reload(ws);
+  const count2 = await evalJs(ws, `document.querySelector('[data-yk-today-count]')?.textContent || ''`);
+  check('update day: a 7 Letters day marked done counts (5 of 7)', /5 of 7/.test(count2), count2);
+  await pageHealthy(ws, 'tabs update day');
+}
+
+// Midnight: a game played for one day while the app stays open past midnight
+// must still go into that day's play log (the streak), not only the new day's.
+const CLOCK_SHIFT = `(() => { const R = Date; const off = () => Number(sessionStorage.getItem('__clockOff') || 0);
+  class D extends R { constructor(...a) { if (a.length === 0) super(R.now() + off()); else super(...a); } static now() { return R.now() + off(); } }
+  window.Date = D; })();`;
+async function playLogMidnight(ws) {
+  await setViewport(ws, PHONE);
+  const shift = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: CLOCK_SHIFT });
+  await clearStorage(ws);
+  await nav(ws, '/');
+  const day1 = await evalJs(ws, DAY_JS(0));
+  // Played day 1's quiz after the last write of the log, then the clock passes midnight.
+  await evalJs(ws, `(() => { localStorage.setItem('yodoku_quiz_done_v2', JSON.stringify({ '${day1}': { date: '${day1}', answers: [0,0,0,0,0,0,0,0,0,0] } })); sessionStorage.setItem('__clockOff', String(24 * 3600 * 1000)); return true; })()`);
+  const day2 = await evalJs(ws, DAY_JS(0));
+  check('midnight: the test clock moved to the next day', day2 !== day1, `${day1} -> ${day2}`);
+  // Same session: open Stats through the tab bar (it writes the log).
+  await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[href="/stats"]').click(); true`);
+  await sleep(1500);
+  const LOG = `JSON.parse(localStorage.getItem('yodoku_play_log') || '{}')`;
+  const log = await evalJs(ws, LOG);
+  check('midnight: the day played before midnight is in the play log', (log[day1] || []).includes('quiz'), JSON.stringify(log));
+  // A new session that starts after midnight does not fill in the day before.
+  await evalJs(ws, `localStorage.removeItem('yodoku_play_log'); true`);
+  await reload(ws);
+  await nav(ws, '/stats');
+  const fresh = await evalJs(ws, LOG);
+  check('midnight: a new session after midnight does not credit the day before', !(day1 in fresh), JSON.stringify(fresh));
+  await evalJs(ws, `sessionStorage.removeItem('__clockOff'); true`);
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: shift.identifier });
+  await nav(ws, '/');
+}
+
 async function tabsWeb(ws) {
   await clearStorage(ws);
   await nav(ws, '/');
@@ -2342,6 +2404,8 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
     if (!ONLY || ONLY === 'tabs') await tabsBack(ws);
     if (!ONLY || ONLY === 'tabs') await tabsSupply(ws, false);
+    if (!ONLY || ONLY === 'tabs') await tabsUpdateDay(ws);
+    if (!ONLY || ONLY === 'tabs') await playLogMidnight(ws);
     if (ONLY === 'supply') await tabsSupply(ws, true);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
