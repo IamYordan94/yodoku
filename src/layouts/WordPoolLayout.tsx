@@ -1,10 +1,12 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { isNativeApp } from '../utils/platform';
 
 export default function WordPoolLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -13,6 +15,13 @@ export default function WordPoolLayout() {
     if (menuOpen) document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [menuOpen]);
+
+  // In the app the game screen brings its own top bar (Back, ?), so every play
+  // route (today, a past day, a category) gets no header and no padding. The
+  // Previous Games, Settings and About pages keep the header.
+  if (isNativeApp() && /^\/wordpool\/(play|category\/|\d{4}-\d{2}-\d{2})/.test(pathname)) {
+    return <Outlet />;
+  }
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--wp-bg)', color: 'var(--wp-text)' }}>

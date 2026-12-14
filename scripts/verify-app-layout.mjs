@@ -1188,6 +1188,272 @@ async function changebyoneShots(ws) {
   await shot(ws, 'changebyone-7-360');
 }
 
+// ── Word Pool ───────────────────────────────────────────────────────────────
+const WP_CATS = () => JSON.parse(readFileSync(new URL('../public/data/wordpool-categories.json', import.meta.url), 'utf8')).categories;
+const WP_TAG = `document.querySelector('.yk-tag').textContent.trim()`;
+const WP_PILL = `document.querySelector('.yk-pill').textContent.trim()`;
+const WP_CHIPS = `[...document.querySelectorAll('.yk-wchips button')].map((b) => b.textContent.trim()).join('|')`;
+const WP_FOUND = `[...document.querySelectorAll('[data-yk-board] .yk-wfound')].map((b) => b.textContent.trim().toLowerCase())`;
+const WP_HINT = `(document.querySelector('[data-yk-hint]') || {}).textContent || ''`;
+const WP_HINTS_KEY = (k) => `(JSON.parse(localStorage.getItem('yodoku_wordpool_daily_hints') || '{}'))[${JSON.stringify(k)}]`;
+const wpChip = (n) => `(() => { const b = [...document.querySelectorAll('.yk-wchips button')].find((x) => x.textContent.trim() === 'L${n}'); if (!b || b.disabled) return false; b.click(); return true; })()`;
+async function wpTapWord(ws, word) { for (const ch of word.toUpperCase()) await evalJs(ws, KEY_PD(ch)); await sleep(150); }
+async function wpKeyWord(ws, word) { for (const ch of word) await evalJs(ws, KEY_DOWN(ch)); await sleep(150); }
+const wpTyped = async (ws) => ((await evalJs(ws, TYPED)) || '').trim();
+/** The category on the screen now, looked up in the word lists by the card's tag. */
+async function wpCategory(ws) {
+  const name = await evalJs(ws, WP_TAG);
+  return WP_CATS().find((c) => c.name === name);
+}
+const wpSeen = `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['wordpool']));`;
+/** Today's (or another day's) saved level-1 words, as a real player's phone keeps them mid-level. */
+const wpSession = (date, level, words) => `localStorage.setItem('yodoku_wordpool_daily_session', JSON.stringify({ '${date}_${level}': ${JSON.stringify(words)} }));`;
+const wpEntry = (cat, upTo) => {
+  const levels = {};
+  for (const l of cat.levels.slice(0, upTo)) levels[String(l.level)] = { words: l.words, hintsUsed: 0 };
+  return JSON.stringify({ levels, unlockedLevel: upTo + 1 });
+};
+
+async function wordpoolApp(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  const yesterday = await evalJs(ws, DAY_JS(-1));
+  await clearStorage(ws);
+  await nav(ws, '/wordpool/play');
+  check('wordpool app mode detected', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
+  check('wordpool help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+  await pressEscape(ws);
+  const cat = await wpCategory(ws);
+  check('wordpool: card tag is a category name from the word lists', !!cat, await evalJs(ws, WP_TAG));
+  if (!cat) return;
+  const L1 = cat.levels[0];
+  const total = L1.words.length;
+  check('wordpool has no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  check('wordpool: old layout header gone', !(await evalJs(ws, HAS('button[aria-label="Menu"]'))));
+  check('wordpool: top bar present', await evalJs(ws, HAS('[data-yk-topbar]')));
+  check('wordpool: no inline "How to play" card', !(await evalJs(ws, `/how to play/i.test(document.querySelector('.yk-game__middle').textContent)`)));
+  check('wordpool: no old day-results or "Next Level →" card', !(await evalJs(ws, `/Daily Complete|Next Level →/.test(document.body.textContent)`)));
+  const wantChips = cat.levels.map((l) => `L${l.level}`).join('|');
+  check('wordpool: level chips L1…', (await evalJs(ws, WP_CHIPS)) === wantChips, `${await evalJs(ws, WP_CHIPS)} vs ${wantChips}`);
+  check('wordpool: locked levels are disabled', await evalJs(ws, `[...document.querySelectorAll('.yk-wchips button')].every((b, i) => b.disabled === (i > 0))`));
+  check('wordpool: pill reads 0/total', (await evalJs(ws, WP_PILL)) === `0/${total}`, await evalJs(ws, WP_PILL));
+  check('wordpool: card shows the level name', (await evalJs(ws, `document.querySelector('.yk-card').textContent`)).includes(L1.name));
+  const keys = await evalJs(ws, CBO_KEYS);
+  check('wordpool: keyboard has 26 letters and ⌫ but no Enter key', keys.length === 27 && keys.includes('⌫') && !keys.some((k) => /^(ENTER|GO|SUBMIT)$/.test(k)), keys.join(''));
+  check('wordpool: actions are Hint, Enter', (await evalJs(ws, CBO_ACTIONS)) === 'Hint|Enter', await evalJs(ws, CBO_ACTIONS));
+  const small = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button, .yk-status button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim()).join(',')`);
+  check('wordpool: every deck and chip button is at least 44 px tall', small === '', small);
+  const narrow = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button, .yk-status button')].filter((b) => b.getBoundingClientRect().width < 43.5).map((b) => b.textContent.trim()).join(',')`);
+  check('wordpool: action and chip buttons are at least 44 x 44', narrow === '', narrow);
+  await pageHealthy(ws, 'wordpool first visit');
+
+  // Typing: on-screen keys, then physical keys.
+  await wpTapWord(ws, 'zzzq');
+  check('wordpool: tapped keys show in the typed word', (await wpTyped(ws)) === 'ZZZQ', await wpTyped(ws));
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+    return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('wordpool: typedVisible — typed word above the deck at 360 x 640', geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  check('wordpool: ⌫ press', await evalJs(ws, KEY_PD('⌫')));
+  await sleep(150);
+  check('wordpool: ⌫ removes one letter', (await wpTyped(ws)) === 'ZZZ', await wpTyped(ws));
+  await evalJs(ws, KEY_DOWN('c', { ctrlKey: true }));
+  await sleep(100);
+  check('wordpool: Ctrl+C types nothing', (await wpTyped(ws)) === 'ZZZ');
+  await wpKeyWord(ws, 'x');
+  check('wordpool: a letter key types it', (await wpTyped(ws)) === 'ZZZX', await wpTyped(ws));
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('wordpool: Enter on the focused ? button opens help and submits nothing',
+    (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await wpTyped(ws)) === 'ZZZX', await wpTyped(ws));
+  await evalJs(ws, KEY_DOWN('y'));
+  await pressEscape(ws);
+  check('wordpool: keys ignored while a sheet is open', (await wpTyped(ws)) === 'ZZZX', await wpTyped(ws));
+
+  // A wrong word, then a right one.
+  await evalJs(ws, CLICK_DECK('Enter'));
+  await sleep(150);
+  check('wordpool: a wrong word shows a message strip', /hidden/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+  check('wordpool: a wrong word shakes the board', await evalJs(ws, `document.querySelector('[data-yk-board]').classList.contains('yk-shake')`));
+  check('wordpool: the typed word clears after Enter', (await wpTyped(ws)) === '');
+  check('wordpool: a wrong word does not count', (await evalJs(ws, WP_PILL)) === `0/${total}`);
+  await wpTapWord(ws, L1.words[0]);
+  await evalJs(ws, CLICK_DECK('Enter'));
+  await sleep(200);
+  check('wordpool: a right word counts in the pill', (await evalJs(ws, WP_PILL)) === `1/${total}`, await evalJs(ws, WP_PILL));
+  check('wordpool: a right word shows as a found chip', JSON.stringify(await evalJs(ws, WP_FOUND)) === JSON.stringify([L1.words[0]]), JSON.stringify(await evalJs(ws, WP_FOUND)));
+  await wpKeyWord(ws, L1.words[0]);
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(200);
+  check('wordpool: a word found twice says already found', /already/i.test(await evalJs(ws, CBO_FEEDBACK)), await evalJs(ws, CBO_FEEDBACK));
+
+  // Hints are kept across a reload and still reveal a letter position.
+  check('wordpool: Hint press', await evalJs(ws, CLICK_DECK('Hint')));
+  await sleep(500);
+  check('wordpool: the hint reveals a letter position', /💡/.test(await evalJs(ws, WP_HINT)) && /·/.test(await evalJs(ws, WP_HINT)) && /[A-Z]/.test((await evalJs(ws, WP_HINT)).replace('💡', '')), await evalJs(ws, WP_HINT));
+  check('wordpool: the hint count is saved', (await evalJs(ws, WP_HINTS_KEY(`${today}_1`))) === 1, String(await evalJs(ws, WP_HINTS_KEY(`${today}_1`))));
+  await reload(ws);
+  check('wordpool: after a reload the found word is kept', (await evalJs(ws, WP_PILL)) === `1/${total}`, await evalJs(ws, WP_PILL));
+  check('wordpool: after a reload the hint count is kept', (await evalJs(ws, WP_HINTS_KEY(`${today}_1`))) === 1, String(await evalJs(ws, WP_HINTS_KEY(`${today}_1`))));
+  await evalJs(ws, CLICK_DECK('Hint'));
+  await sleep(500);
+  check('wordpool: the next hint after a reload counts on (2)', (await evalJs(ws, WP_HINTS_KEY(`${today}_1`))) === 2, String(await evalJs(ws, WP_HINTS_KEY(`${today}_1`))));
+  check('wordpool: the next hint still reveals a letter position', /💡/.test(await evalJs(ws, WP_HINT)) && /·|The word is/.test(await evalJs(ws, WP_HINT)), await evalJs(ws, WP_HINT));
+  await pageHealthy(ws, 'wordpool mid-level');
+
+  // Win level 1: all but one word and one hint saved, then the last word.
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, -1))} localStorage.setItem('yodoku_wordpool_daily_hints', JSON.stringify({ '${today}_1': 1 })); true`);
+  await nav(ws, '/wordpool/play');
+  check('wordpool: a saved level shows its words in the pill', (await evalJs(ws, WP_PILL)) === `${total - 1}/${total}`, await evalJs(ws, WP_PILL));
+  const last = L1.words[L1.words.length - 1];
+  await wpKeyWord(ws, last);
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(900);
+  check('wordpool: result panel opens when the level is cleared', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const panel = await evalJs(ws, PANEL_TEXT);
+  check('wordpool panel: tag SOLVED', /SOLVED/.test(panel));
+  check('wordpool panel: result line', panel.includes(`${total} words, 1 hint`) && !panel.includes('1 hints'), panel.slice(0, 200));
+  check('wordpool panel: 2 stars for one hint', (await evalJs(ws, LM_STARS)) === 2, String(await evalJs(ws, LM_STARS)));
+  check('wordpool panel: Next level: L2', await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => b.textContent.trim() === 'Next level: L2')`));
+  check('wordpool panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
+  check('wordpool: marked done for today when level 1 is cleared', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('wordpool'));
+  check('wordpool: the level is saved with its hint count', (await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_wordpool_daily') || '{}'))['${today}']?.levels?.['1']?.hintsUsed`)) === 1);
+  check('wordpool: the mid-level hint count is cleared on completion', (await evalJs(ws, WP_HINTS_KEY(`${today}_1`))) === undefined);
+  await pageHealthy(ws, 'wordpool result panel');
+  await pressEscape(ws);
+  check('wordpool: Escape closes the panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  check('wordpool: finished level shows See result and no keyboard', (await evalJs(ws, CBO_ACTIONS)) === 'See result' && !(await evalJs(ws, HAS('[data-yk-deck] .osk-key'))), await evalJs(ws, CBO_ACTIONS));
+  check('wordpool: See result reopens the panel', (await evalJs(ws, CLICK_DECK('See result'))) && await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await evalJs(ws, CLICK_IN_PANEL('Next level: L2'));
+  await sleep(500);
+  check('wordpool: Next level opens L2', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, WP_PILL)) === `0/${cat.levels[1].words.length}` && (await evalJs(ws, `document.querySelector('.yk-card').textContent`)).includes(cat.levels[1].name), await evalJs(ws, WP_PILL));
+  await pageHealthy(ws, 'wordpool level 2');
+
+  // Reopening: the unlocked level resumes without a panel; tapping the cleared chip shows its panel.
+  await nav(ws, '/wordpool/play');
+  check('wordpool: reopening resumes the unlocked level without a panel', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, WP_PILL)) === `0/${cat.levels[1].words.length}`);
+  await evalJs(ws, wpChip(1));
+  await sleep(500);
+  check('wordpool: tapping the cleared L1 chip shows its panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+
+  // The whole day cleared before the update: the last level's panel, counted as done.
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} localStorage.setItem('yodoku_wordpool_daily', JSON.stringify({ '${today}': ${wpEntry(cat, cat.levels.length)} })); true`);
+  await nav(ws, '/wordpool/play');
+  const lastLevel = cat.levels[cat.levels.length - 1];
+  check('wordpool old data: a finished day opens the last level panel', (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, PANEL_TEXT)).includes(`${lastLevel.words.length} words, 0 hints`), (await evalJs(ws, PANEL_TEXT)).slice(0, 160));
+  check('wordpool old data: a finished day has no "Next level"', !(await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => /^Next level/.test(b.textContent.trim()))`)));
+  check('wordpool old data: counted as done today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('wordpool'));
+  await pageHealthy(ws, 'wordpool finished day');
+  await pressEscape(ws);
+  check('wordpool old data: all level chips open, last one on', (await evalJs(ws, `[...document.querySelectorAll('.yk-wchips button')].every((b) => !b.disabled)`)) && (await evalJs(ws, `document.querySelectorAll('.yk-wchips button')[${cat.levels.length - 1}].classList.contains('is-on')`)));
+
+  // Old session without a hint count (Review Focus 1).
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, 2))} true`);
+  await drainErrors(ws);
+  await nav(ws, '/wordpool/play');
+  check('wordpool old data: a session with no hint count resumes with two words', (await evalJs(ws, WP_PILL)) === `2/${total}` && JSON.stringify(await evalJs(ws, WP_FOUND)) === JSON.stringify(L1.words.slice(0, 2)), await evalJs(ws, WP_PILL));
+  await pageHealthy(ws, 'wordpool old session');
+
+  // A past day marks that day, not today.
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} true`);
+  await nav(ws, `/wordpool/${yesterday}`);
+  const pcat = await wpCategory(ws);
+  if (pcat) {
+    const pw = pcat.levels[0].words;
+    await evalJs(ws, `${wpSession(yesterday, 1, pw.slice(0, -1))} true`);
+    await nav(ws, `/wordpool/${yesterday}`);
+    await wpKeyWord(ws, pw[pw.length - 1]);
+    await evalJs(ws, KEY_DOWN('Enter'));
+    await sleep(900);
+    check('wordpool past day: panel opens', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+    const d = JSON.parse(await evalJs(ws, `JSON.stringify(JSON.parse(localStorage.getItem('yodoku_done_v1') || '{}'))`));
+    check('wordpool past day: marks that day, not today', (d[yesterday] || []).includes('wordpool') && !(d[today] || []).includes('wordpool'), JSON.stringify(d));
+    await pageHealthy(ws, 'wordpool past day');
+  } else {
+    check('wordpool past day: category found', false, await evalJs(ws, WP_TAG));
+  }
+
+  // Category mode is a practice round: no done mark, no next game.
+  await clearStorage(ws);
+  const first = WP_CATS()[0];
+  const fw = first.levels[0].words;
+  await evalJs(ws, `${wpSeen} localStorage.setItem('yodoku_wordpool_session', JSON.stringify({ '${first.id}_1': ${JSON.stringify(fw.slice(0, -1))} })); true`);
+  await nav(ws, `/wordpool/category/${first.id}`);
+  check('wordpool category: resumes its saved words', (await evalJs(ws, WP_PILL)) === `${fw.length - 1}/${fw.length}`, await evalJs(ws, WP_PILL));
+  await wpKeyWord(ws, fw[fw.length - 1]);
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(900);
+  const cpanel = await evalJs(ws, PANEL_TEXT);
+  check('wordpool category: panel opens', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  check('wordpool category: practice (no Next game, no +1)', !/Next game/.test(cpanel) && !/\+1/.test(cpanel), cpanel.slice(0, 200));
+  check('wordpool category: not marked done', !JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('wordpool'));
+  await pageHealthy(ws, 'wordpool category');
+
+  // Pages that keep the layout header in the app.
+  await nav(ws, '/wordpool/previous');
+  check('wordpool: Previous Games keeps the layout header in the app', await evalJs(ws, HAS('button[aria-label="Menu"]')));
+
+  // Loading state is padded with a Back link.
+  await nav(ws, '/wordpool/play', 50);
+  const early = await evalJs(ws, `(() => { const s = document.querySelector('.yk-wstate'); return s ? { back: !!s.querySelector('a[href="/"]'), pad: parseFloat(getComputedStyle(s).paddingLeft) } : null; })()`);
+  check('wordpool: loading state sits in a padded box with a Back link (or loaded already)', early === null || (early.back && early.pad >= 12), JSON.stringify(early));
+}
+
+async function wordpoolWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/wordpool/play');
+  check('wordpool web: layout header with Home link', await evalJs(ws, HAS('header a[href="/"]')));
+  check('wordpool web: no text box', (await evalJs(ws, `document.querySelectorAll('input, textarea').length`)) === 0);
+  await pressEscape(ws);
+  await wpKeyWord(ws, 'q');
+  check('wordpool web: a letter key types it', (await wpTyped(ws)) === 'Q', await wpTyped(ws));
+  check('wordpool web: Menu button present', await evalJs(ws, HAS('button[aria-label="Menu"]')));
+  check('wordpool web: no ad place before the level is over', !(await evalJs(ws, HAS('[data-yk-ad]'))));
+  await pageHealthy(ws, 'wordpool web');
+}
+
+/** Pictures to compare with the drawing: help, game with a hint and found words, win panel, 360 wide. */
+async function wordpoolShots(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await setViewport(ws, { width: 390, height: 844 });
+  await clearStorage(ws);
+  await nav(ws, '/wordpool/play');
+  await shot(ws, 'wordpool-help');
+  await pressEscape(ws);
+  const cat = await wpCategory(ws);
+  const L1 = cat.levels[0];
+  await evalJs(ws, `${wpSession(today, 1, L1.words.slice(0, 3))} localStorage.setItem('yodoku_wordpool_daily_hints', JSON.stringify({ '${today}_1': 1 })); true`);
+  await nav(ws, '/wordpool/play');
+  await evalJs(ws, CLICK_DECK('Hint'));
+  await sleep(500);
+  await wpTapWord(ws, L1.words[L1.words.length - 1].slice(0, 3));
+  await shot(ws, 'wordpool-game');
+  await evalJs(ws, `${wpSession(today, 1, L1.words.slice(0, -1))} true`);
+  await nav(ws, '/wordpool/play');
+  await wpKeyWord(ws, L1.words[L1.words.length - 1]);
+  await evalJs(ws, KEY_DOWN('Enter'));
+  await sleep(900);
+  await shot(ws, 'wordpool-result');
+  await setViewport(ws, PHONE);
+  await pressEscape(ws);
+  await shot(ws, 'wordpool-finished-360');
+  await evalJs(ws, CLICK_DECK('See result'));
+  await evalJs(ws, CLICK_IN_PANEL('Next level: L2'));
+  await sleep(400);
+  await wpTapWord(ws, 'abcde');
+  await shot(ws, 'wordpool-L2-360');
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} ${wpSession(today, 1, L1.words.slice(0, Math.min(L1.words.length - 1, 9)))} true`);
+  await nav(ws, '/wordpool/play');
+  await wpTapWord(ws, 'plan');
+  await shot(ws, 'wordpool-many-360');
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -1220,6 +1486,7 @@ async function main() {
     await lettermixApp(ws);
     await lettermixHard(ws);
     await changebyoneApp(ws);
+    await wordpoolApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -1232,6 +1499,8 @@ async function main() {
       await pageHealthy(ws, 'lettermix pictures, last page');
       await changebyoneShots(ws);
       await pageHealthy(ws, 'changebyone pictures, last page');
+      await wordpoolShots(ws);
+      await pageHealthy(ws, 'wordpool pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -1242,6 +1511,7 @@ async function main() {
     await quizWeb(ws);
     await lettermixWeb(ws);
     await changebyoneWeb(ws);
+    await wordpoolWeb(ws);
 
     ws.close();
   } finally {
