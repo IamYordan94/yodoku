@@ -1780,6 +1780,152 @@ async function sevenShots(ws) {
 
 // ── Main ────────────────────────────────────────────────────────────────────
 
+// ── Tabs: Today, Past and the bottom tab bar (app only) ──────────────────────
+const TAB_HREFS = ['/', '/past', '/stats', '/settings'];
+const rectOf = (sel, i = 0) => `(() => { const e = document.querySelectorAll('${sel}')[${i}]; if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, w: r.width, h: r.height, left: r.left, right: r.right }; })()`;
+
+async function tabsApp(ws) {
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  const today = await evalJs(ws, DAY_JS(0));
+
+  // Today tab, nothing done yet.
+  await nav(ws, '/');
+  check('tabs: app / has the tab bar', await evalJs(ws, HAS('[data-yk-tabbar]')));
+  const hrefs = await evalJs(ws, `[...document.querySelectorAll('[data-yk-tabbar] a')].map((a) => a.getAttribute('href'))`);
+  check('tabs: tab bar links /, /past, /stats, /settings', JSON.stringify(hrefs) === JSON.stringify(TAB_HREFS), JSON.stringify(hrefs));
+  const labels = await evalJs(ws, `[...document.querySelectorAll('[data-yk-tabbar] a')].map((a) => a.textContent.trim())`);
+  check('tabs: tab labels TODAY PAST STATS MORE', JSON.stringify(labels) === JSON.stringify(['TODAY', 'PAST', 'STATS', 'MORE']), JSON.stringify(labels));
+  const small = await evalJs(ws, `[...document.querySelectorAll('[data-yk-tabbar] a')].filter((a) => { const r = a.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length`);
+  check('tabs: every tab link is at least 44 x 44 px', small === 0, `${small} too small`);
+  check('tabs: Today link is the active one', await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[href="/"]').getAttribute('aria-current') === 'page'`));
+  check('tabs: 7 game rows', (await evalJs(ws, `document.querySelectorAll('[data-yk-row]').length`)) === 7);
+  const rows = await evalJs(ws, `[...document.querySelectorAll('[data-yk-row]')].filter((a) => { const r = a.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length`);
+  check('tabs: every game row is at least 44 x 44 px', rows === 0, `${rows} too small`);
+  check('tabs: nothing done shows 0 of 7', /0 of 7/.test(await evalJs(ws, `document.querySelector('[data-yk-today-count]')?.textContent || ''`)));
+  check('tabs: PLAY NEXT starts with Clear the String', (await evalJs(ws, `document.querySelector('[data-yk-playnext]')?.getAttribute('href')`)) === '/lettermix/play');
+  await evalJs(ws, `window.scrollTo(0, document.documentElement.scrollHeight); true`);
+  await sleep(300);
+  const last = await evalJs(ws, rectOf('[data-yk-row]', 6));
+  const bar = await evalJs(ws, rectOf('[data-yk-tabbar]'));
+  check('tabs: last game row is fully above the tab bar after scrolling down', !!last && !!bar && last.bottom <= bar.top + 0.5, `row bottom ${last?.bottom}, bar top ${bar?.top}`);
+  await pageHealthy(ws, 'tabs Today (nothing done)');
+
+  // Two games done: the count and the next game follow the done list.
+  await evalJs(ws, `localStorage.setItem('yodoku_done_v1', JSON.stringify({ '${today}': ['lettermix', 'changebyone'] })); true`);
+  await reload(ws);
+  check('tabs: 2 done shows 2 of 7', /2 of 7/.test(await evalJs(ws, `document.querySelector('[data-yk-today-count]')?.textContent || ''`)));
+  check('tabs: PLAY NEXT points to /wordpool/play', (await evalJs(ws, `document.querySelector('[data-yk-playnext]')?.getAttribute('href')`)) === '/wordpool/play');
+  const segs = await evalJs(ws, `({ all: document.querySelectorAll('[data-yk-seg]').length, on: document.querySelectorAll('[data-yk-seg][data-on]').length })`);
+  check('tabs: 7-part bar with 2 filled', segs.all === 7 && segs.on === 2, JSON.stringify(segs));
+  check('tabs: 2 rows show a check', (await evalJs(ws, `document.querySelectorAll('[data-yk-row][data-done]').length`)) === 2);
+
+  // Going into a game hides the bar; coming back re-reads the done list.
+  await evalJs(ws, `document.querySelector('[data-yk-playnext]').click(); true`);
+  await sleep(1500);
+  check('tabs: PLAY NEXT opens /wordpool/play', (await evalJs(ws, 'location.pathname')) === '/wordpool/play');
+  check('tabs: no tab bar inside a game', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
+  await evalJs(ws, `(() => { const k = 'yodoku_done_v1'; const l = JSON.parse(localStorage.getItem(k) || '{}'); l['${today}'] = [...(l['${today}'] || []), 'wordpool']; localStorage.setItem(k, JSON.stringify(l)); window.dispatchEvent(new Event('yk-done-change')); return true; })()`);
+  await evalJs(ws, `history.back(); true`);
+  await sleep(1500);
+  check('tabs: back on / after the game', (await evalJs(ws, 'location.pathname')) === '/');
+  check('tabs: after the game the card shows 3 of 7', /3 of 7/.test(await evalJs(ws, `document.querySelector('[data-yk-today-count]')?.textContent || ''`)));
+  check('tabs: PLAY NEXT moved on to ORDERLE', (await evalJs(ws, `document.querySelector('[data-yk-playnext]')?.getAttribute('href')`)) === '/orderle/play');
+
+  await nav(ws, '/orderle/play');
+  check('tabs: no tab bar inside /orderle/play', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
+
+  // All seven done.
+  await evalJs(ws, `localStorage.setItem('yodoku_done_v1', JSON.stringify({ '${today}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'] })); true`);
+  await nav(ws, '/');
+  check('tabs: all done shows All 7 done and no PLAY NEXT', /All 7 done/.test(await evalJs(ws, `document.body.textContent`)) && !(await evalJs(ws, HAS('[data-yk-playnext]'))));
+
+  // Past tab: the 1st of the month all done, the 2nd two games.
+  await evalJs(ws, `localStorage.clear(); true`);
+  const earlyInMonth = Number(today.slice(8)) <= 2;
+  const month = await evalJs(ws, `(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - ${earlyInMonth ? 1 : 0}); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })()`);
+  const d1 = `${month}-01`;
+  const d2 = `${month}-02`;
+  await evalJs(ws, `localStorage.setItem('yodoku_play_log', JSON.stringify({ '${d1}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${d2}': ['lettermix','changebyone'] })); true`);
+  await nav(ws, '/past');
+  check('tabs: app /past has the tab bar with Past active', (await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[aria-current="page"]')?.getAttribute('href')`)) === '/past');
+  if (earlyInMonth) await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`);
+  await sleep(300);
+  check('tabs: Past shows a month grid', (await evalJs(ws, `document.querySelectorAll('[data-yk-day]').length`)) >= 28);
+  check('tabs: the grid starts on Monday (header row)', (await evalJs(ws, `[...document.querySelectorAll('[data-yk-weekday]')].map((e) => e.textContent.trim()[0]).join('')`)) === 'MTWTFSS');
+  check('tabs: 1st (all 7) is gold', await evalJs(ws, `document.querySelector('[data-yk-day="${d1}"]')?.hasAttribute('data-gold')`));
+  check('tabs: 2nd shows 2/7', /2\s*\/\s*7/.test(await evalJs(ws, `document.querySelector('[data-yk-day="${d2}"]')?.textContent || ''`)));
+  check('tabs: 3rd (nothing) is not gold and shows no count', await evalJs(ws, `(() => { const e = document.querySelector('[data-yk-day="${month}-03"]'); return !!e && !e.hasAttribute('data-gold') && !/\\/7/.test(e.textContent); })()`));
+  const cellSmall = await evalJs(ws, `[...document.querySelectorAll('button[data-yk-day]')].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length`);
+  check('tabs: every day button is at least 44 x 44 px', cellSmall === 0, `${cellSmall} too small`);
+  await pageHealthy(ws, 'tabs Past');
+  await evalJs(ws, `document.querySelector('[data-yk-day="${d2}"]').click(); true`);
+  await sleep(300);
+  check('tabs: day card lists 7 games', (await evalJs(ws, `document.querySelectorAll('[data-yk-daycard] a[data-yk-game]').length`)) === 7);
+  check('tabs: day card marks 2 done and 5 missed', (await evalJs(ws, `document.querySelectorAll('[data-yk-daycard] a[data-yk-game][data-done]').length`)) === 2);
+  const missed = await evalJs(ws, `(() => { const a = document.querySelector('[data-yk-daycard] a[data-yk-missed]'); return a ? { t: a.textContent.trim(), h: a.getAttribute('href') } : null; })()`);
+  check('tabs: Play the 5 you missed links to the first missed game on that day', !!missed && /Play the 5 you missed/i.test(missed.t) && missed.h === `/wordpool/${d2}`, JSON.stringify(missed));
+  const gameLinks = await evalJs(ws, `[...document.querySelectorAll('[data-yk-daycard] a[data-yk-game]')].map((a) => a.getAttribute('href'))`);
+  check('tabs: day card game links carry the date', gameLinks.includes(`/lettermix/play/${d2}/easy`) && gameLinks.includes(`/changebyone/play/${d2}`) && gameLinks.includes(`/orderle/play?date=${d2}`), JSON.stringify(gameLinks));
+  const cardSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-daycard] a')].filter((a) => { const r = a.getBoundingClientRect(); return r.height < 44; }).length`);
+  check('tabs: day card links are at least 44 px tall', cardSmall === 0, `${cardSmall} too short`);
+  await pageHealthy(ws, 'tabs Past day card');
+
+  // The earliest month holds the latest of the seven start dates (7 Letters, 2026-08-23).
+  await nav(ws, '/past');
+  for (let i = 0; i < 60 && !(await evalJs(ws, `document.querySelector('[data-yk-prev]').disabled`)); i++) {
+    await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`);
+    await sleep(60);
+  }
+  check('tabs: Previous stops at August 2026', /August 2026/i.test(await evalJs(ws, `document.querySelector('[data-yk-month]')?.textContent || ''`)));
+  check('tabs: a day before 23 Aug 2026 cannot be tapped', await evalJs(ws, `(() => { const e = document.querySelector('[data-yk-day="2026-08-22"]'); return !!e && e.tagName !== 'BUTTON' && !e.matches('a'); })()`));
+  check('tabs: 23 Aug 2026 can be tapped', await evalJs(ws, `document.querySelector('[data-yk-day="2026-08-23"]')?.tagName === 'BUTTON'`));
+  await nav(ws, '/past');
+  const tomorrow = await evalJs(ws, DAY_JS(1));
+  if (tomorrow.slice(0, 7) === today.slice(0, 7)) {
+    check('tabs: a future day cannot be tapped', await evalJs(ws, `(() => { const e = document.querySelector('[data-yk-day="${tomorrow}"]'); return !!e && e.tagName !== 'BUTTON'; })()`));
+  }
+  check('tabs: today is marked on the grid', await evalJs(ws, `document.querySelector('[data-yk-day="${today}"]')?.hasAttribute('data-today')`));
+
+  // Stats and Settings keep their pages and gain the bar.
+  for (const [path, tab] of [['/stats', '/stats'], ['/settings', '/settings']]) {
+    await nav(ws, path);
+    check(`tabs: app ${path} has the tab bar`, await evalJs(ws, HAS('[data-yk-tabbar]')));
+    check(`tabs: ${path} is the active tab`, (await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[aria-current="page"]')?.getAttribute('href')`)) === tab);
+    await pageHealthy(ws, `tabs ${path}`);
+  }
+  await nav(ws, '/privacy');
+  check('tabs: no tab bar on /privacy', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
+}
+
+async function tabsWeb(ws) {
+  await clearStorage(ws);
+  await nav(ws, '/');
+  check('tabs web: / has no tab bar', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
+  check('tabs web: / keeps the existing Home (no Today tab)', !(await evalJs(ws, HAS('[data-yk-today-count], [data-yk-row]'))));
+  await nav(ws, '/past');
+  check('tabs web: /past goes back to /', (await evalJs(ws, 'location.pathname')) === '/');
+  await nav(ws, '/stats');
+  check('tabs web: /stats has no tab bar', !(await evalJs(ws, HAS('[data-yk-tabbar]'))));
+}
+
+async function tabsShots(ws) {
+  await clearStorage(ws);
+  const today = await evalJs(ws, DAY_JS(0));
+  const month = today.slice(0, 7);
+  await evalJs(ws, `localStorage.setItem('yodoku_done_v1', JSON.stringify({ '${today}': ['lettermix', 'changebyone'] }));
+    localStorage.setItem('yodoku_play_log', JSON.stringify({ '${month}-01': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${month}-02': ['lettermix','changebyone'], '${month}-03': ['quiz'], '${month}-05': ['lettermix','changebyone','wordpool','orderle','fermi','quiz'] })); true`);
+  for (const [w, h] of [[360, 640], [390, 844]]) {
+    await setViewport(ws, { width: w, height: h });
+    await nav(ws, '/');
+    await shot(ws, `tabs-today-${w}`);
+    await nav(ws, '/past');
+    await evalJs(ws, `(document.querySelector('[data-yk-day="${month}-02"]') || {click(){}}).click(); true`);
+    await shot(ws, `tabs-past-${w}`);
+  }
+  await setViewport(ws, PHONE);
+}
+
 async function main() {
   const profile = `${process.env.TEMP || process.env.TMP || '/tmp'}/yodoku-app-layout-${Date.now()}`;
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`,
@@ -1821,6 +1967,7 @@ async function main() {
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
+    if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -1837,6 +1984,8 @@ async function main() {
       await pageHealthy(ws, 'wordpool pictures, last page');
       await sevenShots(ws);
       await pageHealthy(ws, 'seven pictures, last page');
+      await tabsShots(ws);
+      await pageHealthy(ws, 'tabs pictures, last page');
     }
     await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: bridge.identifier });
 
@@ -1849,6 +1998,7 @@ async function main() {
     if (!ONLY || ONLY === 'changebyone') await changebyoneWeb(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolWeb(ws);
     if (!ONLY || ONLY === 'seven') await sevenWeb(ws);
+    if (!ONLY || ONLY === 'tabs') await tabsWeb(ws);
 
     ws.close();
   } finally {

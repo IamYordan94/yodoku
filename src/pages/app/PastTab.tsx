@@ -1,0 +1,143 @@
+// Past days of the app: a month grid with how many of the seven games were done,
+// and a day card to play the ones that were missed. App only (App.tsx).
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import '../../components/app/app.css';
+import { useDoneIds } from '../../components/game/useDoneIds';
+import { useToday } from '../../components/app/useToday';
+import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMeta';
+import { ALL_GAMES_START } from '../../utils/gameStarts';
+import { doneIdsFor, loadDoneLog } from '../../utils/doneLog';
+import { loadPlayLog } from '../../utils/playLog';
+
+const WEEKDAYS: [string, string][] = [
+  ['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday'],
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const dateOf = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const longDate = (date: string) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+export default function PastTab() {
+  const today = useToday();
+  const todayDone = useDoneIds(today);
+  // Read when the tab opens: nothing here changes while the tab is on screen except today.
+  const [logs] = useState(() => ({ play: loadPlayLog(), done: loadDoneLog() }));
+  const firstMonth = ALL_GAMES_START.slice(0, 7);
+  const thisMonth = today.slice(0, 7);
+  const [month, setMonth] = useState(thisMonth);
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const [y, m0] = month.split('-').map(Number);
+  const m = m0 - 1;
+  const doneOn = (date: string): string[] =>
+    date === today ? todayDone : doneIdsFor(logs.play, logs.done, date);
+
+  const move = (by: number) => {
+    const d = new Date(y, m + by, 1);
+    setMonth(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+    setSelected(null);
+  };
+
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
+  const days = new Date(y, m + 1, 0).getDate();
+  const title = new Date(y, m, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  return (
+    <div className="yk-tabpage">
+      <header className="yk-tabhead">
+        <span className="yk-brand__name">PAST</span>
+      </header>
+      <div className="yk-tabpage__body">
+        <div className="yk-month">
+          <button type="button" className="yk-month__btn" data-yk-prev aria-label="Previous month" disabled={month <= firstMonth} onClick={() => move(-1)}>
+            <svg className="yk-app-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <div className="yk-month__title" data-yk-month aria-live="polite">{title}</div>
+          <button type="button" className="yk-month__btn" data-yk-next aria-label="Next month" disabled={month >= thisMonth} onClick={() => move(1)}>
+            <svg className="yk-app-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+
+        <div className="yk-grid">
+          {WEEKDAYS.map(([short, full], i) => (
+            <abbr key={i} className="yk-mono yk-grid__wd" data-yk-weekday title={full} aria-label={full} style={{ textDecoration: 'none' }}>{short}</abbr>
+          ))}
+          {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} />)}
+          {Array.from({ length: days }, (_, i) => {
+            const d = i + 1;
+            const date = dateOf(y, m, d);
+            if (date < ALL_GAMES_START || date > today) {
+              return (
+                <span key={date} className="yk-day" data-yk-day={date} data-plain="">{d}</span>
+              );
+            }
+            const n = doneOn(date).length;
+            const isToday = date === today;
+            return (
+              <button
+                key={date}
+                type="button"
+                className="yk-day"
+                data-yk-day={date}
+                data-today={isToday ? '' : undefined}
+                data-gold={!isToday && n === 7 ? '' : undefined}
+                data-empty={!isToday && n === 0 ? '' : undefined}
+                data-selected={selected === date ? '' : undefined}
+                aria-pressed={selected === date}
+                aria-label={`${longDate(date)}, ${n} of 7 done`}
+                onClick={() => setSelected(date)}
+              >
+                {d}
+                {(isToday || (n > 0 && n < 7)) && <small>{n}/7</small>}
+              </button>
+            );
+          })}
+        </div>
+
+        {selected && <DayCard date={selected} today={today} done={doneOn(selected)} />}
+      </div>
+    </div>
+  );
+}
+
+function DayCard({ date, today, done }: { date: string; today: string; done: string[] }) {
+  const missed = GAME_ORDER.filter((id) => !done.includes(id));
+  // Today's games open as today's puzzle; a past day opens that day's.
+  const to = (id: GameId) => (date === today ? gamePath(id) : gamePath(id, date));
+  return (
+    <section className="yk-card yk-daycard" data-yk-daycard aria-label={longDate(date)}>
+      <div>
+        <div className="yk-mono">{longDate(date)}</div>
+        <div style={{ fontWeight: 900, fontSize: 22, marginTop: 4 }}>{done.length} of 7 done</div>
+      </div>
+      <div>
+        {GAME_ORDER.map((id) => {
+          const isDone = done.includes(id);
+          return (
+            <Link
+              key={id}
+              to={to(id)}
+              className="yk-daycard__game"
+              data-yk-game={id}
+              data-done={isDone ? '' : undefined}
+              style={{ ['--yk-accent' as string]: GAME_META[id].accent }}
+            >
+              <span className="yk-daycard__tile" aria-hidden="true">{GAME_META[id].initial}</span>
+              <span className="yk-daycard__name">{GAME_META[id].name}</span>
+              <span className="yk-mono">{isDone ? 'Done' : 'Missed'}</span>
+            </Link>
+          );
+        })}
+      </div>
+      {missed.length > 0 ? (
+        <Link to={to(missed[0])} className="yk-btn" data-yk-missed>
+          Play the {missed.length} you missed
+        </Link>
+      ) : (
+        <div className="yk-btn yk-btn--quiet" role="status">All 7 done</div>
+      )}
+    </section>
+  );
+}

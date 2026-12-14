@@ -19,6 +19,9 @@ import { refreshPass } from './utils/plusPass';
 import { recordToday } from './utils/playLog';
 
 // Lazy-loaded game pages for code splitting
+const TodayTab = lazy(() => import('./pages/app/TodayTab'));
+const PastTab = lazy(() => import('./pages/app/PastTab'));
+
 const LetterMixHome = lazy(() => import('./pages/LetterMixHome'));
 const LetterMixLayout = lazy(() => import('./layouts/LetterMixLayout'));
 const LetterMixPage = lazy(() => import('./pages/LetterMixPage'));
@@ -169,7 +172,8 @@ function App() {
       <Suspense fallback={<LoadingSkeleton />}>
       <Routes>
         <Route path="/" element={<HomeLayout />}>
-          <Route index element={<Home />} />
+          <Route index element={isNativeApp() ? <TodayTab /> : <Home />} />
+          <Route path="past" element={isNativeApp() ? <PastTab /> : <Navigate to="/" replace />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
           <Route path="settings" element={<Settings />} />
