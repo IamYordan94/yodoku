@@ -1602,6 +1602,7 @@ async function sevenApp(ws) {
   check('seven panel: tag DONE', /DONE/.test(panel));
   check('seven panel: result line is tier, points and words', new RegExp(`Beginner · ${svPts(first, board)} point${svPts(first, board) === 1 ? '' : 's'} · 1 word(?!s)`).test(panel), panel.slice(0, 200));
   check('seven panel: no stars below Good', (await evalJs(ws, LM_STARS)) === 0, String(await evalJs(ws, LM_STARS)));
+  check('seven panel: no missed-words reveal below Mastermind', !(await evalJs(ws, HAS('[data-yk-sheet="result"] .yk-sanswers'))));
   check('seven panel: practice round offered', await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] button')].some((b) => /practice board/i.test(b.textContent))`));
   check('seven panel: no ad inside the pop-up', !(await evalJs(ws, HAS('[data-yk-sheet] [data-yk-ad]'))));
   check('seven: marked done for today', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven'));
@@ -1670,6 +1671,9 @@ async function sevenApp(ws) {
   panel = await evalJs(ws, PANEL_TEXT);
   check('seven mastermind panel: tag DONE, Mastermind, 3 stars', /DONE/.test(panel) && /Mastermind/.test(panel) && (await evalJs(ws, LM_STARS)) === 3, panel.slice(0, 160));
   check('seven mastermind: marked done and saved with done: true', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven') && (await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}'].done`)) === true);
+  const listed = await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] .yk-sanswers .yk-sfound')].map((b) => b.textContent.trim().toLowerCase())`);
+  const wantMissed = b2.words.filter((w) => ![...seed, closer].includes(w));
+  check('seven mastermind panel: missed-words reveal lists only the words not found', JSON.stringify([...listed].sort()) === JSON.stringify([...wantMissed].sort()) && listed.length > 0, `${listed.length} vs ${wantMissed.length}`);
   await pressEscape(ws);
   const extra = desc.find((w) => w !== closer && !seed.includes(w));
   if (extra) {

@@ -289,7 +289,9 @@ function SevenLettersGame() {
     stars: starsSeven(tier),
     title: tier,
     resultLine: `${tier} · ${plural(score, 'point')} · ${plural(foundWords.length, 'word')}`,
-    note: missed.length > 0 ? (
+    // Only from Mastermind up, on a daily board (as before): any earlier and a player could
+    // reveal every word, close the panel and type them in.
+    note: missed.length > 0 && !practice && !archive && score >= cutoffs.genius ? (
       <details className="yk-sanswers">
         <summary>Show the {plural(missed.length, 'word')} you missed</summary>
         <div className="yk-sanswers__list">
