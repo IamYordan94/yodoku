@@ -27,6 +27,7 @@ import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
 import { useFeedback } from '../components/game/useFeedback';
 import { markDone } from '../utils/doneLog';
 import { starsQuiz } from '../utils/stars';
+import { isNativeApp } from '../utils/platform';
 import { formatShareDate } from '../utils/shareText';
 import './QuizPage.css';
 
@@ -41,6 +42,23 @@ const HELP_STARS = [
   { label: '6–8 right', value: '2 stars' },
   { label: '3–5 right', value: '1 star' },
 ];
+
+/** Loading and error states: in the app a padded box with a way back (no layout header there). */
+function State({ children }: { children: ReactNode }) {
+  if (!isNativeApp()) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 gap-3" style={{ color: 'var(--qz-ink-soft)' }}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <div className="yk-qstate">
+      <Link to="/" className="yk-qstate__back">← Back</Link>
+      {children}
+    </div>
+  );
+}
 
 function QuizGame() {
   const [quiz, setQuiz] = useState<DailyQuestion[] | null>(null);
@@ -149,18 +167,20 @@ function QuizGame() {
   // ── Loading / error states ────────────────────────────────────────────────
   if (loadError) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-3" style={{ color: 'var(--qz-ink-soft)' }}>
+      <State>
         <span className="font-bold text-sm">The quiz couldn't load.</span>
-        <Link to="/quiz" className="text-sm font-bold underline" style={{ color: 'var(--qz-ink)' }}>Back</Link>
-      </div>
+        {!isNativeApp() && (
+          <Link to="/quiz" className="text-sm font-bold underline" style={{ color: 'var(--qz-ink)' }}>Back</Link>
+        )}
+      </State>
     );
   }
 
   if (!quiz) {
     return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--qz-ink-soft)' }}>
+      <State>
         <span className="font-bold text-sm">Loading today's quiz...</span>
-      </div>
+      </State>
     );
   }
 

@@ -59,9 +59,10 @@ const HELP_STARS = [
   { label: '3 or more', value: '1 star' },
 ];
 
-/** Enter, Backspace and letters belong to a focused button, link or the like. */
-const onControl = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]');
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
 
 /** Loading and error states sit in a padded box with a way back (no layout header in the app). */
 function State({ children }: { children: ReactNode }) {
@@ -223,13 +224,13 @@ function WordPoolGame() {
   }, [input.length, foundCount]);
 
   // ── Physical keyboard listener ────────────────────────────────────────────
-  // Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held, or when a
-  // button or link has the focus (the key is theirs).
+  // Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held. Enter on a
+  // focused button or link is that control's; letters and Backspace are the game's.
   useEffect(() => {
     if (isComplete || !level) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (onControl(e.target)) return;
+      if (yieldsToControl(e)) return;
       if (e.key === 'Backspace') {
         backspace();
       } else if (e.key === 'Enter') {
@@ -296,7 +297,8 @@ function WordPoolGame() {
     outcome: 'solved',
     stars: starsByHints(hintsUsed),
     title: nextLevel ? `Level ${level.level} cleared` : 'Category cleared',
-    resultLine: `${plural(total, 'word')}, ${plural(hintsUsed, 'hint')}`,
+    // Only level 1 counts the game: a share for a higher level names it.
+    resultLine: `${level.level > 1 ? `L${level.level} · ` : ''}${plural(total, 'word')}, ${plural(hintsUsed, 'hint')}`,
     note: (
       <>
         <p>{category.name} · L{level.level}: {level.name}</p>

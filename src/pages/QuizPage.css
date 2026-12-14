@@ -93,3 +93,24 @@
 .yk-qmissed {
   margin: 0 0 6px;
 }
+
+/* Loading and error states in the app: a padded box with a Back link. */
+.yk-qstate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 16px;
+  max-width: 672px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #5f5e5a;
+}
+.yk-qstate__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+}

@@ -76,7 +76,7 @@ export default function GameScreen({
               <h1 className="yk-topbar__name">{meta.name}</h1>
               <div className="yk-topbar__kind">Game {gameNumber(game)} of 7 · {meta.kind}</div>
             </div>
-            <button type="button" className="yk-sq" aria-label="How to play" data-yk-help onClick={onHelp}>
+            <button type="button" className="yk-sq" aria-label="How to play" data-yk-help onMouseDown={(e) => e.preventDefault()} onClick={onHelp}>
               <HelpIcon />
             </button>
           </div>
@@ -97,7 +97,7 @@ export default function GameScreen({
               {pill}
             </span>
             {!app && (
-              <button type="button" className="yk-help-web" aria-label="How to play" data-yk-help onClick={onHelp}>
+              <button type="button" className="yk-help-web" aria-label="How to play" data-yk-help onMouseDown={(e) => e.preventDefault()} onClick={onHelp}>
                 <HelpIcon />
               </button>
             )}

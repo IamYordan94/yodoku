@@ -51,7 +51,7 @@ const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
       <span className="yk-mini" style={{ background: '#d9f24b' }}>Pyramids</span>
     </span>
   </>,
-  'Every swap is one try. A green dot means that tile is in the right spot.',
+  'Every swap is one try. A green dot means that tile is in the right spot. An amber ↑ on a tile means it belongs earlier in the list, an amber ↓ means it belongs later.',
 ];
 
 const HELP_STARS = [

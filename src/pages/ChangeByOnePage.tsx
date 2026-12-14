@@ -49,9 +49,10 @@ const HELP_STARS = [
   { label: 'More', value: '1 star' },
 ];
 
-/** Enter, Backspace and letters belong to a focused button, link or the like. */
-const onControl = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]');
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
 
 /** Loading and error states sit in a padded box with a way back (no layout header in the app). */
 function State({ children }: { children: ReactNode }) {
@@ -207,13 +208,13 @@ function ChangeByOneGame() {
   }, [input.length, chainLength, activeLength]);
 
   // ── Physical keyboard listener ────────────────────────────────────────────
-  // Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held, or when a
-  // button or link has the focus (the key is theirs).
+  // Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held. Enter on a
+  // focused button or link is that control's; letters and Backspace are the game's.
   useEffect(() => {
     if (!activePuzzle || activePuzzle.status === 'won') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (onControl(e.target)) return;
+      if (yieldsToControl(e)) return;
       if (e.key === 'Backspace') {
         backspace();
       } else if (e.key === 'Enter') {
@@ -301,18 +302,17 @@ function ChangeByOneGame() {
   const chain = activePuzzle.wordChain;
   const nextLadder = gameState.puzzles.find(p => p.length > activeLength && p.status !== 'won')
     ?? gameState.puzzles.find(p => p.status !== 'won');
-  const hintCount = hintsUsed[activeLength] ?? 0;
 
   const summary: ResultSummary = {
     game: 'changebyone',
     outcome: 'solved',
     stars: starsChangeByOne(moves, optimal),
     title: 'Ladder climbed',
-    resultLine: `Solved in ${plural(moves, 'move')} (best ${optimal})`,
+    // Only the 4-letter ladder counts the game: a share for another ladder names its length.
+    resultLine: `${activeLength === 4 ? '' : `${activeLength} letters · `}Solved in ${plural(moves, 'move')} (best ${optimal})`,
     note: (
       <>
         <p>{chain.map(w => w.toUpperCase()).join(' → ')}</p>
-        {hintCount > 0 && <p>{plural(hintCount, 'hint')} used</p>}
         <p>Word ladders were invented by Lewis Carroll in 1877.</p>
       </>
     ),

@@ -69,9 +69,10 @@ const HELP_STARS = [
   { label: 'Good or Solid', value: '1 star' },
 ];
 
-/** Enter, Backspace and letters belong to a focused button, link or the like. */
-const onControl = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]');
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
 
 /** Loading and error states sit in a padded box with a way back (no layout header in the app). */
 function State({ children }: { children: ReactNode }) {
@@ -162,8 +163,17 @@ function SevenLettersGame() {
     setInput('');
     // A word that is no longer on the list would push the score above 100%.
     const saved = practiceRound === 0 && date === today ? getSaved(today) : { foundWords: [], done: false };
-    setFoundWords(saved.foundWords.filter((w) => item.words.includes(w)));
-    setDone(saved.done);
+    const kept = saved.foundWords.filter((w) => item.words.includes(w));
+    setFoundWords(kept);
+    // Mastermind or Perfect reached before the automatic finish existed still counts:
+    // mark it done now, quietly (no panel pops up on load).
+    const reachedBefore = !saved.done && practiceRound === 0 && date === today && kept.length > 0
+      && kept.reduce((sum, w) => sum + scoreWord(w, item), 0) >= tierCutoffs(item.maxScore).genius;
+    if (reachedBefore) {
+      markDone('seven', today);
+      saveEntry(today, kept, true);
+    }
+    setDone(saved.done || reachedBefore);
     setPanelOpen(saved.done);
   }, [boards, practiceRound, date, today]);
 
@@ -231,13 +241,13 @@ function SevenLettersGame() {
     });
   }, []);
 
-  // Physical keys. Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held,
-  // or when a button or link has the focus (the key is theirs).
+  // Physical keys. Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held.
+  // Enter on a focused button or link is that control's; letters and Backspace are the game's.
   useEffect(() => {
     if (!board) return;
     const onKey = (e: KeyboardEvent) => {
       if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (onControl(e.target)) return;
+      if (yieldsToControl(e)) return;
       if (e.key === 'Enter') {
         e.preventDefault();
         submit();

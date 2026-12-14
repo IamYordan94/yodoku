@@ -122,6 +122,15 @@
 .yk-game--web .yk-status {
   padding: 0;
 }
+/* In the app the middle scrolls: the status row (level chips, Start over, Done
+   for today) stays in view and covers what scrolls under it. */
+.yk-game--app .yk-status {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f3ec;
+  padding-bottom: 8px;
+}
 .yk-status__left {
   min-width: 0;
   font-size: 13px;

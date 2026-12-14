@@ -220,7 +220,7 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
       } else if (e.key === 'Enter') {
         // On a button or link, Enter belongs to that control (help, back, a pad key).
         const t = e.target;
-        if (t instanceof Element && t.closest('button, a, input, textarea, select, summary, [role="button"], [tabindex]')) return;
+        if (t instanceof Element && t.closest('button, a, input, textarea, select, summary, [role="button"]')) return;
         e.preventDefault();
         submit();
       }

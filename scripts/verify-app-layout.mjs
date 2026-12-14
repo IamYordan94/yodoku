@@ -201,6 +201,8 @@ async function orderleApp(ws) {
   check('orderle app mode detected (html.yk-app)', await evalJs(ws, `document.documentElement.classList.contains('yk-app')`));
   check('orderle help sheet shown on first visit', await evalJs(ws, HAS('[data-yk-sheet="help"]')));
   check('orderle top bar present in the app', await evalJs(ws, HAS('[data-yk-topbar]')));
+  const ohelp = await evalJs(ws, `(document.querySelector('[data-yk-sheet="help"]') || {}).textContent || ''`);
+  check('orderle: help explains the amber ↑ and ↓ chips (earlier / later)', /↑[^↓]*earlier/i.test(ohelp) && /↓[^↑]*later/i.test(ohelp), ohelp.slice(-220));
   const oldBits = await evalJs(ws, `document.querySelectorAll('button[aria-label="Menu"], input, textarea').length`);
   check('orderle: old layout header gone, no text boxes', oldBits === 0, `found ${oldBits}`);
   await pageHealthy(ws, 'orderle first visit');
@@ -1994,6 +1996,301 @@ async function tabsShots(ws) {
   await setViewport(ws, PHONE);
 }
 
+// ── Final-review fixes (one block of checks per finding) ────────────────────
+const WORDS_CBO = () => JSON.parse(readFileSync(new URL('../public/words-cbo.json', import.meta.url), 'utf8'));
+const subLetters = (sub, whole) => { const c = {}; for (const ch of whole) c[ch] = (c[ch] || 0) + 1; for (const ch of sub) { if (!c[ch]) return false; c[ch]--; } return true; };
+/** A real word that uses up (nearly all of) one solution word's letters but is not a solution word: the "bonus" that spoils a level. */
+function spoilerFor(puzzle) {
+  const words = WORDS_CBO();
+  for (const w of puzzle.solutionWords) {
+    for (const len of [w.length, w.length - 1]) {
+      if (len < 2) continue;
+      const x = (words[String(len)] || []).find((c) => !puzzle.solutionWords.includes(c) && subLetters(c, w));
+      if (x) return { target: w, bonus: x };
+    }
+  }
+  return null;
+}
+const LM_START_OVER = `[...document.querySelectorAll('.yk-status button')].filter((b) => b.textContent.trim() === 'Start over')`;
+const LM_TAG = `((document.querySelector('[data-yk-sheet="result"] .yk-result__tag') || {}).textContent || '').trim()`;
+async function lmKeyWord(ws, w) { for (const ch of w) await evalJs(ws, KEY_DOWN(ch)); await evalJs(ws, KEY_DOWN('Enter')); await sleep(350); }
+
+/** Finding 1: Clear the String must always let the player start over. */
+async function lettermixRestart(ws) {
+  const { byLevel } = todayLetterMix();
+  const easy = byLevel.easy;
+  const n = easy.solutionWords.length;
+  const spoil = spoilerFor(easy);
+  check('lettermix restart: a real spoiler word exists for today\'s Easy (check set-up)', !!spoil, JSON.stringify(spoil));
+  if (!spoil) return;
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+  await nav(ws, '/lettermix/play');
+  check('lettermix restart: no Start over before any word is found', (await evalJs(ws, `${LM_START_OVER}.length`)) === 0);
+  await lmKeyWord(ws, easy.solutionWords[0]);
+  check('lettermix restart: Start over shows after one word', (await evalJs(ws, `${LM_START_OVER}.length`)) === 1);
+  const geo = await evalJs(ws, `(() => { const b = ${LM_START_OVER}[0]; if (!b) return null; const r = b.getBoundingClientRect(); const c = getComputedStyle(b);
+    return { w: r.width, h: r.height, bg: c.backgroundColor, ink: c.color, border: c.borderTopColor }; })()`);
+  check('lettermix restart: Start over is white on ink and at least 44 x 44', !!geo && geo.w >= 43.5 && geo.h >= 43.5 && geo.bg === 'rgb(255, 255, 255)' && geo.ink === 'rgb(20, 20, 20)', JSON.stringify(geo));
+  check('lettermix restart: Start over is in the status row beside the level chips', (await evalJs(ws, LM_STATUS_BTNS)) === 'Easy|Medium|Hard|Start over', await evalJs(ws, LM_STATUS_BTNS));
+  // Start over: the full string and 0 found.
+  await evalJs(ws, `${LM_START_OVER}[0].click(); true`);
+  await sleep(400);
+  check('lettermix restart: Start over restores every tile and "0 of N found"', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length && (await evalJs(ws, LM_PILL)) === `0 of ${n} found`, `${await evalJs(ws, `${LM_TILES}.length`)} / ${await evalJs(ws, LM_PILL)}`);
+  check('lettermix restart: Start over is gone again with nothing found', (await evalJs(ws, `${LM_START_OVER}.length`)) === 0);
+  // The spoiler path (fresh start, so it does not lean on Start over): every solution word but one, then a real bonus word that uses its letters.
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+  await nav(ws, '/lettermix/play');
+  for (const w of easy.solutionWords) if (w !== spoil.target) await lmKeyWord(ws, w);
+  await lmKeyWord(ws, spoil.bonus);
+  await sleep(400);
+  const left = await evalJs(ws, `${LM_TILES}.length`);
+  check('lettermix restart: spoiler leaves fewer than 2 tiles and the level unwon', left < 2 || (await evalJs(ws, HAS('[data-yk-sheet="result"]'))), `${left} tiles, ${await evalJs(ws, LM_PILL)}`);
+  check('lettermix restart: the Stuck panel opens (tag STUCK) with Try again', (await evalJs(ws, LM_TAG)) === 'STUCK' && /Try again/.test(await evalJs(ws, PANEL_TEXT)), `${await evalJs(ws, LM_TAG)} / ${(await evalJs(ws, PANEL_TEXT)).slice(0, 100)}`);
+  await evalJs(ws, CLICK_IN_PANEL('Try again'));
+  await sleep(400);
+  check('lettermix restart: Try again restores the full string', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length && (await evalJs(ws, LM_PILL)) === `0 of ${n} found`);
+  // After a reload the stuck state is still reachable (saved), not a dead end.
+  for (const w of easy.solutionWords) if (w !== spoil.target) await lmKeyWord(ws, w);
+  await lmKeyWord(ws, spoil.bonus);
+  await sleep(300);
+  await reload(ws);
+  check('lettermix restart: after a reload the Stuck panel is still there', (await evalJs(ws, LM_TAG)) === 'STUCK', await evalJs(ws, LM_TAG));
+  await pressEscape(ws);
+  check('lettermix restart: with the panel closed Start over is still offered', (await evalJs(ws, `${LM_START_OVER}.length`)) === 1);
+  await evalJs(ws, `${LM_START_OVER}[0].click(); true`);
+  await sleep(400);
+  check('lettermix restart: Start over after a stuck level gives the full string', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length && (await evalJs(ws, LM_PILL)) === `0 of ${n} found`);
+  // Won level: no Start over.
+  for (const w of easy.solutionWords) await lmKeyWord(ws, w);
+  await sleep(400);
+  check('lettermix restart: result panel on the won level', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+  check('lettermix restart: no Start over on a won level', (await evalJs(ws, `${LM_START_OVER}.length`)) === 0);
+  // Help line.
+  await evalJs(ws, `document.querySelector('[data-yk-help]').click()`);
+  await sleep(400);
+  const help = await evalJs(ws, `(document.querySelector('[data-yk-sheet="help"]') || {}).textContent || ''`);
+  check('lettermix restart: help says what Start over does', /Start over/.test(help) && /full string/i.test(help), help.slice(-200));
+  await pressEscape(ws);
+  await pageHealthy(ws, 'lettermix restart');
+}
+
+/** One real share from the open result panel; returns the share text's lines. */
+async function sharedLines(ws) {
+  await evalJs(ws, STUB_SHARE);
+  await evalJs(ws, CLICK_IN_PANEL('Share'));
+  await sleep(700);
+  await evalJs(ws, CLICK_IN_PANEL('Share', true));
+  await sleep(700);
+  const s = JSON.parse((await evalJs(ws, 'JSON.stringify(window.__shared)')) || 'null');
+  return s ? s.text.split('\n') : [];
+}
+
+/** Finding 7 (Clear the String): the share names a level that is not Easy. */
+async function lettermixShare(ws) {
+  const { today, byLevel } = todayLetterMix();
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); localStorage.setItem('yodoku_lettermix_completed', JSON.stringify({ ${JSON.stringify(`lettermix_${today}_medium`)}: { words: ${JSON.stringify(byLevel.medium.solutionWords)}, hintsUsed: 0 }, ${JSON.stringify(`lettermix_${today}_easy`)}: { words: ${JSON.stringify(byLevel.easy.solutionWords)}, hintsUsed: 0 } })); true`);
+  await nav(ws, '/lettermix/play/medium');
+  check('lettermix share: Medium panel is open', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const m = await sharedLines(ws);
+  check('lettermix share: Medium result line starts with "Medium · "', /^[★☆]{3} Medium · All \d+ words found/.test(m[1] || ''), JSON.stringify(m));
+  await nav(ws, '/lettermix/play');
+  const e = await sharedLines(ws);
+  check('lettermix share: Easy (the counting level) share has no level name', /^[★☆]{3} All \d+ words found/.test(e[1] || ''), JSON.stringify(e));
+}
+
+/** Finding 7 and 8: Change by One shares name the ladder, and the panel shows no hint line. */
+async function changebyoneShare(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['changebyone'])); true`);
+  await nav(ws, '/changebyone/play');
+  const goals = await cboReadGoals(ws);
+  await evalJs(ws, `localStorage.setItem('cbo_daily_${today}', ${JSON.stringify(cboSeed(today, goals, { won: [4, 5, 6, 7] }))}); localStorage.setItem('cbo_hintsUsed', JSON.stringify({ 4: 2, 7: 3 })); true`);
+  await nav(ws, '/changebyone/play');
+  check('changebyone share: the 7-letter panel is open', (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && (await evalJs(ws, PANEL_TEXT)).includes('Solved in'));
+  check('changebyone panel: no hint line (hints are not saved per day)', !/hints? used/i.test(await evalJs(ws, PANEL_TEXT)), (await evalJs(ws, PANEL_TEXT)).slice(0, 220));
+  const s7 = await sharedLines(ws);
+  check('changebyone share: the 7-letter share starts with "7 letters · "', /^[★☆]{3} 7 letters · Solved in \d+ moves?/.test(s7[1] || ''), JSON.stringify(s7));
+  await pressEscape(ws);
+  await evalJs(ws, cboChip(4));
+  await sleep(500);
+  check('changebyone share: the 4-letter panel is open', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const s4 = await sharedLines(ws);
+  check('changebyone share: the 4-letter (counting) share has no ladder name', /^[★☆]{3} Solved in \d+ moves?/.test(s4[1] || ''), JSON.stringify(s4));
+  check('changebyone panel: no hint line on the 4-letter panel either', !/hints? used/i.test(await evalJs(ws, PANEL_TEXT)));
+}
+
+/** Finding 7 (Word Pool): the share names a level above L1. */
+async function wordpoolShare(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} true`);
+  await nav(ws, '/wordpool/play');
+  const cat = await wpCategory(ws);
+  if (!cat) { check('wordpool share: category found', false); return; }
+  await evalJs(ws, `localStorage.setItem('yodoku_wordpool_daily', JSON.stringify({ '${today}': ${wpEntry(cat, cat.levels.length)} })); true`);
+  await nav(ws, '/wordpool/play');
+  const last = cat.levels[cat.levels.length - 1];
+  check('wordpool share: the last level panel is open', (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && last.level >= 2);
+  const s = await sharedLines(ws);
+  check(`wordpool share: an L${last.level} share starts with "L${last.level} · "`, new RegExp(`^[★☆]{3} L${last.level} · \\d+ words?, \\d+ hints?`).test(s[1] || ''), JSON.stringify(s));
+  await pressEscape(ws);
+  await evalJs(ws, wpChip(1));
+  await sleep(500);
+  const s1 = await sharedLines(ws);
+  check('wordpool share: the L1 (counting) share has no level name', /^[★☆]{3} \d+ words?, \d+ hints?/.test(s1[1] || ''), JSON.stringify(s1));
+}
+
+/** Finding 3 is checked inside orderleApp; finding 4: the Quiz loading and error boxes. */
+async function quizStates(ws) {
+  for (const mode of ['hang', 'fail']) {
+    const patch = `(() => { const f = window.fetch; window.fetch = (u, ...r) => String(u).includes('quiz-bank') ? ${mode === 'hang' ? 'new Promise(() => {})' : 'Promise.reject(new Error("x"))'} : f(u, ...r); })();`;
+    const id = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: patch });
+    await nav(ws, '/quiz/play', 1500);
+    const s = await evalJs(ws, `(() => { const e = document.querySelector('.yk-qstate'); if (!e) return null;
+      const a = [...e.querySelectorAll('a')].find((x) => /Back/.test(x.textContent));
+      return { pad: parseFloat(getComputedStyle(e).paddingLeft), back: a ? a.getAttribute('href') : null, text: e.textContent.slice(0, 60), h: a ? a.getBoundingClientRect().height : 0 }; })()`);
+    check(`quiz app ${mode === 'hang' ? 'loading' : 'error'} state: padded box with a Back link to /`, !!s && s.pad >= 12 && s.back === '/' && s.h >= 43.5, JSON.stringify(s));
+    await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: id.identifier });
+  }
+  await nav(ws, '/quiz/play');
+}
+
+/** Finding 5: a Mastermind or Perfect reached before the update counts as done, silently. */
+async function sevenAutoDone(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  await clearStorage(ws);
+  await nav(ws, '/seven/play');
+  await pressEscape(ws);
+  const board = await svBoard(ws);
+  check('seven auto-done: today\'s board found (check set-up)', !!board);
+  if (!board) return;
+  await evalJs(ws, `${svSeen} ${svSeed(today, board.words, false)} localStorage.removeItem('yodoku_done_v1'); true`);
+  await nav(ws, '/seven/play');
+  const done = JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today))));
+  check('seven auto-done: a saved score at Mastermind counts as done after loading', done.includes('seven'), JSON.stringify(done));
+  check('seven auto-done: no panel pops up on load', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))));
+  const saved = JSON.parse((await evalJs(ws, `localStorage.getItem('yodoku_seven_letters')`)) || '{}')[today];
+  check('seven auto-done: the saved entry is marked done', !!saved && saved.done === true, JSON.stringify(saved && { done: saved.done, n: saved.foundWords.length }));
+  check('seven auto-done: the board stays playable (typed row and tiles there)', (await evalJs(ws, HAS('[data-yk-typed]'))) && (await evalJs(ws, `${SV_TILES}.length`)) === 7);
+  // A low score stays undone.
+  const few = [...board.words].sort((a, b) => a.length - b.length).slice(0, 3);
+  await evalJs(ws, `${svSeed(today, few, false)} localStorage.removeItem('yodoku_done_v1'); true`);
+  await nav(ws, '/seven/play');
+  check('seven auto-done: a low saved score is not counted as done', !JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven'));
+  await pageHealthy(ws, 'seven auto-done');
+}
+
+/** Finding 6: the status row stays in view (sticky, with its own background) at 360 x 640. */
+const STATUS_VIEW = `(() => { const mid = document.querySelector('.yk-game__middle').getBoundingClientRect();
+  const btns = [...document.querySelectorAll('.yk-status button:not([data-yk-help])')];
+  const bad = btns.filter((b) => { const r = b.getBoundingClientRect(); return r.top < mid.top - 0.5 || r.bottom > mid.bottom + 0.5; }).map((b) => b.textContent.trim());
+  const onTop = btns.filter((b) => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(e && (e === b || b.contains(e))); }).map((b) => b.textContent.trim());
+  const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]');
+  return { n: btns.length, bad, onTop, typedBottom: t ? t.getBoundingClientRect().bottom : 0, deckTop: d ? d.getBoundingClientRect().top : 0 }; })()`;
+async function expectStatusInView(ws, label) {
+  await evalJs(ws, `(() => { const m = document.querySelector('.yk-game__middle'); m.scrollTop = m.scrollHeight; return true; })()`);
+  await sleep(250);
+  const v = await evalJs(ws, STATUS_VIEW);
+  check(`${label}: status row buttons stay inside the visible middle area`, v.n >= 1 && v.bad.length === 0, JSON.stringify(v));
+  check(`${label}: nothing covers the status row buttons when scrolled`, v.onTop.length === 0, JSON.stringify(v.onTop));
+  check(`${label}: typed row still above the deck`, v.typedBottom <= v.deckTop + 0.5, JSON.stringify(v));
+}
+async function stickyStatus(ws) {
+  const today = await evalJs(ws, DAY_JS(0));
+  // Every game: sticky with a solid background.
+  for (const route of ['orderle', 'fermi', 'quiz', 'lettermix', 'changebyone', 'wordpool', 'seven']) {
+    await clearStorage(ws);
+    await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['orderle', 'fermi', 'quiz', 'lettermix', 'changebyone', 'wordpool', 'seven'])); true`);
+    await nav(ws, `/${route}/play`, 1800);
+    const st = await evalJs(ws, `(() => { const s = document.querySelector('.yk-status'); if (!s) return null; const c = getComputedStyle(s); return { pos: c.position, top: c.top, bg: c.backgroundColor, z: c.zIndex }; })()`);
+    check(`${route}: the status row is sticky at the top with a solid background`, !!st && st.pos === 'sticky' && st.top === '0px' && st.bg === 'rgb(246, 243, 236)' && Number(st.z) >= 1, JSON.stringify(st));
+  }
+  // 7 Letters with 14 found words.
+  await clearStorage(ws);
+  await nav(ws, '/seven/play');
+  await pressEscape(ws);
+  const board = await svBoard(ws);
+  if (board) {
+    const words = [...board.words].sort((a, b) => a.length - b.length).slice(0, 14);
+    await evalJs(ws, `${svSeen} ${svSeed(today, words, false)} true`);
+    await nav(ws, '/seven/play');
+    await svKeyWord(ws, board.center + board.center + board.center);
+    await expectStatusInView(ws, 'seven 14 words');
+  } else check('seven 14 words: board found', false);
+  // Word Pool with 9 found words.
+  await clearStorage(ws);
+  await evalJs(ws, `${wpSeen} true`);
+  await nav(ws, '/wordpool/play');
+  const cat = await wpCategory(ws);
+  if (cat) {
+    const L1 = cat.levels[0];
+    await evalJs(ws, `${wpSession(today, 1, L1.words.slice(0, Math.min(9, L1.words.length - 1)))} true`);
+    await nav(ws, '/wordpool/play');
+    await wpTapWord(ws, 'plan');
+    await expectStatusInView(ws, 'wordpool 9 words');
+  } else check('wordpool 9 words: category found', false);
+  // Clear the String Hard, typed.
+  const big = bigHardLetterMix();
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+  await nav(ws, `/lettermix/play/${big.date}/hard`);
+  for (const ch of big.solutionWords[0].slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
+  await sleep(300);
+  await expectStatusInView(ws, 'lettermix hard typed');
+}
+
+// ── Website: physical keys after "?" and Got it (real mouse and key events) ──
+async function realClick(ws, elExpr) {
+  const r = await evalJs(ws, `(() => { const el = ${elExpr}; if (!el) return null; el.scrollIntoView({ block: 'center' }); const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+  if (!r) return false;
+  await send(ws, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x: r.x, y: r.y });
+  await send(ws, 'Input.dispatchMouseEvent', { type: 'mousePressed', x: r.x, y: r.y, button: 'left', clickCount: 1 });
+  await send(ws, 'Input.dispatchMouseEvent', { type: 'mouseReleased', x: r.x, y: r.y, button: 'left', clickCount: 1 });
+  await sleep(600);
+  return true;
+}
+/** A key the way a keyboard sends it: goes to whatever really has the focus. */
+async function realKey(ws, key) {
+  const enter = key === 'Enter';
+  const back = key === 'Backspace';
+  const vk = enter ? 13 : back ? 8 : key.toUpperCase().charCodeAt(0);
+  const base = { key, code: enter ? 'Enter' : back ? 'Backspace' : /^\d$/.test(key) ? `Digit${key}` : `Key${key.toUpperCase()}`, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk };
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', ...base, ...(back ? {} : { text: enter ? '\r' : key }) });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+  await sleep(350);
+}
+async function keysAfterHelpWeb(ws) {
+  const HELP_BTN = `document.querySelector('button[data-yk-help]')`;
+  const GOT_IT = `[...document.querySelectorAll('[data-yk-sheet="help"] button')].find((b) => /^Got it/.test(b.textContent.trim()))`;
+  const FEED = `((document.querySelector('.yk-feedback') || {}).textContent || '').trim()`;
+  for (const g of ['seven', 'changebyone', 'fermi']) {
+    await clearStorage(ws);
+    await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['${g}'])); true`);
+    await nav(ws, `/${g}/play`);
+    let ch = 'a';
+    if (g === 'seven') { const b = await svBoard(ws); ch = b ? b.center : 'a'; }
+    if (g === 'fermi') ch = '5';
+    const before = await evalJs(ws, TYPED);
+    check(`${g} web keys: click ? opens help`, (await realClick(ws, HELP_BTN)) && await evalJs(ws, HAS('[data-yk-sheet="help"]')));
+    check(`${g} web keys: click Got it closes help`, (await realClick(ws, GOT_IT)) && !(await evalJs(ws, HAS('[data-yk-sheet="help"]'))));
+    await realKey(ws, ch);
+    const typed = await evalJs(ws, TYPED);
+    check(`${g} web keys: after ? and Got it a typed ${g === 'fermi' ? 'digit' : 'letter'} appears in the typed row`, typed !== before && typed.toUpperCase().includes(ch.toUpperCase()), JSON.stringify({ before, typed }));
+    await realKey(ws, 'Backspace');
+    const afterBack = await evalJs(ws, TYPED);
+    check(`${g} web keys: Backspace takes the typed ${g === 'fermi' ? 'digit' : 'letter'} away again`, afterBack === before, JSON.stringify({ before, afterBack }));
+    await realKey(ws, ch);
+    await realKey(ws, 'Enter');
+    const submitted = g === 'fermi' ? (await evalJs(ws, FERMI_ROWS)) === 1 : (await evalJs(ws, FEED)) !== '';
+    check(`${g} web keys: Enter then submits and does not reopen help`, !(await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && submitted, JSON.stringify({ feed: await evalJs(ws, FEED), rows: await evalJs(ws, FERMI_ROWS), typed: await evalJs(ws, TYPED) }));
+  }
+}
+
 async function main() {
   const profile = `${process.env.TEMP || process.env.TMP || '/tmp'}/yodoku-app-layout-${Date.now()}`;
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`,
@@ -2030,11 +2327,18 @@ async function main() {
     if (!ONLY || ONLY === 'orderle') await orderleApp(ws);
     if (!ONLY || ONLY === 'fermi') await fermiApp(ws);
     if (!ONLY || ONLY === 'quiz') await quizApp(ws);
+    if (!ONLY || ONLY === 'quiz') await quizStates(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixApp(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
+    if (!ONLY || ONLY === 'lettermix') await lettermixRestart(ws);
+    if (!ONLY || ONLY === 'lettermix') await lettermixShare(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
+    if (!ONLY || ONLY === 'changebyone') await changebyoneShare(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
+    if (!ONLY || ONLY === 'wordpool') await wordpoolShare(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
+    if (!ONLY || ONLY === 'seven') await sevenAutoDone(ws);
+    if (!ONLY || ONLY === 'sticky') await stickyStatus(ws);
     if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
     if (!ONLY || ONLY === 'tabs') await tabsBack(ws);
     if (!ONLY || ONLY === 'tabs') await tabsSupply(ws, false);
@@ -2070,6 +2374,7 @@ async function main() {
     if (!ONLY || ONLY === 'wordpool') await wordpoolWeb(ws);
     if (!ONLY || ONLY === 'seven') await sevenWeb(ws);
     if (!ONLY || ONLY === 'tabs') await tabsWeb(ws);
+    if (!ONLY || ONLY === 'keys') await keysAfterHelpWeb(ws);
 
     ws.close();
   } finally {
