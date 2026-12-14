@@ -79,6 +79,11 @@
   flex-direction: column;
   gap: 14px;
 }
+.yk-tabpage__body > .px-4 {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 0;
+}
 .yk-tabhead {
   background: #141414;
   color: #f6f3ec;
@@ -133,7 +138,7 @@
   width: 16px;
   height: 16px;
 }
-.yk-card {
+.yk-acard {
   background: #fff;
   border: 2.5px solid #141414;
   border-radius: 12px;
@@ -174,7 +179,7 @@
 .yk-today__seg[data-on] {
   background: var(--yk-accent, #141414);
 }
-.yk-btn {
+.yk-abtn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,7 +198,7 @@
   text-decoration: none;
   text-align: center;
 }
-.yk-btn--quiet {
+.yk-abtn--quiet {
   background: #fff;
   box-shadow: none;
   min-height: 44px;
@@ -203,7 +208,7 @@
   flex-direction: column;
   gap: 8px;
 }
-.yk-row {
+.yk-arow {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -266,10 +271,10 @@
   font-size: 12px;
   letter-spacing: 0.08em;
 }
-.yk-row[data-done] {
+.yk-arow[data-done] {
   background: #f6f3ec;
 }
-.yk-row[data-done] .yk-row__name {
+.yk-arow[data-done] .yk-row__name {
   color: #5f5e5a;
 }
 
@@ -301,6 +306,45 @@
 }
 .yk-month__btn:disabled {
   opacity: 0.35;
+}
+.yk-calcard {
+  /* Wider than the page padding so the 7 day buttons stay at least 44 px at 360 px. */
+  margin: 0 -6px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yk-calcard .yk-grid {
+  gap: 2px;
+}
+.yk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f5e5a;
+}
+.yk-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.yk-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid #141414;
+  background: #fff;
+}
+.yk-legend__all {
+  background: #d9f24b !important;
+}
+.yk-legend__none {
+  border-style: dashed !important;
+  border-color: #8a887f !important;
+  background: transparent !important;
 }
 .yk-grid {
   display: grid;
@@ -350,7 +394,8 @@
   color: #9b978c;
 }
 .yk-day[data-selected] {
-  box-shadow: 0 0 0 3px #d9f24b, 0 0 0 5px #141414;
+  /* Inside the cell, so the ring never covers the neighbours. */
+  box-shadow: inset 0 0 0 3px #d9f24b;
 }
 .yk-daycard {
   padding: 14px;

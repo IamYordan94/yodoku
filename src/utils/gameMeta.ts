@@ -4,7 +4,7 @@ export type GameId = 'lettermix' | 'changebyone' | 'wordpool' | 'orderle' | 'fer
 export const GAME_ORDER: readonly GameId[] = ['lettermix', 'changebyone', 'wordpool', 'orderle', 'fermi', 'quiz', 'seven'];
 
 export const GAME_META: Record<GameId, { name: string; kind: string; accent: string; initial: string }> = {
-  lettermix: { name: 'Clear the String', kind: 'Words', accent: '#ff5a5f', initial: 'C' },
+  lettermix: { name: 'Clear the String', kind: 'Words', accent: '#ff5a5f', initial: 'S' },
   changebyone: { name: 'Change by One', kind: 'Word ladder', accent: '#5bc9ff', initial: 'C' },
   wordpool: { name: 'Word Pool', kind: 'Categories', accent: '#7aa7ff', initial: 'W' },
   orderle: { name: 'ORDERLE', kind: 'Put in order', accent: '#39c96b', initial: 'O' },

@@ -47,9 +47,10 @@ export default function PastTab() {
   return (
     <div className="yk-tabpage">
       <header className="yk-tabhead">
-        <span className="yk-brand__name">PAST</span>
+        <span className="yk-brand__name">PAST PUZZLES</span>
       </header>
       <div className="yk-tabpage__body">
+        <section className="yk-acard yk-calcard" aria-label="Calendar">
         <div className="yk-month">
           <button type="button" className="yk-month__btn" data-yk-prev aria-label="Previous month" disabled={month <= firstMonth} onClick={() => move(-1)}>
             <svg className="yk-app-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -95,6 +96,13 @@ export default function PastTab() {
             );
           })}
         </div>
+        </section>
+
+        <div className="yk-legend" aria-hidden="true">
+          <span><i className="yk-legend__all" />All 7 played</span>
+          <span><i className="yk-legend__some" />Some played</span>
+          <span><i className="yk-legend__none" />Missed</span>
+        </div>
 
         {selected && <DayCard date={selected} today={today} done={doneOn(selected)} />}
       </div>
@@ -107,7 +115,7 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
   // Today's games open as today's puzzle; a past day opens that day's.
   const to = (id: GameId) => (date === today ? gamePath(id) : gamePath(id, date));
   return (
-    <section className="yk-card yk-daycard" data-yk-daycard aria-label={longDate(date)}>
+    <section className="yk-acard yk-daycard" data-yk-daycard aria-label={longDate(date)}>
       <div>
         <div className="yk-mono">{longDate(date)}</div>
         <div style={{ fontWeight: 900, fontSize: 22, marginTop: 4 }}>{done.length} of 7 done</div>
@@ -132,11 +140,11 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
         })}
       </div>
       {missed.length > 0 ? (
-        <Link to={to(missed[0])} className="yk-btn" data-yk-missed>
+        <Link to={to(missed[0])} className="yk-abtn" data-yk-missed>
           Play the {missed.length} you missed
         </Link>
       ) : (
-        <div className="yk-btn yk-btn--quiet" role="status">All 7 done</div>
+        <div className="yk-abtn yk-abtn--quiet" role="status">All 7 done</div>
       )}
     </section>
   );

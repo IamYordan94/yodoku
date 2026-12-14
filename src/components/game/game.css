@@ -68,6 +68,7 @@
   font-size: 18px;
   line-height: 1.3;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--yk-accent);
   white-space: nowrap;
   overflow: hidden;

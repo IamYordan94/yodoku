@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import '../../components/app/app.css';
 import NextDailyCountdown from '../../components/NextDailyCountdown';
+import NativeReminderCard from '../../components/NativeReminderCard';
 import { useDoneIds } from '../../components/game/useDoneIds';
 import { useToday } from '../../components/app/useToday';
 import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMeta';
@@ -42,7 +43,7 @@ export default function TodayTab() {
           <NextDailyCountdown />
         </div>
 
-        <section className="yk-card yk-today" aria-label="Today">
+        <section className="yk-acard yk-today" aria-label="Today">
           <div className="yk-mono">Today</div>
           <div className="yk-today__count" data-yk-today-count>{done.length} of 7</div>
           <div className="yk-today__bar" aria-hidden="true">
@@ -57,11 +58,11 @@ export default function TodayTab() {
             ))}
           </div>
           {next ? (
-            <Link to={gamePath(next)} className="yk-btn" data-yk-playnext>
+            <Link to={gamePath(next)} className="yk-abtn" data-yk-playnext>
               PLAY NEXT {GAME_META[next].name}
             </Link>
           ) : (
-            <div className="yk-btn yk-btn--quiet" role="status">All 7 done</div>
+            <div className="yk-abtn yk-abtn--quiet" role="status">All 7 done</div>
           )}
         </section>
 
@@ -73,7 +74,7 @@ export default function TodayTab() {
               <Link
                 key={id}
                 to={gamePath(id)}
-                className="yk-row"
+                className="yk-arow"
                 data-yk-row
                 data-done={isDone ? '' : undefined}
                 aria-label={`${meta.name}, ${meta.kind}${isDone ? ', done' : ''}`}
@@ -96,6 +97,9 @@ export default function TodayTab() {
             );
           })}
         </div>
+
+        {/* Daily reminder nudge: shown until the reminder is switched on (it stays in Settings). */}
+        <NativeReminderCard />
       </div>
     </div>
   );
