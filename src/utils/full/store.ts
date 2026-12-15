@@ -22,6 +22,8 @@ export interface StorePort {
   owned(productId: string): Promise<OwnAnswer>;
   /** Opens the store's payment sheet. */
   buy(productId: string): Promise<BuyResult>;
+  /** Optional: `listener` runs whenever the store approves a purchase of the product (a pending payment that went through). */
+  onOwned?(productId: string, listener: () => void): void;
 }
 
 /** The longest wait for the store to connect, or to say who owns Full. */
@@ -68,6 +70,7 @@ const nextTurn = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 async function googlePlayPort(): Promise<StorePort> {
   const { ErrorCode, Platform, ProductType, PurchasePlugin, store } = await import('./playBilling');
   const product = (id: string) => ({ id, platform: Platform.GOOGLE_PLAY });
+  const ownedListeners: { productId: string; listener: () => void }[] = [];
   let starting: Promise<boolean> | null = null;
 
   /** Registers the product and starts the store, once; every call waits at most STORE_TIMEOUT_MS. */
@@ -76,8 +79,13 @@ async function googlePlayPort(): Promise<StorePort> {
       store.register({ ...product(productId), type: ProductType.NON_CONSUMABLE });
       // Acknowledge every approved purchase here on the phone. Mandatory: Google
       // refunds a purchase that is not acknowledged within 3 days.
+      // An approved purchase is paid (never a payment that still waits), so it
+      // also switches Full on during the session.
       store.when().approved((transaction) => {
         transaction.finish().catch(() => undefined);
+        for (const { productId: id, listener } of ownedListeners) {
+          if (transaction.products.some((p) => p.id === id)) listener();
+        }
       });
       const errors = await store.initialize([Platform.GOOGLE_PLAY]);
       if (errors.some((e) => e.code === ErrorCode.STORE_BLOCKED)) return false;
@@ -148,5 +156,8 @@ async function googlePlayPort(): Promise<StorePort> {
     price: (productId) => store.get(productId, Platform.GOOGLE_PLAY)?.pricing?.price || null,
     owned,
     buy,
+    onOwned: (productId, listener) => {
+      ownedListeners.push({ productId, listener });
+    },
   };
 }

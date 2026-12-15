@@ -25,6 +25,8 @@ export interface FullService {
   buy(): Promise<BuyResult>;
   /** Asks the store again ("Restore purchase") and remembers the answer. */
   restore(): Promise<OwnAnswer>;
+  /** Asks the store again when the app returns to the foreground. 'unknown' changes nothing. */
+  recheck(): Promise<void>;
   /** The store's localized price, or null. */
   price(): string | null;
 }
@@ -32,6 +34,7 @@ export interface FullService {
 export function createFullService({ port, storage, today, emit }: FullDeps): FullService {
   let started: Promise<void> | null = null;
   let buying: Promise<BuyResult> | null = null;
+  let checking: Promise<void> | null = null;
   let ready = false;
   let priceShown = false;
 
@@ -78,6 +81,14 @@ export function createFullService({ port, storage, today, emit }: FullDeps): Ful
     if (changed || arrived) emit();
   }
 
+  // A purchase the store approves during the session (a pending payment that
+  // went through) switches Full on at once, without a restart.
+  try {
+    port?.onOwned?.(FULL_PRODUCT_ID, () => settle('owned'));
+  } catch {
+    // no live updates from this store; start() and recheck() still ask it
+  }
+
   function start(): Promise<void> {
     started ??= (async () => {
       if (!port || !(await connect(port))) return;
@@ -110,6 +121,18 @@ export function createFullService({ port, storage, today, emit }: FullDeps): Ful
     return result;
   }
 
+  /** Back in the foreground: ask the store again. A re-check still running is reused. */
+  function recheck(): Promise<void> {
+    checking ??= (async () => {
+      await start();
+      if (!port || !(await connect(port))) return;
+      settle(await ask(port));
+    })().finally(() => {
+      checking = null;
+    });
+    return checking;
+  }
+
   async function restore(): Promise<OwnAnswer> {
     await start();
     if (!port || !(await connect(port))) return 'unknown';
@@ -118,5 +141,5 @@ export function createFullService({ port, storage, today, emit }: FullDeps): Ful
     return answer;
   }
 
-  return { start, buy, restore, price };
+  return { start, buy, restore, recheck, price };
 }

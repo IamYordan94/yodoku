@@ -8,7 +8,8 @@
 //   • a tap sound for every button and link (website too, if the player
 //     switched sound on)
 //   • re-assert the daily reminder on launch (opt-in only)
-//   • ask Google Play once on launch who owns Yodoku Full (utils/full/)
+//   • ask Google Play who owns Yodoku Full on launch and on every return to
+//     the foreground (utils/full/)
 //
 // Everything is a no-op on the web, and with ?native=1 on localhost it can be
 // exercised end-to-end (the toast + back handling are safe to test on desktop).
@@ -24,7 +25,7 @@ import {
   hapticTap,
   syncDailyReminder,
 } from '../utils/nativeShell';
-import { startFull } from '../utils/full/fullService';
+import { recheckFull, startFull } from '../utils/full/fullService';
 import { closeTopOverlay } from '../utils/overlayStack';
 import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
@@ -50,6 +51,18 @@ export default function NativeShell() {
   useEffect(() => {
     void syncDailyReminder();
     void startFull();
+  }, []);
+
+  // Back in the foreground: ask Google Play again, so a payment that went
+  // through meanwhile (cash, bank) opens Yodoku Full without a restart.
+  useEffect(() => {
+    if (!isNativeApp()) return;
+    const sub = CapApp.addListener('resume', () => {
+      void recheckFull();
+    });
+    return () => {
+      sub.then((h) => h.remove()).catch(() => undefined);
+    };
   }, []);
 
   // Hardware back button.

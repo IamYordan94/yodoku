@@ -45,6 +45,11 @@ export async function buyFull(): Promise<BuyResult> {
   return (await fullService()).buy();
 }
 
+/** The app is back in the foreground: ask Google Play again (a payment may have gone through). */
+export async function recheckFull(): Promise<void> {
+  await (await fullService()).recheck();
+}
+
 /** "Restore purchase": ask Google Play again. */
 export async function restoreFull(): Promise<OwnAnswer> {
   return (await fullService()).restore();

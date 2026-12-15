@@ -223,6 +223,48 @@ function fullApp(port, stored = {}) {
   eq(await app.svc.restore(), 'owned', 'restore owned: answer');
   assert(hasFull(app.storage), 'restore owned: Full off');
 }
+{ // (a) the store approves a purchase during the session (a pending payment went through)
+  const { store, port } = fakeStore({ buy: 'pending' });
+  let approve = null;
+  port.onOwned = (id, listener) => { eq(id, FULL_PRODUCT_ID, 'onOwned product id'); approve = listener; };
+  const app = fullApp(port);
+  eq(await app.svc.buy(), 'pending', 'approval: buy');
+  assert(!hasFull(app.storage) && typeof approve === 'function', 'approval: Full on too early, or no listener');
+  const before = app.emits();
+  approve();
+  assert(hasFull(app.storage), 'approval: Full still off after the store approved it');
+  eq(app.emits(), before + 1, 'approval: emits');
+  approve(); // the store repeats itself
+  eq(app.emits(), before + 1, 'approval again: emitted twice');
+  eq(store.calls.buy, 1, 'approval: store.buy calls');
+}
+{ // (b) back in the app after paying cash: the re-check finds it owned
+  const { store, port } = fakeStore({ buy: 'pending' });
+  const app = fullApp(port);
+  eq(await app.svc.buy(), 'pending', 'resume: buy');
+  store.owned = 'owned';
+  const before = app.emits();
+  const first = app.svc.recheck();
+  assert(first === app.svc.recheck(), 'resume: a second re-check in flight is a new one');
+  await first;
+  assert(hasFull(app.storage), 'resume: Full off after the store said owned');
+  eq(app.emits(), before + 1, 'resume: emits');
+  eq([store.calls.init, store.calls.owned], [1, 2], 'resume: re-ran the start, or asked twice');
+}
+{ // (c) a re-check with no answer changes nothing
+  for (const stored of [{}, { [FULL_KEY]: '1', [FULL_MISSES_KEY]: JSON.stringify(['2026-12-14']) }]) {
+    const { store, port } = fakeStore({ owned: 'unknown' });
+    const app = fullApp(port, stored);
+    await app.svc.start();
+    const snapshot = JSON.stringify([...app.map]);
+    const before = app.emits();
+    await app.svc.recheck();
+    eq(JSON.stringify([...app.map]), snapshot, `unknown re-check changed storage (${snapshot})`);
+    eq(app.emits(), before, 'unknown re-check emitted');
+    eq(store.calls.owned, 2, 'unknown re-check: owned calls');
+  }
+  await fullApp(null).svc.recheck(); // website: nothing to ask
+}
 { // website: no store at all
   const app = fullApp(null);
   await app.svc.start();
@@ -231,7 +273,7 @@ function fullApp(port, stored = {}) {
   eq(app.svc.price(), null, 'website: price');
   eq([app.map.size, app.emits()], [0, 0], 'website: wrote or emitted something');
 }
-console.log('service (offline, missing product, bought, pending, cancelled, restore, website): ok');
+console.log('service (offline, missing product, bought, pending, cancelled, restore, approval, resume, website): ok');
 
 console.log(`\n${checks} checks`);
 console.log('ALL CHECKS PASSED');
