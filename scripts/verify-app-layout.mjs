@@ -2400,6 +2400,13 @@ const TAP_NEXT = (wait, taps = 1) => `(async () => {
   return { want, from, path: location.pathname, ms: Math.round(at - t0), at };
 })()`;
 
+/** Open ORDERLE `back` days ago (0 = today) and win it on this visit. Returns the swaps it took: more than 0 means it was not finished when it opened. */
+async function finishOrderle(ws, back) {
+  await nav(ws, back ? `/orderle/play?date=${await evalJs(ws, DAY_JS(-back))}` : '/orderle/play');
+  return solveBoard(ws);
+}
+const ORDERLE_SEE_RESULT = `(() => { const b = [...document.querySelectorAll('[data-yk-board] button')].find((x) => x.textContent.trim() === 'See result'); if (!b) return false; b.click(); return true; })()`;
+
 async function moneyAdsApp(ws) {
   const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: ADS_FAKE(false) });
   await setViewport(ws, PHONE);
@@ -2412,9 +2419,9 @@ async function moneyAdsApp(ws) {
   const prepId = (boot.find((c) => c.name === 'prepare') || {}).arg;
   check('ads: the ad loaded is a full-screen ad unit id', /^ca-app-pub-\d+\/\d+$/.test(prepId || ''), String(prepId));
 
-  // Finish today's ORDERLE the way orderleApp does: its result panel opens.
+  // Finish today's ORDERLE on this visit, the way orderleApp does: its result panel opens.
   const swaps = await solveBoard(ws);
-  check('ads: ORDERLE won, result panel open', swaps >= 0, `${swaps} swaps`);
+  check('ads: today\'s ORDERLE won on this visit, result panel open', swaps > 0, `${swaps} swaps`);
   check('ads: no ad at app start, during play or when the panel opens', countOf(await adCalls(ws), 'show') === 0);
 
   // 1. The first break of the day is free.
@@ -2424,9 +2431,34 @@ async function moneyAdsApp(ws) {
   const log1 = await adLog(ws);
   check('ads first break free: one break counted for today', !!log1 && log1.day === today && log1.breaks === 1 && log1.shown === 0, JSON.stringify(log1));
 
-  // 2. The second break shows the ad, then the next game opens, then the toast.
-  await nav(ws, '/orderle/play');
-  check('ads second break: the finished ORDERLE reopens on its result panel', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  // 2. A game that was already finished when its screen opened is never a break:
+  // from Today the won ORDERLE opens on its panel; close it, "See result", close
+  // again, "See result" and "Next game". With 1 break counted, any break would show an ad.
+  await nav(ws, '/');
+  const rowOpened = await evalJs(ws, `(() => { const a = [...document.querySelectorAll('[data-yk-row]')].find((x) => x.getAttribute('href') === '/orderle/play'); if (!a) return false; a.click(); return true; })()`);
+  await sleep(1500);
+  const autoOpen = (await evalJs(ws, 'location.pathname')) === '/orderle/play' && await evalJs(ws, HAS('[data-yk-sheet="result"]'));
+  await pressEscape(ws); await sleep(400);
+  const closedA = !(await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const seenA = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  const reopenedA = await evalJs(ws, HAS('[data-yk-sheet="result"]'));
+  await pressEscape(ws); await sleep(400);
+  const closedB = !(await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const seenB = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  const tA = await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const cA = await adCalls(ws);
+  const logA = await adLog(ws);
+  check('ads already finished: from Today the won ORDERLE opens on its result panel', rowOpened && autoOpen);
+  check('ads already finished: close, "See result", close, "See result", then "Next game" opens the next game',
+    closedA && seenA && reopenedA && closedB && seenB && !!tA && tA.path === tA.want, JSON.stringify({ closedA, seenA, reopenedA, closedB, seenB, tA }));
+  check('ads already finished: no ad shown', countOf(cA, 'show') === 0, callNames(cA));
+  check('ads already finished: the day\'s break count is unchanged (1 break, 0 ads)', JSON.stringify(logA) === JSON.stringify(log1), JSON.stringify({ log1, logA }));
+
+  // 3. A second game finished on its visit (yesterday's ORDERLE) is a break: the
+  // second break of the day shows the ad, then the next game opens, then the toast.
+  const s2 = await finishOrderle(ws, 1);
+  check('ads second game: yesterday\'s ORDERLE won on this visit', s2 > 0, `${s2} swaps`);
   const t2 = await evalJs(ws, TAP_NEXT(3000));
   await sleep(150);
   const c2 = await adCalls(ws);
@@ -2442,92 +2474,109 @@ async function moneyAdsApp(ws) {
   const there = await evalJs(ws, 'location.pathname + location.hash');
   check('ads toast: tapping it opens /settings#full', tapped && there === '/settings#full', there);
 
-  // 3. A break right after an ad: the 3-minute gap holds the next one back.
-  await nav(ws, '/orderle/play');
+  // 4. A break right after an ad: the 3-minute gap holds the next one back.
+  const s3 = await finishOrderle(ws, 2);
   const t3 = await evalJs(ws, TAP_NEXT(3000));
-  check('ads gap: a third break right away shows no ad, the next game opens', countOf(await adCalls(ws), 'show') === 0 && !!t3 && t3.path === t3.want, JSON.stringify(t3));
+  check('ads gap: a third game won right after the ad shows no ad, the next game opens', s3 > 0 && countOf(await adCalls(ws), 'show') === 0 && !!t3 && t3.path === t3.want, JSON.stringify({ s3, t3 }));
   const log3 = await adLog(ws);
   check('ads gap: the break still counts (3 breaks, 1 ad)', !!log3 && log3.breaks === 3 && log3.shown === 1, JSON.stringify(log3));
 
-  // 4. The toast shows once per app session: a second ad in the same session brings none.
+  // 5. The toast shows once per app session: a second ad in the same session brings
+  // none. The second ad follows a practice round won in that session (no page load).
   await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s4 = await finishOrderle(ws, 3);
   await evalJs(ws, TAP_NEXT(3000));
   await sleep(150);
   const firstToast = await evalJs(ws, FULL_TOAST);
   await sleep(5000); // the toast leaves after a few seconds
   await evalJs(ws, 'history.back(); true');
   await sleep(1500);
+  const practiced = await evalJs(ws, CLICK_IN_PANEL('Practice another'));
+  await sleep(800);
   await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
-  const t4 = await evalJs(ws, TAP_NEXT(3000));
-  await sleep(150);
+  const s4b = await solveBoard(ws);
+  await pressEscape(ws);
+  await sleep(300);
   check('ads toast once per session: two ads in one session, the toast only after the first',
-    firstToast && countOf(await adCalls(ws), 'show') === 2 && !!t4 && t4.path === t4.want && !(await evalJs(ws, FULL_TOAST)),
-    JSON.stringify({ firstToast, calls: callNames(await adCalls(ws)), t4 }));
+    s4 > 0 && firstToast && practiced && s4b > 0 && countOf(await adCalls(ws), 'show') === 2 && !(await evalJs(ws, FULL_TOAST)),
+    JSON.stringify({ s4, firstToast, practiced, s4b, calls: callNames(await adCalls(ws)) }));
 
-  // 5. No ad ready at the break: the player moves on at once, with no ad.
+  // 6. No ad ready at the break: the player moves on at once, with no ad.
   await evalJs(ws, `sessionStorage.setItem('__adsNoFill', '1'); ${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s5 = await finishOrderle(ws, 4);
   const t5 = await evalJs(ws, TAP_NEXT(1000));
-  check('ads no ad ready: "Next game" opens the next game within 1 s', !!t5 && t5.path === t5.want && t5.ms <= 1000, JSON.stringify(t5));
+  check('ads no ad ready: "Next game" opens the next game within 1 s', s5 > 0 && !!t5 && t5.path === t5.want && t5.ms <= 1000, JSON.stringify({ s5, t5 }));
   check('ads no ad ready: no ad shown', countOf(await adCalls(ws), 'show') === 0, callNames(await adCalls(ws)));
   await evalJs(ws, `sessionStorage.removeItem('__adsNoFill'); true`);
 
-  // 6. Yodoku Full owners: the ad plugin is never even started.
+  // 7. Yodoku Full owners: the ad plugin is never even started.
   await evalJs(ws, `localStorage.setItem('yodoku_full', '1'); ${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s6 = await finishOrderle(ws, 5);
   const t6 = await evalJs(ws, TAP_NEXT(3000));
   const c6 = await adCalls(ws);
   check('ads Full owner: no init and no show', countOf(c6, 'init') === 0 && countOf(c6, 'show') === 0, callNames(c6));
-  check('ads Full owner: "Next game" opens the next game', !!t6 && t6.path === t6.want, JSON.stringify(t6));
+  check('ads Full owner: "Next game" opens the next game', s6 > 0 && !!t6 && t6.path === t6.want, JSON.stringify({ s6, t6 }));
   await evalJs(ws, `localStorage.removeItem('yodoku_full'); true`);
 
-  // 7. Closing the panel is the break too; one break per panel.
+  // 8. Closing the panel is the break too. One finish, one break: "See result"
+  // and closing again afterwards is no second break.
   await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s7 = await finishOrderle(ws, 6);
   await pressEscape(ws);
   await sleep(150);
   const log7 = await adLog(ws);
-  check('ads close: closing the result panel is a break that can show the ad', !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && countOf(await adCalls(ws), 'show') === 1 && !!log7 && log7.breaks === 6,
-    JSON.stringify({ calls: callNames(await adCalls(ws)), log7 }));
+  check('ads close: closing the result panel of a game won on this visit is a break that can show the ad',
+    s7 > 0 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && countOf(await adCalls(ws), 'show') === 1 && !!log7 && log7.breaks === 6,
+    JSON.stringify({ s7, calls: callNames(await adCalls(ws)), log7 }));
   await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const seen7 = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  await pressEscape(ws); await sleep(300);
+  check('ads one finish, one break: "See result" and closing again shows no second ad and counts no break',
+    seen7 && countOf(await adCalls(ws), 'show') === 1 && (await adLog(ws) || {}).breaks === 5, JSON.stringify({ seen7, calls: callNames(await adCalls(ws)), log: await adLog(ws) }));
+
+  // 9. Two quick taps on "Next game" count one break and show one ad.
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s8 = await finishOrderle(ws, 7);
   const t8 = await evalJs(ws, TAP_NEXT(3000, 2));
   await sleep(150);
   const log8 = await adLog(ws);
   check('ads one break per panel: two quick taps on "Next game" count one break and show one ad',
-    countOf(await adCalls(ws), 'show') === 1 && !!log8 && log8.breaks === 6 && !!t8 && t8.path === t8.want, JSON.stringify({ calls: callNames(await adCalls(ws)), log8, t8 }));
+    s8 > 0 && countOf(await adCalls(ws), 'show') === 1 && !!log8 && log8.breaks === 6 && !!t8 && t8.path === t8.want, JSON.stringify({ s8, calls: callNames(await adCalls(ws)), log8, t8 }));
 
-  // 8. The consent question fails (offline): no ads at all this session.
+  // The last 7 days are all won now: start over with empty storage for the rest.
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+
+  // 10. The consent question fails (offline): no ads at all this session.
   await evalJs(ws, `sessionStorage.setItem('__adsConsent', 'fail'); localStorage.setItem('yodoku_ad_log', JSON.stringify({ day: '${today}', breaks: 1, shown: 0, lastShownAt: 0 })); true`);
-  await nav(ws, '/orderle/play');
+  const s9 = await finishOrderle(ws, 0);
   const c9 = await adCalls(ws);
   check('ads consent fails: no init and no ad loaded', callNames(c9) === 'consent', callNames(c9));
   const t9 = await evalJs(ws, TAP_NEXT(3000));
   const log9 = await adLog(ws);
   check('ads consent fails: the second break of the day shows no ad, the next game opens',
-    countOf(await adCalls(ws), 'show') === 0 && !!log9 && log9.breaks === 2 && log9.shown === 0 && !!t9 && t9.path === t9.want, JSON.stringify({ calls: callNames(await adCalls(ws)), log9, t9 }));
+    s9 > 0 && countOf(await adCalls(ws), 'show') === 0 && !!log9 && log9.breaks === 2 && log9.shown === 0 && !!t9 && t9.path === t9.want, JSON.stringify({ s9, calls: callNames(await adCalls(ws)), log9, t9 }));
   await evalJs(ws, `sessionStorage.removeItem('__adsConsent'); true`);
 
-  // 9. An ad that never closes: "Next game" still moves on after the time limit.
+  // 11. An ad that never closes: "Next game" still moves on after the time limit.
   await evalJs(ws, `sessionStorage.setItem('__adsShow', 'hang'); ${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s10 = await finishOrderle(ws, 1);
   const t10 = await evalJs(ws, TAP_NEXT(5000));
   const log10 = await adLog(ws);
   check('ads show never ends: "Next game" opens the next game after the time limit',
-    countOf(await adCalls(ws), 'show') === 1 && !!t10 && t10.path === t10.want && t10.ms >= ADS_SHOW_LIMIT_MS - 50 && t10.ms < ADS_SHOW_LIMIT_MS + 1500, JSON.stringify({ calls: callNames(await adCalls(ws)), t10 }));
+    s10 > 0 && countOf(await adCalls(ws), 'show') === 1 && !!t10 && t10.path === t10.want && t10.ms >= ADS_SHOW_LIMIT_MS - 50 && t10.ms < ADS_SHOW_LIMIT_MS + 1500, JSON.stringify({ s10, calls: callNames(await adCalls(ws)), t10 }));
   check('ads show never ends: it counts as one ad (the gap applies)', !!log10 && log10.breaks === 6 && log10.shown === 2 && log10.lastShownAt > 0, JSON.stringify(log10));
 
-  // 10. The ad closes only after the time limit: the late close changes nothing.
+  // 12. The ad closes only after the time limit: the late close changes nothing.
   await evalJs(ws, `sessionStorage.setItem('__adsShow', 'late'); ${AD_LOG_OPEN(today)} true`);
-  await nav(ws, '/orderle/play');
+  const s11 = await finishOrderle(ws, 2);
   const t11 = await evalJs(ws, TAP_NEXT(5000));
   const log11a = await adLog(ws);
   await sleep(2000); // the fake's close arrives at 1500 ms
   const c11 = await adCalls(ws);
   const log11b = await adLog(ws);
   check('ads late close: "Next game" moves on at the time limit, before the ad closes',
-    !!t11 && t11.path === t11.want && t11.ms < 1500 && countOf(c11, 'closed') === 1, JSON.stringify({ t11, calls: callNames(c11) }));
+    s11 > 0 && !!t11 && t11.path === t11.want && t11.ms < 1500 && countOf(c11, 'closed') === 1, JSON.stringify({ s11, t11, calls: callNames(c11) }));
   check('ads late close: the ad is counted once, the late close changes nothing',
     !!log11a && log11a.shown === 2 && JSON.stringify(log11a) === JSON.stringify(log11b) && (await evalJs(ws, 'location.pathname')) === t11.want,
     JSON.stringify({ log11a, log11b }));

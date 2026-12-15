@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Sheet from './Sheet';
+import { claimFinishBreak } from './finishBreak';
 import { useDoneIds } from './useDoneIds';
 import ShareCardModal from '../ShareCardModal';
 import type { ShareCardOptions } from '../../utils/shareCard';
@@ -88,13 +89,15 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
   const nextPath = next ? (isPast ? gamePath(next, date) : gamePath(next)) : null;
   const doneCount = GAME_ORDER.filter((id) => done.includes(id)).length;
 
-  // One break per panel: the first of "Next game" or closing it.
+  // The break: the first of "Next game" or closing this panel, and only for a
+  // game the player finished on this screen visit (finishBreak.ts), never for
+  // one opened already finished or reopened with "See result".
   const navigate = useNavigate();
   const breakTaken = useRef(false);
   const takeBreak = (): Promise<boolean> => {
     if (breakTaken.current) return Promise.resolve(false);
     breakTaken.current = true;
-    return adAtBreak();
+    return claimFinishBreak() ? adAtBreak() : Promise.resolve(false);
   };
   const close = () => {
     void takeBreak();

@@ -327,6 +327,8 @@ function ChangeByOneGame() {
       <GameScreen
         game="changebyone"
         date={gameState.date}
+        puzzle={`${gameState.date}-${activePuzzle.length}`}
+        finished={solved}
         cardTag={`${activePuzzle.length} LETTERS`}
         card={
           <>

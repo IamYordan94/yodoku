@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import FeedbackStrip from './FeedbackStrip';
 import AdSlot from '../AdSlot';
 import { useDoneIds } from './useDoneIds';
+import { leaveGameScreen, notePlay, showPuzzle } from './finishBreak';
 import type { Feedback } from './useFeedback';
 import { GAME_META, GAME_ORDER, gameNumber, type GameId } from '../../utils/gameMeta';
 import { isNativeApp } from '../../utils/platform';
@@ -18,6 +19,10 @@ import './game.css';
 export interface GameScreenProps {
   game: GameId;
   date: string;
+  /** Names the puzzle on screen (its day, level, ladder or practice round): finishBreak.ts. */
+  puzzle: string;
+  /** The puzzle on screen is over (its result panel may show). */
+  finished: boolean;
   cardTag: string;
   card: ReactNode;
   status: ReactNode;
@@ -41,12 +46,28 @@ function HelpIcon() {
 }
 
 export default function GameScreen({
-  game, date, cardTag, card, status, pill, feedback, onHelp, deck, actions, adSlot, children,
+  game, date, puzzle, finished, cardTag, card, status, pill, feedback, onHelp, deck, actions, adSlot, children,
 }: GameScreenProps) {
   const app = isNativeApp();
   const meta = GAME_META[game];
   const done = useDoneIds(date);
   const boardRef = useRef<HTMLDivElement>(null);
+
+  // The ad break after a finished game (app only): which puzzle is on screen,
+  // and every tap or key while it is not over yet (finishBreak.ts). Capture
+  // phase, so the move that finishes the game is noted before it lands.
+  useEffect(() => {
+    if (app) showPuzzle(puzzle, finished);
+  }, [app, puzzle, finished]);
+  useEffect(() => {
+    if (!app) return;
+    const kinds = ['pointerdown', 'click', 'keydown'] as const;
+    for (const k of kinds) window.addEventListener(k, notePlay, true);
+    return () => {
+      for (const k of kinds) window.removeEventListener(k, notePlay, true);
+      leaveGameScreen();
+    };
+  }, [app]);
 
   // A wrong answer shakes the board; restart the animation for every new one.
   useEffect(() => {

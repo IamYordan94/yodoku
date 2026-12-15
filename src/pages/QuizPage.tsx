@@ -219,6 +219,8 @@ function QuizGame() {
       <GameScreen
         game="quiz"
         date={date}
+        puzzle={date}
+        finished={over}
         cardTag={cat ? cat.label : 'Quiz'}
         card={
           <>
