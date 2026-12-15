@@ -8,6 +8,7 @@ import {
 import { isLockedDay } from '../src/utils/plusCore.ts';
 import { createFullService } from '../src/utils/full/fullServiceCore.ts';
 import { ownedFromPlayPurchases, PLAY_PURCHASED, PLAY_PENDING } from '../src/utils/full/playPurchases.ts';
+import { TEST_PUBLISHER, isTestId, appIdIn, adUnitIn, adIdsVerdict } from './admob-ids.mjs';
 import {
   AD_LOG_KEY, AD_MIN_GAP_MS, AD_MAX_PER_DAY,
   readAdLog, noteBreak, mayShowAd, noteShown, writeAdLog,
@@ -339,6 +340,43 @@ console.log('service (offline, missing product, bought, pending, cancelled, rest
   eq(readAdLog(p.storage), shown, 'write then read');
   writeAdLog({ getItem: () => null, setItem() { throw new Error('full'); }, removeItem() {} }, shown); // must not throw
   console.log('ad timing rules: ok');
+}
+
+// ------------------------------------------------------------ the ad ids in a release build
+// scripts/check-android-build.mjs reads the app id in the bundle's manifest and
+// the ad unit id in its scripts; these are the rules it applies.
+{
+  const TEST_APP = 'ca-app-pub-3940256099942544~3347511713';
+  const TEST_UNIT = 'ca-app-pub-3940256099942544/1033173712';
+  const REAL_APP = 'ca-app-pub-1234567890123456~1234567890';
+  const REAL_UNIT = 'ca-app-pub-1234567890123456/9876543210';
+  eq(TEST_PUBLISHER, 'ca-app-pub-3940256099942544', 'Google test publisher');
+  assert(isTestId(TEST_APP) && isTestId(TEST_UNIT) && !isTestId(REAL_APP) && !isTestId(REAL_UNIT), 'isTestId');
+  // An .aab's manifest (protobuf) keeps the id as plain bytes; an .apk's binary manifest as UTF-16.
+  eq(appIdIn(Buffer.concat([Buffer.from([0x0a, 0x26]), Buffer.from(REAL_APP, 'latin1'), Buffer.from([0x12, 0x00])])), REAL_APP, 'app id in protobuf bytes');
+  eq(appIdIn(Buffer.concat([Buffer.from([0x26, 0x00]), Buffer.from(TEST_APP, 'utf16le'), Buffer.from([0x00, 0x00])])), TEST_APP, 'app id in UTF-16 bytes');
+  eq(appIdIn(Buffer.concat([Buffer.from([0x07]), Buffer.from(REAL_APP, 'utf16le')])), REAL_APP, 'app id in UTF-16 bytes at an odd offset');
+  eq(appIdIn(Buffer.from('<manifest/>')), null, 'no app id');
+  // The scripts always hold Google's test unit (the test build uses it); a real one wins.
+  eq(adUnitIn([`const T="${TEST_UNIT}";`, 'nothing here']), TEST_UNIT, 'only the test unit');
+  eq(adUnitIn([`const T="${TEST_UNIT}";`, `env={VITE_ADMOB_INTERSTITIAL_ID:"${REAL_UNIT}"}`]), REAL_UNIT, 'a real unit next to the test one');
+  eq(adUnitIn(['nothing']), null, 'no unit');
+  // The verdicts.
+  eq(adIdsVerdict({ appId: REAL_APP, unitId: REAL_UNIT, testAds: false }), {}, 'both real passes');
+  eq(adIdsVerdict({ appId: REAL_APP, unitId: REAL_UNIT, testAds: true }), {}, 'both real passes with TEST_ADS=1');
+  for (const testAds of [false, true]) {
+    const a = adIdsVerdict({ appId: TEST_APP, unitId: REAL_UNIT, testAds });
+    assert(/app id is Google's test id/.test(a.problem || '') && /ADMOB_APP_ID/.test(a.problem), `real unit, test app (TEST_ADS ${testAds}) must fail: ${JSON.stringify(a)}`);
+    const b = adIdsVerdict({ appId: REAL_APP, unitId: TEST_UNIT, testAds });
+    assert(/ad unit id is Google's test id/.test(b.problem || '') && /VITE_ADMOB_INTERSTITIAL_ID/.test(b.problem), `real app, test unit (TEST_ADS ${testAds}) must fail: ${JSON.stringify(b)}`);
+  }
+  const both = adIdsVerdict({ appId: TEST_APP, unitId: TEST_UNIT, testAds: false });
+  assert(/both AdMob ids are Google's test ids/.test(both.problem || '') && /TEST_ADS=1/.test(both.problem) && !both.warning, `both test ids must fail: ${JSON.stringify(both)}`);
+  const allowed = adIdsVerdict({ appId: TEST_APP, unitId: TEST_UNIT, testAds: true });
+  assert(!allowed.problem && /^WARNING/.test(allowed.warning || '') && /test ads/i.test(allowed.warning), `TEST_ADS=1 must only warn: ${JSON.stringify(allowed)}`);
+  assert(/no AdMob app id/.test(adIdsVerdict({ appId: null, unitId: REAL_UNIT, testAds: true }).problem || ''), 'missing app id must fail');
+  assert(/no AdMob ad unit id/.test(adIdsVerdict({ appId: REAL_APP, unitId: null, testAds: true }).problem || ''), 'missing unit id must fail');
+  console.log('release ad ids (test, real, mixed, TEST_ADS=1): ok');
 }
 
 console.log(`\n${checks} checks`);

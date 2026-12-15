@@ -172,8 +172,8 @@ Built by Yordan Creatives.
 ### 5b. Content rating (the shape of the answers)
 Category: **Game → Puzzle**. Violence / sexuality / language / substances / gambling: **No**.
 Real-money gambling: **No** (Yodoku+ is a subscription; nothing is wagered). Users interact: basic
-sharing of your own scores only. Location sharing: **No**. Digital purchases: **Yes** once Play billing
-is added — **No** for the first release.
+sharing of your own scores only. Location sharing: **No**. Digital purchases: **Yes**: from version 5
+(1.4) the app sells one Google Play in-app product, Yodoku Full (`yodoku_full`), a one-time purchase.
 
 ### 5c. Data safety (the shape of the answers)
 - Data collected: **Email address** — only if the user voluntarily types it into the newsletter form.
@@ -204,6 +204,22 @@ is added — **No** for the first release.
 - **No** GPS location (only the IP-based estimate above), no contacts, no photos, no health data, no in-app activity profiling by Yodoku itself.
   Purchases go through Google Play.
 - Data deletion: unsubscribe link in every email + contact address `hello@yodoku.app`.
+
+### 5d. Real ad ids in a release build
+The two AdMob ids are public, not secrets. Without them a build carries Google's test ids, and
+`bash scripts/build-android.sh` stops at the end with "both AdMob ids are Google's test ids". One real id
+with one test id always stops it too.
+- **App id** (`ca-app-pub-…~…`): the gradle property `ADMOB_APP_ID`, read by `android/app/build.gradle`.
+  Either add the line `ADMOB_APP_ID=ca-app-pub-…~…` to `android/gradle.properties`, or set the environment
+  variable `ORG_GRADLE_PROJECT_ADMOB_APP_ID` for one build.
+- **Ad unit id** (`ca-app-pub-…/…`): the Vite setting `VITE_ADMOB_INTERSTITIAL_ID`, read by
+  `src/utils/full/ads.ts` during `npm run build`. Either add the line
+  `VITE_ADMOB_INTERSTITIAL_ID=ca-app-pub-…/…` to a file `.env.production.local` in the project folder (Vite's
+  own name for local production settings; git ignores it), or set the environment variable for one build.
+- Both for one build, changing no file:
+  `ORG_GRADLE_PROJECT_ADMOB_APP_ID='ca-app-pub-…~…' VITE_ADMOB_INTERSTITIAL_ID='ca-app-pub-…/…' bash scripts/build-android.sh`
+- The check at the end prints the app id and ad unit id it found in the bundle. A test build on purpose:
+  `TEST_ADS=1 bash scripts/build-android.sh` (it prints a WARNING line; never upload that one as a release).
 
 ## 6. RevenueCat — Android subscriptions (~15 min, after §5)
 

@@ -1,18 +1,21 @@
 // check-android-build.mjs — is this Android build the app we mean to ship?
 //   node scripts/check-android-build.mjs <app-release.aab> <app-release.apk>
-// Fails when a file is unsigned or signed with a test key, or when the website
-// inside it is not byte for byte the one in dist/.
+// Fails when a file is unsigned or signed with a test key, when the website
+// inside it is not byte for byte the one in dist/, or when its Google AdMob ids
+// are not both real (admob-ids.mjs). With TEST_ADS=1, two test ids only warn.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
+import { adIdsVerdict, adUnitIn, appIdIn } from './admob-ids.mjs';
 
 const files = process.argv.slice(2);
 if (!files.length) { console.error('Give the .aab and .apk files to check.'); process.exit(1); }
 const javaHome = (process.env.JAVA_HOME || 'C:/Program Files/Android/Android Studio/jbr').replace(/^\/([a-z])\//i, '$1:/');
 const keytool = join(javaHome, 'bin', process.platform === 'win32' ? 'keytool.exe' : 'keytool');
 const allowTestKey = process.env.ALLOW_TEST_KEY === '1'; // for trying things on an emulator
+const testAds = process.env.TEST_ADS === '1'; // a build that may carry Google's test ad ids
 const sha = (buf) => createHash('sha1').update(buf).digest('hex');
 
 /** Read a zip's contents: name -> bytes. */
@@ -58,6 +61,7 @@ const web = new Map(walk('dist').map((f) => [relative('dist', f).replaceAll('\\'
 const gradle = readFileSync('android/app/build.gradle', 'utf8');
 const version = `${/versionName "([^"]+)"/.exec(gradle)[1]} (number ${/versionCode (\d+)/.exec(gradle)[1]})`;
 const problems = [];
+const warnings = new Set();
 
 for (const file of files) {
   if (!existsSync(file)) { problems.push(`${file} was not made`); continue; }
@@ -77,8 +81,17 @@ for (const file of files) {
   const owner = signer(file);
   if (!owner) problems.push(`${file} is not signed`);
   else if (/CN=Android Debug/i.test(owner) && !allowTestKey) problems.push(`${file} is signed with the test key, not yours`);
-  console.log(`${file}: version ${version}, ${inside.length} website files, ${owner ? 'signed' : 'NOT signed'}`);
+
+  // Google AdMob: the app id in the manifest, the ad unit id in the app's scripts.
+  const manifest = zip.get(prefix === 'base/assets/public/' ? 'base/manifest/AndroidManifest.xml' : 'AndroidManifest.xml');
+  const appId = manifest ? appIdIn(manifest()) : null;
+  const unitId = adUnitIn(inside.filter((n) => n.endsWith('.js')).map((n) => zip.get(prefix + n)().toString('latin1')));
+  const ads = adIdsVerdict({ appId, unitId, testAds });
+  if (ads.problem) problems.push(`${file}: ${ads.problem}`);
+  if (ads.warning) warnings.add(ads.warning);
+  console.log(`${file}: version ${version}, ${inside.length} website files, ${owner ? 'signed' : 'NOT signed'}, AdMob app id ${appId ?? 'none'}, ad unit ${unitId ?? 'none'}`);
 }
 
 if (problems.length) { for (const p of problems.slice(0, 20)) console.error(`PROBLEM  ${p}`); process.exit(1); }
+for (const w of warnings) console.log(w);
 console.log('ALL CHECKS PASSED');
