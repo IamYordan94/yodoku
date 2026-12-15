@@ -7,6 +7,10 @@ import {
 } from '../src/utils/fullCore.ts';
 import { isLockedDay } from '../src/utils/plusCore.ts';
 import { createFullService } from '../src/utils/full/fullServiceCore.ts';
+import {
+  AD_LOG_KEY, AD_MIN_GAP_MS, AD_MAX_PER_DAY,
+  readAdLog, noteBreak, mayShowAd, noteShown, writeAdLog,
+} from '../src/utils/adRules.ts';
 
 let checks = 0;
 const assert = (cond, msg) => { checks++; if (!cond) throw new Error('FAIL: ' + msg); };
@@ -274,6 +278,35 @@ function fullApp(port, stored = {}) {
   eq([app.map.size, app.emits()], [0, 0], 'website: wrote or emitted something');
 }
 console.log('service (offline, missing product, bought, pending, cancelled, restore, approval, resume, website): ok');
+
+// ------------------------------------------------------------ ad timing rules
+{
+  eq([AD_LOG_KEY, AD_MIN_GAP_MS, AD_MAX_PER_DAY], ['yodoku_ad_log', 180000, 4], 'ad names and numbers');
+  const T = 1_800_000_000_000;
+  const D = '2026-12-15';
+  const second = noteBreak(noteBreak(null, D), D);
+  assert(!mayShowAd(noteBreak(null, D), T, false), 'ad on the first break of the day');
+  assert(mayShowAd(second, T, false), 'no ad on the second break');
+  assert(!mayShowAd(second, T, true), 'ad shown to a Full owner');
+  const shown = noteShown(second, T);
+  eq([shown.shown, shown.lastShownAt, shown.breaks], [1, T, 2], 'noteShown');
+  assert(!mayShowAd(shown, T + 179_999, false), 'ad inside the 3-minute gap');
+  assert(mayShowAd(shown, T + 180_000, false), 'no ad right after the gap');
+  let four = second;
+  for (let i = 0; i < AD_MAX_PER_DAY; i++) four = noteShown(four, T + i);
+  assert(!mayShowAd(four, T + 10 * 3_600_000, false), 'fifth ad in a day');
+  const old = { day: D, breaks: 9, shown: 4, lastShownAt: T };
+  eq(noteBreak(old, '2026-12-16'), { day: '2026-12-16', breaks: 1, shown: 0, lastShownAt: 0 }, 'new day reset');
+  assert(!mayShowAd(noteBreak(old, '2026-12-16'), T + 86_400_000, false), 'ad on the first break of a new day');
+  assert(mayShowAd({ day: D, breaks: 2, shown: 1, lastShownAt: T + 10_000 }, T, false), 'clock back blocked an ad');
+  const p = phone({ [AD_LOG_KEY]: '{' });
+  eq(readAdLog(p.storage), null, 'bad JSON');
+  eq(readAdLog(phone().storage), null, 'empty storage');
+  writeAdLog(p.storage, shown);
+  eq(readAdLog(p.storage), shown, 'write then read');
+  writeAdLog({ getItem: () => null, setItem() { throw new Error('full'); }, removeItem() {} }, shown); // must not throw
+  console.log('ad timing rules: ok');
+}
 
 console.log(`\n${checks} checks`);
 console.log('ALL CHECKS PASSED');
