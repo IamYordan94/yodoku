@@ -9,6 +9,8 @@ import SubPageHeader from '../components/SubPageHeader';
 import Switch from '../components/Switch';
 import { APP_VERSION, CONTACT_EMAIL } from '../utils/appInfo';
 import { PLAY_STORE_URL } from '../utils/appSupply';
+import { openAdChoices } from '../utils/full/adsService';
+import { useAdChoices } from '../utils/full/useAdChoices';
 import { hapticTap } from '../utils/nativeShell';
 import { isNativeApp } from '../utils/platform';
 import { hapticsOn, setHapticsOn, setSoundOn, soundOn } from '../utils/settings';
@@ -90,6 +92,7 @@ function OutRow({ href, title, text }: { href: string; title: string; text?: str
 
 export default function Settings() {
   const native = isNativeApp();
+  const adChoices = useAdChoices();
   const [sound, setSound] = useState(() => soundOn());
   const [haptics, setHaptics] = useState(() => hapticsOn());
 
@@ -138,6 +141,20 @@ export default function Settings() {
         {native && (
           <Group title="Reminder">
             <NativeReminderCard variant="settings" />
+          </Group>
+        )}
+
+        {adChoices && (
+          <Group title="Ads">
+            <button
+              type="button"
+              onClick={() => void openAdChoices()}
+              style={{ ...rowStyle, width: '100%', textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+              data-haptic
+            >
+              <RowText title="Ad choices" text="Change what you allowed for ads." />
+              {arrow}
+            </button>
           </Group>
         )}
 

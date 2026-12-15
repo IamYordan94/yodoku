@@ -33,6 +33,9 @@ let starting: Promise<void> | null = null;
 let ready = false;
 let loading = false;
 let offered = false;
+/** Google says the player must be able to reopen the ad choice (More → Ad choices). */
+let privacyOptionsRequired = false;
+let privacyPort: AdsPort | null = null;
 
 async function quietly(step: () => Promise<void>): Promise<void> {
   try {
@@ -67,7 +70,9 @@ export function startAds(): Promise<void> {
     const p = await loadAdsPort().catch(() => null);
     if (!p) return;
     try {
-      await p.consent();
+      const answer = await p.consent();
+      privacyOptionsRequired = !!answer && answer.privacyOptionsRequired === true;
+      privacyPort = p;
     } catch {
       return;
     }
@@ -76,6 +81,27 @@ export function startAds(): Promise<void> {
     await prepareNext(p);
   })();
   return starting;
+}
+
+/** True when More shows "Ad choices": the app, no Full, and Google says the choice must be reopenable. */
+export function adChoicesAvailable(): boolean {
+  return isNativeApp() && privacyOptionsRequired && !hasFull(phoneStorage);
+}
+
+/**
+ * Opens Google's privacy options form, then reads the answer again. When ads are
+ * no longer allowed, no further ad shows this session. When they are newly
+ * allowed, they start at the next app start: the SDK never starts mid-session.
+ * Never throws.
+ */
+export async function openAdChoices(): Promise<void> {
+  const p = privacyPort;
+  if (!adChoicesAvailable() || !p?.privacyOptions) return;
+  try {
+    if (!(await p.privacyOptions())) port = null;
+  } catch {
+    // the form failed to open: nothing changes
+  }
 }
 
 /**

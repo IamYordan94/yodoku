@@ -2359,7 +2359,9 @@ async function keysAfterHelpWeb(ws) {
 // window.__ads; prepare answers "ready" unless sessionStorage.__adsNoFill is '1',
 // and show closes the ad after 50 ms. sessionStorage.__adsConsent = 'fail' makes
 // consent fail; __adsShow = 'hang' makes show never end, 'late' ends it after
-// 1500 ms. The ad time limit is 500 ms here (60 s in the app). The web pass gets
+// 1500 ms. __adsPrivacy = 'required' makes consent report that Google's privacy
+// options are required (the "Ad choices" row in More); __adsAfter = 'none' makes
+// the privacy options form end with ads no longer allowed. The ad time limit is 500 ms here (60 s in the app). The web pass gets
 // the same fake on a platform named 'web' (what a plain browser is), so a call
 // would show up there too.
 const ADS_SHOW_LIMIT_MS = 500;
@@ -2371,7 +2373,8 @@ const ADS_FAKE = (web) => `(() => {
   window.CapacitorCustomPlatform.plugins.YkAdsFake = {
     showTimeoutMs: ${ADS_SHOW_LIMIT_MS},
     init: async () => { note('init'); },
-    consent: async () => { note('consent'); if (mode('__adsConsent') === 'fail') throw new Error('offline'); },
+    consent: async () => { note('consent'); if (mode('__adsConsent') === 'fail') throw new Error('offline'); return { privacyOptionsRequired: mode('__adsPrivacy') === 'required' }; },
+    privacyOptions: async () => { note('privacyOptions'); return mode('__adsAfter') !== 'none'; },
     prepare: async (id) => { note('prepare', id); return mode('__adsNoFill') !== '1'; },
     show: () => {
       note('show');
@@ -2382,6 +2385,7 @@ const ADS_FAKE = (web) => `(() => {
   };
 })();`;
 const adCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__ads || [])')) || '[]');
+const FULL_TEXT_ADS = `document.body.innerText`;
 const callNames = (calls) => calls.map((c) => c.name).join(',');
 const countOf = (calls, name) => calls.filter((c) => c.name === name).length;
 const adLog = async (ws) => JSON.parse((await evalJs(ws, `localStorage.getItem('yodoku_ad_log')`)) || 'null');
@@ -2581,6 +2585,46 @@ async function moneyAdsApp(ws) {
     !!log11a && log11a.shown === 2 && JSON.stringify(log11a) === JSON.stringify(log11b) && (await evalJs(ws, 'location.pathname')) === t11.want,
     JSON.stringify({ log11a, log11b }));
   await evalJs(ws, `sessionStorage.removeItem('__adsShow'); true`);
+
+  // 13. "Ad choices" in More: only where Google says privacy options are required.
+  const AD_ROW = `/ad choices/i.test(document.body.innerText)`;
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} sessionStorage.setItem('__adsPrivacy', 'required'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  const rowShown = await evalJs(ws, AD_ROW);
+  const rowText = await evalJs(ws, `/change what you allowed for ads/i.test(document.body.innerText)`);
+  const rowTapped = await evalJs(ws, CLICK_TEXT('button, a', '/Ad choices/'));
+  await sleep(400);
+  check('ads choices: privacy options REQUIRED: the row "Ad choices" is in More and its tap opens the form once',
+    rowShown && rowText && rowTapped && countOf(await adCalls(ws), 'privacyOptions') === 1, JSON.stringify({ rowShown, rowText, rowTapped, calls: callNames(await adCalls(ws)) }));
+
+  // The form ended with "no ads": the next eligible break shows none (no page load in between).
+  await evalJs(ws, `sessionStorage.setItem('__adsAfter', 'none'); ${AD_LOG_OPEN(today)} true`);
+  await evalJs(ws, CLICK_TEXT('button, a', '/Ad choices/'));
+  await sleep(400);
+  await evalJs(ws, `history.pushState({}, '', '/orderle/play?date=${await evalJs(ws, DAY_JS(-3))}'); dispatchEvent(new PopStateEvent('popstate')); true`);
+  await sleep(800);
+  const sc = await solveBoard(ws);
+  const tc = await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const cc = await adCalls(ws);
+  check('ads choices: after the form answered "no ads", the next eligible break shows no ad and the next game opens',
+    countOf(cc, 'privacyOptions') === 2 && sc > 0 && countOf(cc, 'show') === 0 && !!tc && tc.path === tc.want, JSON.stringify({ sc, calls: callNames(cc), tc }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsAfter'); true`);
+
+  // Not required (or unknown): no row.
+  await evalJs(ws, `sessionStorage.removeItem('__adsPrivacy'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices: privacy options NOT_REQUIRED: no "Ad choices" row', !(await evalJs(ws, AD_ROW)) && /Yodoku Full/.test(await evalJs(ws, FULL_TEXT_ADS)));
+
+  // A Full owner: no row (the ad layer does not even start).
+  await evalJs(ws, `sessionStorage.setItem('__adsPrivacy', 'required'); localStorage.setItem('yodoku_full', '1'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices: Full owner: no "Ad choices" row', !(await evalJs(ws, AD_ROW)) && countOf(await adCalls(ws), 'consent') === 0, callNames(await adCalls(ws)));
+  await evalJs(ws, `localStorage.removeItem('yodoku_full'); sessionStorage.removeItem('__adsPrivacy'); true`);
   await pageHealthy(ws, 'ads');
   await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
 }
@@ -2603,6 +2647,11 @@ async function moneyAdsWeb(ws) {
   check('ads web: no ad log on the website', (await adLog(ws)) === null);
   const admob = await evalJs(ws, `[...[...document.scripts].map((s) => s.src), ...performance.getEntriesByType('resource').map((e) => e.name)].filter((u) => /admob/i.test(u))`);
   check('ads web: no AdMob script on the page', admob.length === 0, admob.join(' '));
+  await evalJs(ws, `sessionStorage.setItem('__adsPrivacy', 'required'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices web: no "Ad choices" row on the website', !(await evalJs(ws, `/ad choices/i.test(document.body.innerText)`)) && /Privacy Policy/.test(await evalJs(ws, FULL_TEXT_ADS)) && (await adCalls(ws)).length === 0);
+  await evalJs(ws, `sessionStorage.removeItem('__adsPrivacy'); true`);
   await pageHealthy(ws, 'ads web');
   await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
 }

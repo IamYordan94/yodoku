@@ -120,9 +120,11 @@ export default function Privacy() {
           </p>
           <p className="m-0 mt-3">
             The app shows ads from Google AdMob. They are full-screen ads, shown between games, and only after you
-            have answered the app's question about ads. Google may use your phone's advertising ID and your IP
-            address to choose and show ads. The ads are personalised only if you agree. If you do not, any ads you
-            see are not personalised. We do not give Google your scores or your email address. You can reset or
+            have answered the app's question about ads. Google may use your phone's advertising ID, your IP
+            address and information about your device to choose and show ads. The ads are personalised only if you
+            agree. If you do not, any ads you see are not personalised. We do not give Google your scores or your
+            email address. In the app, where Google asks the ad question (for example in the EEA, the UK or
+            Switzerland), you can change your answer at any time under More → Ad choices. You can also reset or
             delete your advertising ID in your phone's settings. Read{' '}
             <Out href="https://policies.google.com/privacy">Google's privacy policy</Out> and{' '}
             <Out href="https://policies.google.com/technologies/partner-sites">how Google uses information from

@@ -20,8 +20,17 @@ export const INTERSTITIAL_ID: string = env.VITE_ADMOB_INTERSTITIAL_ID || TEST_IN
 export interface AdsPort {
   /** Starts the ad SDK. */
   init(): Promise<void>;
-  /** Asks Google's consent service about this phone, and shows its form when it is required. */
-  consent(): Promise<void>;
+  /**
+   * Asks Google's consent service about this phone, and shows its form when it is
+   * required. Reports whether Google says the player must be able to reopen the
+   * choice later (privacy options REQUIRED).
+   */
+  consent(): Promise<{ privacyOptionsRequired: boolean } | void>;
+  /**
+   * Opens Google's privacy options form. When it is closed, resolves with whether
+   * ads are still allowed. Does not start or stop the SDK.
+   */
+  privacyOptions?(): Promise<boolean>;
   /** Loads one full-screen ad. True when it is ready to show. */
   prepare(adId: string): Promise<boolean>;
   /** Shows the loaded ad. Resolves when it is closed (true) or could not be shown (false). */
@@ -59,9 +68,19 @@ function googleAdsPort({ plugin, ConsentStatus, InterstitialEvents }: typeof imp
     async consent() {
       const info = await plugin.requestConsentInfo();
       mayRequestAds = info.canRequestAds;
+      let options = info.privacyOptionsRequirementStatus;
       if (info.status === ConsentStatus.REQUIRED && info.isConsentFormAvailable) {
-        mayRequestAds = (await plugin.showConsentForm()).canRequestAds;
+        const answered = await plugin.showConsentForm();
+        mayRequestAds = answered.canRequestAds;
+        options = answered.privacyOptionsRequirementStatus;
       }
+      // The plugin's enum for this is not exported; its value is Google's name.
+      return { privacyOptionsRequired: String(options) === 'REQUIRED' };
+    },
+
+    async privacyOptions() {
+      await plugin.showPrivacyOptionsForm();
+      return (await plugin.requestConsentInfo()).canRequestAds;
     },
 
     async init() {
