@@ -20,7 +20,13 @@ const phoneStorage: KeyStore = {
   removeItem: (k) => window.localStorage.removeItem(k),
 };
 
-/** Set once consent and the SDK start are through; null on the website and for Full owners. */
+/** The longest a shown ad may hold the player at the break ("Next game" waits for it). */
+const SHOW_TIMEOUT_MS = 60_000;
+
+/**
+ * Set once consent and the SDK start are through. Null on the website, for Full
+ * owners, and for the whole session when the consent question failed.
+ */
 let port: AdsPort | null = null;
 let starting: Promise<void> | null = null;
 /** An ad is loaded and waits for the next break. */
@@ -52,19 +58,42 @@ async function prepareNext(p: AdsPort): Promise<void> {
 /**
  * Called once when the app opens. Nothing for Full owners. Otherwise: Google's
  * consent question first (its form only where the law asks for it), then the
- * ad SDK, then one ad is loaded. Never throws.
+ * ad SDK, then one ad is loaded. Without a consent answer (offline, an error)
+ * there are no ads until the app is opened again. Never throws.
  */
 export function startAds(): Promise<void> {
   starting ??= (async () => {
     if (hasFull(phoneStorage)) return;
     const p = await loadAdsPort().catch(() => null);
     if (!p) return;
-    await quietly(() => p.consent());
+    try {
+      await p.consent();
+    } catch {
+      return;
+    }
     await quietly(() => p.init());
     port = p;
     await prepareNext(p);
   })();
   return starting;
+}
+
+/**
+ * show(), settled once: closed (true), failed (false), or after the time limit.
+ * A show that runs out of time counts as shown: the ad may still be on screen,
+ * so the 3-minute gap and the daily cap still apply. A late answer is ignored.
+ */
+function showAtMost(p: AdsPort): Promise<boolean> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(true), p.showTimeoutMs ?? SHOW_TIMEOUT_MS);
+    Promise.resolve()
+      .then(() => p.show())
+      .then(
+        (shown) => resolve(shown),
+        () => resolve(false),
+      )
+      .finally(() => clearTimeout(timer));
+  });
 }
 
 /** After the first ad of an app session: one tap to Yodoku Full in More. */
@@ -77,7 +106,8 @@ function offerFull(): void {
 /**
  * The break after a finished game. Counts it, and shows the ad when the rules
  * allow one and an ad is already loaded; it never waits for one to load.
- * Resolves (true when an ad was shown) once the ad is closed. Never throws.
+ * Resolves (true when an ad was shown) once the ad is closed, at the latest
+ * after SHOW_TIMEOUT_MS. Never throws.
  */
 export async function adAtBreak(): Promise<boolean> {
   if (!isNativeApp()) return false;
@@ -91,7 +121,7 @@ export async function adAtBreak(): Promise<boolean> {
       return false;
     }
     ready = false;
-    const shown = await p.show().catch(() => false);
+    const shown = await showAtMost(p);
     if (shown) {
       writeAdLog(phoneStorage, noteShown(log, Date.now()));
       offerFull();

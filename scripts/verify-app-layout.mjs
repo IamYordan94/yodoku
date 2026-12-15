@@ -2357,17 +2357,28 @@ async function keysAfterHelpWeb(ws) {
 // A fake ad plugin stands in for Google AdMob (the app takes it from
 // window.CapacitorCustomPlatform.plugins.YkAdsFake). It records every call in
 // window.__ads; prepare answers "ready" unless sessionStorage.__adsNoFill is '1',
-// and show closes the ad after 50 ms. The web pass gets the same fake on a
-// platform named 'web' (what a plain browser is), so a call would show up there too.
+// and show closes the ad after 50 ms. sessionStorage.__adsConsent = 'fail' makes
+// consent fail; __adsShow = 'hang' makes show never end, 'late' ends it after
+// 1500 ms. The ad time limit is 500 ms here (60 s in the app). The web pass gets
+// the same fake on a platform named 'web' (what a plain browser is), so a call
+// would show up there too.
+const ADS_SHOW_LIMIT_MS = 500;
 const ADS_FAKE = (web) => `(() => {
   ${web ? "window.CapacitorCustomPlatform = { name: 'web', plugins: {} };" : ''}
   const calls = (window.__ads = []);
   const note = (name, arg) => calls.push({ name, arg: arg === undefined ? null : arg, at: performance.now() });
+  const mode = (k) => sessionStorage.getItem(k);
   window.CapacitorCustomPlatform.plugins.YkAdsFake = {
+    showTimeoutMs: ${ADS_SHOW_LIMIT_MS},
     init: async () => { note('init'); },
-    consent: async () => { note('consent'); },
-    prepare: async (id) => { note('prepare', id); return sessionStorage.getItem('__adsNoFill') !== '1'; },
-    show: () => { note('show'); return new Promise((r) => setTimeout(() => { note('closed'); r(true); }, 50)); },
+    consent: async () => { note('consent'); if (mode('__adsConsent') === 'fail') throw new Error('offline'); },
+    prepare: async (id) => { note('prepare', id); return mode('__adsNoFill') !== '1'; },
+    show: () => {
+      note('show');
+      if (mode('__adsShow') === 'hang') return new Promise(() => {});
+      const ms = mode('__adsShow') === 'late' ? 1500 : 50;
+      return new Promise((r) => setTimeout(() => { note('closed'); r(true); }, ms));
+    },
   };
 })();`;
 const adCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__ads || [])')) || '[]');
@@ -2486,6 +2497,41 @@ async function moneyAdsApp(ws) {
   const log8 = await adLog(ws);
   check('ads one break per panel: two quick taps on "Next game" count one break and show one ad',
     countOf(await adCalls(ws), 'show') === 1 && !!log8 && log8.breaks === 6 && !!t8 && t8.path === t8.want, JSON.stringify({ calls: callNames(await adCalls(ws)), log8, t8 }));
+
+  // 8. The consent question fails (offline): no ads at all this session.
+  await evalJs(ws, `sessionStorage.setItem('__adsConsent', 'fail'); localStorage.setItem('yodoku_ad_log', JSON.stringify({ day: '${today}', breaks: 1, shown: 0, lastShownAt: 0 })); true`);
+  await nav(ws, '/orderle/play');
+  const c9 = await adCalls(ws);
+  check('ads consent fails: no init and no ad loaded', callNames(c9) === 'consent', callNames(c9));
+  const t9 = await evalJs(ws, TAP_NEXT(3000));
+  const log9 = await adLog(ws);
+  check('ads consent fails: the second break of the day shows no ad, the next game opens',
+    countOf(await adCalls(ws), 'show') === 0 && !!log9 && log9.breaks === 2 && log9.shown === 0 && !!t9 && t9.path === t9.want, JSON.stringify({ calls: callNames(await adCalls(ws)), log9, t9 }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsConsent'); true`);
+
+  // 9. An ad that never closes: "Next game" still moves on after the time limit.
+  await evalJs(ws, `sessionStorage.setItem('__adsShow', 'hang'); ${AD_LOG_OPEN(today)} true`);
+  await nav(ws, '/orderle/play');
+  const t10 = await evalJs(ws, TAP_NEXT(5000));
+  const log10 = await adLog(ws);
+  check('ads show never ends: "Next game" opens the next game after the time limit',
+    countOf(await adCalls(ws), 'show') === 1 && !!t10 && t10.path === t10.want && t10.ms >= ADS_SHOW_LIMIT_MS - 50 && t10.ms < ADS_SHOW_LIMIT_MS + 1500, JSON.stringify({ calls: callNames(await adCalls(ws)), t10 }));
+  check('ads show never ends: it counts as one ad (the gap applies)', !!log10 && log10.breaks === 6 && log10.shown === 2 && log10.lastShownAt > 0, JSON.stringify(log10));
+
+  // 10. The ad closes only after the time limit: the late close changes nothing.
+  await evalJs(ws, `sessionStorage.setItem('__adsShow', 'late'); ${AD_LOG_OPEN(today)} true`);
+  await nav(ws, '/orderle/play');
+  const t11 = await evalJs(ws, TAP_NEXT(5000));
+  const log11a = await adLog(ws);
+  await sleep(2000); // the fake's close arrives at 1500 ms
+  const c11 = await adCalls(ws);
+  const log11b = await adLog(ws);
+  check('ads late close: "Next game" moves on at the time limit, before the ad closes',
+    !!t11 && t11.path === t11.want && t11.ms < 1500 && countOf(c11, 'closed') === 1, JSON.stringify({ t11, calls: callNames(c11) }));
+  check('ads late close: the ad is counted once, the late close changes nothing',
+    !!log11a && log11a.shown === 2 && JSON.stringify(log11a) === JSON.stringify(log11b) && (await evalJs(ws, 'location.pathname')) === t11.want,
+    JSON.stringify({ log11a, log11b }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsShow'); true`);
   await pageHealthy(ws, 'ads');
   await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
 }

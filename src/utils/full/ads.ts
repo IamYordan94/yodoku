@@ -26,6 +26,8 @@ export interface AdsPort {
   prepare(adId: string): Promise<boolean>;
   /** Shows the loaded ad. Resolves when it is closed (true) or could not be shown (false). */
   show(): Promise<boolean>;
+  /** Screen checks only: a shorter limit than adsService's 60 s for show(). */
+  showTimeoutMs?: number;
 }
 
 type FakeWindow = { CapacitorCustomPlatform?: { plugins?: { YkAdsFake?: AdsPort } } };
@@ -46,9 +48,8 @@ export async function loadAdsPort(): Promise<AdsPort | null> {
 
 /** Google AdMob through @capacitor-community/admob. */
 function googleAdsPort({ plugin, ConsentStatus, InterstitialEvents }: typeof import('./admobPlugin')): AdsPort {
-  // Google's consent answer (UMP canRequestAds). Until it answers, ads may be
-  // requested: Google then applies the choice this phone made before.
-  let mayRequestAds = true;
+  // Google's consent answer (UMP canRequestAds). No answer, no ads.
+  let mayRequestAds = false;
   let started = false;
   // A test build ("Yodoku test", id app.yodoku.test, see android/app/build.gradle)
   // runs on Google's test app id, so it only ever loads Google's test ad.
