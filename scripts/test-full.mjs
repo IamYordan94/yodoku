@@ -7,6 +7,7 @@ import {
 } from '../src/utils/fullCore.ts';
 import { isLockedDay } from '../src/utils/plusCore.ts';
 import { createFullService } from '../src/utils/full/fullServiceCore.ts';
+import { ownedFromPlayPurchases, PLAY_PURCHASED, PLAY_PENDING } from '../src/utils/full/playPurchases.ts';
 import {
   AD_LOG_KEY, AD_MIN_GAP_MS, AD_MAX_PER_DAY,
   readAdLog, noteBreak, mayShowAd, noteShown, writeAdLog,
@@ -94,6 +95,38 @@ eq([FULL_KEY, FULL_MISSES_KEY, FULL_PRODUCT_ID, FULL_MISS_DAYS, FULL_CHANGE_EVEN
   assert(hasFull(throwing) === false, 'blocked storage reports Full');
 }
 console.log('ownership (owned, unknown, refund after 3 days, reset, broken storage): ok');
+
+// ------------------------------------------------------------ Google Play's answer
+// The 'setPurchases' event of capacitor-plugin-cdv-purchase: { purchases: [...] },
+// each purchase with productIds (a list) and getPurchaseState (Play's number:
+// 1 purchased, 2 pending). See PurchasePlugin.java purchaseToJson().
+{
+  eq([PLAY_PURCHASED, PLAY_PENDING], [1, 2], 'Play purchase states');
+  const buy = (ids, state, token = 't1') => ({ productIds: ids, getPurchaseState: state, purchaseToken: token, acknowledged: true });
+  const ask = (data) => ownedFromPlayPurchases(data, FULL_PRODUCT_ID);
+  eq(ask({ purchases: [buy([FULL_PRODUCT_ID], 1)] }), 'owned', 'Full present and purchased');
+  eq(ask({ purchases: [buy(['other_thing'], 1, 't0'), buy([FULL_PRODUCT_ID], 1)] }), 'owned', 'Full present after another purchase');
+  eq(ask({ purchases: [buy(['bundle_a', FULL_PRODUCT_ID], 1)] }), 'owned', 'Full inside a multi-product purchase');
+  eq(ask({ purchases: [buy([FULL_PRODUCT_ID], 2)] }), 'notOwned', 'Full present but pending');
+  eq(ask({ purchases: [] }), 'notOwned', 'Full absent (empty list)');
+  eq(ask({ purchases: [buy(['other_thing'], 1)] }), 'notOwned', 'another product only');
+  eq(ask({ purchases: [buy(['other_thing'], 2)] }), 'notOwned', 'another product only, pending');
+  // An owned answer wins over a malformed neighbour: Full is plainly there.
+  eq(ask({ purchases: [null, buy([FULL_PRODUCT_ID], 1)] }), 'owned', 'malformed entry next to an owned Full');
+  // Anything unreadable is 'unknown', never 'notOwned'.
+  const malformed = [
+    undefined, null, 'x', 7, [], {}, { purchases: null }, { purchases: 'x' }, { purchases: {} },
+    { purchases: [null] }, { purchases: ['yodoku_full'] },
+    { purchases: [{ productIds: FULL_PRODUCT_ID, getPurchaseState: 1 }] },
+    { purchases: [{ getPurchaseState: 1 }] },
+    { purchases: [{ productIds: [FULL_PRODUCT_ID] }] },
+    { purchases: [{ productIds: [FULL_PRODUCT_ID], getPurchaseState: '1' }] },
+    { purchases: [{ productIds: [FULL_PRODUCT_ID], getPurchaseState: 0 }] }, // Play's UNSPECIFIED_STATE
+    { purchases: [buy(['other_thing'], 1), { productIds: null, getPurchaseState: 1 }] },
+  ];
+  for (const data of malformed) eq(ask(data), 'unknown', `malformed ${JSON.stringify(data)}`);
+  console.log('Google Play answer (owned, pending, absent, other product, malformed): ok');
+}
 
 // ------------------------------------------------------------ the lock
 const today = '2026-12-15';

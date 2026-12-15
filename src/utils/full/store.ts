@@ -9,6 +9,7 @@
 import { Capacitor } from '@capacitor/core';
 import type { OwnAnswer } from '../fullCore';
 import { isNativeApp } from '../platform';
+import { ownedFromPlayPurchases } from './playPurchases';
 
 /** How a purchase attempt ended. */
 export type BuyResult = 'bought' | 'pending' | 'cancelled' | 'unavailable' | 'failed';
@@ -98,6 +99,11 @@ async function googlePlayPort(): Promise<StorePort> {
    * Asks Google Play again for this account's purchases. The plugin's
    * restorePurchases() returns before Google answers: the answer arrives as the
    * plugin's 'setPurchases' event, and never comes after an error.
+   *
+   * The answer is read from that event's own list (playPurchases.ts), not from
+   * store.owned(): the plugin marks a purchase "consumed" for good once one list
+   * comes back without it (a known plugin quirk, or two queries at once), and
+   * store.owned() would then say "not owned" until the app is closed.
    */
   function refresh(productId: string): Promise<OwnAnswer> {
     return new Promise((resolve) => {
@@ -111,10 +117,7 @@ async function googlePlayPort(): Promise<StorePort> {
         resolve(answer);
       };
       const timer = setTimeout(() => end('unknown'), STORE_TIMEOUT_MS);
-      PurchasePlugin.addListener('setPurchases', () => {
-        // The store's own listener reads the purchases first.
-        void nextTurn().then(() => end(store.owned(product(productId)) ? 'owned' : 'notOwned'));
-      })
+      PurchasePlugin.addListener('setPurchases', (data: unknown) => end(ownedFromPlayPurchases(data, productId)))
         .then(async (h) => {
           handle = h;
           if (done) {
