@@ -178,8 +178,11 @@ is added — **No** for the first release.
 ### 5c. Data safety (the shape of the answers)
 - Data collected: **Email address** — only if the user voluntarily types it into the newsletter form.
   Purpose: newsletter (app functionality / marketing), not shared with third parties, encrypted in transit.
-- **No** location, no contacts, no photos, no health data, no in-app activity profiling; no ads SDK in
-  the Android build today.
+- Data collected: **Device or other IDs** (the advertising ID, by Google AdMob). Collected **and shared**
+  (with Google). Purpose: **Advertising or marketing**.
+- **Contains ads: Yes** (App content section).
+- **No** location, no contacts, no photos, no health data, no in-app activity profiling by Yodoku itself.
+  Purchases go through Google Play.
 - Data deletion: unsubscribe link in every email + contact address `hello@yodoku.app`.
 
 ## 6. RevenueCat — Android subscriptions (~15 min, after §5)
