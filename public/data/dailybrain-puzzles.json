@@ -1088,6 +1088,2478 @@
       "reveal": "The Wall fell because of a press conference: a spokesman misread a note about relaxed travel rules and said they took effect immediately, and tens of thousands went to the checkpoints that evening.",
       "citation": "https://www.britannica.com/",
       "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Inventions that changed daily life, earliest to latest",
+      "items": [
+        "eyeglasses",
+        "printing press with movable type",
+        "pendulum clock",
+        "electric light bulb",
+        "television",
+        "microwave oven"
+      ],
+      "reveal": "Eyeglasses appeared in Italy around 1286, Gutenberg's press about 1440, Huygens's pendulum clock in 1656, the practical light bulb in 1879, television in 1926 and the microwave oven in 1947.",
+      "citation": "https://en.wikipedia.org/wiki/Timeline_of_historic_inventions",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Planets by size, smallest to largest",
+      "items": [
+        "Mercury",
+        "Mars",
+        "Venus",
+        "Earth",
+        "Neptune",
+        "Uranus",
+        "Saturn",
+        "Jupiter"
+      ],
+      "reveal": "Mercury is 4,879 km across and Jupiter 139,820 km. Venus is almost Earth's twin. Uranus is slightly wider than Neptune, although Neptune is heavier.",
+      "citation": "https://en.wikipedia.org/wiki/Planet",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Life cycle of a frog",
+      "items": [
+        "frogspawn",
+        "tadpole",
+        "tadpole with back legs",
+        "froglet with a shrinking tail",
+        "adult frog"
+      ],
+      "reveal": "Back legs appear first, then front legs. The tail is absorbed and gills give way to lungs. The whole change takes about 12 to 16 weeks.",
+      "citation": "https://en.wikipedia.org/wiki/Frog",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Chilli peppers, mildest to hottest",
+      "items": [
+        "bell pepper",
+        "poblano",
+        "jalapeño",
+        "cayenne",
+        "habanero",
+        "Carolina Reaper"
+      ],
+      "reveal": "About 0, 1,500, 5,000, 40,000, 200,000 and 1.6 million Scoville heat units.",
+      "citation": "https://en.wikipedia.org/wiki/Scoville_scale",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Classics of English literature, oldest first",
+      "items": [
+        "Beowulf",
+        "The Canterbury Tales",
+        "Hamlet",
+        "Paradise Lost",
+        "Pride and Prejudice",
+        "Great Expectations",
+        "Ulysses"
+      ],
+      "reveal": "About 1000, 1400, 1600, 1667, 1813, 1861 and 1922.",
+      "citation": "https://en.wikipedia.org/wiki/English_literature",
+      "difficulty": "hard"
+    },
+    {
+      "category": "grammar",
+      "rule": "Units of written language, smallest to largest",
+      "items": [
+        "letter",
+        "syllable",
+        "word",
+        "phrase",
+        "clause",
+        "sentence",
+        "paragraph"
+      ],
+      "reveal": "A clause has a subject and a verb. A phrase does not need either.",
+      "citation": "https://en.wikipedia.org/wiki/English_grammar",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "rule": "Summer Olympic host cities, earliest first",
+      "items": [
+        "Berlin",
+        "Rome",
+        "Mexico City",
+        "Moscow",
+        "Barcelona",
+        "Sydney",
+        "Rio de Janeiro"
+      ],
+      "reveal": "1936, 1960, 1968, 1980, 1992, 2000 and 2016. Each of these cities has hosted the Summer Games once.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "rule": "Continents by area, largest to smallest",
+      "items": [
+        "Asia",
+        "Africa",
+        "North America",
+        "South America",
+        "Antarctica",
+        "Europe",
+        "Australia"
+      ],
+      "reveal": "Asia covers about 44.6 million square kilometres. Australia with Oceania covers about 8.5 million.",
+      "citation": "https://en.wikipedia.org/wiki/Continent",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Great voyages of exploration, earliest to latest",
+      "items": [
+        "Marco Polo reaches the court of Kublai Khan",
+        "Columbus reaches the Americas",
+        "Vasco da Gama reaches India by sea",
+        "Magellan's expedition sets sail",
+        "James Cook charts Australia's east coast",
+        "Amundsen reaches the South Pole"
+      ],
+      "reveal": "Polo arrived about 1275, Columbus in 1492 and da Gama in 1498. Magellan sailed in 1519, Cook charted the coast in 1770 and Amundsen reached the Pole in 1911.",
+      "citation": "https://en.wikipedia.org/wiki/Age_of_Discovery",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "British Army ranks, lowest to highest",
+      "items": [
+        "private",
+        "corporal",
+        "sergeant",
+        "lieutenant",
+        "captain",
+        "major",
+        "colonel",
+        "general"
+      ],
+      "reveal": "Privates, corporals and sergeants are soldiers. Lieutenants and above are officers.",
+      "citation": "https://en.wikipedia.org/wiki/Military_rank",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "States of matter, from least to most energy",
+      "items": [
+        "solid",
+        "liquid",
+        "gas",
+        "plasma"
+      ],
+      "reveal": "Heat melts a solid and boils a liquid. Heat a gas far enough and electrons are stripped from its atoms to make plasma, the state of stars and lightning.",
+      "citation": "https://en.wikipedia.org/wiki/State_of_matter",
+      "difficulty": "easy"
+    },
+    {
+      "category": "everyday",
+      "rule": "Helping someone who has collapsed",
+      "items": [
+        "check for danger",
+        "check for a response",
+        "open the airway",
+        "check for breathing",
+        "start chest compressions"
+      ],
+      "reveal": "Your own safety comes first, and someone should call an ambulance as early as possible. If the person is not breathing normally, push hard and fast in the centre of the chest, 100 to 120 times a minute.",
+      "citation": "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Roman numerals, smallest to largest",
+      "items": [
+        "I",
+        "V",
+        "X",
+        "L",
+        "C",
+        "D",
+        "M"
+      ],
+      "reveal": "1, 5, 10, 50, 100, 500 and 1,000.",
+      "citation": "https://en.wikipedia.org/wiki/Roman_numerals",
+      "difficulty": "easy"
+    },
+    {
+      "category": "biology",
+      "rule": "How a vaccine protects you",
+      "items": [
+        "a harmless piece of the germ is injected",
+        "immune cells detect it",
+        "antibodies are produced",
+        "memory cells stay behind",
+        "the real germ arrives",
+        "the body responds fast and strongly"
+      ],
+      "reveal": "The vaccine is a rehearsal. Memory cells can last for years and recognise the real germ at once.",
+      "citation": "https://en.wikipedia.org/wiki/Vaccine",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "How well a steak is cooked, least to most",
+      "items": [
+        "blue",
+        "rare",
+        "medium rare",
+        "medium",
+        "medium well",
+        "well done"
+      ],
+      "reveal": "The centre runs from about 46 °C for blue to over 71 °C for well done.",
+      "citation": "https://en.wikipedia.org/wiki/Doneness",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Space exploration after Apollo, earliest to latest",
+      "items": [
+        "Skylab is launched",
+        "Voyager 1 is launched",
+        "first Space Shuttle flight",
+        "Hubble Space Telescope is launched",
+        "first module of the International Space Station",
+        "Curiosity rover lands on Mars",
+        "James Webb Space Telescope is launched"
+      ],
+      "reveal": "1973, 1977, 1981, 1990, 1998, 2012 and 2021: from the first American space station to a telescope one and a half million kilometres from Earth.",
+      "citation": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "The pH scale, most acidic to most alkaline",
+      "items": [
+        "battery acid",
+        "lemon juice",
+        "black coffee",
+        "pure water",
+        "baking soda solution",
+        "household bleach"
+      ],
+      "reveal": "Roughly pH 1, 2, 5, 7, 9 and 12.5. Each step on the scale is a tenfold change in acidity.",
+      "citation": "https://en.wikipedia.org/wiki/PH",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Composers by year of birth, earliest first",
+      "items": [
+        "Bach",
+        "Mozart",
+        "Beethoven",
+        "Chopin",
+        "Tchaikovsky",
+        "Stravinsky"
+      ],
+      "reveal": "1685, 1756, 1770, 1810, 1840 and 1882.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_classical_music_composers_by_era",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Alphabetical order: the '-ough' words",
+      "items": [
+        "thorough",
+        "though",
+        "thought",
+        "through",
+        "tough",
+        "trough"
+      ],
+      "reveal": "Six words, and six different sounds for the same four letters.",
+      "citation": "https://en.wikipedia.org/wiki/Ough_(orthography)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "A night's first sleep cycle",
+      "items": [
+        "awake",
+        "light sleep (stage 1)",
+        "deeper light sleep (stage 2)",
+        "deep slow-wave sleep (stage 3)",
+        "REM sleep"
+      ],
+      "reveal": "One cycle lasts about 90 minutes. Most dreaming happens in REM sleep, when the eyes move quickly under closed lids.",
+      "citation": "https://en.wikipedia.org/wiki/Sleep_cycle",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "English and British monarchs, earliest to latest",
+      "items": [
+        "William the Conqueror",
+        "Henry VIII",
+        "Elizabeth I",
+        "Victoria",
+        "George VI",
+        "Elizabeth II"
+      ],
+      "reveal": "Their reigns began in 1066, 1509, 1558, 1837, 1936 and 1952. Elizabeth II reigned for 70 years, longer than any other British monarch.",
+      "citation": "https://en.wikipedia.org/wiki/Monarchy_of_the_United_Kingdom",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "rule": "Countries by the year they first hosted the men's football World Cup",
+      "items": [
+        "Uruguay",
+        "Brazil",
+        "England",
+        "Argentina",
+        "United States",
+        "South Africa",
+        "Qatar"
+      ],
+      "reveal": "1930, 1950, 1966, 1978, 1994, 2010 and 2022.",
+      "citation": "https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Stages of boiling sugar, coolest to hottest",
+      "items": [
+        "thread",
+        "soft ball",
+        "firm ball",
+        "hard ball",
+        "soft crack",
+        "hard crack",
+        "caramel"
+      ],
+      "reveal": "From about 110 °C to over 160 °C. Fudge is cooked to soft ball, nougat to hard ball and boiled sweets to hard crack.",
+      "citation": "https://en.wikipedia.org/wiki/Candy_making",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Metric prefixes, smallest to largest",
+      "items": [
+        "pico",
+        "nano",
+        "micro",
+        "milli",
+        "kilo",
+        "mega",
+        "giga"
+      ],
+      "reveal": "A trillionth, a billionth, a millionth and a thousandth, then a thousand, a million and a billion.",
+      "citation": "https://en.wikipedia.org/wiki/Metric_prefix",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "rule": "Oceans by area, largest to smallest",
+      "items": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Southern",
+        "Arctic"
+      ],
+      "reveal": "The Pacific is larger than all the land on Earth put together.",
+      "citation": "https://en.wikipedia.org/wiki/Ocean",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Presidents of the United States, earliest to latest",
+      "items": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln",
+        "Theodore Roosevelt",
+        "Franklin D. Roosevelt",
+        "John F. Kennedy"
+      ],
+      "reveal": "They took office in 1789, 1801, 1861, 1901, 1933 and 1961. The two Roosevelts were fifth cousins.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
+      "difficulty": "easy"
+    },
+    {
+      "category": "mixed",
+      "rule": "Ranks of the British peerage, highest to lowest",
+      "items": [
+        "duke",
+        "marquess",
+        "earl",
+        "viscount",
+        "baron"
+      ],
+      "reveal": "An earl's wife is a countess, because English never adopted the word count for the earl himself.",
+      "citation": "https://en.wikipedia.org/wiki/Peerages_in_the_United_Kingdom",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "Stages of a human life",
+      "items": [
+        "zygote",
+        "embryo",
+        "fetus",
+        "newborn",
+        "toddler",
+        "adolescent",
+        "adult"
+      ],
+      "reveal": "A zygote is a single fertilised cell. It is called an embryo until about week 8 of pregnancy, and a fetus from then until birth.",
+      "citation": "https://en.wikipedia.org/wiki/Development_of_the_human_body",
+      "difficulty": "easy"
+    },
+    {
+      "category": "arts",
+      "rule": "Famous painters, in the order they were born",
+      "items": [
+        "Leonardo da Vinci",
+        "Rembrandt",
+        "Monet",
+        "Van Gogh",
+        "Picasso",
+        "Andy Warhol"
+      ],
+      "reveal": "1452, 1606, 1840, 1853, 1881 and 1928.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_painting",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Layers of the Earth, from the surface to the centre",
+      "items": [
+        "crust",
+        "upper mantle",
+        "lower mantle",
+        "outer core",
+        "inner core"
+      ],
+      "reveal": "The crust is only 5 to 70 km thick. The outer core is liquid iron and nickel. The inner core is solid and about as hot as the surface of the Sun.",
+      "citation": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+      "difficulty": "easy"
+    },
+    {
+      "category": "everyday",
+      "rule": "Jump-starting a car",
+      "items": [
+        "switch off both engines",
+        "red lead to the flat battery's positive terminal",
+        "red lead to the good battery's positive terminal",
+        "black lead to the good battery's negative terminal",
+        "black lead to bare metal on the stalled car",
+        "start the working car"
+      ],
+      "reveal": "The last clamp goes on bare metal away from the flat battery, so that any spark is far from battery gas.",
+      "citation": "https://en.wikipedia.org/wiki/Jump_start_(vehicle)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "grammar",
+      "rule": "Alphabetical order: the 'qu' words",
+      "items": [
+        "quiet",
+        "quit",
+        "quite",
+        "quiz",
+        "quota",
+        "quote"
+      ],
+      "reveal": "A short word comes before a longer one that starts the same way, so quit comes before quite.",
+      "citation": "https://en.wikipedia.org/wiki/Alphabetical_order",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Courses of a traditional French dinner",
+      "items": [
+        "aperitif",
+        "starter",
+        "main course",
+        "cheese",
+        "dessert",
+        "coffee"
+      ],
+      "reveal": "In France the cheese comes before the dessert, not after it.",
+      "citation": "https://en.wikipedia.org/wiki/Full-course_dinner",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "World War I, earliest to latest",
+      "items": [
+        "assassination of Archduke Franz Ferdinand",
+        "First Battle of the Marne",
+        "Battle of Verdun begins",
+        "the United States enters the war",
+        "the Armistice",
+        "Treaty of Versailles is signed"
+      ],
+      "reveal": "June 1914, September 1914, February 1916, April 1917, November 1918 and June 1919. The treaty was signed five years to the day after the assassination.",
+      "citation": "https://en.wikipedia.org/wiki/World_War_I",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Big numbers, smallest to largest",
+      "items": [
+        "thousand",
+        "million",
+        "billion",
+        "trillion",
+        "quadrillion",
+        "quintillion"
+      ],
+      "reveal": "Each is a thousand times the one before: 3, 6, 9, 12, 15 and 18 zeros.",
+      "citation": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Layers of the atmosphere, from the ground up",
+      "items": [
+        "troposphere",
+        "stratosphere",
+        "mesosphere",
+        "thermosphere",
+        "exosphere"
+      ],
+      "reveal": "Weather happens in the troposphere and the ozone layer sits in the stratosphere. Meteors burn up in the mesosphere and the auroras glow in the thermosphere.",
+      "citation": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "From seed to fruit",
+      "items": [
+        "the seed absorbs water",
+        "the root emerges",
+        "the shoot breaks the surface",
+        "leaves unfold",
+        "the flower blooms",
+        "the flower is pollinated",
+        "fruit and seeds form"
+      ],
+      "reveal": "The root always comes first, to anchor the seedling and find water before the shoot starts to grow.",
+      "citation": "https://en.wikipedia.org/wiki/Germination",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "rule": "Poker hands, weakest to strongest",
+      "items": [
+        "pair",
+        "two pair",
+        "three of a kind",
+        "straight",
+        "flush",
+        "full house",
+        "four of a kind",
+        "straight flush"
+      ],
+      "reveal": "The rarer the hand, the higher it ranks.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_poker_hands",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "The Cold War, earliest to latest",
+      "items": [
+        "Berlin Airlift begins",
+        "Korean War begins",
+        "Berlin Wall is built",
+        "Cuban Missile Crisis",
+        "Berlin Wall falls",
+        "Soviet Union is dissolved"
+      ],
+      "reveal": "1948, 1950, 1961, 1962, 1989 and 1991. The Wall went up only fourteen months before the missile crisis.",
+      "citation": "https://en.wikipedia.org/wiki/Cold_War",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Dairy products by fat content, least to most",
+      "items": [
+        "skimmed milk",
+        "semi-skimmed milk",
+        "whole milk",
+        "single cream",
+        "double cream",
+        "butter"
+      ],
+      "reveal": "About 0.1%, 1.7%, 3.5%, 18%, 48% and 82% fat.",
+      "citation": "https://en.wikipedia.org/wiki/Cream",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Art movements, earliest to latest",
+      "items": [
+        "Renaissance",
+        "Baroque",
+        "Romanticism",
+        "Impressionism",
+        "Cubism",
+        "Pop Art"
+      ],
+      "reveal": "Roughly the 1400s, the 1600s, about 1800, the 1870s, 1907 and the 1950s.",
+      "citation": "https://en.wikipedia.org/wiki/Periods_in_Western_art_history",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "rule": "Countries by area, largest to smallest",
+      "items": [
+        "Russia",
+        "Canada",
+        "Brazil",
+        "Australia",
+        "India",
+        "Argentina",
+        "Algeria"
+      ],
+      "reveal": "17.1, 10.0, 8.5, 7.7, 3.3, 2.8 and 2.4 million square kilometres. Algeria is the largest country in Africa.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Colours of the rainbow, from the outside of the arc inwards",
+      "items": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "blue",
+        "indigo",
+        "violet"
+      ],
+      "reveal": "Red light is bent least and violet most, so red is always on the outside of the main bow.",
+      "citation": "https://en.wikipedia.org/wiki/Rainbow",
+      "difficulty": "easy"
+    },
+    {
+      "category": "grammar",
+      "rule": "Parts of a book, front to back",
+      "items": [
+        "front cover",
+        "title page",
+        "table of contents",
+        "main chapters",
+        "appendix",
+        "index",
+        "back cover"
+      ],
+      "reveal": "Everything before the first chapter is the front matter, and everything after the last one is the back matter.",
+      "citation": "https://en.wikipedia.org/wiki/Book_design",
+      "difficulty": "easy"
+    },
+    {
+      "category": "biology",
+      "rule": "Path of a breath into the lungs",
+      "items": [
+        "nose",
+        "pharynx",
+        "larynx",
+        "trachea",
+        "bronchi",
+        "bronchioles",
+        "alveoli"
+      ],
+      "reveal": "Air is warmed and filtered in the nose and passes the voice box and the windpipe. Then the airways divide again and again until they reach hundreds of millions of tiny air sacs.",
+      "citation": "https://en.wikipedia.org/wiki/Respiratory_system",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "The Roman Empire, earliest to latest",
+      "items": [
+        "Augustus becomes the first emperor",
+        "Vesuvius buries Pompeii",
+        "Hadrian's Wall is begun",
+        "Constantine legalises Christianity",
+        "the empire is split into East and West for good",
+        "the last Western emperor is deposed"
+      ],
+      "reveal": "27 BC, AD 79, AD 122, AD 313, AD 395 and AD 476. The Eastern half lasted almost another thousand years.",
+      "citation": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "difficulty": "hard"
+    },
+    {
+      "category": "mixed",
+      "rule": "First eight signs of the zodiac, starting with Aries",
+      "items": [
+        "Aries",
+        "Taurus",
+        "Gemini",
+        "Cancer",
+        "Leo",
+        "Virgo",
+        "Libra",
+        "Scorpio"
+      ],
+      "reveal": "The zodiac year starts at the spring equinox in March.",
+      "citation": "https://en.wikipedia.org/wiki/Zodiac",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Minerals by hardness, softest to hardest",
+      "items": [
+        "talc",
+        "gypsum",
+        "calcite",
+        "fluorite",
+        "quartz",
+        "topaz",
+        "diamond"
+      ],
+      "reveal": "Numbers 1, 2, 3, 4, 7, 8 and 10 on the Mohs scale. A fingernail scratches gypsum, and only a diamond scratches a diamond.",
+      "citation": "https://en.wikipedia.org/wiki/Mohs_scale",
+      "difficulty": "hard"
+    },
+    {
+      "category": "cooking",
+      "rule": "Chocolate from bean to bar",
+      "items": [
+        "harvest the cacao pods",
+        "ferment the beans",
+        "dry the beans",
+        "roast the beans",
+        "grind them into cocoa liquor",
+        "conch the chocolate",
+        "temper and mould"
+      ],
+      "reveal": "Fermenting develops the flavour, conching smooths the texture over many hours, and tempering gives the snap and the shine.",
+      "citation": "https://en.wikipedia.org/wiki/Chocolate",
+      "difficulty": "hard"
+    },
+    {
+      "category": "everyday",
+      "rule": "Mending a bicycle puncture",
+      "items": [
+        "take off the wheel",
+        "lever off the tyre",
+        "pull out the inner tube",
+        "find the hole",
+        "roughen the rubber and apply glue",
+        "press on the patch",
+        "refit and pump up"
+      ],
+      "reveal": "Check the inside of the tyre for the thorn or the glass too, or the new patch will not last a day.",
+      "citation": "https://en.wikipedia.org/wiki/Flat_tire",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Milestones of computing, earliest to latest",
+      "items": [
+        "ENIAC is completed",
+        "the transistor is invented",
+        "the integrated circuit is invented",
+        "the computer mouse is first demonstrated",
+        "the first microprocessor goes on sale",
+        "the IBM PC is launched"
+      ],
+      "reveal": "1945, 1947, 1958, 1968, 1971 and 1981. Each step made computers smaller, cheaper and easier to use.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_computing_hardware",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "rule": "Judo belts in Europe, beginner to expert",
+      "items": [
+        "white",
+        "yellow",
+        "orange",
+        "green",
+        "blue",
+        "brown",
+        "black"
+      ],
+      "reveal": "This is the order used in most of Europe. Kanō Jigorō, the founder of judo, introduced the black belt in the 1880s.",
+      "citation": "https://en.wikipedia.org/wiki/Rank_in_judo",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Styles of European architecture, earliest to latest",
+      "items": [
+        "Romanesque",
+        "Gothic",
+        "Renaissance",
+        "Baroque",
+        "Neoclassical",
+        "Art Deco"
+      ],
+      "reveal": "Round arches gave way to pointed ones about 1150. Art Deco belongs to the 1920s and 1930s.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_architecture",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "A reflex arc, from touch to twitch",
+      "items": [
+        "receptor in the skin",
+        "sensory neuron",
+        "relay neuron in the spinal cord",
+        "motor neuron",
+        "muscle contracts"
+      ],
+      "reveal": "The signal never has to reach the brain. That is why you pull your hand off a hot pan before you feel the pain.",
+      "citation": "https://en.wikipedia.org/wiki/Reflex_arc",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Elements by atomic number, lowest first",
+      "items": [
+        "hydrogen",
+        "helium",
+        "carbon",
+        "oxygen",
+        "iron",
+        "gold",
+        "uranium"
+      ],
+      "reveal": "1, 2, 6, 8, 26, 79 and 92 protons. Uranium is the heaviest element found in quantity in nature.",
+      "citation": "https://en.wikipedia.org/wiki/Periodic_table",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Number prefixes, one to eight",
+      "items": [
+        "mono",
+        "bi",
+        "tri",
+        "quad",
+        "penta",
+        "hexa",
+        "hepta",
+        "octa"
+      ],
+      "reveal": "As in monorail, bicycle, triangle, quadruped, pentagon, hexagon, heptathlon and octopus.",
+      "citation": "https://en.wikipedia.org/wiki/Numeral_prefix",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "rule": "Rivers by length, longest to shortest",
+      "items": [
+        "Nile",
+        "Yangtze",
+        "Congo",
+        "Volga",
+        "Danube",
+        "Rhine",
+        "Thames"
+      ],
+      "reveal": "About 6,650, 6,300, 4,700, 3,530, 2,850, 1,230 and 346 km.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Milestones of medicine, earliest to latest",
+      "items": [
+        "Jenner's smallpox vaccine",
+        "first public operation under ether",
+        "Lister's antiseptic surgery",
+        "discovery of X-rays",
+        "discovery of penicillin",
+        "first human heart transplant",
+        "the human genome is sequenced"
+      ],
+      "reveal": "1796, 1846, 1867, 1895, 1928, 1967 and 2003.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_medicine",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Shapes by number of sides, fewest to most",
+      "items": [
+        "triangle",
+        "quadrilateral",
+        "pentagon",
+        "hexagon",
+        "heptagon",
+        "octagon",
+        "nonagon",
+        "decagon"
+      ],
+      "reveal": "From three sides to ten sides.",
+      "citation": "https://en.wikipedia.org/wiki/Polygon",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making red wine",
+      "items": [
+        "harvest the grapes",
+        "crush the grapes",
+        "ferment the juice with the skins",
+        "press the wine off the skins",
+        "age it in barrels",
+        "bottle it"
+      ],
+      "reveal": "Red wine gets its colour from the skins, so it is pressed after fermenting. White wine is pressed first.",
+      "citation": "https://en.wikipedia.org/wiki/Winemaking",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Path of sound through the ear",
+      "items": [
+        "ear flap",
+        "ear canal",
+        "eardrum",
+        "three tiny bones",
+        "cochlea",
+        "auditory nerve"
+      ],
+      "reveal": "The three bones (hammer, anvil and stirrup) are the smallest in the body. Hair cells in the cochlea turn vibration into nerve signals.",
+      "citation": "https://en.wikipedia.org/wiki/Ear",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Speeds, slowest to fastest",
+      "items": [
+        "garden snail",
+        "person walking",
+        "cheetah sprinting",
+        "passenger jet at cruising speed",
+        "sound in air",
+        "International Space Station",
+        "light"
+      ],
+      "reveal": "About 0.05, 5, 100, 900, 1,235 and 27,600 km/h. Light covers 300,000 km every second.",
+      "citation": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(speed)",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Famous buildings by completion, oldest first",
+      "items": [
+        "Stonehenge's stone circle",
+        "the Parthenon",
+        "the Colosseum",
+        "Hagia Sophia",
+        "the Taj Mahal",
+        "the Eiffel Tower",
+        "Sydney Opera House"
+      ],
+      "reveal": "About 2500 BC, 432 BC, AD 80, AD 537, about 1653, 1889 and 1973.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_architecture",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "Chinese zodiac, the first six animals",
+      "items": [
+        "rat",
+        "ox",
+        "tiger",
+        "rabbit",
+        "dragon",
+        "snake"
+      ],
+      "reveal": "In the legend the rat won the race by riding on the ox and jumping off at the finish.",
+      "citation": "https://en.wikipedia.org/wiki/Chinese_zodiac",
+      "difficulty": "hard"
+    },
+    {
+      "category": "arts",
+      "rule": "Periods of Western classical music, earliest to latest",
+      "items": [
+        "Medieval",
+        "Renaissance",
+        "Baroque",
+        "Classical",
+        "Romantic",
+        "Modern"
+      ],
+      "reveal": "Bach is Baroque, Mozart is Classical, Chopin is Romantic and Stravinsky is Modern.",
+      "citation": "https://en.wikipedia.org/wiki/Classical_music",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "rule": "Scoring a game of tennis that goes to deuce",
+      "items": [
+        "love",
+        "fifteen",
+        "thirty",
+        "forty",
+        "deuce",
+        "advantage",
+        "game"
+      ],
+      "reveal": "From deuce a player must win two points in a row.",
+      "citation": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Brewing beer",
+      "items": [
+        "malt the barley",
+        "mash the malt in hot water",
+        "boil the wort with hops",
+        "cool it and add yeast",
+        "ferment",
+        "condition and bottle"
+      ],
+      "reveal": "Mashing turns starch into sugar, hops add bitterness, and yeast turns the sugar into alcohol and bubbles.",
+      "citation": "https://en.wikipedia.org/wiki/Brewing",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Temperatures, coldest to hottest",
+      "items": [
+        "absolute zero",
+        "dry ice",
+        "water freezes",
+        "human body",
+        "water boils",
+        "lava",
+        "surface of the Sun"
+      ],
+      "reveal": "−273.15, −78.5, 0, 37, 100, about 1,000 and about 5,500 °C.",
+      "citation": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
+      "difficulty": "easy"
+    },
+    {
+      "category": "grammar",
+      "rule": "Adverbs of frequency, least to most often",
+      "items": [
+        "never",
+        "rarely",
+        "sometimes",
+        "often",
+        "usually",
+        "always"
+      ],
+      "reveal": "These adverbs normally go before the main verb ('I usually walk') but after the verb to be ('I am usually late').",
+      "citation": "https://en.wikipedia.org/wiki/Adverb",
+      "difficulty": "easy"
+    },
+    {
+      "category": "biology",
+      "rule": "Path of light through the eye",
+      "items": [
+        "cornea",
+        "pupil",
+        "lens",
+        "vitreous humour",
+        "retina",
+        "optic nerve"
+      ],
+      "reveal": "The cornea does most of the focusing and the lens fine-tunes it. The image lands upside down on the retina and the brain turns it over.",
+      "citation": "https://en.wikipedia.org/wiki/Human_eye",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Europe from Napoleon to Bismarck, earliest to latest",
+      "items": [
+        "Napoleon is crowned emperor",
+        "Battle of Trafalgar",
+        "Battle of Waterloo",
+        "revolutions sweep across Europe",
+        "the Kingdom of Italy is proclaimed",
+        "the German Empire is proclaimed"
+      ],
+      "reveal": "1804, 1805, 1815, 1848, 1861 and 1871.",
+      "citation": "https://en.wikipedia.org/wiki/19th_century",
+      "difficulty": "hard"
+    },
+    {
+      "category": "everyday",
+      "rule": "Planting a tree",
+      "items": [
+        "dig a wide hole",
+        "loosen the roots",
+        "set the tree at the right depth",
+        "fill the hole back in",
+        "firm the soil",
+        "water well",
+        "spread mulch"
+      ],
+      "reveal": "The hole should be two to three times wider than the root ball, but no deeper.",
+      "citation": "https://en.wikipedia.org/wiki/Tree_planting",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "rule": "Mountains by height, tallest to shortest",
+      "items": [
+        "Everest",
+        "K2",
+        "Aconcagua",
+        "Denali",
+        "Kilimanjaro",
+        "Mont Blanc",
+        "Mount Fuji"
+      ],
+      "reveal": "8,849, 8,611, 6,961, 6,190, 5,895, 4,806 and 3,776 metres.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Tiny things, smallest to largest",
+      "items": [
+        "atom",
+        "virus",
+        "bacterium",
+        "red blood cell",
+        "width of a human hair",
+        "head of a pin"
+      ],
+      "reveal": "About 0.1 nanometres, 100 nanometres, 2 micrometres, 7 micrometres, 70 micrometres and 1.5 millimetres.",
+      "citation": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Russian history, earliest to latest",
+      "items": [
+        "Peter the Great founds St Petersburg",
+        "Napoleon invades Russia",
+        "the serfs are freed",
+        "the October Revolution",
+        "the Soviet Union is founded",
+        "the Soviet Union is dissolved"
+      ],
+      "reveal": "1703, 1812, 1861, 1917, 1922 and 1991.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_Russia",
+      "difficulty": "hard"
+    },
+    {
+      "category": "arts",
+      "rule": "Musical notes by length, longest to shortest",
+      "items": [
+        "semibreve (whole note)",
+        "minim (half note)",
+        "crotchet (quarter note)",
+        "quaver (eighth note)",
+        "semiquaver (sixteenth note)"
+      ],
+      "reveal": "Each note lasts half as long as the one before it.",
+      "citation": "https://en.wikipedia.org/wiki/Note_value",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making cheddar cheese",
+      "items": [
+        "warm the milk and add starter culture",
+        "add rennet",
+        "cut the curd",
+        "drain off the whey",
+        "press the curd into a mould",
+        "age the cheese"
+      ],
+      "reveal": "Rennet sets the milk into curd. Cheddar is aged from three months to two years or more.",
+      "citation": "https://en.wikipedia.org/wiki/Cheesemaking",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "Path of urine out of the body",
+      "items": [
+        "kidney",
+        "ureter",
+        "bladder",
+        "urethra"
+      ],
+      "reveal": "The kidneys filter about 180 litres of fluid from the blood each day and return almost all of it. Only one to two litres leave as urine.",
+      "citation": "https://en.wikipedia.org/wiki/Urinary_system",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Chinese dynasties, earliest to latest",
+      "items": [
+        "Qin",
+        "Han",
+        "Tang",
+        "Song",
+        "Yuan",
+        "Ming",
+        "Qing"
+      ],
+      "reveal": "Qin unified China in 221 BC. Han followed in 202 BC, Tang in 618, Song in 960, the Mongol Yuan in 1271, Ming in 1368 and Qing in 1644, lasting until 1912.",
+      "citation": "https://en.wikipedia.org/wiki/Dynasties_of_China",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Distance from Earth, nearest to farthest",
+      "items": [
+        "the Moon",
+        "the Sun",
+        "Jupiter",
+        "Pluto",
+        "Voyager 1",
+        "Proxima Centauri",
+        "Andromeda Galaxy"
+      ],
+      "reveal": "Light takes 1.3 seconds from the Moon, 8 minutes from the Sun and almost a day from Voyager 1. From Proxima Centauri it takes 4.2 years, and from Andromeda 2.5 million years.",
+      "citation": "https://en.wikipedia.org/wiki/Cosmic_distance_ladder",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Temperature words, coldest to hottest",
+      "items": [
+        "freezing",
+        "cold",
+        "cool",
+        "warm",
+        "hot",
+        "boiling"
+      ],
+      "reveal": "Cool and warm are the mild pair, cold and hot the strong pair, and freezing and boiling the extremes.",
+      "citation": "https://en.wikipedia.org/wiki/Opposite_(semantics)",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "rule": "Golf scores on one hole, best to worst",
+      "items": [
+        "albatross",
+        "eagle",
+        "birdie",
+        "par",
+        "bogey",
+        "double bogey"
+      ],
+      "reveal": "Three under par, two under, one under, level, one over and two over.",
+      "citation": "https://en.wikipedia.org/wiki/Par_(score)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "Wedding anniversaries, earliest to latest",
+      "items": [
+        "paper",
+        "tin",
+        "silver",
+        "pearl",
+        "ruby",
+        "gold",
+        "diamond"
+      ],
+      "reveal": "1, 10, 25, 30, 40, 50 and 60 years.",
+      "citation": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Angles, smallest to largest",
+      "items": [
+        "acute",
+        "right",
+        "obtuse",
+        "straight",
+        "reflex",
+        "full turn"
+      ],
+      "reveal": "Less than 90°, exactly 90°, between 90° and 180°, exactly 180°, more than 180°, and 360°.",
+      "citation": "https://en.wikipedia.org/wiki/Angle",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Length of pregnancy, shortest to longest",
+      "items": [
+        "mouse",
+        "rabbit",
+        "dog",
+        "human",
+        "horse",
+        "African elephant"
+      ],
+      "reveal": "About 20, 31, 63, 280, 340 and 645 days. The elephant's 22 months is the longest of any land animal.",
+      "citation": "https://en.wikipedia.org/wiki/Gestation",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making butter",
+      "items": [
+        "let the cream rise from the milk",
+        "churn the cream",
+        "pour off the buttermilk",
+        "wash the butter",
+        "work in the salt",
+        "shape it into a block"
+      ],
+      "reveal": "Churning breaks the fat globules so that they stick together. Washing removes buttermilk, which would turn the butter sour.",
+      "citation": "https://en.wikipedia.org/wiki/Butter",
+      "difficulty": "easy"
+    },
+    {
+      "category": "arts",
+      "rule": "Musical tempo, slowest to fastest",
+      "items": [
+        "largo",
+        "adagio",
+        "andante",
+        "moderato",
+        "allegro",
+        "presto"
+      ],
+      "reveal": "Italian for broad, at ease, walking, moderate, cheerful and quick.",
+      "citation": "https://en.wikipedia.org/wiki/Tempo",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "Ages of human history, earliest to latest",
+      "items": [
+        "Old Stone Age",
+        "New Stone Age",
+        "Bronze Age",
+        "Iron Age",
+        "Middle Ages",
+        "Renaissance",
+        "Industrial Age"
+      ],
+      "reveal": "Stone tools came first, then farming in the New Stone Age, then bronze and iron. In Europe the Middle Ages ran from about 500 to 1500.",
+      "citation": "https://en.wikipedia.org/wiki/Three-age_system",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Structures of the cosmos, smallest to largest",
+      "items": [
+        "planet",
+        "star",
+        "planetary system",
+        "galaxy",
+        "galaxy cluster",
+        "supercluster",
+        "observable universe"
+      ],
+      "reveal": "Earth, the Sun, the Solar System and the Milky Way, then clusters such as Virgo, superclusters such as Laniakea, and finally everything we can see.",
+      "citation": "https://en.wikipedia.org/wiki/Location_of_Earth",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "rule": "Cities from north to south",
+      "items": [
+        "Reykjavík",
+        "Oslo",
+        "London",
+        "Madrid",
+        "Cairo",
+        "Nairobi",
+        "Cape Town"
+      ],
+      "reveal": "From 64° north to 34° south. Nairobi lies just over one degree south of the equator.",
+      "citation": "https://en.wikipedia.org/wiki/Latitude",
+      "difficulty": "medium"
+    },
+    {
+      "category": "everyday",
+      "rule": "Getting a job",
+      "items": [
+        "find a vacancy",
+        "send your CV and application",
+        "go to the interview",
+        "receive an offer",
+        "sign the contract",
+        "start work"
+      ],
+      "reveal": "Most employers decide whom to interview from the CV alone, often after less than a minute of reading.",
+      "citation": "https://en.wikipedia.org/wiki/Job_hunting",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Milestones of land transport, earliest to latest",
+      "items": [
+        "first public steam railway",
+        "London Underground opens",
+        "Benz patents the motor car",
+        "Ford Model T goes on sale",
+        "Japan's first bullet train",
+        "Channel Tunnel opens"
+      ],
+      "reveal": "1825, 1863, 1886, 1908, 1964 and 1994.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_transport",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Lifespan, shortest to longest",
+      "items": [
+        "adult mayfly",
+        "house mouse",
+        "dog",
+        "horse",
+        "human",
+        "Galápagos tortoise",
+        "Greenland shark"
+      ],
+      "reveal": "About a day, 2 years, 12 years, 25 to 30 years, 73 years, more than 100 years and at least 250 years.",
+      "citation": "https://en.wikipedia.org/wiki/Maximum_life_span",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Words of likelihood, least to most likely",
+      "items": [
+        "impossible",
+        "unlikely",
+        "even chance",
+        "likely",
+        "certain"
+      ],
+      "reveal": "In mathematics these run from a probability of 0 for impossible, through one half for an even chance, to 1 for certain.",
+      "citation": "https://en.wikipedia.org/wiki/Probability",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Noble gases, lightest to heaviest",
+      "items": [
+        "helium",
+        "neon",
+        "argon",
+        "krypton",
+        "xenon",
+        "radon"
+      ],
+      "reveal": "Atomic numbers 2, 10, 18, 36, 54 and 86. All have full outer electron shells, which is why they barely react.",
+      "citation": "https://en.wikipedia.org/wiki/Noble_gas",
+      "difficulty": "hard"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making an omelette",
+      "items": [
+        "beat the eggs",
+        "pour them into the hot buttered pan",
+        "stir gently as they set",
+        "add the filling",
+        "fold it over",
+        "slide it onto a plate"
+      ],
+      "reveal": "A classic French omelette takes less than a minute in the pan and should stay soft inside.",
+      "citation": "https://en.wikipedia.org/wiki/Omelette",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "rule": "Boxing weight classes, lightest to heaviest",
+      "items": [
+        "flyweight",
+        "bantamweight",
+        "featherweight",
+        "lightweight",
+        "welterweight",
+        "middleweight",
+        "heavyweight"
+      ],
+      "reveal": "The limits are 112, 118, 126, 135, 147 and 160 pounds. Heavyweight has no upper limit.",
+      "citation": "https://en.wikipedia.org/wiki/Weight_class_(boxing)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "arts",
+      "rule": "Musical dynamics, quietest to loudest",
+      "items": [
+        "pianissimo",
+        "piano",
+        "mezzo-piano",
+        "mezzo-forte",
+        "forte",
+        "fortissimo"
+      ],
+      "reveal": "Written pp, p, mp, mf, f and ff. The piano's full name, pianoforte, means soft-loud.",
+      "citation": "https://en.wikipedia.org/wiki/Dynamics_(music)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Countries by year of independence, earliest first",
+      "items": [
+        "United States",
+        "Brazil",
+        "India",
+        "Ghana",
+        "Algeria",
+        "Bangladesh",
+        "South Sudan"
+      ],
+      "reveal": "1776, 1822, 1947, 1957, 1962, 1971 and 2011. South Sudan is the newest country that is a member of the United Nations.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "Days of celebration through the year",
+      "items": [
+        "New Year's Day",
+        "Valentine's Day",
+        "St Patrick's Day",
+        "April Fools' Day",
+        "Halloween",
+        "Christmas Day"
+      ],
+      "reveal": "1 January, 14 February, 17 March, 1 April, 31 October and 25 December.",
+      "citation": "https://en.wikipedia.org/wiki/Holiday",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Phases of the Moon, starting at new moon",
+      "items": [
+        "new moon",
+        "waxing crescent",
+        "first quarter",
+        "waxing gibbous",
+        "full moon",
+        "waning gibbous",
+        "last quarter",
+        "waning crescent"
+      ],
+      "reveal": "The whole cycle takes 29.5 days. Waxing means growing, waning means shrinking, and gibbous means more than half lit.",
+      "citation": "https://en.wikipedia.org/wiki/Lunar_phase",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Land animals by weight, lightest to heaviest",
+      "items": [
+        "house mouse",
+        "domestic cat",
+        "grey wolf",
+        "lion",
+        "polar bear",
+        "hippopotamus",
+        "African elephant"
+      ],
+      "reveal": "About 20 g, 4.5 kg, 40 kg, 190 kg, 450 kg, 1,500 kg and 6,000 kg.",
+      "citation": "https://en.wikipedia.org/wiki/Largest_and_heaviest_animals",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making jam",
+      "items": [
+        "prepare the fruit",
+        "simmer it until soft",
+        "add the sugar and let it dissolve",
+        "boil hard to setting point",
+        "skim off the scum",
+        "pour into warm sterilised jars"
+      ],
+      "reveal": "Jam sets at about 105 °C, when pectin, sugar and acid form a gel.",
+      "citation": "https://en.wikipedia.org/wiki/Fruit_preserves",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Order of operations",
+      "items": [
+        "brackets",
+        "powers",
+        "multiplication and division",
+        "addition and subtraction"
+      ],
+      "reveal": "Remembered as BODMAS or PEMDAS.",
+      "citation": "https://en.wikipedia.org/wiki/Order_of_operations",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "The story of writing, earliest to latest",
+      "items": [
+        "cuneiform writing",
+        "the Phoenician alphabet",
+        "paper is invented in China",
+        "the Diamond Sutra is printed",
+        "the commercial typewriter",
+        "the ballpoint pen"
+      ],
+      "reveal": "About 3400 BC, 1050 BC, AD 105, AD 868, the 1870s and 1938. The Diamond Sutra is the oldest printed book that carries a date.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_writing",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "rule": "Cities from west to east, starting in California",
+      "items": [
+        "San Francisco",
+        "New York",
+        "London",
+        "Moscow",
+        "Delhi",
+        "Tokyo",
+        "Sydney"
+      ],
+      "reveal": "From 122° west to 151° east. London sits on the line from which longitude is counted.",
+      "citation": "https://en.wikipedia.org/wiki/Longitude",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Words for multiples, one to six",
+      "items": [
+        "single",
+        "double",
+        "triple",
+        "quadruple",
+        "quintuple",
+        "sextuple"
+      ],
+      "reveal": "They come from Latin, like the words for twins, triplets and quadruplets.",
+      "citation": "https://en.wikipedia.org/wiki/Numeral_(linguistics)",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Wind on the Beaufort scale, weakest to strongest",
+      "items": [
+        "calm",
+        "light breeze",
+        "moderate breeze",
+        "strong breeze",
+        "gale",
+        "storm",
+        "hurricane"
+      ],
+      "reveal": "Forces 0, 2, 4, 6, 8, 10 and 12. The scale was devised in 1805 by Francis Beaufort of the Royal Navy.",
+      "citation": "https://en.wikipedia.org/wiki/Beaufort_scale",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Sea animals by length, shortest to longest",
+      "items": [
+        "clownfish",
+        "green sea turtle",
+        "bottlenose dolphin",
+        "orca",
+        "humpback whale",
+        "blue whale"
+      ],
+      "reveal": "About 11 cm, 1.2 m, 3 m, 7 m, 14 m and 27 m. The blue whale is the largest animal known to have lived.",
+      "citation": "https://en.wikipedia.org/wiki/Blue_whale",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Singing voices, highest to lowest",
+      "items": [
+        "soprano",
+        "mezzo-soprano",
+        "contralto",
+        "tenor",
+        "baritone",
+        "bass"
+      ],
+      "reveal": "Three women's voices followed by three men's.",
+      "citation": "https://en.wikipedia.org/wiki/Voice_type",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "rule": "Balls by size, smallest to largest",
+      "items": [
+        "table tennis ball",
+        "golf ball",
+        "tennis ball",
+        "baseball",
+        "football (soccer ball)",
+        "basketball"
+      ],
+      "reveal": "40 mm, 42.7 mm, about 67 mm, about 74 mm, 22 cm and 24 cm across.",
+      "citation": "https://en.wikipedia.org/wiki/Ball",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Ways to pay, oldest invention first",
+      "items": [
+        "first metal coins",
+        "paper money in China",
+        "first European banknotes",
+        "first credit card",
+        "first cash machine",
+        "Bitcoin"
+      ],
+      "reveal": "Coins were struck in Lydia about 600 BC. Paper money spread in China about a thousand years ago, and Sweden printed Europe's first banknotes in 1661. Then came 1950, 1967 and 2009.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_money",
+      "difficulty": "medium"
+    },
+    {
+      "category": "everyday",
+      "rule": "Wrapping a present",
+      "items": [
+        "cut the paper to size",
+        "place the gift face down",
+        "fold the paper over and tape it",
+        "fold in the side flaps",
+        "tape the ends",
+        "add ribbon and a tag"
+      ],
+      "reveal": "Placing the gift face down hides the seam underneath.",
+      "citation": "https://en.wikipedia.org/wiki/Gift_wrapping",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making risotto",
+      "items": [
+        "soften the onion in butter",
+        "toast the rice",
+        "add the wine",
+        "add hot stock a ladle at a time",
+        "take the pan off the heat",
+        "beat in butter and cheese"
+      ],
+      "reveal": "Stirring rubs starch off the rice, which makes the creamy sauce. The final step is called mantecatura.",
+      "citation": "https://en.wikipedia.org/wiki/Risotto",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Coal by rank, youngest to oldest",
+      "items": [
+        "peat",
+        "lignite",
+        "sub-bituminous coal",
+        "bituminous coal",
+        "anthracite"
+      ],
+      "reveal": "Heat and pressure over millions of years squeeze out water and raise the carbon content, from about 60% in peat to around 90% in anthracite.",
+      "citation": "https://en.wikipedia.org/wiki/Coal",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "Great scientists by year of birth, earliest first",
+      "items": [
+        "Nicolaus Copernicus",
+        "Galileo Galilei",
+        "Isaac Newton",
+        "Charles Darwin",
+        "Marie Curie",
+        "Albert Einstein",
+        "Stephen Hawking"
+      ],
+      "reveal": "1473, 1564, 1643, 1809, 1867, 1879 and 1942. Hawking was born 300 years to the day after Galileo died.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_science",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "Parts of a web address, left to right",
+      "items": [
+        "protocol",
+        "subdomain",
+        "domain name",
+        "top-level domain",
+        "path"
+      ],
+      "reveal": "In https://www.example.com/page they are https, www, example, .com and /page.",
+      "citation": "https://en.wikipedia.org/wiki/URL",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "First appearance on Earth, earliest to latest",
+      "items": [
+        "bacteria",
+        "fish",
+        "amphibians",
+        "reptiles",
+        "dinosaurs",
+        "birds",
+        "modern humans"
+      ],
+      "reveal": "About 3.5 billion, 530 million, 370 million, 315 million, 235 million, 150 million and 300,000 years ago.",
+      "citation": "https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life",
+      "difficulty": "hard"
+    },
+    {
+      "category": "grammar",
+      "rule": "French days of the week, from Monday",
+      "items": [
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi",
+        "dimanche"
+      ],
+      "reveal": "Monday to Friday are named after the Moon, Mars, Mercury, Jupiter and Venus.",
+      "citation": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+      "difficulty": "easy"
+    },
+    {
+      "category": "science",
+      "rule": "Sounds, quietest to loudest",
+      "items": [
+        "rustling leaves",
+        "a whisper",
+        "normal conversation",
+        "vacuum cleaner",
+        "rock concert",
+        "jet engine at take-off"
+      ],
+      "reveal": "About 20, 30, 60, 75, 110 and 140 decibels. Every 10 decibels sounds roughly twice as loud.",
+      "citation": "https://en.wikipedia.org/wiki/Decibel",
+      "difficulty": "easy"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making a white sauce",
+      "items": [
+        "melt the butter",
+        "stir in the flour",
+        "cook the paste for a minute",
+        "add the milk a little at a time",
+        "simmer until thick",
+        "season"
+      ],
+      "reveal": "The butter and flour paste is called a roux. Adding the milk gradually keeps the sauce free of lumps.",
+      "citation": "https://en.wikipedia.org/wiki/B%C3%A9chamel_sauce",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Notes of the scale in sol-fa",
+      "items": [
+        "do",
+        "re",
+        "mi",
+        "fa",
+        "sol",
+        "la",
+        "ti"
+      ],
+      "reveal": "Most of the names come from the first syllables of the lines of a medieval Latin hymn.",
+      "citation": "https://en.wikipedia.org/wiki/Solf%C3%A8ge",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "rule": "Islands by area, largest to smallest",
+      "items": [
+        "Greenland",
+        "New Guinea",
+        "Borneo",
+        "Madagascar",
+        "Great Britain",
+        "Iceland",
+        "Sicily"
+      ],
+      "reveal": "2.13 million, 786,000, 743,000, 587,000, 209,000, 103,000 and 25,700 square kilometres.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "Firsts at the ends of the Earth, earliest to latest",
+      "items": [
+        "first ship through the Northwest Passage",
+        "South Pole reached",
+        "Everest climbed",
+        "bottom of the Mariana Trench reached",
+        "first solo non-stop voyage around the world",
+        "first non-stop balloon flight around the world"
+      ],
+      "reveal": "1906, 1911, 1953, 1960, 1969 and 1999.",
+      "citation": "https://en.wikipedia.org/wiki/Exploration",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "rule": "Players per team on the field, fewest to most",
+      "items": [
+        "basketball",
+        "ice hockey",
+        "netball",
+        "baseball",
+        "football",
+        "rugby union",
+        "Australian rules football"
+      ],
+      "reveal": "5, 6, 7, 9, 11, 15 and 18 players.",
+      "citation": "https://en.wikipedia.org/wiki/Team_sport",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Life cycle of a salmon",
+      "items": [
+        "egg",
+        "alevin",
+        "fry",
+        "parr",
+        "smolt",
+        "adult"
+      ],
+      "reveal": "An alevin still carries its yolk sac. A parr has dark bars on its sides for camouflage in the river, and a smolt turns silver before it leaves for the sea.",
+      "citation": "https://en.wikipedia.org/wiki/Salmon",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Density, lightest to heaviest",
+      "items": [
+        "cork",
+        "ice",
+        "water",
+        "aluminium",
+        "iron",
+        "lead",
+        "gold"
+      ],
+      "reveal": "0.24, 0.92, 1.0, 2.7, 7.9, 11.3 and 19.3 grams per cubic centimetre. Ice floats because it is less dense than water.",
+      "citation": "https://en.wikipedia.org/wiki/Density",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Sets of numbers, each one containing the last",
+      "items": [
+        "natural numbers",
+        "integers",
+        "rational numbers",
+        "real numbers",
+        "complex numbers"
+      ],
+      "reveal": "Integers add the negatives, rationals add fractions, reals add numbers like pi, and complex numbers add the square root of minus one.",
+      "citation": "https://en.wikipedia.org/wiki/Number",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "Medieval Europe, earliest to latest",
+      "items": [
+        "Charlemagne is crowned emperor",
+        "Norman Conquest of England",
+        "First Crusade is called",
+        "Magna Carta is sealed",
+        "the Black Death reaches Europe",
+        "fall of Constantinople"
+      ],
+      "reveal": "800, 1066, 1095, 1215, 1347 and 1453.",
+      "citation": "https://en.wikipedia.org/wiki/Middle_Ages",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making yoghurt",
+      "items": [
+        "heat the milk",
+        "let it cool until just warm",
+        "stir in live yoghurt",
+        "keep it warm for several hours",
+        "chill"
+      ],
+      "reveal": "Milk is heated to about 85 °C and cooled to about 43 °C. At that temperature the bacteria turn lactose into lactic acid.",
+      "citation": "https://en.wikipedia.org/wiki/Yogurt",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "Spanish months, from January",
+      "items": [
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio"
+      ],
+      "reveal": "In Spanish the months are written without a capital letter.",
+      "citation": "https://en.wikipedia.org/wiki/Spanish_language",
+      "difficulty": "easy"
+    },
+    {
+      "category": "everyday",
+      "rule": "Building a campfire",
+      "items": [
+        "clear a safe spot",
+        "lay the tinder",
+        "build kindling over it",
+        "light the tinder",
+        "add larger logs",
+        "put the fire out with water"
+      ],
+      "reveal": "Tinder catches a spark, kindling catches the tinder, and logs catch the kindling.",
+      "citation": "https://en.wikipedia.org/wiki/Campfire",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "Melting points, lowest to highest",
+      "items": [
+        "mercury",
+        "ice",
+        "lead",
+        "aluminium",
+        "gold",
+        "iron",
+        "tungsten"
+      ],
+      "reveal": "−39, 0, 328, 660, 1,064, 1,538 and 3,422 °C. Tungsten has the highest melting point of any metal.",
+      "citation": "https://en.wikipedia.org/wiki/Melting_point",
+      "difficulty": "hard"
+    },
+    {
+      "category": "arts",
+      "rule": "Strings of a violin, lowest to highest",
+      "items": [
+        "G",
+        "D",
+        "A",
+        "E"
+      ],
+      "reveal": "The strings are tuned a fifth apart. A viola has C, G, D and A.",
+      "citation": "https://en.wikipedia.org/wiki/Violin",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Human teeth, from the front of the mouth to the back",
+      "items": [
+        "central incisor",
+        "lateral incisor",
+        "canine",
+        "first premolar",
+        "first molar",
+        "wisdom tooth"
+      ],
+      "reveal": "Incisors cut, canines tear, premolars and molars grind. The wisdom tooth is the third molar and usually appears between the ages of 17 and 25.",
+      "citation": "https://en.wikipedia.org/wiki/Human_tooth",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "The twentieth century, earliest to latest",
+      "items": [
+        "the Titanic sinks",
+        "Wall Street Crash",
+        "coronation of Elizabeth II",
+        "assassination of John F. Kennedy",
+        "Chernobyl disaster",
+        "Nelson Mandela becomes president"
+      ],
+      "reveal": "1912, 1929, 1953, 1963, 1986 and 1994.",
+      "citation": "https://en.wikipedia.org/wiki/20th_century",
+      "difficulty": "medium"
+    },
+    {
+      "category": "mixed",
+      "rule": "Screen resolutions, lowest to highest",
+      "items": [
+        "standard definition",
+        "HD",
+        "Full HD",
+        "4K",
+        "8K"
+      ],
+      "reveal": "480, 720, 1,080, 2,160 and 4,320 lines of pixels.",
+      "citation": "https://en.wikipedia.org/wiki/Display_resolution",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "rule": "Lakes by area, largest to smallest",
+      "items": [
+        "Caspian Sea",
+        "Lake Superior",
+        "Lake Victoria",
+        "Lake Baikal",
+        "Lake Titicaca",
+        "Lake Geneva",
+        "Loch Ness"
+      ],
+      "reveal": "The Caspian Sea, at 371,000 square kilometres, is larger than Germany. Loch Ness covers only 56.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Gases in dry air, most to least abundant",
+      "items": [
+        "nitrogen",
+        "oxygen",
+        "argon",
+        "carbon dioxide",
+        "neon",
+        "helium"
+      ],
+      "reveal": "78%, 21%, 0.93%, 0.04%, 0.0018% and 0.0005% by volume.",
+      "citation": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "difficulty": "hard"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making chips the twice-fried way",
+      "items": [
+        "peel and cut the potatoes",
+        "rinse off the starch",
+        "dry them well",
+        "fry at a low heat",
+        "let them rest",
+        "fry again at a high heat",
+        "salt"
+      ],
+      "reveal": "The first fry cooks the potato through and the second makes it crisp.",
+      "citation": "https://en.wikipedia.org/wiki/French_fries",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "rule": "The parts of a triathlon",
+      "items": [
+        "swim",
+        "first transition",
+        "cycle",
+        "second transition",
+        "run"
+      ],
+      "reveal": "The Olympic distance is 1.5 km of swimming, 40 km of cycling and 10 km of running.",
+      "citation": "https://en.wikipedia.org/wiki/Triathlon",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Ancient Greece, earliest to latest",
+      "items": [
+        "first recorded Olympic Games",
+        "Battle of Marathon",
+        "Peloponnesian War begins",
+        "death of Socrates",
+        "death of Alexander the Great",
+        "Rome destroys Corinth"
+      ],
+      "reveal": "776 BC, 490 BC, 431 BC, 399 BC, 323 BC and 146 BC.",
+      "citation": "https://en.wikipedia.org/wiki/Ancient_Greece",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "Regions of the spine, from the top down",
+      "items": [
+        "cervical",
+        "thoracic",
+        "lumbar",
+        "sacrum",
+        "coccyx"
+      ],
+      "reveal": "Seven vertebrae in the neck, twelve in the chest and five in the lower back, then the fused sacrum and the tailbone.",
+      "citation": "https://en.wikipedia.org/wiki/Vertebral_column",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "The Greek alphabet, first six letters",
+      "items": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "epsilon",
+        "zeta"
+      ],
+      "reveal": "The word alphabet itself comes from the first two letters.",
+      "citation": "https://en.wikipedia.org/wiki/Greek_alphabet",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Major keys by number of sharps, none to five",
+      "items": [
+        "C",
+        "G",
+        "D",
+        "A",
+        "E",
+        "B"
+      ],
+      "reveal": "Each step around the circle of fifths adds one sharp.",
+      "citation": "https://en.wikipedia.org/wiki/Circle_of_fifths",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Moons of the Solar System, largest to smallest",
+      "items": [
+        "Ganymede",
+        "Titan",
+        "Callisto",
+        "Io",
+        "the Moon",
+        "Europa"
+      ],
+      "reveal": "5,268, 5,150, 4,821, 3,643, 3,475 and 3,122 km across. Ganymede and Titan are both larger than the planet Mercury.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_natural_satellites",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "rule": "Ways to store computer data, oldest to newest",
+      "items": [
+        "punched cards",
+        "magnetic tape",
+        "floppy disk",
+        "CD-ROM",
+        "DVD",
+        "USB flash drive"
+      ],
+      "reveal": "Punched cards counted the US census in 1890. Tape stored computer data from 1951. The floppy disk came in 1971, the CD-ROM in 1985, the DVD in 1996 and the USB stick in 2000.",
+      "citation": "https://en.wikipedia.org/wiki/Computer_data_storage",
+      "difficulty": "medium"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making meringues",
+      "items": [
+        "separate the eggs",
+        "whisk the whites to soft peaks",
+        "add the sugar a spoonful at a time",
+        "whisk until stiff and glossy",
+        "pipe onto a tray",
+        "bake low and slow",
+        "cool in the oven"
+      ],
+      "reveal": "Any trace of yolk or grease stops the whites from foaming.",
+      "citation": "https://en.wikipedia.org/wiki/Meringue",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "rule": "Bones of the leg, from hip to toes",
+      "items": [
+        "femur",
+        "kneecap",
+        "tibia",
+        "ankle bones",
+        "metatarsals",
+        "toe bones"
+      ],
+      "reveal": "The femur is the longest and strongest bone in the body. The foot alone holds 26 bones.",
+      "citation": "https://en.wikipedia.org/wiki/Human_leg",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "rule": "Fractions, smallest to largest",
+      "items": [
+        "one tenth",
+        "one eighth",
+        "one quarter",
+        "one third",
+        "one half",
+        "two thirds",
+        "three quarters"
+      ],
+      "reveal": "0.1, 0.125, 0.25, 0.333, 0.5, 0.667 and 0.75.",
+      "citation": "https://en.wikipedia.org/wiki/Fraction",
+      "difficulty": "easy"
+    },
+    {
+      "category": "everyday",
+      "rule": "Growing tomatoes",
+      "items": [
+        "sow the seeds indoors",
+        "move the seedlings into pots",
+        "harden the plants off",
+        "plant out after the last frost",
+        "tie the stems to canes",
+        "pick the fruit"
+      ],
+      "reveal": "Hardening off means putting the plants outside for a few hours a day, so that they get used to wind and cold.",
+      "citation": "https://en.wikipedia.org/wiki/Tomato",
+      "difficulty": "medium"
+    },
+    {
+      "category": "science",
+      "rule": "How a fossil forms",
+      "items": [
+        "an animal dies",
+        "sediment buries the body",
+        "minerals slowly replace the bone",
+        "rock layers are pushed up",
+        "erosion exposes the fossil"
+      ],
+      "reveal": "Quick burial is the key: it keeps scavengers and oxygen away. Only a tiny fraction of living things ever become fossils.",
+      "citation": "https://en.wikipedia.org/wiki/Fossil",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "rule": "Ways to listen to recorded music, oldest to newest",
+      "items": [
+        "phonograph cylinder",
+        "vinyl LP",
+        "cassette tape",
+        "compact disc",
+        "MP3 file",
+        "streaming service"
+      ],
+      "reveal": "1877, 1948, 1963, 1982, the mid-1990s and the 2000s.",
+      "citation": "https://en.wikipedia.org/wiki/Sound_recording_and_reproduction",
+      "difficulty": "easy"
+    },
+    {
+      "category": "mixed",
+      "rule": "First five books of the Bible",
+      "items": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy"
+      ],
+      "reveal": "Together they are called the Pentateuch, or the Torah in Judaism.",
+      "citation": "https://en.wikipedia.org/wiki/Torah",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "rule": "Countries by population, most to fewest",
+      "items": [
+        "India",
+        "United States",
+        "Brazil",
+        "Japan",
+        "Germany",
+        "Australia",
+        "Iceland"
+      ],
+      "reveal": "About 1.4 billion, 340 million, 210 million, 124 million, 84 million, 27 million and 390,000 people.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "rule": "Tennis Grand Slam tournaments through the year",
+      "items": [
+        "Australian Open",
+        "French Open",
+        "Wimbledon",
+        "US Open"
+      ],
+      "reveal": "January, May to June, July, and August to September.",
+      "citation": "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "grammar",
+      "rule": "The NATO spelling alphabet, A to F",
+      "items": [
+        "Alfa",
+        "Bravo",
+        "Charlie",
+        "Delta",
+        "Echo",
+        "Foxtrot"
+      ],
+      "reveal": "Alfa is spelled with an f so that speakers of every language pronounce it the same way.",
+      "citation": "https://en.wikipedia.org/wiki/NATO_phonetic_alphabet",
+      "difficulty": "medium"
+    },
+    {
+      "category": "arts",
+      "rule": "Shakespeare's seven ages of man",
+      "items": [
+        "infant",
+        "schoolboy",
+        "lover",
+        "soldier",
+        "justice",
+        "pantaloon",
+        "second childhood"
+      ],
+      "reveal": "From the speech by Jaques in As You Like It that compares the world to a stage.",
+      "citation": "https://en.wikipedia.org/wiki/All_the_world's_a_stage",
+      "difficulty": "hard"
+    },
+    {
+      "category": "cooking",
+      "rule": "Making custard ice cream",
+      "items": [
+        "heat the milk and cream",
+        "pour the hot milk onto the whisked yolks",
+        "cook until it coats a spoon",
+        "chill the custard",
+        "churn",
+        "freeze"
+      ],
+      "reveal": "Pouring the hot milk onto the yolks slowly is called tempering. It stops them from scrambling.",
+      "citation": "https://en.wikipedia.org/wiki/Ice_cream",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "rule": "Blood vessels, from the heart and back again",
+      "items": [
+        "aorta",
+        "arteries",
+        "arterioles",
+        "capillaries",
+        "venules",
+        "veins",
+        "vena cava"
+      ],
+      "reveal": "The vessels narrow until red blood cells pass in single file through the capillaries, where oxygen is handed over. Then they widen again on the way back.",
+      "citation": "https://en.wikipedia.org/wiki/Blood_vessel",
+      "difficulty": "hard"
+    },
+    {
+      "category": "science",
+      "rule": "Units of length, shortest to longest",
+      "items": [
+        "millimetre",
+        "centimetre",
+        "inch",
+        "foot",
+        "yard",
+        "metre",
+        "kilometre",
+        "mile"
+      ],
+      "reveal": "An inch is 2.54 cm, a foot 30.48 cm, a yard 91.44 cm and a mile 1.609 km.",
+      "citation": "https://en.wikipedia.org/wiki/Unit_of_length",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "rule": "Cameras, oldest invention first",
+      "items": [
+        "the daguerreotype",
+        "Kodak's roll-film camera",
+        "the 35 mm Leica",
+        "the Polaroid instant camera",
+        "the first digital camera",
+        "the first camera phone"
+      ],
+      "reveal": "1839, 1888, 1925, 1948, 1975 and 2000.",
+      "citation": "https://en.wikipedia.org/wiki/History_of_the_camera",
+      "difficulty": "hard"
     }
   ],
   "fermi": [
@@ -1648,6 +4120,1671 @@
       "reveal": "14 lines in three quatrains plus a couplet, rhymed abab cdcd efef gg. The turn — the argument's reversal — usually lands at line 9 or 13.",
       "citation": "https://www.britannica.com/",
       "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the Eiffel Tower, to its tip?",
+      "answer": 330,
+      "reveal": "The tower was 312 m tall when it opened in 1889. Aerials have raised it to 330 m, and on hot days the iron expands and it grows by up to 15 cm.",
+      "citation": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "difficulty": "easy"
+    },
+    {
+      "category": "space",
+      "units": "km",
+      "prompt": "What is the diameter of the Earth?",
+      "answer": 12742,
+      "reveal": "12,742 km on average. The Earth bulges slightly at the equator, where it is 43 km wider than from pole to pole.",
+      "citation": "https://en.wikipedia.org/wiki/Earth",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "weeks",
+      "prompt": "How long does a human pregnancy last?",
+      "answer": 40,
+      "reveal": "About 40 weeks, counted from the first day of the last period. That is 280 days.",
+      "citation": "https://en.wikipedia.org/wiki/Pregnancy",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "units": "km",
+      "prompt": "How long is a marathon?",
+      "answer": 42.195,
+      "reveal": "42.195 km. The odd distance comes from the 1908 London Olympics, where the race started at Windsor Castle and ended in front of the royal box.",
+      "citation": "https://en.wikipedia.org/wiki/Marathon",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "pieces",
+      "prompt": "How many pieces does each player have at the start of a game of chess?",
+      "answer": 16,
+      "reveal": "Sixteen: eight pawns, two rooks, two knights, two bishops, a queen and a king.",
+      "citation": "https://en.wikipedia.org/wiki/Chess",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How high is Mount Kilimanjaro?",
+      "answer": 5895,
+      "reveal": "5,895 m. It is the highest mountain in Africa and the highest free-standing mountain in the world.",
+      "citation": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "°F",
+      "prompt": "At what temperature does water boil, in degrees Fahrenheit?",
+      "answer": 212,
+      "reveal": "212 °F at sea level. It freezes at 32 °F, so there are 180 degrees between the two.",
+      "citation": "https://en.wikipedia.org/wiki/Fahrenheit",
+      "difficulty": "easy"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "How long did the Hundred Years' War last?",
+      "answer": 116,
+      "reveal": "116 years, from 1337 to 1453, with long truces in between.",
+      "citation": "https://en.wikipedia.org/wiki/Hundred_Years'_War",
+      "difficulty": "medium"
+    },
+    {
+      "category": "technology",
+      "units": "km/h",
+      "prompt": "What was the top speed of Concorde?",
+      "answer": 2180,
+      "reveal": "About 2,180 km/h, twice the speed of sound. London to New York took about three and a half hours.",
+      "citation": "https://en.wikipedia.org/wiki/Concorde",
+      "difficulty": "hard"
+    },
+    {
+      "category": "food",
+      "units": "kcal",
+      "prompt": "How many calories are in one gram of fat?",
+      "answer": 9,
+      "reveal": "Nine kilocalories. That is more than twice as many as in a gram of sugar or protein, which have four.",
+      "citation": "https://en.wikipedia.org/wiki/Food_energy",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "km",
+      "prompt": "What is the diameter of the Moon?",
+      "answer": 3474,
+      "reveal": "3,474 km, a little more than a quarter of the Earth's.",
+      "citation": "https://en.wikipedia.org/wiki/Moon",
+      "difficulty": "medium"
+    },
+    {
+      "category": "music",
+      "units": "Hz",
+      "prompt": "What is the frequency of the note A that orchestras tune to?",
+      "answer": 440,
+      "reveal": "440 hertz, the A above middle C. It became the international standard in 1955.",
+      "citation": "https://en.wikipedia.org/wiki/A440_(pitch_standard)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "units": "degrees",
+      "prompt": "What do the inside angles of a hexagon add up to?",
+      "answer": 720,
+      "reveal": "720 degrees. Every extra side adds 180: a triangle has 180, a square 360 and a pentagon 540.",
+      "citation": "https://en.wikipedia.org/wiki/Hexagon",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is the Channel Tunnel between England and France?",
+      "answer": 50.5,
+      "reveal": "About 50.5 km, of which 37.9 km lies under the sea: the longest undersea section of any tunnel in the world.",
+      "citation": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "months",
+      "prompt": "How long is an African elephant pregnant?",
+      "answer": 22,
+      "reveal": "About 22 months, the longest pregnancy of any land animal.",
+      "citation": "https://en.wikipedia.org/wiki/Elephant",
+      "difficulty": "hard"
+    },
+    {
+      "category": "art",
+      "units": "sonnets",
+      "prompt": "How many sonnets did Shakespeare publish?",
+      "answer": 154,
+      "reveal": "154, printed together in 1609.",
+      "citation": "https://en.wikipedia.org/wiki/Shakespeare's_sonnets",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "m",
+      "prompt": "How high is a basketball hoop above the floor?",
+      "answer": 3.05,
+      "reveal": "3.05 m, or exactly ten feet, the same as when the game was invented in 1891.",
+      "citation": "https://en.wikipedia.org/wiki/Basketball",
+      "difficulty": "medium"
+    },
+    {
+      "category": "language",
+      "units": "letters",
+      "prompt": "How many letters are in the Greek alphabet?",
+      "answer": 24,
+      "reveal": "24, from alpha to omega.",
+      "citation": "https://en.wikipedia.org/wiki/Greek_alphabet",
+      "difficulty": "medium"
+    },
+    {
+      "category": "time",
+      "units": "hours",
+      "prompt": "How many hours are in a week?",
+      "answer": 168,
+      "reveal": "168, which is 7 × 24.",
+      "citation": "https://en.wikipedia.org/wiki/Week",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "million km²",
+      "prompt": "How large is the Sahara desert?",
+      "answer": 9.2,
+      "reveal": "About 9.2 million square kilometres, nearly the size of the United States or China.",
+      "citation": "https://en.wikipedia.org/wiki/Sahara",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "billion years",
+      "prompt": "How old is the Earth?",
+      "answer": 4.54,
+      "reveal": "About 4.54 billion years. The age is measured from radioactive decay in meteorites and in the oldest rocks.",
+      "citation": "https://en.wikipedia.org/wiki/Age_of_Earth",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "units": "hearts",
+      "prompt": "How many hearts does an octopus have?",
+      "answer": 3,
+      "reveal": "Three. Two pump blood through the gills and one pumps it around the body. The blood is blue.",
+      "citation": "https://en.wikipedia.org/wiki/Octopus",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "dominoes",
+      "prompt": "How many dominoes are in a standard double-six set?",
+      "answer": 28,
+      "reveal": "28, one for every pair of numbers from blank to six, doubles included.",
+      "citation": "https://en.wikipedia.org/wiki/Dominoes",
+      "difficulty": "medium"
+    },
+    {
+      "category": "chemistry",
+      "units": "elements",
+      "prompt": "How many elements are in the periodic table?",
+      "answer": 118,
+      "reveal": "118 elements have been found or made. The heaviest, oganesson, was named in 2016.",
+      "citation": "https://en.wikipedia.org/wiki/Periodic_table",
+      "difficulty": "easy"
+    },
+    {
+      "category": "earth",
+      "units": "degrees below zero",
+      "prompt": "How cold was the lowest air temperature ever recorded on Earth, in °C?",
+      "answer": 89.2,
+      "reveal": "−89.2 °C, at the Vostok research station in Antarctica on 21 July 1983.",
+      "citation": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
+      "difficulty": "hard"
+    },
+    {
+      "category": "society",
+      "units": "members",
+      "prompt": "How many members sit in the British House of Commons?",
+      "answer": 650,
+      "reveal": "650, one for each constituency.",
+      "citation": "https://en.wikipedia.org/wiki/House_of_Commons_of_the_United_Kingdom",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How deep is Lake Baikal, the deepest lake in the world?",
+      "answer": 1642,
+      "reveal": "1,642 m at its deepest point. It holds about a fifth of all the unfrozen fresh water on the Earth's surface.",
+      "citation": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "m",
+      "prompt": "How far from the goal line is the penalty spot in football?",
+      "answer": 11,
+      "reveal": "11 m, or twelve yards.",
+      "citation": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "degrees below zero",
+      "prompt": "How far below zero is the temperature at which Celsius and Fahrenheit show the same number?",
+      "answer": 40,
+      "reveal": "At 40 below zero the two scales meet: −40 °C is exactly −40 °F.",
+      "citation": "https://en.wikipedia.org/wiki/Fahrenheit",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "How long did Queen Victoria reign?",
+      "answer": 63,
+      "reveal": "63 years and seven months, from 1837 to 1901.",
+      "citation": "https://en.wikipedia.org/wiki/Queen_Victoria",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "km/h",
+      "prompt": "How fast does the International Space Station travel?",
+      "answer": 28000,
+      "reveal": "About 28,000 km/h. The crew see a sunrise or a sunset every 45 minutes.",
+      "citation": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "countries",
+      "prompt": "How many countries are there in Africa?",
+      "answer": 54,
+      "reveal": "54 countries are members of the United Nations, more than on any other continent.",
+      "citation": "https://en.wikipedia.org/wiki/Africa",
+      "difficulty": "easy"
+    },
+    {
+      "category": "technology",
+      "units": "pixels",
+      "prompt": "How many pixels wide is a 4K television picture?",
+      "answer": 3840,
+      "reveal": "3,840 pixels wide and 2,160 high: four times as many pixels as Full HD.",
+      "citation": "https://en.wikipedia.org/wiki/4K_resolution",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "ribs",
+      "prompt": "How many ribs does a human have?",
+      "answer": 24,
+      "reveal": "24, in twelve pairs. Men and women have the same number.",
+      "citation": "https://en.wikipedia.org/wiki/Rib_cage",
+      "difficulty": "easy"
+    },
+    {
+      "category": "food",
+      "units": "kcal",
+      "prompt": "How many calories are in one gram of pure alcohol?",
+      "answer": 7,
+      "reveal": "Seven kilocalories, almost as many as in a gram of fat.",
+      "citation": "https://en.wikipedia.org/wiki/Food_energy",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "time zones",
+      "prompt": "How many time zones does Russia have?",
+      "answer": 11,
+      "reveal": "Eleven, from Kaliningrad on the Baltic to Kamchatka on the Pacific. When it is breakfast time at one end, it is evening at the other.",
+      "citation": "https://en.wikipedia.org/wiki/Time_in_Russia",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "minutes",
+      "prompt": "How long does sunlight take to reach the Earth?",
+      "answer": 8.3,
+      "reveal": "About 8 minutes and 20 seconds to cross 150 million km.",
+      "citation": "https://en.wikipedia.org/wiki/Sun",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "holes",
+      "prompt": "How many holes are in a full round of golf?",
+      "answer": 18,
+      "reveal": "18. The number was set at St Andrews in Scotland in 1764.",
+      "citation": "https://en.wikipedia.org/wiki/Golf",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "cards",
+      "prompt": "How many cards are in a standard pack, without the jokers?",
+      "answer": 52,
+      "reveal": "52: thirteen in each of four suits.",
+      "citation": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+      "difficulty": "easy"
+    },
+    {
+      "category": "music",
+      "units": "symphonies",
+      "prompt": "How many symphonies did Beethoven complete?",
+      "answer": 9,
+      "reveal": "Nine. He was almost completely deaf when he wrote the last one.",
+      "citation": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "difficulty": "easy"
+    },
+    {
+      "category": "maths",
+      "units": "faces",
+      "prompt": "How many faces does an icosahedron have?",
+      "answer": 20,
+      "reveal": "Twenty, each one a triangle. It is the shape of a twenty-sided die.",
+      "citation": "https://en.wikipedia.org/wiki/Regular_icosahedron",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How high is Angel Falls, the tallest waterfall in the world?",
+      "answer": 979,
+      "reveal": "979 m, in Venezuela, with a single unbroken plunge of 807 m.",
+      "citation": "https://en.wikipedia.org/wiki/Angel_Falls",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "units": "vertebrae",
+      "prompt": "How many vertebrae is a human born with?",
+      "answer": 33,
+      "reveal": "33. Nine of them fuse during growth to form the sacrum and the tailbone, which leaves 24 separate ones in an adult.",
+      "citation": "https://en.wikipedia.org/wiki/Vertebral_column",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "days",
+      "prompt": "How long is a year on Mars, in Earth days?",
+      "answer": 687,
+      "reveal": "687 Earth days, almost two of our years.",
+      "citation": "https://en.wikipedia.org/wiki/Mars",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is the Great Barrier Reef?",
+      "answer": 2300,
+      "reveal": "About 2,300 km along the coast of Queensland. It is the largest structure built by living things.",
+      "citation": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "m/s",
+      "prompt": "How fast does sound travel in water?",
+      "answer": 1480,
+      "reveal": "About 1,480 m/s, more than four times as fast as in air.",
+      "citation": "https://en.wikipedia.org/wiki/Speed_of_sound",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "How long did Queen Elizabeth II reign?",
+      "answer": 70,
+      "reveal": "70 years and 214 days, the longest reign of any British monarch.",
+      "citation": "https://en.wikipedia.org/wiki/Elizabeth_II",
+      "difficulty": "medium"
+    },
+    {
+      "category": "art",
+      "units": "books",
+      "prompt": "How many books are in the Protestant Bible?",
+      "answer": 66,
+      "reveal": "66: 39 in the Old Testament and 27 in the New.",
+      "citation": "https://en.wikipedia.org/wiki/Protestant_Bible",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "points",
+      "prompt": "What is the highest possible break in snooker?",
+      "answer": 147,
+      "reveal": "147: fifteen reds, each followed by the black, and then all six colours.",
+      "citation": "https://en.wikipedia.org/wiki/Maximum_break",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "bones",
+      "prompt": "How many bones are in a giraffe's neck?",
+      "answer": 7,
+      "reveal": "Seven, the same number as in a human neck. Each one can be more than 25 cm long.",
+      "citation": "https://en.wikipedia.org/wiki/Giraffe",
+      "difficulty": "easy"
+    },
+    {
+      "category": "technology",
+      "units": "characters",
+      "prompt": "How long could a tweet be when Twitter began?",
+      "answer": 140,
+      "reveal": "140 characters, so that a tweet fitted inside one text message with room for the sender's name. The limit was doubled in 2017.",
+      "citation": "https://en.wikipedia.org/wiki/Twitter",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the Statue of Liberty, from the ground to the tip of the torch?",
+      "answer": 93,
+      "reveal": "93 m with its pedestal. The copper statue alone is 46 m tall.",
+      "citation": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "people",
+      "prompt": "How many people have walked on the Moon?",
+      "answer": 12,
+      "reveal": "Twelve, all American men, on six Apollo missions between 1969 and 1972.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_Apollo_astronauts",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "squares",
+      "prompt": "How many squares are on a Scrabble board?",
+      "answer": 225,
+      "reveal": "225, in a grid of 15 by 15.",
+      "citation": "https://en.wikipedia.org/wiki/Scrabble",
+      "difficulty": "hard"
+    },
+    {
+      "category": "language",
+      "units": "letters",
+      "prompt": "How many letters does the Russian language use?",
+      "answer": 33,
+      "reveal": "33: ten vowels, twenty-one consonants and two signs that have no sound of their own.",
+      "citation": "https://en.wikipedia.org/wiki/Russian_alphabet",
+      "difficulty": "hard"
+    },
+    {
+      "category": "time",
+      "units": "seconds",
+      "prompt": "How many seconds are in a day?",
+      "answer": 86400,
+      "reveal": "86,400, which is 24 × 60 × 60.",
+      "citation": "https://en.wikipedia.org/wiki/Day",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is the Panama Canal?",
+      "answer": 82,
+      "reveal": "82 km from the Atlantic to the Pacific. It saves ships a voyage of thousands of kilometres around Cape Horn.",
+      "citation": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "difficulty": "medium"
+    },
+    {
+      "category": "food",
+      "units": "teaspoons",
+      "prompt": "How many teaspoons make one tablespoon?",
+      "answer": 3,
+      "reveal": "Three. A teaspoon holds about 5 ml and a tablespoon about 15 ml.",
+      "citation": "https://en.wikipedia.org/wiki/Tablespoon",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "units": "points",
+      "prompt": "What is a perfect score in ten-pin bowling?",
+      "answer": 300,
+      "reveal": "300, from twelve strikes in a row.",
+      "citation": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "teeth",
+      "prompt": "How many teeth does an adult dog have?",
+      "answer": 42,
+      "reveal": "42. Puppies have 28 milk teeth.",
+      "citation": "https://en.wikipedia.org/wiki/Dog",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "years",
+      "prompt": "How often does Halley's Comet return?",
+      "answer": 76,
+      "reveal": "About every 76 years. It was last seen in 1986 and will be back in 2061.",
+      "citation": "https://en.wikipedia.org/wiki/Halley's_Comet",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is the Suez Canal?",
+      "answer": 193,
+      "reveal": "193 km from the Mediterranean to the Red Sea. It has no locks at all, because the two seas are at almost the same level.",
+      "citation": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "V",
+      "prompt": "What is the mains voltage in most of Europe?",
+      "answer": 230,
+      "reveal": "230 volts at 50 hertz. North America uses 120 volts at 60 hertz.",
+      "citation": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "How long did Louis XIV rule France?",
+      "answer": 72,
+      "reveal": "72 years and 110 days, the longest reign of any monarch of a sovereign country. He became king at the age of four.",
+      "citation": "https://en.wikipedia.org/wiki/Louis_XIV",
+      "difficulty": "hard"
+    },
+    {
+      "category": "music",
+      "units": "symphonies",
+      "prompt": "How many numbered symphonies did Haydn write?",
+      "answer": 104,
+      "reveal": "104. He is often called the father of the symphony.",
+      "citation": "https://en.wikipedia.org/wiki/List_of_symphonies_by_Joseph_Haydn",
+      "difficulty": "hard"
+    },
+    {
+      "category": "maths",
+      "units": "edges",
+      "prompt": "How many edges does a cube have?",
+      "answer": 12,
+      "reveal": "Twelve edges, eight corners and six faces.",
+      "citation": "https://en.wikipedia.org/wiki/Cube",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the Great Pyramid of Giza today?",
+      "answer": 138.5,
+      "reveal": "It was 146.6 m tall when it was finished about 4,500 years ago. It has lost its smooth outer casing and its capstone, and now stands 138.5 m tall.",
+      "citation": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "degrees",
+      "prompt": "By how many degrees is the Earth's axis tilted?",
+      "answer": 23.4,
+      "reveal": "About 23.4 degrees. The tilt, not the distance from the Sun, gives us the seasons.",
+      "citation": "https://en.wikipedia.org/wiki/Axial_tilt",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "bones",
+      "prompt": "How many bones are in a human hand, including the wrist?",
+      "answer": 27,
+      "reveal": "27: eight in the wrist, five in the palm and fourteen in the fingers and thumb.",
+      "citation": "https://en.wikipedia.org/wiki/Hand",
+      "difficulty": "medium"
+    },
+    {
+      "category": "games",
+      "units": "tiles",
+      "prompt": "How many letter tiles are in an English Scrabble set?",
+      "answer": 100,
+      "reveal": "100, including two blanks. There are twelve Es but only one Q and one Z.",
+      "citation": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions",
+      "difficulty": "medium"
+    },
+    {
+      "category": "chemistry",
+      "units": "°C",
+      "prompt": "At what temperature does gold melt?",
+      "answer": 1064,
+      "reveal": "1,064 °C. Iron needs 1,538 °C.",
+      "citation": "https://en.wikipedia.org/wiki/Gold",
+      "difficulty": "hard"
+    },
+    {
+      "category": "earth",
+      "units": "°C",
+      "prompt": "How hot was the highest air temperature ever recorded on Earth?",
+      "answer": 56.7,
+      "reveal": "56.7 °C, at Furnace Creek in Death Valley, California, on 10 July 1913.",
+      "citation": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth",
+      "difficulty": "medium"
+    },
+    {
+      "category": "society",
+      "units": "members",
+      "prompt": "How many members sit in the United States House of Representatives?",
+      "answer": 435,
+      "reveal": "435, a number fixed by law in 1911. The Senate has 100.",
+      "citation": "https://en.wikipedia.org/wiki/United_States_House_of_Representatives",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "stages",
+      "prompt": "How many stages does the Tour de France have?",
+      "answer": 21,
+      "reveal": "21 stages over 23 days, covering about 3,500 km.",
+      "citation": "https://en.wikipedia.org/wiki/Tour_de_France",
+      "difficulty": "medium"
+    },
+    {
+      "category": "technology",
+      "units": "km/h",
+      "prompt": "What is the land speed record?",
+      "answer": 1228,
+      "reveal": "1,228 km/h, set by the jet car ThrustSSC in 1997. It was the first car to break the sound barrier.",
+      "citation": "https://en.wikipedia.org/wiki/Land_speed_record",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "countries",
+      "prompt": "How many countries share a land border with China?",
+      "answer": 14,
+      "reveal": "Fourteen, as many as Russia. No other country has more neighbours.",
+      "citation": "https://en.wikipedia.org/wiki/Borders_of_China",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "years",
+      "prompt": "How long does Saturn take to go once around the Sun?",
+      "answer": 29.5,
+      "reveal": "About 29.5 Earth years.",
+      "citation": "https://en.wikipedia.org/wiki/Saturn",
+      "difficulty": "hard"
+    },
+    {
+      "category": "art",
+      "units": "chapters",
+      "prompt": "How many chapters does the Quran have?",
+      "answer": 114,
+      "reveal": "114 chapters, called surahs, of very different lengths.",
+      "citation": "https://en.wikipedia.org/wiki/Quran",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "units": "bones",
+      "prompt": "How many bones are in a human skull?",
+      "answer": 22,
+      "reveal": "22: eight around the brain and fourteen in the face. Only the lower jaw can move.",
+      "citation": "https://en.wikipedia.org/wiki/Skull",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How high is Mount Fuji?",
+      "answer": 3776,
+      "reveal": "3,776 m. Japan's highest mountain is a volcano that last erupted in 1707.",
+      "citation": "https://en.wikipedia.org/wiki/Mount_Fuji",
+      "difficulty": "medium"
+    },
+    {
+      "category": "food",
+      "units": "ml",
+      "prompt": "How much does a standard bottle of wine hold?",
+      "answer": 750,
+      "reveal": "750 ml. A magnum holds twice as much.",
+      "citation": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "difficulty": "easy"
+    },
+    {
+      "category": "sports",
+      "units": "kg",
+      "prompt": "How heavy is the men's shot in the shot put?",
+      "answer": 7.26,
+      "reveal": "7.26 kg, or 16 pounds. The women's shot weighs 4 kg.",
+      "citation": "https://en.wikipedia.org/wiki/Shot_put",
+      "difficulty": "hard"
+    },
+    {
+      "category": "physics",
+      "units": "hPa",
+      "prompt": "What is normal air pressure at sea level?",
+      "answer": 1013,
+      "reveal": "1,013.25 hectopascals, also called one atmosphere.",
+      "citation": "https://en.wikipedia.org/wiki/Atmospheric_pressure",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "wives",
+      "prompt": "How many wives did Henry VIII have?",
+      "answer": 6,
+      "reveal": "Six: divorced, beheaded, died, divorced, beheaded, survived.",
+      "citation": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is the Trans-Siberian Railway from Moscow to Vladivostok?",
+      "answer": 9289,
+      "reveal": "9,289 km, the longest railway line in the world. The journey takes about seven days.",
+      "citation": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "%",
+      "prompt": "How strong is gravity on the Moon, compared with gravity on Earth?",
+      "answer": 16.5,
+      "reveal": "About 16.5%, or one sixth. A person who weighs 60 kg on Earth would feel like 10 kg.",
+      "citation": "https://en.wikipedia.org/wiki/Moon",
+      "difficulty": "medium"
+    },
+    {
+      "category": "games",
+      "units": "spaces",
+      "prompt": "How many spaces are on a Monopoly board?",
+      "answer": 40,
+      "reveal": "40: 28 properties and 12 others such as Go, Jail and Chance.",
+      "citation": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "billion base pairs",
+      "prompt": "How many base pairs are in the human genome?",
+      "answer": 3.1,
+      "reveal": "About 3.1 billion pairs of the letters A, T, C and G in one set of chromosomes. Stretched out, the DNA in a single cell would be about two metres long.",
+      "citation": "https://en.wikipedia.org/wiki/Human_genome",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "stations",
+      "prompt": "How many stations are there on the London Underground?",
+      "answer": 272,
+      "reveal": "272 stations on eleven lines. Less than half of the network is actually underground.",
+      "citation": "https://en.wikipedia.org/wiki/London_Underground",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "constellations",
+      "prompt": "How many constellations are officially recognised?",
+      "answer": 88,
+      "reveal": "88, fixed by the International Astronomical Union in 1922. Together they cover the whole sky.",
+      "citation": "https://en.wikipedia.org/wiki/IAU_designated_constellations",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "m",
+      "prompt": "How long is a cricket pitch between the wickets?",
+      "answer": 20.12,
+      "reveal": "20.12 m, or 22 yards. That is one chain, an old unit for measuring land.",
+      "citation": "https://en.wikipedia.org/wiki/Cricket_pitch",
+      "difficulty": "hard"
+    },
+    {
+      "category": "technology",
+      "units": "km/h",
+      "prompt": "How fast was the fastest train ever, a Japanese maglev?",
+      "answer": 603,
+      "reveal": "603 km/h, reached on a test track in 2015.",
+      "citation": "https://en.wikipedia.org/wiki/Railway_speed_record",
+      "difficulty": "hard"
+    },
+    {
+      "category": "music",
+      "units": "strings",
+      "prompt": "How many strings does a concert harp have?",
+      "answer": 47,
+      "reveal": "47 strings and seven pedals. The C strings are red and the F strings black or blue, so that the player can find them.",
+      "citation": "https://en.wikipedia.org/wiki/Pedal_harp",
+      "difficulty": "hard"
+    },
+    {
+      "category": "maths",
+      "units": "zeros",
+      "prompt": "How many zeros are in a googol?",
+      "answer": 100,
+      "reveal": "One hundred. The search engine Google was named after it, with a different spelling.",
+      "citation": "https://en.wikipedia.org/wiki/Googol",
+      "difficulty": "medium"
+    },
+    {
+      "category": "language",
+      "units": "letters",
+      "prompt": "Hawaiian is written with how many letters?",
+      "answer": 13,
+      "reveal": "13: five vowels and eight consonants. One of the consonants is the ʻokina, a mark for a catch in the throat.",
+      "citation": "https://en.wikipedia.org/wiki/Hawaiian_alphabet",
+      "difficulty": "hard"
+    },
+    {
+      "category": "time",
+      "units": "minutes",
+      "prompt": "A week lasts how many minutes?",
+      "answer": 10080,
+      "reveal": "10,080, which is 7 × 24 × 60.",
+      "citation": "https://en.wikipedia.org/wiki/Week",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the Leaning Tower of Pisa?",
+      "answer": 56,
+      "reveal": "About 56 m. It began to lean while it was being built in the 1170s, and now tilts by about four degrees.",
+      "citation": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "wings",
+      "prompt": "How many wings does a bee have?",
+      "answer": 4,
+      "reveal": "Four. The front and back wing on each side hook together in flight, so they look like two.",
+      "citation": "https://en.wikipedia.org/wiki/Bee",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "pockets",
+      "prompt": "How many numbered pockets does a European roulette wheel have?",
+      "answer": 37,
+      "reveal": "37: the numbers 1 to 36 and a single zero. American wheels add a double zero.",
+      "citation": "https://en.wikipedia.org/wiki/Roulette",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "°C",
+      "prompt": "How hot is the surface of the Sun?",
+      "answer": 5500,
+      "reveal": "About 5,500 °C. Its core is far hotter: about 15 million degrees.",
+      "citation": "https://en.wikipedia.org/wiki/Sun",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the clock tower of Big Ben in London?",
+      "answer": 96,
+      "reveal": "96 m. The tower is officially called the Elizabeth Tower. Big Ben is the name of its great bell.",
+      "citation": "https://en.wikipedia.org/wiki/Big_Ben",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "W",
+      "prompt": "How many watts are in one horsepower?",
+      "answer": 746,
+      "reveal": "About 746 watts. James Watt invented the unit to compare his steam engines with horses.",
+      "citation": "https://en.wikipedia.org/wiki/Horsepower",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "For how many years did the Berlin Wall stand?",
+      "answer": 28,
+      "reveal": "28 years, from August 1961 to November 1989.",
+      "citation": "https://en.wikipedia.org/wiki/Berlin_Wall",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "laps",
+      "prompt": "How many laps is the Indianapolis 500 race?",
+      "answer": 200,
+      "reveal": "200 laps of a 2.5-mile oval, which makes 500 miles.",
+      "citation": "https://en.wikipedia.org/wiki/Indianapolis_500",
+      "difficulty": "medium"
+    },
+    {
+      "category": "food",
+      "units": "ml",
+      "prompt": "How many millilitres are in a US cup?",
+      "answer": 237,
+      "reveal": "About 237 ml. Metric cups, used in Australia and elsewhere, are 250 ml.",
+      "citation": "https://en.wikipedia.org/wiki/Cup_(unit)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How tall is the CN Tower in Toronto?",
+      "answer": 553,
+      "reveal": "553 m. It was the tallest free-standing structure in the world from 1975 until 2007.",
+      "citation": "https://en.wikipedia.org/wiki/CN_Tower",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "pH",
+      "prompt": "What is the pH of healthy human blood?",
+      "answer": 7.4,
+      "reveal": "About 7.4, slightly alkaline. The body keeps it between 7.35 and 7.45.",
+      "citation": "https://en.wikipedia.org/wiki/Blood",
+      "difficulty": "medium"
+    },
+    {
+      "category": "art",
+      "units": "m",
+      "prompt": "How tall is Michelangelo's statue of David?",
+      "answer": 5.17,
+      "reveal": "5.17 m, carved from a single block of marble between 1501 and 1504.",
+      "citation": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "days",
+      "prompt": "How long did the Apollo 11 mission last, from launch to splashdown?",
+      "answer": 8,
+      "reveal": "Just over 8 days. Armstrong and Aldrin spent 21 and a half hours of that on the Moon.",
+      "citation": "https://en.wikipedia.org/wiki/Apollo_11",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "countries",
+      "prompt": "How many countries are there in South America?",
+      "answer": 12,
+      "reveal": "Twelve independent countries, from Colombia in the north to Chile and Argentina in the south.",
+      "citation": "https://en.wikipedia.org/wiki/South_America",
+      "difficulty": "easy"
+    },
+    {
+      "category": "technology",
+      "units": "m",
+      "prompt": "How long was the Titanic?",
+      "answer": 269,
+      "reveal": "269 m. She was the largest ship afloat when she sailed in 1912.",
+      "citation": "https://en.wikipedia.org/wiki/Titanic",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "rounds",
+      "prompt": "How many rounds is a world championship boxing match?",
+      "answer": 12,
+      "reveal": "Twelve rounds of three minutes. Until the 1980s, title fights lasted fifteen.",
+      "citation": "https://en.wikipedia.org/wiki/Boxing",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "days",
+      "prompt": "How long does a red blood cell live?",
+      "answer": 120,
+      "reveal": "About 120 days. The body makes around two million new ones every second.",
+      "citation": "https://en.wikipedia.org/wiki/Red_blood_cell",
+      "difficulty": "medium"
+    },
+    {
+      "category": "games",
+      "units": "squares",
+      "prompt": "How many coloured squares are on a Rubik's Cube?",
+      "answer": 54,
+      "reveal": "54: nine on each of its six faces.",
+      "citation": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+      "difficulty": "medium"
+    },
+    {
+      "category": "chemistry",
+      "units": "protons",
+      "prompt": "How many protons does an atom of gold have?",
+      "answer": 79,
+      "reveal": "79. The number of protons is the atomic number, and it decides which element an atom is.",
+      "citation": "https://en.wikipedia.org/wiki/Gold",
+      "difficulty": "medium"
+    },
+    {
+      "category": "earth",
+      "units": "%",
+      "prompt": "How much of the air is oxygen?",
+      "answer": 21,
+      "reveal": "About 21%. Nearly all the rest, 78%, is nitrogen.",
+      "citation": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "difficulty": "easy"
+    },
+    {
+      "category": "society",
+      "units": "stars",
+      "prompt": "How many stars are on the flag of the European Union?",
+      "answer": 12,
+      "reveal": "Twelve gold stars in a circle. The number has nothing to do with the number of member countries.",
+      "citation": "https://en.wikipedia.org/wiki/Flag_of_Europe",
+      "difficulty": "easy"
+    },
+    {
+      "category": "space",
+      "units": "km",
+      "prompt": "What is the diameter of Jupiter?",
+      "answer": 139800,
+      "reveal": "About 139,800 km, eleven times the Earth's. More than 1,300 Earths would fit inside it.",
+      "citation": "https://en.wikipedia.org/wiki/Jupiter",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How wide is the English Channel at its narrowest point?",
+      "answer": 33,
+      "reveal": "About 33 km at the Strait of Dover. On a clear day you can see France from the English cliffs.",
+      "citation": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+      "difficulty": "hard"
+    },
+    {
+      "category": "music",
+      "units": "lines",
+      "prompt": "How many lines are in a musical stave?",
+      "answer": 5,
+      "reveal": "Five lines and four spaces.",
+      "citation": "https://en.wikipedia.org/wiki/Staff_(music)",
+      "difficulty": "easy"
+    },
+    {
+      "category": "maths",
+      "units": "orders",
+      "prompt": "In how many different orders can five books stand on a shelf?",
+      "answer": 120,
+      "reveal": "120, which is 5 × 4 × 3 × 2 × 1. With ten books it would be more than 3.6 million.",
+      "citation": "https://en.wikipedia.org/wiki/Factorial",
+      "difficulty": "hard"
+    },
+    {
+      "category": "physics",
+      "units": "m",
+      "prompt": "How many metres are in a mile?",
+      "answer": 1609,
+      "reveal": "1,609.344 m. A nautical mile is longer: 1,852 m.",
+      "citation": "https://en.wikipedia.org/wiki/Mile",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "units": "people",
+      "prompt": "How many people signed the United States Declaration of Independence?",
+      "answer": 56,
+      "reveal": "56 delegates. John Hancock signed first, and largest.",
+      "citation": "https://en.wikipedia.org/wiki/Signing_of_the_United_States_Declaration_of_Independence",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How long is the main span of the Golden Gate Bridge?",
+      "answer": 1280,
+      "reveal": "1,280 m between the two towers. It was the longest suspension span in the world from 1937 to 1964.",
+      "citation": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "years",
+      "prompt": "How many Earth years is one year on Neptune?",
+      "answer": 165,
+      "reveal": "About 165 Earth years. Since its discovery in 1846 it has completed only one orbit.",
+      "citation": "https://en.wikipedia.org/wiki/Neptune",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "units": "pairs",
+      "prompt": "How many pairs of cranial nerves does a human have?",
+      "answer": 12,
+      "reveal": "Twelve pairs. They come straight from the brain and serve the eyes, ears, nose, tongue and face.",
+      "citation": "https://en.wikipedia.org/wiki/Cranial_nerves",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "players",
+      "prompt": "How many players does a rugby union team have on the field?",
+      "answer": 15,
+      "reveal": "Fifteen: eight forwards and seven backs. Rugby league has thirteen.",
+      "citation": "https://en.wikipedia.org/wiki/Rugby_union",
+      "difficulty": "easy"
+    },
+    {
+      "category": "food",
+      "units": "%",
+      "prompt": "How much of a cucumber is water?",
+      "answer": 95,
+      "reveal": "About 95%. Lettuce and celery are almost as watery.",
+      "citation": "https://en.wikipedia.org/wiki/Cucumber",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "cantons",
+      "prompt": "How many cantons does Switzerland have?",
+      "answer": 26,
+      "reveal": "26 cantons, each with its own constitution, parliament and courts.",
+      "citation": "https://en.wikipedia.org/wiki/Cantons_of_Switzerland",
+      "difficulty": "medium"
+    },
+    {
+      "category": "language",
+      "units": "languages",
+      "prompt": "How many official languages does the European Union have?",
+      "answer": 24,
+      "reveal": "24. Every law is published in all of them.",
+      "citation": "https://en.wikipedia.org/wiki/Languages_of_the_European_Union",
+      "difficulty": "medium"
+    },
+    {
+      "category": "time",
+      "units": "weeks",
+      "prompt": "How many weeks are in a year?",
+      "answer": 52,
+      "reveal": "52 weeks and one day, or two days in a leap year.",
+      "citation": "https://en.wikipedia.org/wiki/Week",
+      "difficulty": "easy"
+    },
+    {
+      "category": "games",
+      "units": "dots",
+      "prompt": "How many dots are on a standard six-sided die?",
+      "answer": 21,
+      "reveal": "21, because 1 + 2 + 3 + 4 + 5 + 6 = 21. Opposite faces always add up to seven.",
+      "citation": "https://en.wikipedia.org/wiki/Dice",
+      "difficulty": "easy"
+    },
+    {
+      "category": "space",
+      "units": "trillion km",
+      "prompt": "How far does light travel in one year?",
+      "answer": 9.46,
+      "reveal": "About 9.46 trillion km. That distance is called a light-year.",
+      "citation": "https://en.wikipedia.org/wiki/Light-year",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "million km²",
+      "prompt": "How large is Australia?",
+      "answer": 7.7,
+      "reveal": "About 7.7 million square kilometres. It is the sixth largest country and the only one that covers a whole continent.",
+      "citation": "https://en.wikipedia.org/wiki/Australia",
+      "difficulty": "hard"
+    },
+    {
+      "category": "technology",
+      "units": "wheels",
+      "prompt": "How many wheels does a Boeing 747 have?",
+      "answer": 18,
+      "reveal": "Eighteen: two under the nose and sixteen on the four main legs.",
+      "citation": "https://en.wikipedia.org/wiki/Boeing_747",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "amino acids",
+      "prompt": "How many different amino acids does the standard genetic code spell out?",
+      "answer": 20,
+      "reveal": "Twenty. Nine of them must come from food, because the human body cannot make them.",
+      "citation": "https://en.wikipedia.org/wiki/Amino_acid",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "points",
+      "prompt": "How many points is a try worth in rugby union?",
+      "answer": 5,
+      "reveal": "Five points. The kick that follows can add two more.",
+      "citation": "https://en.wikipedia.org/wiki/Rugby_union",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "%",
+      "prompt": "What share of the Earth's surface is covered by water?",
+      "answer": 71,
+      "reveal": "About 71%. Almost all of it is salt water in the oceans.",
+      "citation": "https://en.wikipedia.org/wiki/Earth",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "feet",
+      "prompt": "A mile is how many feet?",
+      "answer": 5280,
+      "reveal": "5,280 feet, or 1,760 yards.",
+      "citation": "https://en.wikipedia.org/wiki/Mile",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "years",
+      "prompt": "How old was Mozart when he died?",
+      "answer": 35,
+      "reveal": "35. He had written more than 600 works, the first of them when he was five.",
+      "citation": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "difficulty": "medium"
+    },
+    {
+      "category": "art",
+      "units": "cm",
+      "prompt": "How wide is the Mona Lisa?",
+      "answer": 53,
+      "reveal": "Only 53 cm wide and 77 cm tall. It is painted on a panel of poplar wood, not on canvas.",
+      "citation": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "missions",
+      "prompt": "How many Space Shuttle missions were flown?",
+      "answer": 135,
+      "reveal": "135 missions between 1981 and 2011, by five orbiters.",
+      "citation": "https://en.wikipedia.org/wiki/Space_Shuttle_program",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "codons",
+      "prompt": "How many different three-letter words are there in the genetic code?",
+      "answer": 64,
+      "reveal": "64, because there are four letters and 4 × 4 × 4 = 64. Three of them mean stop.",
+      "citation": "https://en.wikipedia.org/wiki/Genetic_code",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How deep is the ocean on average?",
+      "answer": 3700,
+      "reveal": "About 3,700 m. The deepest point, in the Mariana Trench, is nearly three times as deep.",
+      "citation": "https://en.wikipedia.org/wiki/Ocean",
+      "difficulty": "hard"
+    },
+    {
+      "category": "music",
+      "units": "semitones",
+      "prompt": "How many semitones are in an octave?",
+      "answer": 12,
+      "reveal": "Twelve. On a piano that is seven white keys and five black ones.",
+      "citation": "https://en.wikipedia.org/wiki/Semitone",
+      "difficulty": "medium"
+    },
+    {
+      "category": "maths",
+      "units": "in total",
+      "prompt": "What do the numbers from 1 to 100 add up to?",
+      "answer": 5050,
+      "reveal": "5,050. The story goes that Gauss worked it out in seconds as a schoolboy: 50 pairs that each make 101.",
+      "citation": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+      "difficulty": "medium"
+    },
+    {
+      "category": "games",
+      "units": "balls",
+      "prompt": "How many balls are on a snooker table at the start of a frame, counting the white?",
+      "answer": 22,
+      "reveal": "22: fifteen reds, six colours and the white cue ball.",
+      "citation": "https://en.wikipedia.org/wiki/Snooker",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "cm",
+      "prompt": "How high is a tennis net in the middle?",
+      "answer": 91.4,
+      "reveal": "91.4 cm, or exactly three feet. It is higher at the posts: 107 cm.",
+      "citation": "https://en.wikipedia.org/wiki/Tennis_court",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "m",
+      "prompt": "How wide is the main mirror of the Hubble Space Telescope?",
+      "answer": 2.4,
+      "reveal": "2.4 m. The mirror of the James Webb telescope is 6.5 m wide.",
+      "citation": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "m",
+      "prompt": "How deep is the deepest hole ever drilled, the Kola Superdeep Borehole?",
+      "answer": 12262,
+      "reveal": "12,262 m, reached in 1989 in northern Russia. Even so, it went only about a third of the way through the Earth's crust there.",
+      "citation": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "difficulty": "hard"
+    },
+    {
+      "category": "food",
+      "units": "%",
+      "prompt": "What share of a watermelon is water?",
+      "answer": 91,
+      "reveal": "About 91%. Most of the rest is sugar.",
+      "citation": "https://en.wikipedia.org/wiki/Watermelon",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "m",
+      "prompt": "How tall is the tallest living tree?",
+      "answer": 116,
+      "reveal": "About 116 m. It is a coast redwood in California called Hyperion, found in 2006.",
+      "citation": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
+      "difficulty": "hard"
+    },
+    {
+      "category": "technology",
+      "units": "keys",
+      "prompt": "How many keys are on a full-size American computer keyboard?",
+      "answer": 104,
+      "reveal": "104 keys. Keyboards in Europe usually have 105.",
+      "citation": "https://en.wikipedia.org/wiki/Computer_keyboard",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "km",
+      "prompt": "How long is Route 66 from Chicago to the Pacific coast?",
+      "answer": 3940,
+      "reveal": "About 3,940 km through eight states, from Chicago to Santa Monica in California.",
+      "citation": "https://en.wikipedia.org/wiki/U.S._Route_66",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "km",
+      "prompt": "How tall is Olympus Mons on Mars, the tallest volcano in the Solar System?",
+      "answer": 21.9,
+      "reveal": "About 21.9 km, two and a half times the height of Mount Everest above sea level.",
+      "citation": "https://en.wikipedia.org/wiki/Olympus_Mons",
+      "difficulty": "hard"
+    },
+    {
+      "category": "physics",
+      "units": "g",
+      "prompt": "How many grams are in one ounce?",
+      "answer": 28.35,
+      "reveal": "28.35 g. Sixteen ounces make a pound of 453.6 g.",
+      "citation": "https://en.wikipedia.org/wiki/Ounce",
+      "difficulty": "medium"
+    },
+    {
+      "category": "history",
+      "units": "articles",
+      "prompt": "How many articles are in the Universal Declaration of Human Rights?",
+      "answer": 30,
+      "reveal": "30 articles, adopted by the United Nations in Paris on 10 December 1948.",
+      "citation": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "minutes",
+      "prompt": "How long is a football match, without stoppage time?",
+      "answer": 90,
+      "reveal": "90 minutes, in two halves of 45.",
+      "citation": "https://en.wikipedia.org/wiki/Association_football",
+      "difficulty": "easy"
+    },
+    {
+      "category": "geography",
+      "units": "countries",
+      "prompt": "How many countries does the River Danube flow through?",
+      "answer": 10,
+      "reveal": "Ten, more than any other river in the world. It rises in Germany and reaches the Black Sea in Romania and Ukraine.",
+      "citation": "https://en.wikipedia.org/wiki/Danube",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "legs",
+      "prompt": "How many legs does a lobster have?",
+      "answer": 10,
+      "reveal": "Ten. Lobsters, crabs and prawns are decapods, which means ten feet. The big claws are the first pair.",
+      "citation": "https://en.wikipedia.org/wiki/Decapoda",
+      "difficulty": "medium"
+    },
+    {
+      "category": "games",
+      "units": "moves",
+      "prompt": "How many different first moves can White make in chess?",
+      "answer": 20,
+      "reveal": "Twenty. Each of the eight pawns can move one or two squares, and each knight has two squares to go to.",
+      "citation": "https://en.wikipedia.org/wiki/Chess_opening",
+      "difficulty": "hard"
+    },
+    {
+      "category": "chemistry",
+      "units": "g/cm³",
+      "prompt": "How dense is gold?",
+      "answer": 19.3,
+      "reveal": "19.3 grams per cubic centimetre. A one-litre carton filled with gold would weigh more than 19 kg.",
+      "citation": "https://en.wikipedia.org/wiki/Gold",
+      "difficulty": "hard"
+    },
+    {
+      "category": "earth",
+      "units": "g",
+      "prompt": "How many grams of salt are in one litre of sea water?",
+      "answer": 35,
+      "reveal": "About 35 g. That is why sea water is said to be 3.5% salt.",
+      "citation": "https://en.wikipedia.org/wiki/Seawater",
+      "difficulty": "medium"
+    },
+    {
+      "category": "society",
+      "units": "stripes",
+      "prompt": "How many stripes are on the flag of the United States?",
+      "answer": 13,
+      "reveal": "Thirteen, for the thirteen colonies that declared independence in 1776.",
+      "citation": "https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+      "difficulty": "easy"
+    },
+    {
+      "category": "space",
+      "units": "km",
+      "prompt": "How high is the Kármán line, where space is said to begin?",
+      "answer": 100,
+      "reveal": "100 km above sea level. It is the boundary used for records in flying and spaceflight.",
+      "citation": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "states",
+      "prompt": "How many states does Germany have?",
+      "answer": 16,
+      "reveal": "Sixteen. Three of them are cities: Berlin, Hamburg and Bremen.",
+      "citation": "https://en.wikipedia.org/wiki/States_of_Germany",
+      "difficulty": "medium"
+    },
+    {
+      "category": "language",
+      "units": "languages",
+      "prompt": "About how many languages are spoken in the world today?",
+      "answer": 7170,
+      "reveal": "About 7,170, according to the Ethnologue catalogue. Nearly half of them are in danger of dying out.",
+      "citation": "https://en.wikipedia.org/wiki/Ethnologue",
+      "difficulty": "medium"
+    },
+    {
+      "category": "time",
+      "units": "degrees",
+      "prompt": "How many degrees does the hour hand of a clock move in one hour?",
+      "answer": 30,
+      "reveal": "30 degrees, a twelfth of a full circle. In the same hour the minute hand moves 360.",
+      "citation": "https://en.wikipedia.org/wiki/Clock_angle_problem",
+      "difficulty": "medium"
+    },
+    {
+      "category": "sports",
+      "units": "m",
+      "prompt": "How long is an Olympic swimming pool?",
+      "answer": 50,
+      "reveal": "50 m long and 25 m wide, with ten lanes.",
+      "citation": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+      "difficulty": "easy"
+    },
+    {
+      "category": "art",
+      "units": "years",
+      "prompt": "How long did Michelangelo take to paint the ceiling of the Sistine Chapel?",
+      "answer": 4,
+      "reveal": "Four years, from 1508 to 1512, working high on a scaffold.",
+      "citation": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
+      "difficulty": "medium"
+    },
+    {
+      "category": "biology",
+      "units": "cm",
+      "prompt": "How tall was the tallest person ever measured?",
+      "answer": 272,
+      "reveal": "272 cm. Robert Wadlow of Illinois was still growing when he died in 1940, aged 22.",
+      "citation": "https://en.wikipedia.org/wiki/Robert_Wadlow",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "prefectures",
+      "prompt": "How many prefectures does Japan have?",
+      "answer": 47,
+      "reveal": "47, from Hokkaido in the north to Okinawa in the south.",
+      "citation": "https://en.wikipedia.org/wiki/Prefectures_of_Japan",
+      "difficulty": "hard"
+    },
+    {
+      "category": "music",
+      "units": "valves",
+      "prompt": "How many valves does a trumpet have?",
+      "answer": 3,
+      "reveal": "Three. Pressing them in different combinations changes the length of the tube, and so the note.",
+      "citation": "https://en.wikipedia.org/wiki/Trumpet",
+      "difficulty": "easy"
+    },
+    {
+      "category": "maths",
+      "units": "primes",
+      "prompt": "How many prime numbers are there below 100?",
+      "answer": 25,
+      "reveal": "25, from 2 up to 97.",
+      "citation": "https://en.wikipedia.org/wiki/Prime_number",
+      "difficulty": "hard"
+    },
+    {
+      "category": "space",
+      "units": "km/s",
+      "prompt": "How fast does the Earth move around the Sun?",
+      "answer": 29.8,
+      "reveal": "About 29.8 km every second, or 107,000 km/h.",
+      "citation": "https://en.wikipedia.org/wiki/Earth",
+      "difficulty": "hard"
+    },
+    {
+      "category": "food",
+      "units": "ml",
+      "prompt": "How much does a standard drinks can hold in Europe?",
+      "answer": 330,
+      "reveal": "330 ml. The standard American can is slightly bigger: 355 ml.",
+      "citation": "https://en.wikipedia.org/wiki/Drink_can",
+      "difficulty": "medium"
+    },
+    {
+      "category": "technology",
+      "units": "MB",
+      "prompt": "How much data does a standard CD hold?",
+      "answer": 700,
+      "reveal": "About 700 megabytes, or 80 minutes of music.",
+      "citation": "https://en.wikipedia.org/wiki/Compact_disc",
+      "difficulty": "medium"
+    },
+    {
+      "category": "physics",
+      "units": "litres",
+      "prompt": "How many litres are in a US gallon?",
+      "answer": 3.785,
+      "reveal": "3.785 litres. The British gallon is bigger: 4.546 litres.",
+      "citation": "https://en.wikipedia.org/wiki/Gallon",
+      "difficulty": "hard"
+    },
+    {
+      "category": "history",
+      "units": "theses",
+      "prompt": "How many theses did Martin Luther publish in 1517?",
+      "answer": 95,
+      "reveal": "95. They attacked the sale of indulgences and began the Reformation.",
+      "citation": "https://en.wikipedia.org/wiki/Ninety-five_Theses",
+      "difficulty": "medium"
+    },
+    {
+      "category": "geography",
+      "units": "islands",
+      "prompt": "How many islands make up the Philippines?",
+      "answer": 7641,
+      "reveal": "7,641 islands, according to the official count. Only about 2,000 of them are inhabited.",
+      "citation": "https://en.wikipedia.org/wiki/Philippines",
+      "difficulty": "hard"
+    },
+    {
+      "category": "games",
+      "units": "squares",
+      "prompt": "How many squares of all sizes are there on a chessboard?",
+      "answer": 204,
+      "reveal": "204. There are 64 small ones, 49 that are two by two, 36 that are three by three, and so on up to the whole board.",
+      "citation": "https://en.wikipedia.org/wiki/Chessboard",
+      "difficulty": "hard"
+    },
+    {
+      "category": "sports",
+      "units": "litres",
+      "prompt": "How much water does an Olympic swimming pool hold?",
+      "answer": 2500000,
+      "reveal": "At least 2.5 million litres: 50 m by 25 m, and at least 2 m deep.",
+      "citation": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+      "difficulty": "hard"
+    },
+    {
+      "category": "biology",
+      "units": "years",
+      "prompt": "How old was the oldest person whose age has been verified?",
+      "answer": 122,
+      "reveal": "122 years and 164 days. Jeanne Calment of France was born in 1875 and died in 1997.",
+      "citation": "https://en.wikipedia.org/wiki/Jeanne_Calment",
+      "difficulty": "medium"
+    },
+    {
+      "category": "space",
+      "units": "km/h",
+      "prompt": "How fast does the Earth spin at the equator?",
+      "answer": 1670,
+      "reveal": "About 1,670 km/h. We do not feel it, because everything around us moves at the same speed.",
+      "citation": "https://en.wikipedia.org/wiki/Earth's_rotation",
+      "difficulty": "hard"
+    },
+    {
+      "category": "geography",
+      "units": "floors",
+      "prompt": "How many floors does the Empire State Building have?",
+      "answer": 102,
+      "reveal": "102 floors. It was the tallest building in the world from 1931 until 1970.",
+      "citation": "https://en.wikipedia.org/wiki/Empire_State_Building",
+      "difficulty": "easy"
     }
   ]
 }
