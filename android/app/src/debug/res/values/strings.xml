@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Test builds only: the name under the icon, so it is never mistaken for the Google Play app. -->
+    <string name="app_name">Yodoku test</string>
+    <string name="title_activity_main">Yodoku test</string>
+</resources>
