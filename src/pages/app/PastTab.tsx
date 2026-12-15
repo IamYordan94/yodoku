@@ -9,6 +9,9 @@ import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMe
 import { ALL_GAMES_START } from '../../utils/gameStarts';
 import { doneIdsFor, loadDoneLog } from '../../utils/doneLog';
 import { loadPlayLog } from '../../utils/playLog';
+import { showsPlusHint } from '../../utils/monetization';
+import { useFullActive } from '../../utils/full/useFull';
+import { PlusSheet } from '../../components/PlusLocked';
 
 const WEEKDAYS: [string, string][] = [
   ['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday'],
@@ -21,6 +24,7 @@ const longDate = (date: string) =>
 
 export default function PastTab() {
   const today = useToday();
+  useFullActive(); // the day card opens up as soon as Yodoku Full is bought
   const todayDone = useDoneIds(today);
   // Read when the tab opens: nothing here changes while the tab is on screen except today.
   const [logs] = useState(() => ({ play: loadPlayLog(), done: loadDoneLog() }));
@@ -111,6 +115,8 @@ export default function PastTab() {
 }
 
 function DayCard({ date, today, done }: { date: string; today: string; done: string[] }) {
+  const [offer, setOffer] = useState(false);
+  const locked = date !== today && showsPlusHint(date);
   const missed = GAME_ORDER.filter((id) => !done.includes(id));
   // Today's games open as today's puzzle; a past day opens that day's.
   const to = (id: GameId) => (date === today ? gamePath(id) : gamePath(id, date));
@@ -134,18 +140,23 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
             >
               <span className="yk-daycard__tile" aria-hidden="true">{GAME_META[id].initial}</span>
               <span className="yk-daycard__name">{GAME_META[id].name}</span>
-              <span className="yk-mono">{isDone ? 'Done' : 'Missed'}</span>
+              <span className="yk-mono">{locked ? 'Locked' : isDone ? 'Done' : 'Missed'}</span>
             </Link>
           );
         })}
       </div>
-      {missed.length > 0 ? (
+      {locked ? (
+        <button type="button" className="yk-abtn" data-yk-open-full onClick={() => setOffer(true)}>
+          Open with Yodoku Full
+        </button>
+      ) : missed.length > 0 ? (
         <Link to={to(missed[0])} className="yk-abtn" data-yk-missed>
           Play the {missed.length} you missed
         </Link>
       ) : (
         <div className="yk-abtn yk-abtn--quiet" role="status">All 7 done</div>
       )}
+      <PlusSheet open={offer} onClose={() => setOffer(false)} />
     </section>
   );
 }

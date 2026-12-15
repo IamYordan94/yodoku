@@ -1848,7 +1848,7 @@ async function tabsApp(ws) {
   const month = await evalJs(ws, `(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - ${earlyInMonth ? 1 : 0}); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })()`);
   const d1 = `${month}-01`;
   const d2 = `${month}-02`;
-  await evalJs(ws, `localStorage.setItem('yodoku_play_log', JSON.stringify({ '${d1}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${d2}': ['lettermix','changebyone'] })); true`);
+  await evalJs(ws, `localStorage.setItem('yodoku_play_log', JSON.stringify({ '${d1}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${d2}': ['lettermix','changebyone'] })); localStorage.setItem('yodoku_full', '1'); true`); // Full on: the 2nd of the month is an old day, locked in the app without it
   await nav(ws, '/past');
   check('tabs: app /past has the tab bar with Past active', (await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[aria-current="page"]')?.getAttribute('href')`)) === '/past');
   if (earlyInMonth) await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`);
@@ -2607,6 +2607,131 @@ async function moneyAdsWeb(ws) {
   await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
 }
 
+// ── Money: Yodoku Full on screen (locks, Past, More) ────────────────────────
+// A fake store stands in for Google Play (the app takes it from
+// window.CapacitorCustomPlatform.plugins.YkStoreFake). sessionStorage picks its
+// answers: __storePrice ('none' = no price; default €2.99), __storeBuy (default
+// 'bought'), __storeOwned (what owned() answers; default 'notOwned'). It records
+// every call in window.__store, and a buy takes 400 ms so a second tap can be tried.
+const STORE_FAKE = `(() => {
+  const calls = (window.__store = []);
+  const mode = (k, d) => sessionStorage.getItem(k) || d;
+  window.CapacitorCustomPlatform.plugins.YkStoreFake = {
+    init: async () => { calls.push('init'); return true; },
+    price: () => (mode('__storePrice', '€2.99') === 'none' ? null : mode('__storePrice', '€2.99')),
+    owned: async () => { calls.push('owned'); return mode('__storeOwned', 'notOwned'); },
+    buy: () => { calls.push('buy'); return new Promise((r) => setTimeout(() => r(mode('__storeBuy', 'bought')), 400)); },
+  };
+})();`;
+const STORE_SET = (o) => `${Object.entries(o).map(([k, v]) => `sessionStorage.setItem('__store${k}', '${v}');`).join(' ')} true`;
+const storeCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__store || [])')) || '[]');
+const LOCK_CARD = `(() => { const s = document.querySelector('section[aria-label="Locked puzzle"]'); return s ? s.innerText : null; })()`;
+const CLICK_TEXT = (sel, re) => `(() => { const b = [...document.querySelectorAll('${sel}')].find((x) => ${re}.test(x.textContent.trim())); if (!b || b.disabled) return false; b.click(); return true; })()`;
+const FULL_TEXT = `(() => document.body.innerText)()`;
+
+async function moneyFullApp(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  const old = await evalJs(ws, DAY_JS(-10));
+  const edge = await evalJs(ws, DAY_JS(-7));
+  const oldUrl = `/orderle/play?date=${old}`;
+
+  // Lock card, free window.
+  await nav(ws, oldUrl);
+  const card = await evalJs(ws, LOCK_CARD);
+  check('full lock: day -10 shows the lock card, not the board', !!card && !(await evalJs(ws, HAS('[data-yk-board]'))), String(card).slice(0, 80));
+  check('full lock: title and body are the exact copy', !!card && card.includes('This day is in Yodoku Full') && card.includes('Today and the last 7 days are free. Yodoku Full opens every past day of all seven games and removes the ads. One payment, no subscription.'));
+  check('full lock: the button reads "Get Yodoku Full – €2.99"', !!card && card.includes('Get Yodoku Full – €2.99'), String(card));
+  check('full lock: "Restore purchase" and "Play today\'s puzzle" are there, no link to /plus', !!card && /Restore purchase/i.test(card) && /Play today/i.test(card) && !(await evalJs(ws, `!!document.querySelector('a[href="/plus"], a[href^="/plus#"]')`)));
+  await nav(ws, `/orderle/play?date=${edge}`);
+  check('full free window: day -7 opens the board', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
+
+  // Past: Locked before buying.
+  const openPastDay = async (date) => {
+    await nav(ws, '/past');
+    if (date.slice(0, 7) !== (await evalJs(ws, DAY_JS(0))).slice(0, 7)) { await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`); await sleep(300); }
+    await evalJs(ws, `document.querySelector('[data-yk-day="${date}"]').click(); true`);
+    await sleep(400);
+  };
+  const cardLabels = `[...document.querySelectorAll('[data-yk-daycard] a[data-yk-game] .yk-mono')].map((e) => e.textContent.trim()).join(',')`;
+  await openPastDay(old);
+  const lockedLabels = await evalJs(ws, cardLabels);
+  check('full Past: day -10 shows "Locked" on all 7 games', lockedLabels === Array(7).fill('Locked').join(','), lockedLabels);
+  check('full Past: the bottom button reads "Open with Yodoku Full"', await evalJs(ws, `!![...document.querySelectorAll('[data-yk-daycard] button')].find((b) => /^open with yodoku full$/i.test(b.textContent.trim()))`));
+  await evalJs(ws, CLICK_TEXT('[data-yk-daycard] button', '/^open with yodoku full$/i'));
+  await sleep(500);
+  check('full Past: that button opens the offer with the price', /Get Yodoku Full – €2\.99/.test(await evalJs(ws, FULL_TEXT)));
+  await openPastDay(edge);
+  check('full Past: day -7 is not locked', !/Locked/.test(await evalJs(ws, cardLabels)), await evalJs(ws, cardLabels));
+
+  // More (Settings): the group with the price.
+  await nav(ws, '/settings');
+  const groupText = await evalJs(ws, `(() => { const g = document.getElementById('full'); return g ? g.innerText : null; })()`);
+  check('full More: the Yodoku Full group (id "full") shows the price button and Restore', !!groupText && /Yodoku Full/i.test(groupText) && groupText.includes('Get Yodoku Full – €2.99') && /Restore purchase/.test(groupText), String(groupText));
+  check('full More: it is the first group', await evalJs(ws, `document.querySelector('main section') === document.getElementById('full')`));
+
+  // Pending: the line shows and the board stays locked.
+  await evalJs(ws, STORE_SET({ Buy: 'pending' }));
+  await nav(ws, oldUrl);
+  await evalJs(ws, CLICK_TEXT('button', '/^get yodoku full/i'));
+  await sleep(900);
+  const pend = await evalJs(ws, FULL_TEXT);
+  check('full pending: "Waiting for Google Play to confirm your payment." shows, the board stays locked',
+    pend.includes('Waiting for Google Play to confirm your payment.') && (await evalJs(ws, LOCK_CARD)) !== null && !(await evalJs(ws, HAS('[data-yk-board]'))));
+  check('full pending: Full is not on', (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) !== '1');
+
+  // Missing product: no price, buy answers 'unavailable'.
+  await evalJs(ws, STORE_SET({ Buy: 'unavailable', Price: 'none' }));
+  await nav(ws, oldUrl);
+  const noPrice = await evalJs(ws, `[...document.querySelectorAll('button')].map((b) => b.textContent.trim()).find((t) => /^get yodoku full/i.test(t))`);
+  check('full missing product: the button reads "Get Yodoku Full" with no amount', noPrice === 'Get Yodoku Full', String(noPrice));
+  await evalJs(ws, CLICK_TEXT('button', '/^get yodoku full/i'));
+  await sleep(900);
+  check('full missing product: tapping shows "Not available right now. Try again later."', (await evalJs(ws, FULL_TEXT)).includes('Not available right now. Try again later.'));
+
+  // Buy: the board appears without a reload; a second tap while paying starts no second purchase.
+  await evalJs(ws, STORE_SET({ Buy: 'bought', Price: '€2.99' }));
+  await nav(ws, oldUrl);
+  await evalJs(ws, `window.__marker = 1; true`);
+  await evalJs(ws, `(() => { const b = [...document.querySelectorAll('button')].find((x) => /^get yodoku full/i.test(x.textContent.trim())); b.click(); b.click(); return true; })()`);
+  await sleep(100);
+  const disabledWhilePaying = await evalJs(ws, `[...document.querySelectorAll('button')].filter((x) => /^(get yodoku full|restore purchase)/i.test(x.textContent.trim())).every((x) => x.disabled)`);
+  await sleep(1200);
+  check('full buy: the buttons are disabled while the payment is open, and only one purchase started', disabledWhilePaying && (await storeCalls(ws)).filter((c) => c === 'buy').length === 1, JSON.stringify(await storeCalls(ws)));
+  check('full buy: the board appears without a reload, Full is remembered', await evalJs(ws, HAS('[data-yk-board]')) && (await evalJs(ws, 'window.__marker')) === 1 && (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1');
+
+  // Past after buying.
+  await openPastDay(old);
+  const afterLabels = await evalJs(ws, cardLabels);
+  check('full Past after buying: day -10 shows Done/Missed, not Locked', /^(Done|Missed)(,(Done|Missed)){6}$/.test(afterLabels), afterLabels);
+
+  // More after buying: owned line; one "not owned" answer from Restore keeps Full on.
+  await evalJs(ws, STORE_SET({ Owned: 'notOwned' }));
+  await nav(ws, '/settings');
+  const owned = await evalJs(ws, `document.getElementById('full')?.innerText || ''`);
+  check('full More after buying: "Yodoku Full is on: no ads, every past day open." and Restore', owned.includes('Yodoku Full is on: no ads, every past day open.') && /Restore purchase/.test(owned) && !/Get Yodoku Full/.test(owned), owned);
+  await evalJs(ws, CLICK_TEXT('#full button', '/^restore purchase$/i'));
+  await sleep(700);
+  const afterRestore = await evalJs(ws, `document.getElementById('full')?.innerText || ''`);
+  check('full More restore: "No Yodoku Full purchase found on this Google account." shows and Full stays on',
+    afterRestore.includes('No Yodoku Full purchase found on this Google account.') && (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1', afterRestore);
+  await pageHealthy(ws, 'full');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
+async function moneyFullWeb(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  const old = await evalJs(ws, DAY_JS(-10));
+  await nav(ws, `/orderle/play?date=${old}`);
+  check('full web: the same old day is not locked, the board opens', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
+  check('full web: no "Yodoku Full" text anywhere', !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
+  await nav(ws, '/settings');
+  check('full web: Settings has no Yodoku Full group', !(await evalJs(ws, HAS('#full'))) && !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
+}
+
 async function main() {
   const profile =`${process.env.TEMP || process.env.TMP || '/tmp'}/yodoku-app-layout-${Date.now()}`;
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`,
@@ -2662,6 +2787,7 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await playLogMidnight(ws);
     if (ONLY === 'supply') await tabsSupply(ws, true);
     if (!ONLY || ONLY === 'money') await moneyAdsApp(ws);
+    if (!ONLY || ONLY === 'money') await moneyFullApp(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -2695,6 +2821,7 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await tabsWeb(ws);
     if (!ONLY || ONLY === 'keys') await keysAfterHelpWeb(ws);
     if (!ONLY || ONLY === 'money') await moneyAdsWeb(ws);
+    if (!ONLY || ONLY === 'money') await moneyFullWeb(ws);
 
     ws.close();
   } finally {
