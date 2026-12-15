@@ -6,6 +6,7 @@ import {
   hasFull, applyOwnAnswer,
 } from '../src/utils/fullCore.ts';
 import { isLockedDay } from '../src/utils/plusCore.ts';
+import { createFullService } from '../src/utils/full/fullServiceCore.ts';
 
 let checks = 0;
 const assert = (cond, msg) => { checks++; if (!cond) throw new Error('FAIL: ' + msg); };
@@ -105,6 +106,132 @@ assert(isLockedDay('2026-12-01', today, { paid: true, native: false, plus: false
 assert(!isLockedDay('2026-12-01', today, { paid: true, native: false, plus: true, full: false }), 'web: locked for a Yodoku+ buyer');
 assert(isLockedDay('2026-12-01', today, { paid: true, native: false, plus: false, full: true }), 'web: Full opened the website');
 console.log('lock in the app and on the web: ok');
+
+// ------------------------------------------------------------ the Full service
+// A hand-written store stands in for Google Play. Each answer can be changed
+// between calls; 'reject' makes init throw (offline).
+function fakeStore(answers = {}) {
+  const calls = { init: 0, owned: 0, buy: 0 };
+  const store = {
+    calls,
+    init: answers.init ?? true,
+    price: 'price' in answers ? answers.price : '€2.99',
+    owned: answers.owned ?? 'notOwned',
+    buy: answers.buy ?? 'bought',
+  };
+  const port = {
+    async init(id) {
+      calls.init++;
+      eq(id, FULL_PRODUCT_ID, 'init product id');
+      if (store.init === 'reject') throw new Error('offline');
+      return store.init;
+    },
+    price: (id) => (id === FULL_PRODUCT_ID ? store.price : null),
+    async owned(id) { calls.owned++; eq(id, FULL_PRODUCT_ID, 'owned product id'); return store.owned; },
+    async buy(id) {
+      calls.buy++;
+      eq(id, FULL_PRODUCT_ID, 'buy product id');
+      if (store.buy === 'throw') throw new Error('store crashed');
+      return store.buy;
+    },
+  };
+  return { store, port };
+}
+
+function fullApp(port, stored = {}) {
+  const p = phone(stored);
+  let emits = 0;
+  const svc = createFullService({ port, storage: p.storage, today: () => '2026-12-15', emit: () => { emits++; } });
+  return { svc, ...p, emits: () => emits };
+}
+
+{ // offline start keeps Full
+  const { store, port } = fakeStore({ init: 'reject' });
+  const app = fullApp(port, { [FULL_KEY]: '1' });
+  await app.svc.start();
+  assert(hasFull(app.storage), 'offline start: Full lost');
+  eq(app.emits(), 0, 'offline start: emits');
+  eq(store.calls.owned, 0, 'offline start: asked the store who owns Full');
+  // start() twice is one start
+  const again = fakeStore();
+  const twice = fullApp(again.port);
+  assert(twice.svc.start() === twice.svc.start(), 'start twice: two different promises');
+  await twice.svc.start();
+  eq([again.store.calls.init, again.store.calls.owned], [1, 1], 'start twice: init and owned calls');
+  // the store comes back later: buying tries to connect again
+  store.init = true;
+  eq(await app.svc.buy(), 'bought', 'offline start, later buy');
+  assert(hasFull(app.storage), 'later buy: Full lost');
+}
+{ // missing product: no price, so nothing to buy
+  const { store, port } = fakeStore({ price: null });
+  const app = fullApp(port);
+  eq(await app.svc.buy(), 'unavailable', 'missing product: buy');
+  eq(store.calls.buy, 0, 'missing product: the store was asked to sell');
+  eq(app.svc.price(), null, 'missing product: price');
+  assert(!hasFull(app.storage), 'missing product: Full on');
+}
+{ // bought
+  const { store, port } = fakeStore({ buy: 'bought' });
+  const app = fullApp(port);
+  await app.svc.start();
+  eq(app.svc.price(), '€2.99', 'bought: price');
+  eq(app.emits(), 1, 'bought: one emit when the price first arrived');
+  eq(await app.svc.buy(), 'bought', 'bought: buy');
+  eq(store.calls.buy, 1, 'bought: store.buy calls');
+  assert(hasFull(app.storage) && app.map.get(FULL_KEY) === '1', 'bought: Full off');
+  eq(app.emits(), 2, 'bought: emits after buying');
+}
+{ // a double tap opens one payment sheet
+  const { store, port } = fakeStore({ buy: 'bought' });
+  const app = fullApp(port);
+  const [first, second] = await Promise.all([app.svc.buy(), app.svc.buy()]);
+  eq([first, second, store.calls.buy], ['bought', 'bought', 1], 'double tap: results and store.buy calls');
+  store.buy = 'cancelled';
+  eq(await app.svc.buy(), 'cancelled', 'a later tap opens a new sheet');
+}
+{ // pending: Full waits for Google Play; the next start finds it owned
+  const { store, port } = fakeStore({ buy: 'pending' });
+  const app = fullApp(port);
+  eq(await app.svc.buy(), 'pending', 'pending: buy');
+  assert(!hasFull(app.storage), 'pending: Full on before Google Play confirmed');
+  store.owned = 'owned'; // Google Play confirmed the payment
+  let emits = 0;
+  const nextLaunch = createFullService({ port, storage: app.storage, today: () => '2026-12-16', emit: () => { emits++; } });
+  await nextLaunch.start();
+  assert(hasFull(app.storage), 'pending: the next start did not switch Full on');
+  assert(emits >= 1, 'pending: the next start did not emit');
+}
+{ // cancelled, and a store that throws
+  const { store, port } = fakeStore({ buy: 'cancelled' });
+  const app = fullApp(port);
+  eq(await app.svc.buy(), 'cancelled', 'cancelled: buy');
+  assert(!hasFull(app.storage), 'cancelled: Full on');
+  store.buy = 'throw';
+  eq(await app.svc.buy(), 'failed', 'store throws: buy');
+  assert(!hasFull(app.storage), 'store throws: Full on');
+}
+{ // restore on a phone without Full
+  const { port } = fakeStore({ owned: 'notOwned' });
+  const app = fullApp(port);
+  eq(await app.svc.restore(), 'notOwned', 'restore: answer');
+  assert(!hasFull(app.storage) && !app.map.has(FULL_MISSES_KEY), 'restore: Full on, or a miss counted');
+}
+{ // restore finds an earlier purchase
+  const { port } = fakeStore({ owned: 'owned' });
+  const app = fullApp(port);
+  eq(await app.svc.restore(), 'owned', 'restore owned: answer');
+  assert(hasFull(app.storage), 'restore owned: Full off');
+}
+{ // website: no store at all
+  const app = fullApp(null);
+  await app.svc.start();
+  eq(await app.svc.buy(), 'unavailable', 'website: buy');
+  eq(await app.svc.restore(), 'unknown', 'website: restore');
+  eq(app.svc.price(), null, 'website: price');
+  eq([app.map.size, app.emits()], [0, 0], 'website: wrote or emitted something');
+}
+console.log('service (offline, missing product, bought, pending, cancelled, restore, website): ok');
 
 console.log(`\n${checks} checks`);
 console.log('ALL CHECKS PASSED');
