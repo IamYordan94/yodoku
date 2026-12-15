@@ -6,6 +6,7 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { PAID_ENABLED, showsPlusHint } from '../utils/monetization';
 import { usePlusActive } from '../utils/usePlusActive';
 import { LockBadge, PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 const DAYS_SHOWN = 19;
 // With Yodoku+ the whole library is listed, this many more days per tap.
@@ -13,6 +14,7 @@ const MORE_DAYS = 60;
 
 export default function OrderleCalendar() {
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
   const [extraDays, setExtraDays] = useState(0);
   const plus = usePlusActive();
 

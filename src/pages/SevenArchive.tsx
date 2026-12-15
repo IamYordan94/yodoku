@@ -6,6 +6,7 @@ import { sevenDaily, sevenNumber } from '../utils/sevenDaily';
 import { showsPlusHint } from '../utils/monetization';
 import { usePlusActive } from '../utils/usePlusActive';
 import { LockBadge, PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 // Past 7 Letters boards, newest first: /seven/play?date=YYYY-MM-DD. Boards that
 // have not been the daily board yet are not listed, so nothing is spoiled.
@@ -21,6 +22,7 @@ interface Board {
 export default function SevenArchive() {
   const [boards, setBoards] = useState<Board[] | null>(null);
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
   usePlusActive(); // the locks open as soon as a pass is confirmed
   const today = getTodayDateStr();
   const daily = boards && boards.length > 0 ? sevenDaily(boards) : null;

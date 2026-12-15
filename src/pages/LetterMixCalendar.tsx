@@ -4,6 +4,7 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { getLetterMixCompletedFor } from '../utils/storage';
 import { showsPlusHint } from '../utils/monetization';
 import { PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 const LEVELS = ['easy', 'medium', 'hard'] as const;
 const FIRST_PUZZLE_DATE = '2026-03-01';
@@ -15,6 +16,7 @@ export default function LetterMixCalendar() {
   const [currentYear, setCurrentYear] = useState(todayDate.getFullYear());
   const [selectedLevel, setSelectedLevel] = useState<(typeof LEVELS)[number]>('easy');
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
 
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
   const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();

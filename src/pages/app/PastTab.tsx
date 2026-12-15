@@ -80,6 +80,7 @@ export default function PastTab() {
             }
             const n = doneOn(date).length;
             const isToday = date === today;
+            const locked = !isToday && showsPlusHint(date); // older than 7 days, without Yodoku Full
             return (
               <button
                 key={date}
@@ -91,11 +92,17 @@ export default function PastTab() {
                 data-empty={!isToday && n === 0 ? '' : undefined}
                 data-selected={selected === date ? '' : undefined}
                 aria-pressed={selected === date}
-                aria-label={`${longDate(date)}, ${n} of 7 done`}
+                aria-label={`${longDate(date)}, ${n} of 7 done${locked ? ', locked' : ''}`}
                 onClick={() => setSelected(date)}
               >
                 {d}
                 {(isToday || (n > 0 && n < 7)) && <small>{n}/7</small>}
+                {locked && (
+                  <svg className="yk-day__lock" data-yk-lock viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                )}
               </button>
             );
           })}
@@ -140,7 +147,8 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
             >
               <span className="yk-daycard__tile" aria-hidden="true">{GAME_META[id].initial}</span>
               <span className="yk-daycard__name">{GAME_META[id].name}</span>
-              <span className="yk-mono">{locked ? 'Locked' : isDone ? 'Done' : 'Missed'}</span>
+              {/* A locked day keeps the player's own results; opening a game still needs Full. */}
+              <span className="yk-mono">{isDone ? 'Done' : locked ? 'Locked' : 'Missed'}</span>
             </Link>
           );
         })}

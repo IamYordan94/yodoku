@@ -86,7 +86,14 @@ function googleAdsPort({ plugin, ConsentStatus, InterstitialEvents }: typeof imp
     async init() {
       if (!mayRequestAds) return;
       testBuild = (await App.getInfo().catch(() => null))?.id.endsWith('.test') ?? false;
-      await plugin.initialize();
+      try {
+        await plugin.initialize();
+      } catch {
+        // The plugin's Android initialize() can fail after Google's SDK itself
+        // started (a later step for banners). Count it as started: prepare()
+        // then tries, and its own failure decides. show() only ever runs on a
+        // loaded ad, and adsService.ts holds the player at most 60 s.
+      }
       started = true;
     },
 
