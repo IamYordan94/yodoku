@@ -1,8 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import AdSlot from '../components/AdSlot';
-import ShareCardModal from '../components/ShareCardModal';
 import ResumeBanner from '../components/ResumeBanner';
 import type { QuizBank, DailyQuestion } from '../utils/quizLogic';
 import {
@@ -10,15 +7,12 @@ import {
   buildDailyQuiz,
   scoreQuiz,
   verdict,
-  shareQuizText,
   getQuizNumber,
   QUIZ_LAUNCH_DATE,
 } from '../utils/quizLogic';
 import {
   getQuizDone,
   saveQuizDone,
-  bumpStreak,
-  getStreak,
   getQuizProgress,
   saveQuizProgress,
   clearQuizProgress,
@@ -26,9 +20,44 @@ import {
 import { getTodayDateStr } from '../utils/dailySeed';
 import { playableDate } from '../utils/calendar';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
+import GameScreen from '../components/game/GameScreen';
+import ResultPanel, { type ResultSummary } from '../components/game/ResultPanel';
+import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
+import { useFeedback } from '../components/game/useFeedback';
+import { markDone } from '../utils/doneLog';
+import { starsQuiz } from '../utils/stars';
+import { isNativeApp } from '../utils/platform';
+import { formatShareDate } from '../utils/shareText';
+import './QuizPage.css';
 
-function difficultyDots(d: 1 | 2 | 3): string {
-  return '●'.repeat(d) + '○'.repeat(3 - d);
+const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
+  'Read the question. Some come with a hint.',
+  'Tap an answer to lock it in. There is no changing it after.',
+  'The right answer gets a tick on lime, a wrong pick a red cross, and you see why. Ten questions a day, the same for everyone.',
+];
+
+const HELP_STARS = [
+  { label: '9–10 right', value: '3 stars' },
+  { label: '6–8 right', value: '2 stars' },
+  { label: '3–5 right', value: '1 star' },
+];
+
+/** Loading and error states: in the app a padded box with a way back (no layout header there). */
+function State({ children }: { children: ReactNode }) {
+  if (!isNativeApp()) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 gap-3" style={{ color: 'var(--qz-ink-soft)' }}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <div className="yk-qstate">
+      <Link to="/" className="yk-qstate__back">← Back</Link>
+      {children}
+    </div>
+  );
 }
 
 function QuizGame() {
@@ -36,10 +65,12 @@ function QuizGame() {
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [qIndex, setQIndex] = useState(0);
   const [over, setOver] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
+  // The panel shows whenever the quiz is over (also on reopening it); closing it
+  // leaves the finished quiz on screen, read-only.
+  const [panelClosed, setPanelClosed] = useState(false);
+  const { helpOpen, openHelp, closeHelp } = useHelp('quiz');
+  const { feedback, say } = useFeedback();
   const [loadError, setLoadError] = useState(false);
-  const [streak, setStreak] = useState(getStreak());
   const [resumed, setResumed] = useState(false);
 
   const [searchParams] = useSearchParams();
@@ -68,7 +99,10 @@ function QuizGame() {
         const done = getQuizDone(date);
         if (done) {
           setAnswers(done.answers.slice(0, daily.length));
+          setQIndex(daily.length - 1);
           setOver(true);
+          // A quiz finished before the update still counts as done.
+          markDone('quiz', date);
         } else {
           const progress = getQuizProgress(date);
           if (progress && progress.answers.some((a) => a !== null)) {
@@ -88,16 +122,16 @@ function QuizGame() {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date]);
 
   const finish = useCallback((finalAnswers: (number | null)[]) => {
     // Only the FIRST completion is stored as the day's result; replays don't overwrite it
     if (!getQuizDone(date)) saveQuizDone(date, finalAnswers);
-    if (isToday) setStreak(bumpStreak(date));
+    markDone('quiz', date);
     clearQuizProgress(date);
+    playSound('win');
     setOver(true);
-  }, [date, isToday]);
+  }, [date]);
 
   const handlePick = (optionIdx: number) => {
     if (!quiz || over) return;
@@ -105,12 +139,11 @@ function QuizGame() {
     const next = [...answers];
     next[qIndex] = optionIdx;
     setAnswers(next);
-    if (qIndex + 1 >= quiz.length) {
-      finish(next);
-    } else {
-      // Persist in-progress so leaving the site doesn't reset the quiz.
-      saveQuizProgress(date, next, qIndex);
-    }
+    if (quiz[qIndex].answer === optionIdx) say('Right', 'good');
+    else say('Not this one', 'bad');
+    // Persist in-progress (even the last answer, until See result) so leaving
+    // the site doesn't reset the quiz.
+    saveQuizProgress(date, next, qIndex);
   };
 
   const handleNext = () => {
@@ -125,380 +158,145 @@ function QuizGame() {
     if (!quiz) return;
     clearQuizProgress(date);
     setResumed(false);
+    setPanelClosed(false);
     setAnswers(new Array(quiz.length).fill(null));
     setQIndex(0);
     setOver(false);
   };
 
-  const handleShare = async () => {
-    if (!quiz) return;
-    const score = scoreQuiz(quiz, answers);
-    const results = quiz.map((q, i) => (answers[i] === null ? null : answers[i] === q.answer));
-    const text = shareQuizText(results, quizNum, score, quiz.length);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // clipboard blocked — still show the text in a prompt-less fallback state
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   // ── Loading / error states ────────────────────────────────────────────────
   if (loadError) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-3" style={{ color: 'var(--qz-ink-soft)' }}>
+      <State>
         <span className="font-bold text-sm">The quiz couldn't load.</span>
-        <Link to="/quiz" className="text-sm font-bold underline" style={{ color: 'var(--qz-ink)' }}>Back</Link>
-      </div>
+        {!isNativeApp() && (
+          <Link to="/quiz" className="text-sm font-bold underline" style={{ color: 'var(--qz-ink)' }}>Back</Link>
+        )}
+      </State>
     );
   }
 
   if (!quiz) {
     return (
-      <div className="flex items-center justify-center py-20" style={{ color: 'var(--qz-ink-soft)' }}>
+      <State>
         <span className="font-bold text-sm">Loading today's quiz...</span>
-      </div>
+      </State>
     );
   }
 
-  // ── Results screen ─────────────────────────────────────────────────────────
-  if (over) {
-    const score = scoreQuiz(quiz, answers);
-    const results = quiz.map((q, i) => (answers[i] === null ? null : answers[i] === q.answer));
-    const grid = results.map((r) => (r === true ? '🟩' : r === false ? '🟥' : '⬜')).join('');
+  const q = quiz[Math.min(qIndex, quiz.length - 1)];
+  const picked = answers[qIndex] ?? null;
+  const answered = picked !== null;
+  const cat = CATEGORY_META[q.category];
+  const score = scoreQuiz(quiz, answers);
+  const answeredCount = answers.filter((a) => a !== null).length;
+  const isLast = qIndex + 1 >= quiz.length;
 
-    return (
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-4 pt-4">
-        <span className="text-xs font-black uppercase tracking-widest px-3 py-1"
-          style={{ background: 'var(--qz-yellow)', color: 'var(--qz-ink)', border: '2px solid var(--qz-ink)', borderRadius: '4px', transform: 'rotate(-1deg)', fontFamily: "'JetBrains Mono', monospace" }}>
-          quiz #{quizNum} complete
-        </span>
-
-        <h2 className="text-5xl font-black m-0" style={{ color: 'var(--qz-ink)', fontFamily: "'JetBrains Mono', monospace" }}>
-          {score}/{quiz.length}
-        </h2>
-
-        <p className="text-base font-bold m-0 text-center max-w-[420px]" style={{ color: 'var(--qz-ink-soft)' }}>
-          {verdict(score, quiz.length)}
+  // What the old results card explained: the questions missed that came with a reason.
+  const missed = quiz.flatMap((m, i) =>
+    answers[i] !== m.answer && m.explanation ? [{ m, i }] : []);
+  const note = missed.length > 0 ? (
+    <>
+      {missed.map(({ m, i }) => (
+        <p key={i} className="yk-qmissed">
+          <strong>{m.question}</strong> {m.options[m.answer]}. {m.explanation}
         </p>
+      ))}
+    </>
+  ) : undefined;
 
-        <p className="text-sm font-black m-0" style={{ color: 'var(--qz-ink)', fontFamily: "'JetBrains Mono', monospace" }}>
-          🔥 Streak: {streak} day{streak === 1 ? '' : 's'}
-        </p>
+  const summary: ResultSummary = {
+    game: 'quiz',
+    outcome: 'done',
+    stars: starsQuiz(score, quiz.length),
+    title: verdict(score, quiz.length),
+    resultLine: `${score} of ${quiz.length} right`,
+    note,
+  };
 
-        <div
-          style={{
-            background: 'var(--qz-panel)',
-            border: '3px solid var(--qz-ink)',
-            borderRadius: '12px',
-            padding: '20px',
-            boxShadow: '6px 6px 0 var(--qz-ink)',
-            width: 'min(520px, 92%)',
-          }}
-        >
-          <p className="text-center text-xl font-black m-0 mb-3 tracking-[0.2em]" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-            {grid}
-          </p>
-
-          <div className="flex flex-col gap-2">
-            {quiz.map((q, i) => {
-              const correct = answers[i] === q.answer;
-              const cat = CATEGORY_META[q.category];
+  return (
+    <>
+      <GameScreen
+        game="quiz"
+        date={date}
+        cardTag={cat ? cat.label : 'Quiz'}
+        card={
+          <>
+            <div className="yk-card__main">{q.question}</div>
+            {q.hint && !answered && <div className="yk-qhint">Hint: {q.hint}</div>}
+            {answered && (
+              <div className="yk-qexplain" data-yk-explain>
+                <div className="yk-lbl">The answer</div>
+                <strong>{q.options[q.answer]}</strong>{q.explanation ? ` — ${q.explanation}` : ''}
+              </div>
+            )}
+            {!isToday && (
+              <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
+                Quiz of {formatShareDate(date)}
+              </div>
+            )}
+          </>
+        }
+        status={`Question ${qIndex + 1} of ${quiz.length}`}
+        pill={`${score} right`}
+        feedback={feedback}
+        onHelp={openHelp}
+        deck={
+          <div className="yk-qopts">
+            {q.options.map((opt, i) => {
+              const right = answered && i === q.answer;
+              const wrong = answered && i === picked && i !== q.answer;
               return (
-                <div key={q.id} className="flex flex-col gap-1">
-                  <div className="flex items-center gap-2 text-sm font-bold"
-                    style={{ color: correct ? 'var(--qz-ink)' : 'var(--qz-ink-soft)' }}>
-                    <span style={{ width: '18px' }}>{correct ? '🟩' : '🟥'}</span>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px' }}>{cat ? cat.emoji : '❓'}</span>
-                    <span className="truncate">{q.question}</span>
-                  </div>
-                  {!correct && q.explanation && (
-                    <p className="text-[12px] font-semibold m-0" style={{ color: 'var(--qz-ink-soft)', paddingLeft: '26px', lineHeight: 1.5 }}>
-                      💡 <strong style={{ color: 'var(--qz-ink)' }}>{q.options[q.answer]}</strong> — {q.explanation}
-                    </p>
-                  )}
-                </div>
+                <button
+                  key={i}
+                  type="button"
+                  data-yk-opt
+                  data-haptic
+                  className={`yk-qopt${right ? ' is-right' : ''}${wrong ? ' is-wrong' : ''}${answered && !right && !wrong ? ' is-faded' : ''}`}
+                  disabled={answered || over}
+                  onClick={() => handlePick(i)}
+                >
+                  <span className="yk-qletter">{String.fromCharCode(65 + i)}</span>
+                  <span className="yk-qtext">{opt}</span>
+                  {right && <span className="yk-qmark" aria-label="right">✓</span>}
+                  {wrong && <span className="yk-qmark" aria-label="wrong">✗</span>}
+                </button>
               );
             })}
           </div>
-
-          <div className="flex flex-wrap gap-2 mt-4 justify-center">
-            <button onClick={handleShare}
-              style={{
-                background: 'var(--qz-ink)',
-                color: 'var(--qz-bg)',
-                border: '2.5px solid var(--qz-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.25)',
-                cursor: 'pointer',
-              }}>
-              {copied ? 'Copied!' : 'Copy share'}
-            </button>
-            <button onClick={() => setCardOpen(true)}
-              style={{
-                background: 'var(--qz-accent)',
-                color: 'var(--qz-ink)',
-                border: '2.5px solid var(--qz-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.25)',
-                cursor: 'pointer',
-              }}>
-              Share card
-            </button>
-            <button onClick={handleReplay}
-              style={{
-                background: 'var(--qz-panel)',
-                color: 'var(--qz-ink)',
-                border: '2.5px solid var(--qz-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
-                cursor: 'pointer',
-              }}>
-              Replay
-            </button>
-            <Link to="/" style={{
-              background: 'var(--qz-panel)',
-              color: 'var(--qz-ink)',
-              border: '2.5px solid var(--qz-ink)',
-              borderRadius: '8px',
-              padding: '8px 16px',
-              fontWeight: 700,
-              fontSize: '13px',
-              textDecoration: 'none',
-              boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
-            }}>
-              ← Hub
-            </Link>
-          </div>
-        </div>
-
-        <AdSlot slot="quiz-results" minHeight={110} />
-
-        <ShareCardModal
-          open={cardOpen}
-          onClose={() => setCardOpen(false)}
-          options={{
-            gameId: `quiz-${quizNum}`,
-            title: 'Quiz Master',
-            accentColor: '#8b5cf6',
-            lines: [
-              `${score}/${quiz.length} — ${verdict(score, quiz.length)}`,
-              `🔥 ${streak} day${streak === 1 ? '' : 's'} streak`,
-              grid,
-            ],
-          }}
-          shareText={shareQuizText(results, quizNum, score, quiz.length)}
-        />
-      </motion.div>
-    );
-  }
-
-  // ── Playing screen ─────────────────────────────────────────────────────────
-  const q = quiz[qIndex];
-  const picked = answers[qIndex];
-  const answered = picked !== null;
-  const cat = CATEGORY_META[q.category];
-
-  return (
-    <div>
-      {/* Resume sticker — shown when saved in-progress answers were restored */}
-      {resumed && <ResumeBanner accent="#ffc93c" />}
-
-      {/* Header row */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2 flex-wrap">
-          <h2 className="text-lg font-black m-0 flex items-center gap-2"
-            style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--qz-ink)' }}>
-            QUIZ MASTER
-          </h2>
-          {cat && (
-            <span className="text-xs px-2 py-0.5 font-bold"
-              style={{
-                background: 'var(--qz-yellow)',
-                color: 'var(--qz-ink)',
-                border: '2px solid var(--qz-ink)',
-                borderRadius: '4px',
-                transform: 'rotate(-1deg)',
-              }}>
-              {cat.emoji} {cat.label}
-            </span>
-          )}
-        </div>
-        <span className="text-xs font-bold"
-          style={{
-            background: 'var(--qz-accent)',
-            color: '#fff',
-            padding: '3px 10px',
-            border: '2px solid var(--qz-ink)',
-            borderRadius: '4px',
-            transform: 'rotate(1deg)',
-            fontFamily: "'JetBrains Mono', monospace",
-          }}>
-          Q {qIndex + 1}/{quiz.length}
-        </span>
-      </div>
-
-      {/* Progress bar */}
-      <div className="mb-4" style={{ height: '8px', background: 'var(--qz-panel)', border: '2px solid var(--qz-ink)', borderRadius: '4px', overflow: 'hidden' }}>
-        <motion.div
-          animate={{ width: `${((qIndex + (answered ? 1 : 0)) / quiz.length) * 100}%` }}
-          transition={{ duration: 0.2 }}
-          style={{ height: '100%', background: 'var(--qz-accent)' }}
-        />
-      </div>
-
-      {/* Question card */}
-      <div style={{
-        background: 'var(--qz-panel)',
-        border: '2.5px solid var(--qz-ink)',
-        borderRadius: '12px',
-        padding: '20px',
-        boxShadow: '6px 6px 0 var(--qz-ink)',
-        marginBottom: '16px',
-      }}>
-        <p className="text-[11px] font-black uppercase tracking-widest m-0 mb-2"
-          style={{ color: 'var(--qz-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
-          {difficultyDots(q.difficulty)}
-        </p>
-        <h3 className="text-lg md:text-xl font-black leading-snug m-0" style={{ color: 'var(--qz-ink)' }}>
-          {q.question}
-        </h3>
-        {q.hint && !answered && (
-          <p className="text-xs font-semibold m-0 mt-2" style={{ color: 'var(--qz-ink-soft)' }}>
-            Hint: {q.hint}
-          </p>
+        }
+        actions={over ? (panelClosed ? (
+          <button type="button" className="yk-btn yk-btn--lime" style={{ flex: 1 }} onClick={() => setPanelClosed(false)}>
+            See result
+          </button>
+        ) : undefined) : (
+          <button
+            type="button"
+            data-haptic
+            className="yk-btn yk-btn--lime"
+            style={{ flex: 1 }}
+            disabled={!answered}
+            onClick={isLast ? () => finish(answers) : handleNext}
+          >
+            {isLast ? 'See result' : 'Next question →'}
+          </button>
         )}
-      </div>
+        adSlot={over ? 'quiz-results' : undefined}
+      >
+        {resumed && <ResumeBanner date={`${answeredCount} of ${quiz.length} answered`} accent="#a78bfa" />}
+      </GameScreen>
 
-      {/* Options */}
-      <div className="flex flex-col gap-2 mb-4">
-        {q.options.map((opt, i) => {
-          let bg = 'var(--qz-panel)';
-          let borderColor = 'var(--qz-ink)';
-          if (answered) {
-            if (i === q.answer) bg = 'var(--qz-green)';
-            else if (i === picked) bg = 'var(--qz-red)';
-            else {
-              bg = 'var(--qz-panel)';
-              borderColor = 'var(--qz-ink-soft)';
-            }
-          }
-          return (
-            <motion.button
-              key={i}
-              whileTap={answered ? undefined : { scale: 0.985 }}
-              onClick={() => handlePick(i)}
-              disabled={answered}
-              data-haptic
-              style={{
-                background: bg,
-                border: `2.5px solid ${borderColor}`,
-                borderRadius: '10px',
-                padding: '12px 16px',
-                fontWeight: 700,
-                fontSize: '15px',
-                color: 'var(--qz-ink)',
-                textAlign: 'left',
-                boxShadow: answered ? 'none' : '4px 4px 0 var(--qz-ink)',
-                cursor: answered ? 'default' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                opacity: answered && i !== q.answer && i !== picked ? 0.55 : 1,
-              }}
-            >
-              <span style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontWeight: 800,
-                width: '22px',
-                height: '22px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: '2px solid var(--qz-ink)',
-                borderRadius: '4px',
-                background: 'var(--qz-bg)',
-                flexShrink: 0,
-                fontSize: '11px',
-              }}>
-                {String.fromCharCode(65 + i)}
-              </span>
-              {opt}
-              {answered && i === q.answer && <span style={{ marginLeft: 'auto' }}>✓</span>}
-              {answered && i === picked && i !== q.answer && <span style={{ marginLeft: 'auto' }}>✗</span>}
-            </motion.button>
-          );
-        })}
-      </div>
-
-      {/* Teaching explanation — shown when the player got it wrong */}
-      {answered && picked !== q.answer && q.explanation && (
-        <div style={{
-          background: 'var(--qz-panel)',
-          border: '2.5px solid var(--qz-ink)',
-          borderLeft: '6px solid var(--qz-accent)',
-          borderRadius: '10px',
-          padding: '12px 14px',
-          marginBottom: '16px',
-        }}>
-          <p className="text-[11px] font-black uppercase tracking-widest m-0 mb-1"
-            style={{ color: 'var(--qz-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
-            the answer
-          </p>
-          <p className="text-sm font-bold m-0" style={{ color: 'var(--qz-ink)', lineHeight: 1.5 }}>
-            <strong>{q.options[q.answer]}</strong> — {q.explanation}
-          </p>
-        </div>
+      {over && !panelClosed && (
+        <ResultPanel
+          summary={summary}
+          date={date}
+          onClose={() => setPanelClosed(true)}
+          shareCard={{ gameId: `quiz-${quizNum}`, title: 'Quiz Master', accentColor: '#a78bfa' }}
+          secondary={{ label: 'Play again', onClick: handleReplay }}
+        />
       )}
-
-      {/* Next / finish */}
-      {answered && qIndex + 1 < quiz.length && (
-        <div className="flex justify-end">
-          <button onClick={handleNext} data-haptic
-            style={{
-              background: 'var(--qz-ink)',
-              color: 'var(--qz-bg)',
-              border: '2.5px solid var(--qz-ink)',
-              borderRadius: '8px',
-              padding: '10px 22px',
-              fontWeight: 700,
-              fontSize: '14px',
-              boxShadow: '4px 4px 0 rgba(0,0,0,0.25)',
-              cursor: 'pointer',
-            }}>
-            Next →
-          </button>
-        </div>
-      )}
-      {answered && qIndex + 1 >= quiz.length && !over && (
-        <div className="flex justify-end">
-          <button onClick={() => finish(answers)} data-haptic
-            style={{
-              background: 'var(--qz-accent)',
-              color: '#fff',
-              border: '2.5px solid var(--qz-ink)',
-              borderRadius: '8px',
-              padding: '10px 22px',
-              fontWeight: 700,
-              fontSize: '14px',
-              boxShadow: '4px 4px 0 var(--qz-accent-side)',
-              cursor: 'pointer',
-            }}>
-            See results →
-          </button>
-        </div>
-      )}
-    </div>
+      <HowToPlaySheet game="quiz" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />
+    </>
   );
 }
 

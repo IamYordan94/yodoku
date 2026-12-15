@@ -4,10 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import AdSlot from '../components/AdSlot';
 import InstallSticker from '../components/InstallSticker';
 import NativeReminderCard from '../components/NativeReminderCard';
+import UpdateNotice from '../components/UpdateNotice';
+import { useGamesWaitingForUpdate } from '../utils/appSupply';
 import NewsletterSignup from '../components/NewsletterSignup';
 import NextDailyCountdown from '../components/NextDailyCountdown';
 import DailySummaryShare from '../components/DailySummaryShare';
 import { getTodayProgress } from '../utils/dailyProgress';
+import { getTodayDateStr } from '../utils/dailySeed';
+import { recordToday } from '../utils/playLog';
+import { currentStreak } from '../utils/playLogCore';
 import { PAID_ENABLED } from '../utils/monetization';
 import { isNativeApp } from '../utils/platform';
 
@@ -24,6 +29,8 @@ type GameCardProps = {
   playTo: string;
   aboutTo: string;
   disabled?: boolean;
+  /** Android app only: this copy of the app has no new puzzles left for the game. */
+  waiting?: boolean;
 };
 
 function GameCard({
@@ -39,6 +46,7 @@ function GameCard({
   playTo,
   aboutTo,
   disabled = false,
+  waiting = false,
 }: GameCardProps) {
   return (
     <motion.article
@@ -121,6 +129,20 @@ function GameCard({
               {t}
             </span>
           ))}
+          {waiting && (
+            <span style={{
+              background: 'var(--yodoku-lime)',
+              color: 'var(--yodoku-ink)',
+              border: '2px solid var(--yodoku-ink)',
+              borderRadius: '4px',
+              padding: '2px 8px',
+              fontSize: '10px',
+              fontWeight: 700,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}>
+              new after update
+            </span>
+          )}
         </div>
 
         {/* Actions */}
@@ -144,6 +166,7 @@ function GameCard({
           ) : (
             <Link
               to={playTo}
+              className="yk-tap"
               style={{
                 background: 'var(--yodoku-ink)',
                 color: 'var(--yodoku-bg)',
@@ -161,6 +184,7 @@ function GameCard({
           )}
           <Link
             to={aboutTo}
+            className="yk-tap"
             style={{
               background: 'var(--yodoku-panel)',
               color: 'var(--yodoku-ink)',
@@ -181,9 +205,36 @@ function GameCard({
   );
 }
 
+// The two small buttons on the dark top bar: streak and settings.
+const chip = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '5px',
+  minWidth: '38px',
+  height: '36px',
+  padding: '0 10px',
+  background: 'rgba(255,255,255,0.07)',
+  color: 'var(--yodoku-bg)',
+  border: '2px solid rgba(255,255,255,0.3)',
+  borderRadius: '10px',
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: '13px',
+  fontWeight: 800,
+  textDecoration: 'none',
+} as const;
+
 export default function Home() {
   const progress = useMemo(() => getTodayProgress(), []);
   const doneCount = progress.filter((g) => g.played).length;
+  const waiting = useGamesWaitingForUpdate();
+  const native = isNativeApp();
+  // Days in a row with at least one game (utils/playLog.ts).
+  const streak = useMemo(() => currentStreak(recordToday(), getTodayDateStr()), []);
+  // "No signup" is a promise of the website. Inside the app nobody expects one.
+  const ticker = native
+    ? 'seven daily games · one minute each · new puzzles every midnight · share your score'
+    : 'seven daily games · one minute each · free to play · no signup · share your score';
 
   // First-visit "start here" sticker: shown until the visitor has played anything.
   const [showStarter, setShowStarter] = useState(false);
@@ -235,7 +286,7 @@ export default function Home() {
           paddingTop: 'calc(env(safe-area-inset-top, 0px) + 20px)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', flexWrap: 'wrap' }}>
           <h1
             className="text-[22px] md:text-[26px] font-black uppercase tracking-[0.14em] m-0"
             style={{
@@ -260,10 +311,27 @@ export default function Home() {
           }}>
             7 games
           </span>
+          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link
+              to="/stats"
+              className="yk-hit"
+              style={chip}
+              title="Statistics"
+              aria-label={`Statistics. ${streak} ${streak === 1 ? 'day' : 'days'} in a row`}
+            >
+              <span aria-hidden="true">🔥</span>
+              {streak}
+            </Link>
+            <Link to="/settings" className="yk-hit" style={chip} title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+                <circle cx="16" cy="7" r="2.6" />
+                <circle cx="8" cy="17" r="2.6" />
+              </svg>
+            </Link>
           {PAID_ENABLED && (
             <Link
               to="/plus"
-              className="ml-auto"
               style={{
                 background: 'linear-gradient(180deg,#2a2d38,#1E2028)',
                 color: 'var(--yodoku-lime)',
@@ -280,12 +348,13 @@ export default function Home() {
               YODOKU+ ✦
             </Link>
           )}
+          </div>
         </div>
         <p
           className="text-sm font-semibold m-0"
           style={{ color: 'rgba(255,255,255,0.42)', letterSpacing: '0.02em' }}
         >
-          Seven daily games. One minute each. Free forever.
+          Seven daily games. One minute each. Free to play.
         </p>
       </header>
 
@@ -303,8 +372,8 @@ export default function Home() {
         fontFamily: "'JetBrains Mono', monospace",
       }}>
         <span style={{ display: 'inline-block', animation: 'marquee 22s linear infinite' }}>
-          seven daily games · one minute each · free forever · no signup · share your score &nbsp;&nbsp;&nbsp;
-          seven daily games · one minute each · free forever · no signup · share your score &nbsp;&nbsp;&nbsp;
+          {ticker} &nbsp;&nbsp;&nbsp;
+          {ticker} &nbsp;&nbsp;&nbsp;
         </span>
       </div>
 
@@ -339,6 +408,7 @@ export default function Home() {
               key={g.id}
               to={g.to}
               title={g.label}
+              className="yk-hit"
               style={{
                 display: 'inline-block',
                 width: '26px',
@@ -366,6 +436,9 @@ export default function Home() {
         <NewsletterSignup />
       </div>
 
+      {/* "New puzzles come with the next update" (native app only) */}
+      <UpdateNotice games={waiting} />
+
       {/* Daily reminder (native app only) */}
       <NativeReminderCard />
 
@@ -392,6 +465,7 @@ export default function Home() {
             <button
               onClick={dismissStarter}
               aria-label="Dismiss starter sticker"
+              className="yk-hit"
               style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '14px', color: 'var(--yodoku-dark)', padding: '0 2px' }}
             >
               ✕
@@ -464,6 +538,7 @@ export default function Home() {
             description="Find the solution words tucked inside a scrambled string — and clear every single letter."
             tags={['daily', 'word', 'puzzle']}
             playTo="/lettermix"
+            waiting={waiting.includes('lettermix')}
             aboutTo="/lettermix/about"
           />
 
@@ -479,6 +554,7 @@ export default function Home() {
             description="Transform a word into another, one letter at a time. Every step must be a real word."
             tags={['daily', 'ladder', 'words']}
             playTo="/changebyone"
+            waiting={waiting.includes('cbo')}
             aboutTo="/changebyone/about"
           />
 
@@ -494,6 +570,7 @@ export default function Home() {
             description="Name every word in the category. Each level narrows the constraint until only a handful qualify."
             tags={['category', 'vocab', 'levels']}
             playTo="/wordpool"
+            waiting={waiting.includes('wordpool')}
             aboutTo="/wordpool/about"
           />
 
@@ -509,6 +586,7 @@ export default function Home() {
             description="Put a handful of items in the correct order — one swap at a time. Then learn why the order matters."
             tags={['daily', 'sequence', 'logic']}
             playTo="/orderle"
+            waiting={waiting.includes('orderle')}
             aboutTo="/orderle/about"
           />
 
@@ -524,6 +602,7 @@ export default function Home() {
             description="Guess the real-world number. Learn orders of magnitude. Calibrate your intuition — one question a day."
             tags={['daily', 'quantity', 'science']}
             playTo="/fermi"
+            waiting={waiting.includes('fermi')}
             aboutTo="/fermi/about"
           />
 
@@ -539,6 +618,7 @@ export default function Home() {
             description="Ten questions a day across eleven categories. One shared score — bragging rights included."
             tags={['daily', 'trivia', 'quiz']}
             playTo="/quiz"
+            waiting={waiting.includes('quiz')}
             aboutTo="/quiz/about"
           />
 
@@ -554,6 +634,7 @@ export default function Home() {
             description="Seven letters, one center. Build words, chase the pangram."
             tags={['daily', 'words', 'pangram']}
             playTo="/seven"
+            waiting={waiting.includes('seven')}
             aboutTo="/seven/about"
           />
 
@@ -568,21 +649,21 @@ export default function Home() {
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacy"
-              className="text-[11px] font-bold"
+              className="text-[11px] font-bold yk-tap"
               style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
               Privacy Policy
             </Link>
             <span style={{ color: 'var(--yodoku-ink-soft)' }}>·</span>
             <Link to="/terms"
-              className="text-[11px] font-bold"
+              className="text-[11px] font-bold yk-tap"
               style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
               Terms of Service
             </Link>
-            {!isNativeApp() && (
+            {!native && (
               <>
                 <span style={{ color: 'var(--yodoku-ink-soft)' }}>·</span>
                 <Link to="/privacy#ads"
-                  className="text-[11px] font-bold"
+                  className="text-[11px] font-bold yk-tap"
                   style={{ color: 'var(--yodoku-ink-soft)', textDecoration: 'none' }}>
                   Ad choice
                 </Link>

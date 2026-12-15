@@ -1,0 +1,449 @@
+/* app.css — the app's bottom tab bar and its Today and Past tabs.
+   Ink #141414, paper #f6f3ec, lime #d9f24b, muted #5f5e5a. */
+
+:root {
+  --yk-tab-h: 62px;
+}
+
+/* Room under the page for the bar, so no content is hidden behind it. */
+.yk-has-tabs {
+  padding-bottom: calc(var(--yk-tab-h) + env(safe-area-inset-bottom, 0px));
+}
+
+.yk-app-ic {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Tab bar ────────────────────────────────────────────────────────────── */
+.yk-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  background: #fff;
+  border-top: 2.5px solid #141414;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.yk-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #5f5e5a;
+  text-decoration: none;
+}
+.yk-tab__pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+}
+.yk-tab__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.yk-tab[aria-current='page'] {
+  color: #141414;
+}
+.yk-tab[aria-current='page'] .yk-tab__pill {
+  background: #d9f24b;
+}
+
+/* ── Shared page bits ───────────────────────────────────────────────────── */
+.yk-tabpage {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #141414;
+  background: #f6f3ec;
+  min-height: 100vh;
+}
+.yk-tabpage__body {
+  padding: 14px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.yk-tabpage__body > .px-4 {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 0;
+}
+.yk-tabhead {
+  background: #141414;
+  color: #f6f3ec;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.yk-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.yk-brand__y {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d9f24b;
+  color: #141414;
+  border: 2.5px solid #f6f3ec;
+  border-radius: 9px;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+.yk-brand__name {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.yk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: #d9f24b;
+  color: #141414;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.yk-chip .yk-app-ic {
+  width: 16px;
+  height: 16px;
+}
+.yk-acard {
+  background: #fff;
+  border: 2.5px solid #141414;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #141414;
+}
+.yk-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5f5e5a;
+}
+
+/* ── Today ──────────────────────────────────────────────────────────────── */
+.yk-today {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yk-today__count {
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1;
+}
+.yk-today__bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.yk-today__seg {
+  height: 10px;
+  border: 2px solid #141414;
+  border-radius: 5px;
+  background: #fff;
+}
+.yk-today__seg[data-on] {
+  background: var(--yk-accent, #141414);
+}
+.yk-abtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 14px;
+  background: #d9f24b;
+  color: #141414;
+  border: 2.5px solid #141414;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #141414;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+}
+.yk-abtn--quiet {
+  background: #fff;
+  box-shadow: none;
+  min-height: 44px;
+}
+.yk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yk-arow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #141414;
+  text-decoration: none;
+  border: 2.5px solid #141414;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #141414;
+}
+.yk-row__tile {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #141414;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 18px;
+}
+.yk-row__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.yk-row__name {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.yk-row__new {
+  align-self: flex-start;
+  margin-top: 4px;
+  background: #d9f24b;
+  color: #141414;
+  border: 2px solid #141414;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.yk-row__kind {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5f5e5a;
+}
+.yk-row__end {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.yk-row__play {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  background: #d9f24b;
+  border: 2px solid #141414;
+  border-radius: 15px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.yk-arow[data-done] {
+  background: #f6f3ec;
+}
+.yk-arow[data-done] .yk-row__name {
+  color: #5f5e5a;
+}
+
+/* ── Past ───────────────────────────────────────────────────────────────── */
+.yk-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.yk-month__title {
+  font-weight: 900;
+  font-size: 20px;
+  text-align: center;
+  flex: 1 1 auto;
+}
+.yk-month__btn {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #141414;
+  border: 2.5px solid #141414;
+  border-radius: 12px;
+  padding: 0;
+}
+.yk-month__btn:disabled {
+  opacity: 0.35;
+}
+.yk-calcard {
+  /* Wider than the page padding so the 7 day buttons stay at least 44 px at 360 px. */
+  margin: 0 -6px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yk-calcard .yk-grid {
+  gap: 2px;
+}
+.yk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f5e5a;
+}
+.yk-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.yk-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid #141414;
+  background: #fff;
+}
+.yk-legend__all {
+  background: #d9f24b !important;
+}
+.yk-legend__none {
+  border-style: dashed !important;
+  border-color: #8a887f !important;
+  background: transparent !important;
+}
+.yk-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.yk-grid__wd {
+  text-align: center;
+  padding: 4px 0;
+}
+.yk-day {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0;
+  background: #fff;
+  color: #141414;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.1;
+}
+.yk-day small {
+  font-size: 10px;
+  font-weight: 700;
+}
+.yk-day[data-gold] {
+  background: #d9f24b;
+}
+.yk-day[data-empty] {
+  background: transparent;
+  border-style: dashed;
+  color: #5f5e5a;
+}
+.yk-day[data-today] {
+  background: #141414;
+  color: #f6f3ec;
+}
+.yk-day[data-plain] {
+  background: transparent;
+  border-color: transparent;
+  color: #9b978c;
+}
+.yk-day[data-selected] {
+  /* Inside the cell, so the ring never covers the neighbours. */
+  box-shadow: inset 0 0 0 3px #d9f24b;
+}
+.yk-daycard {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yk-daycard__game {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: #141414;
+  text-decoration: none;
+}
+.yk-daycard__tile {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px dashed #141414;
+  border-radius: 9px;
+  font-weight: 900;
+  color: #141414;
+  background: transparent;
+}
+.yk-daycard__game[data-done] .yk-daycard__tile {
+  border-style: solid;
+  background: var(--yk-accent, #141414);
+}
+.yk-daycard__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

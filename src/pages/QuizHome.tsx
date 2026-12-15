@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PastPuzzlesLink from '../components/PastPuzzlesLink';
 import { CATEGORY_META, QUIZ_PER_DAY, getQuizNumber } from '../utils/quizLogic';
-import { getStreak } from '../utils/quizStorage';
 import { getTodayDateStr } from '../utils/dailySeed';
 
 export default function QuizHome() {
   const date = getTodayDateStr();
   const num = getQuizNumber(date);
-  const streak = getStreak();
   const [showHowToPlay, setShowHowToPlay] = useState(false);
 
   return (
@@ -45,13 +43,6 @@ export default function QuizHome() {
           <p className="font-semibold tracking-wide m-0 mb-[14px]" style={{ color: 'var(--qz-ink-soft)', fontSize: '15px' }}>
             Ten questions a day. Eleven categories. One shared score to brag about.
           </p>
-
-          {streak > 0 && (
-            <p className="text-sm font-black m-0 mb-[6px]"
-              style={{ color: 'var(--qz-ink)', fontFamily: "'JetBrains Mono', monospace" }}>
-              🔥 Your streak: {streak} day{streak === 1 ? '' : 's'}
-            </p>
-          )}
 
           {/* Daily Quiz Card */}
           <div style={{
@@ -125,7 +116,7 @@ export default function QuizHome() {
             <ol className="flex flex-col gap-[10px] text-sm font-bold leading-[1.6] list-none m-0 p-0" style={{ color: 'var(--qz-ink)' }}>
               <li className="flex gap-3"><span className="font-black text-[13px] w-5" style={{ color: '#8b5cf6' }}>1</span>Every day there is one shared quiz: 10 questions, easy to hard.</li>
               <li className="flex gap-3"><span className="font-black text-[13px] w-5" style={{ color: '#8b5cf6' }}>2</span>Tap an answer to lock it in. You'll see instantly if you were right.</li>
-              <li className="flex gap-3"><span className="font-black text-[13px] w-5" style={{ color: '#8b5cf6' }}>3</span>Finish all 10 to get your score, your streak, and a shareable grid.</li>
+              <li className="flex gap-3"><span className="font-black text-[13px] w-5" style={{ color: '#8b5cf6' }}>3</span>Finish all 10 to get your score and a shareable result.</li>
               <li className="flex gap-3"><span className="font-black text-[13px] w-5" style={{ color: '#8b5cf6' }}>4</span>Same questions for everyone, every day — compare scores with friends.</li>
             </ol>
           </div>

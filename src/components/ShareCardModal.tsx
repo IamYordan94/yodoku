@@ -21,6 +21,10 @@ export default function ShareCardModal({ open, onClose, options, shareText }: Sh
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [copied, setCopied] = useState(false);
   const native = isNativeApp();
+  // The shared share text (rule 8) already ends with the site; a game's own
+  // older text does not, so only that one gets the address added.
+  const hasSite = shareText.includes('yodoku.app');
+  const fullText = hasSite ? shareText : `${shareText}\n${SITE_URL}`;
 
   // Draw the card whenever the modal opens or the options change.
   useEffect(() => {
@@ -51,16 +55,16 @@ export default function ShareCardModal({ open, onClose, options, shareText }: Sh
     // Native app: the system share sheet. Web: the wa.me deep link (no SDK).
     if (native) {
       track('share_native', { game: options.gameId });
-      const res = await shareNative({ title: 'Yodoku', text: shareText, url: SITE_URL });
+      const res = await shareNative({ title: 'Yodoku', text: shareText, url: hasSite ? undefined : SITE_URL });
       if (res.shared) return;
     }
     track('share_whatsapp', { game: options.gameId });
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${SITE_URL}`)}`,
+      `https://wa.me/?text=${encodeURIComponent(fullText)}`,
       '_blank',
       'noopener'
     );
-  }, [shareText, options.gameId, native]);
+  }, [shareText, fullText, hasSite, options.gameId, native]);
 
   const handleCopy = useCallback(async () => {
     const canvas = canvasRef.current;
@@ -75,17 +79,17 @@ export default function ShareCardModal({ open, onClose, options, shareText }: Sh
         await navigator.clipboard.write([item]);
       } else {
         // Fallback: copy the text version instead of failing silently.
-        await navigator.clipboard.writeText(`${shareText}\n${SITE_URL}`);
+        await navigator.clipboard.writeText(fullText);
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard blocked — fall back to text.
-      try { await navigator.clipboard.writeText(`${shareText}\n${SITE_URL}`); } catch { /* give up */ }
+      try { await navigator.clipboard.writeText(fullText); } catch { /* give up */ }
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     }
-  }, [shareText, options.gameId]);
+  }, [fullText, options.gameId]);
 
   return (
     <AnimatePresence>

@@ -7,8 +7,8 @@ const ROWS: string[][] = [
 ];
 
 interface OnScreenKeyboardProps {
-  /** Visual theme — matches the game's CSS variable set */
-  theme: 'cbo' | 'wp';
+  /** Visual theme — matches the game's CSS variable set ('yk' is the shared game screen's white keys) */
+  theme: 'cbo' | 'wp' | 'yk';
   /** Called when a letter key is pressed (lowercase letter) */
   onKey: (letter: string) => void;
   /** Called when the backspace / ⌫ key is pressed */
@@ -19,6 +19,8 @@ interface OnScreenKeyboardProps {
   enterDisabled?: boolean;
   /** Label shown on the Enter key (default "GO") */
   enterLabel?: string;
+  /** When false the Enter key is not drawn (the game has its own Enter button). Default true. */
+  showEnter?: boolean;
 }
 
 export default function OnScreenKeyboard({
@@ -28,17 +30,19 @@ export default function OnScreenKeyboard({
   onEnter,
   enterDisabled = false,
   enterLabel = 'GO',
+  showEnter = true,
 }: OnScreenKeyboardProps) {
   const baseClass = `osk-key osk-key-${theme}`;
   const wideClass = `osk-key osk-key-wide osk-key-${theme}`;
   const enterClass = `osk-key osk-key-wide osk-key-enter-${theme}`;
 
   return (
-    <div className="osk-container">
+    <div className={`osk-container${theme === 'yk' ? ' osk-container--yk' : ''}`}>
       {ROWS.map((row, ri) => (
         <div key={ri} className="osk-row">
           {row.map((key) => {
             if (key === 'ENTER') {
+              if (!showEnter) return null;
               return (
                 <button
                   key="enter"

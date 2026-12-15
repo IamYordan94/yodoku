@@ -108,10 +108,6 @@ export default function Privacy() {
               server, it receives your IP address when you open a page. It also counts page visits and
               uses of the share button for us. This counting uses no cookies and does not tell us who you are.
             </li>
-            <li className="mt-2">
-              <Out href="https://policies.google.com/privacy">Google Fonts</Out> supplies the lettering, on the
-              website and in the app. Google receives your IP address and browser details when the lettering loads.
-            </li>
           </ul>
           <p className="m-0 mt-3">These companies may handle data outside your country, including in the United States.</p>
         </Section>

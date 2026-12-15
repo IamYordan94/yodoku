@@ -83,8 +83,8 @@ export type SevenTier =
   | 'Solid'
   | 'Great'
   | 'Amazing'
-  | 'Genius'
-  | 'Queen Bee';
+  | 'Mastermind'
+  | 'Perfect';
 
 export interface TierCutoffs {
   good: number;
@@ -98,19 +98,19 @@ export interface TierCutoffs {
 /**
  * The tier ladder, ascending. Six named tiers above Beginner, expressed as a
  * share of the board's maximum possible score. Richer than the original
- * Good/Great/Genius trio and closer to Spelling-Bee's climb — the top tier
- * (Queen Bee) requires every point on the board.
+ * three-step ladder. The top tier (Perfect) requires every point on the board.
+ * The names are Yodoku's own.
  */
 export const TIER_LADDER: { key: keyof TierCutoffs; label: SevenTier; pct: number }[] = [
   { key: 'good', label: 'Good', pct: 0.15 },
   { key: 'solid', label: 'Solid', pct: 0.3 },
   { key: 'great', label: 'Great', pct: 0.45 },
   { key: 'amazing', label: 'Amazing', pct: 0.6 },
-  { key: 'genius', label: 'Genius', pct: 0.8 },
-  { key: 'queen', label: 'Queen Bee', pct: 1 },
+  { key: 'genius', label: 'Mastermind', pct: 0.8 },
+  { key: 'queen', label: 'Perfect', pct: 1 },
 ];
 
-/** Tier cutoffs by % of max possible score (Good 15%, Solid 30%, Great 45%, Amazing 60%, Genius 80%, Queen Bee 100%). */
+/** Tier cutoffs by % of max possible score (Good 15%, Solid 30%, Great 45%, Amazing 60%, Mastermind 80%, Perfect 100%). */
 export function tierCutoffs(maxScore: number): TierCutoffs {
   const at = (p: number) => Math.ceil(maxScore * p);
   return {
@@ -131,7 +131,7 @@ export function tierFor(score: number, cutoffs: TierCutoffs): SevenTier {
   return tier;
 }
 
-/** The next tier up from `score`, or null when Queen Bee is reached. */
+/** The next tier up from `score`, or null when Perfect is reached. */
 export function nextTier(score: number, cutoffs: TierCutoffs): { label: SevenTier; pointsAway: number } | null {
   for (const t of TIER_LADDER) {
     if (score < cutoffs[t.key]) return { label: t.label, pointsAway: cutoffs[t.key] - score };

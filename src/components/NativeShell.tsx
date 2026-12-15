@@ -5,13 +5,15 @@
 //   • hardware back button: in-app history back, else double-press to exit
 //     with a sticker-style toast
 //   • delegated haptics for any element marked [data-haptic]
+//   • a tap sound for every button and link (website too, if the player
+//     switched sound on)
 //   • re-assert the daily reminder on launch (opt-in only)
 //
 // Everything is a no-op on the web, and with ?native=1 on localhost it can be
 // exercised end-to-end (the toast + back handling are safe to test on desktop).
 
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { isNativeApp } from '../utils/platform';
 import {
@@ -21,12 +23,20 @@ import {
   hapticTap,
   syncDailyReminder,
 } from '../utils/nativeShell';
+import { closeTopOverlay } from '../utils/overlayStack';
+import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
 
 const EXIT_WINDOW_MS = 2000;
 
 export default function NativeShell() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // The Back listener is registered once; it reads the current page from here.
+  const pathRef = useRef(pathname);
+  useEffect(() => {
+    pathRef.current = pathname;
+  }, [pathname]);
 
   // Status bar: dark-header pages get light icons, /plus (paper top) dark icons.
   useEffect(() => {
@@ -43,7 +53,15 @@ export default function NativeShell() {
     if (!isNativeApp()) return;
     let lastBack = 0;
     const sub = CapApp.addListener('backButton', () => {
-      if (canGoBackInApp()) {
+      // An open sheet or panel closes first; Back never leaves the game under it.
+      if (closeTopOverlay()) return;
+      // Tabs: Back from Past, Stats or More goes to Today; Back on Today leaves the app (double press).
+      const here = pathRef.current;
+      if (here === '/past' || here === '/stats' || here === '/settings') {
+        navigate('/', { replace: true });
+        return;
+      }
+      if (here !== '/' && canGoBackInApp()) {
         window.history.back();
         return;
       }
@@ -59,6 +77,16 @@ export default function NativeShell() {
     return () => {
       sub.then((h) => h.remove()).catch(() => undefined);
     };
+  }, [navigate]);
+
+  // Tap sound. Silent unless sound is switched on (utils/settings.ts).
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('button, a, [role="button"], [data-haptic]');
+      if (el && !(el as HTMLButtonElement).disabled) playSound('tap');
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
   }, []);
 
   // Delegated haptics: any element tagged [data-haptic] gives a light tap.

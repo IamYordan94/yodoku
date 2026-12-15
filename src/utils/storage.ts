@@ -6,7 +6,7 @@ const WP_SESSION = 'yodoku_wordpool_session';
 const HINT_TARGET = 'yodoku_hint_target';
 
 export type HintTarget = { targetWord: string; hintLevel: number };
-export type LetterMixCompleted = Record<string, { words: string[] }>;
+export type LetterMixCompleted = Record<string, { words: string[]; hintsUsed?: number }>;
 export type WordPoolProgress = Record<string, number>; // categoryId -> highest unlocked level
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -34,13 +34,13 @@ export function getLetterMixCompleted(): LetterMixCompleted {
   }
 }
 
-export function getLetterMixCompletedFor(date: string, level: string): { words: string[] } | undefined {
+export function getLetterMixCompletedFor(date: string, level: string): { words: string[]; hintsUsed?: number } | undefined {
   return getLetterMixCompleted()[letterMixKey(date, level)];
 }
 
-export function setLetterMixCompleted(date: string, level: string, words: string[]) {
+export function setLetterMixCompleted(date: string, level: string, words: string[], hintsUsed?: number) {
   const data = getLetterMixCompleted();
-  data[letterMixKey(date, level)] = { words };
+  data[letterMixKey(date, level)] = hintsUsed === undefined ? { words } : { words, hintsUsed };
   localStorage.setItem(LM_COMPLETED, JSON.stringify(data));
 }
 
@@ -147,6 +147,7 @@ export async function clearHintTargetAsync(game: string, puzzleId: string): Prom
 
 const WP_DAILY = 'yodoku_wordpool_daily';
 const WP_DAILY_SESSION = 'yodoku_wordpool_daily_session';
+export const WP_DAILY_HINTS = 'yodoku_wordpool_daily_hints';
 
 export type WPDailyLevel = { words: string[]; hintsUsed: number };
 export type WPDailyEntry = {
@@ -218,11 +219,41 @@ export function saveWordPoolDailySessionWords(date: string, levelNum: number, wo
   } catch { /* ignore */ }
 }
 
+/** Hints used so far in a level that is still open (saved so a reload keeps the count). */
+export function getWordPoolDailySessionHints(date: string, levelNum: number): number {
+  try {
+    const s = localStorage.getItem(WP_DAILY_HINTS);
+    const data: Record<string, number> = s ? JSON.parse(s) : {};
+    const n = data[`${date}_${levelNum}`];
+    return typeof n === 'number' && n > 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveWordPoolDailySessionHints(date: string, levelNum: number, n: number): void {
+  try {
+    const s = localStorage.getItem(WP_DAILY_HINTS);
+    const data: Record<string, number> = s ? JSON.parse(s) : {};
+    data[`${date}_${levelNum}`] = n;
+    localStorage.setItem(WP_DAILY_HINTS, JSON.stringify(data));
+  } catch { /* ignore */ }
+}
+
+/** Clears the level's saved words and its saved hint count (the level is complete). */
 export function clearWordPoolDailySessionWords(date: string, levelNum: number): void {
   try {
     const s = localStorage.getItem(WP_DAILY_SESSION);
     const data: WPDailySession = s ? JSON.parse(s) : {};
     delete data[`${date}_${levelNum}`];
     localStorage.setItem(WP_DAILY_SESSION, JSON.stringify(data));
+  } catch { /* ignore */ }
+  try {
+    const h = localStorage.getItem(WP_DAILY_HINTS);
+    if (h) {
+      const hd: Record<string, number> = JSON.parse(h);
+      delete hd[`${date}_${levelNum}`];
+      localStorage.setItem(WP_DAILY_HINTS, JSON.stringify(hd));
+    }
   } catch { /* ignore */ }
 }

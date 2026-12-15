@@ -1,10 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
-import ShareCardModal from '../components/ShareCardModal';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import OnScreenKeyboard from '../components/OnScreenKeyboard';
-import ResumeBanner from '../components/ResumeBanner';
 import { wordpoolHintText } from '../utils/wordpoolHints';
-import { useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { playableDate } from '../utils/calendar';
 import { wordpoolDaily, WORDPOOL_START } from '../utils/wordpoolDaily';
@@ -15,18 +12,29 @@ import {
   saveWordPoolSessionWords,
   clearWordPoolSessionWords,
   getWordPoolDailyEntry,
-  getWordPoolDailyUnlockedLevel,
-  completeWordPoolDailyLevel,
-  isWordPoolDailyAllDone,
   getWordPoolDailySessionWords,
   saveWordPoolDailySessionWords,
+  getWordPoolDailySessionHints,
+  saveWordPoolDailySessionHints,
   clearWordPoolDailySessionWords,
+  completeWordPoolDailyLevel,
   type WPDailyEntry,
   getHintTargetAsync,
   setHintTargetAsync,
   clearHintTargetAsync,
 } from '../utils/storage';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
+import { isNativeApp } from '../utils/platform';
+import GameScreen from '../components/game/GameScreen';
+import ResultPanel, { type ResultSummary } from '../components/game/ResultPanel';
+import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
+import { useFeedback } from '../components/game/useFeedback';
+import { markDone } from '../utils/doneLog';
+import { hasOverlay } from '../utils/overlayStack';
+import { starsByHints } from '../utils/stars';
+import { formatShareDate } from '../utils/shareText';
+import './WordPoolPage.css';
 
 type Level = { level: number; name: string; words: string[] };
 /** `also`: more words that fit the theme. They are not hidden, but a player who
@@ -35,113 +43,45 @@ type Category = { id: string; name: string; levels: Level[]; also?: string[] };
 type WordPoolData = { categories: Category[] };
 type HintState = { word: string; stage: 1 | 2 | 3 | 4 } | null;
 
-function starsFor(hints: number): number {
-  if (hints === 0) return 3;
-  if (hints <= 2) return 2;
-  return 1;
+const MAX_TYPED = 16;
+
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+
+const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
+  'Every level hides a list of words that belong to the category on the card. Type a word with your keys and press Enter. Each word you find shows up as a lime tag.',
+  'Find every word to clear the level and unlock the next one. Later levels narrow the category, from broad to very specific. Level buttons: lime means cleared, dark is the one you are on, grey is still locked.',
+  'Stuck? Press Hint: each press shows one more letter position of a word you are missing. The fewer hints you use, the more stars you earn.',
+];
+
+const HELP_STARS = [
+  { label: 'No hints', value: '3 stars' },
+  { label: '1–2 hints', value: '2 stars' },
+  { label: '3 or more', value: '1 star' },
+];
+
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
+
+/** Loading and error states sit in a padded box with a way back (no layout header in the app). */
+function State({ children }: { children: ReactNode }) {
+  return (
+    <div className="yk-wstate">
+      {isNativeApp() && <Link to="/" className="yk-wstate__back">← Back</Link>}
+      {children}
+    </div>
+  );
 }
 
-function Stars({ n, total = 3 }: { n: number; total?: number }) {
-  return (
-    <span style={{ letterSpacing: '0.05em' }}>
-      {Array.from({ length: total }).map((_, i) => (
-        <span key={i} style={{ color: i < n ? 'var(--wp-accent-blue-side)' : 'var(--wp-border-dark)', fontSize: '15px' }}>★</span>
-      ))}
-    </span>
-  );
-}
-
-function DailyResultsPanel({
-  category, date, entry, onShare, shared,
-}: {
-  category: Category; date: string; entry: WPDailyEntry; onShare: () => void; shared: boolean;
-}) {
-  const totalHints = category.levels.reduce(
-    (sum, lvl) => sum + (entry.levels[String(lvl.level)]?.hintsUsed ?? 0), 0
-  );
-  const overallStarsN = totalHints === 0 ? 3 : totalHints <= 4 ? 2 : 1;
-  const [cardOpen, setCardOpen] = useState(false);
-
-  return (
-    <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="space-y-5">
-      <div className="rounded p-6 text-center space-y-2"
-        style={{ background: 'var(--wp-surface)', border: '1px solid var(--wp-border)', borderBottom: '3px solid var(--wp-border-dark)' }}>
-        <p className="text-3xl m-0">🎉</p>
-        <p className="text-base font-black uppercase tracking-widest m-0"
-          style={{ color: 'var(--wp-accent-blue-side)', fontFamily: "'JetBrains Mono', monospace" }}>
-          Daily Complete!
-        </p>
-        <p className="text-sm font-semibold m-0" style={{ color: 'var(--wp-text-muted)' }}>
-          {category.name} · {date}
-        </p>
-        <p className="text-xs font-bold mt-2 px-4 py-2 rounded-lg" style={{
-          background: '#d9f24b', color: '#141414', border: '2px solid #141414',
-          display: 'inline-block', transform: 'rotate(-0.5deg)',
-        }}>
-          💡 Did you know? Categories narrow progressively — each level teaches a deeper slice of vocabulary.
-        </p>
-        <div className="pt-1"><Stars n={overallStarsN} /></div>
-        <p className="text-xs m-0" style={{ color: 'var(--wp-text-muted)' }}>
-          {totalHints === 0 ? 'No hints — flawless!' : `${totalHints} hint${totalHints !== 1 ? 's' : ''} used total`}
-        </p>
-      </div>
-
-      <div className="rounded overflow-hidden"
-        style={{ border: '1px solid var(--wp-border)', borderBottom: '3px solid var(--wp-border-dark)' }}>
-        <div className="px-4 py-2" style={{ background: 'var(--wp-dark)', borderBottom: '1px solid var(--wp-dark-2)' }}>
-          <span className="text-xs font-black uppercase tracking-widest"
-            style={{ color: 'var(--wp-accent-blue)', fontFamily: "'JetBrains Mono', monospace" }}>
-            All Levels
-          </span>
-        </div>
-        {category.levels.map((lvl) => {
-          const data = entry.levels[String(lvl.level)];
-          const hints = data?.hintsUsed ?? 0;
-          const wordsFound = data?.words.length ?? 0;
-          return (
-            <div key={lvl.level} className="px-4 py-3 flex items-center justify-between gap-3"
-              style={{ background: 'var(--wp-surface)', borderBottom: '1px solid var(--wp-border)' }}>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold m-0"
-                  style={{ color: 'var(--wp-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>L{lvl.level}</p>
-                <p className="text-sm font-semibold m-0 truncate" style={{ color: 'var(--wp-text)' }}>{lvl.name}</p>
-              </div>
-              <div className="text-right flex-shrink-0 space-y-0.5">
-                <div><Stars n={starsFor(hints)} /></div>
-                <p className="text-xs m-0" style={{ color: 'var(--wp-text-muted)' }}>
-                  {wordsFound} word{wordsFound !== 1 ? 's' : ''}{hints > 0 ? ` · ${hints} hint${hints !== 1 ? 's' : ''}` : ''}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="flex gap-3 justify-center flex-wrap">
-        <button onClick={onShare} className="wp-btn-primary">{shared ? '✓ Copied!' : 'Share'}</button>
-        <button onClick={() => setCardOpen(true)} className="wp-btn-primary" style={{ background: '#9FC3DA' }}>Share card</button>
-      </div>
-      <p className="text-xs text-center" style={{ color: 'var(--wp-text-muted)' }}>
-        Come back tomorrow for a new category!
-      </p>
-
-      <ShareCardModal
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        options={{
-          gameId: `wordpool-${date}`,
-          title: 'Word Pool',
-          accentColor: '#9FC3DA',
-          lines: [
-            category.name,
-            `${'★'.repeat(overallStarsN)}${'☆'.repeat(3 - overallStarsN)} cleared all ${category.levels.length} levels`,
-            `Hints used: ${totalHints}`,
-          ],
-        }}
-        shareText={`Word Pool — ${category.name}\n${'★'.repeat(overallStarsN)}${'☆'.repeat(3 - overallStarsN)} Cleared all ${category.levels.length} levels!\nHints used: ${totalHints}\nyodoku.app`}
-      />
-    </motion.div>
-  );
+/** The words of a level as the phone keeps them: a cleared daily level has its saved words, an open one its session. */
+function levelStart(isDaily: boolean, date: string, cat: Category, lvl: Level): { words: string[]; hints: number } {
+  if (isDaily) {
+    const saved = getWordPoolDailyEntry(date).levels[String(lvl.level)];
+    if (saved) return { words: saved.words, hints: saved.hintsUsed ?? 0 };
+    return { words: getWordPoolDailySessionWords(date, lvl.level), hints: getWordPoolDailySessionHints(date, lvl.level) };
+  }
+  return { words: getWordPoolSessionWords(cat.id, lvl.level), hints: 0 };
 }
 
 function WordPoolGame() {
@@ -150,85 +90,110 @@ function WordPoolGame() {
   const [today] = useState(() => getTodayDateStr());
   const puzzleDate = playableDate(date, WORDPOOL_START, today);
   const isDaily = !categoryId;
+  const isPast = isDaily && puzzleDate !== today;
 
   const [data, setData] = useState<WordPoolData | null>(null);
   const [category, setCategory] = useState<Category | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
   const [input, setInput] = useState('');
   const [foundWords, setFoundWords] = useState<string[]>([]);
-  const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
-  const [shared, setShared] = useState(false);
   const [hint, setHint] = useState<HintState>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
-  const [isDailyComplete, setIsDailyComplete] = useState(false);
   const [dailyEntry, setDailyEntry] = useState<WPDailyEntry>({ levels: {}, unlockedLevel: 1 });
-  const [completionSaved, setCompletionSaved] = useState(false);
-  const [resumed, setResumed] = useState(false);
+  const [catUnlocked, setCatUnlocked] = useState(1);
+  const [panelClosed, setPanelClosed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const hintsRef = useRef(0);
+  const levelRef = useRef<Level | null>(null);
+  const typedRef = useRef<HTMLDivElement>(null);
+  const { helpOpen, openHelp, closeHelp } = useHelp('wordpool');
+  const { feedback, say } = useFeedback();
+
+  const setHints = (n: number) => { hintsRef.current = n; setHintsUsed(n); };
+  const openLevel = (lvl: Level | null) => { levelRef.current = lvl; setLevel(lvl); };
 
   useEffect(() => {
-    setInput(''); setMessage(null); setShared(false); setHint(null);
-    setHintsUsed(0); setCompletionSaved(false);
+    setInput(''); setHint(null); setHints(0); setPanelClosed(false); setError(null);
+    let cancelled = false;
 
     fetch('/data/wordpool-categories.json')
       .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
       .then((d: WordPoolData) => {
+        if (cancelled) return;
         setData(d);
-        let cat: Category;
-        if (categoryId) {
-          cat = d.categories.find((c) => c.id === categoryId) ?? d.categories[0];
-        } else {
-          cat = wordpoolDaily(d.categories).forDate(puzzleDate).item;
-        }
+        const cat: Category = categoryId
+          ? (d.categories.find((c) => c.id === categoryId) ?? d.categories[0])
+          : wordpoolDaily(d.categories).forDate(puzzleDate).item;
         setCategory(cat);
 
+        let lvlNum: number;
         if (isDaily) {
           const entry = getWordPoolDailyEntry(puzzleDate);
           setDailyEntry(entry);
-          if (isWordPoolDailyAllDone(puzzleDate, cat.levels.length)) {
-            setIsDailyComplete(true);
-            setLevel(cat.levels[cat.levels.length - 1]);
-            setFoundWords([]);
-          } else {
-            const lvlNum = Math.min(entry.unlockedLevel, cat.levels.length);
-            setLevel(cat.levels[lvlNum - 1]);
-            const saved = getWordPoolDailySessionWords(puzzleDate, lvlNum);
-            setFoundWords(saved);
-            if (saved.length > 0) setResumed(true);
-          }
+          // A finished day reopens on its last level (the panel shows); otherwise the unlocked level resumes.
+          lvlNum = Math.min(entry.unlockedLevel, cat.levels.length);
         } else {
           const unlocked = getWordPoolUnlockedLevel(cat.id);
-          const lvlNum = Math.min(unlocked, cat.levels.length);
-          setLevel(cat.levels[lvlNum - 1]);
-          const saved = getWordPoolSessionWords(cat.id, lvlNum);
-          setFoundWords(saved);
-          if (saved.length > 0) setResumed(true);
+          setCatUnlocked(unlocked);
+          lvlNum = Math.min(unlocked, cat.levels.length);
         }
+        const lvl = cat.levels[lvlNum - 1];
+        const start = levelStart(isDaily, puzzleDate, cat, lvl);
+        openLevel(lvl);
+        setFoundWords(start.words);
+        setHints(start.hints);
       })
       .catch(() => {
-        setMessage({ text: "Couldn't load the word lists. Check your connection and refresh.", type: 'error' });
+        if (!cancelled) setError("Couldn't load the word lists. Check your connection and try again.");
       });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reload only when the day or category changes
   }, [puzzleDate, categoryId]);
 
   const switchLevel = (lvl: Level) => {
     if (!category) return;
-    setLevel(lvl); setMessage(null); setShared(false);
-    setHint(null); setInput(''); setHintsUsed(0); setCompletionSaved(false);
-    if (isDaily) {
-      const entry = getWordPoolDailyEntry(puzzleDate);
-      if (entry.levels[String(lvl.level)]) {
-        setFoundWords(entry.levels[String(lvl.level)].words);
-      } else {
-        setFoundWords(getWordPoolDailySessionWords(puzzleDate, lvl.level));
-      }
-    } else {
-      setFoundWords(getWordPoolSessionWords(category.id, lvl.level));
-    }
+    openLevel(lvl); setHint(null); setInput(''); setPanelClosed(false);
+    const start = levelStart(isDaily, puzzleDate, category, lvl);
+    setFoundWords(start.words);
+    setHints(start.hints);
   };
 
-  const handleSubmit = useCallback(() => {
+  const isComplete = !!(level && foundWords.length === level.words.length);
+
+  // Saving a cleared level (and unlocking the next one).
+  useEffect(() => {
+    if (!isComplete || !category || !level) return;
+    if (isDaily) {
+      if (!getWordPoolDailyEntry(puzzleDate).levels[String(level.level)]) {
+        completeWordPoolDailyLevel(puzzleDate, level.level, foundWords, hintsRef.current);
+        clearWordPoolDailySessionWords(puzzleDate, level.level);
+        setDailyEntry(getWordPoolDailyEntry(puzzleDate));
+      }
+    } else {
+      unlockWordPoolLevel(category.id, level.level);
+      clearWordPoolSessionWords(category.id, level.level);
+      setCatUnlocked(getWordPoolUnlockedLevel(category.id));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per cleared level
+  }, [isComplete, level]);
+
+  // Clearing level 1 counts the game as done for that day (a past day marks that day; category mode never does).
+  const levelOneCleared = isDaily && !!dailyEntry.levels['1'];
+  useEffect(() => {
+    if (levelOneCleared) markDone('wordpool', puzzleDate);
+  }, [levelOneCleared, puzzleDate]);
+
+  const typeLetter = useCallback((letter: string) => {
+    setInput((prev) => (prev.length < MAX_TYPED ? prev + letter : prev));
+  }, []);
+  const backspace = useCallback(() => { setInput((prev) => prev.slice(0, -1)); }, []);
+
+  const submit = useCallback(() => {
+    if (!level || !category || isComplete) return;
     const word = input.trim().toLowerCase();
-    if (!word || !level || !category) return;
-    if (foundWords.includes(word)) { setMessage({ text: 'Already found', type: 'error' }); setInput(''); return; }
+    if (!word) { say('Type a word first', 'bad'); return; }
+    setInput('');
+    if (foundWords.includes(word)) { say('Already found', 'bad'); return; }
     if (!level.words.includes(word)) {
       const other = category.levels.find((l) => l.words.includes(word));
       const text = other
@@ -236,347 +201,210 @@ function WordPoolGame() {
         : category.also?.includes(word)
           ? `“${word}” fits ${category.name}, but it isn’t one of the hidden words`
           : 'Not one of the hidden words';
-      setMessage({ text, type: 'error' });
-      setInput('');
+      say(text, 'bad');
       return;
     }
     const next = [...foundWords, word];
     setFoundWords(next);
     if (isDaily) saveWordPoolDailySessionWords(puzzleDate, level.level, next);
     else saveWordPoolSessionWords(category.id, level.level, next);
-    setInput('');
-    setMessage({ text: `✓ ${word}`, type: 'success' });
+    if (next.length === level.words.length) playSound('win');
+    else say(`✓ ${word}`, 'good');
     if (hint && hint.word === word) {
       setHint(null);
       clearHintTargetAsync('wordpool', `${isDaily ? puzzleDate : category.id}_${level.level}`);
     }
-  }, [input, level, category, foundWords, hint, isDaily, puzzleDate]);
+  }, [input, level, category, foundWords, hint, isDaily, isComplete, puzzleDate, say]);
 
-  const isComplete = !!(level && foundWords.length === level.words.length);
-  const isDailyLevelAlreadySaved = isDaily && !!dailyEntry.levels[String(level?.level)];
-  const isReadOnly = isDailyLevelAlreadySaved && !isComplete;
-
+  // The found words sit above the typed word; when they grow, the card scrolls up
+  // and the typed word stays in view above the deck.
+  const foundCount = foundWords.length;
   useEffect(() => {
-    if (!isComplete || !category || !level || completionSaved) return;
-    setCompletionSaved(true);
-    if (isDaily) {
-      if (!dailyEntry.levels[String(level.level)]) {
-        completeWordPoolDailyLevel(puzzleDate, level.level, foundWords, hintsUsed);
-        clearWordPoolDailySessionWords(puzzleDate, level.level);
-        const updated = getWordPoolDailyEntry(puzzleDate);
-        setDailyEntry(updated);
-        if (isWordPoolDailyAllDone(puzzleDate, category.levels.length)) {
-          setTimeout(() => setIsDailyComplete(true), 900);
-        }
-      }
-    } else {
-      unlockWordPoolLevel(category.id, level.level);
-      clearWordPoolSessionWords(category.id, level.level);
-    }
-  }, [isComplete]);
+    if (input.length > 0 || foundCount > 0) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [input.length, foundCount]);
 
   // ── Physical keyboard listener ────────────────────────────────────────────
+  // Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held. Enter on a
+  // focused button or link is that control's; letters and Backspace are the game's.
   useEffect(() => {
-    if (isComplete || isReadOnly) return;
+    if (isComplete || !level) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (yieldsToControl(e)) return;
       if (e.key === 'Backspace') {
-        setInput(prev => prev.slice(0, -1));
-        setMessage(null);
+        backspace();
       } else if (e.key === 'Enter') {
-        handleSubmit();
+        e.preventDefault();
+        submit();
       } else if (/^[a-zA-Z]$/.test(e.key)) {
-        setInput(prev => prev + e.key.toLowerCase());
-        setMessage(null);
+        typeLetter(e.key.toLowerCase());
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isComplete, isReadOnly, handleSubmit]);
+  }, [isComplete, level, backspace, submit, typeLetter]);
 
   const handleHint = async () => {
-    if (!level || !category || isReadOnly) return;
+    if (!level || !category || isComplete) return;
     const puzzleId = `${isDaily ? puzzleDate : category.id}_${level.level}`;
     const unfound = level.words.filter((w) => !foundWords.includes(w));
     if (unfound.length === 0) return;
     const stored = await getHintTargetAsync('wordpool', puzzleId);
+    if (levelRef.current !== level) return; // the player moved to another level meanwhile
     let targetWord = stored?.targetWord ?? unfound.slice().sort()[0];
     if (!unfound.includes(targetWord)) targetWord = unfound.slice().sort()[0];
     const hintLevel = stored?.targetWord === targetWord ? stored!.hintLevel : 1;
     setHint({ word: targetWord, stage: hintLevel as 1 | 2 | 3 | 4 });
-    setHintsUsed((prev) => prev + 1);
+    const n = hintsRef.current + 1;
+    setHints(n);
+    if (isDaily) saveWordPoolDailySessionHints(puzzleDate, level.level, n);
     await setHintTargetAsync('wordpool', puzzleId, targetWord, Math.min(hintLevel + 1, 4));
   };
 
   const hintText = wordpoolHintText(hint);
 
-  const handleShare = () => {
-    if (!category) return;
-    let text: string;
-    if (isDaily) {
-      const entry = getWordPoolDailyEntry(puzzleDate);
-      const totalHints = category.levels.reduce(
-        (sum, lvl) => sum + (entry.levels[String(lvl.level)]?.hintsUsed ?? 0), 0
-      );
-      text = [
-        `Word Pool — ${category.name}`,
-        puzzleDate,
-        ...category.levels.map((lvl) => {
-          const h = entry.levels[String(lvl.level)]?.hintsUsed ?? 0;
-          const s = starsFor(h);
-          return `L${lvl.level}: ${'★'.repeat(s)}${'☆'.repeat(3 - s)} ${lvl.name}`;
-        }),
-        totalHints > 0 ? `💡 ${totalHints} hint${totalHints !== 1 ? 's' : ''} total` : '🎯 No hints!',
-        'yodoku.app',
-      ].join('\n');
-    } else if (level) {
-      const s = starsFor(hintsUsed);
-      text = [
-        `Word Pool — ${category.name}`,
-        `L${level.level}: ${level.name}`,
-        `${'★'.repeat(s)}${'☆'.repeat(3 - s)}  Found all ${level.words.length} words!`,
-        hintsUsed > 0 ? `💡 ${hintsUsed} hint${hintsUsed !== 1 ? 's' : ''} used` : '',
-        'yodoku.app',
-      ].filter(Boolean).join('\n');
-    } else return;
-    navigator.clipboard.writeText(text).catch(() => {});
-    setShared(true);
-    setTimeout(() => setShared(false), 2000);
-  };
+  // ── Loading / error ───────────────────────────────────────────────────────
+
+  if (error) {
+    return (
+      <State>
+        <p className="text-sm font-semibold m-0" style={{ color: '#141414' }}>{error}</p>
+        <button type="button" className="yk-btn yk-btn--lime" style={{ width: 'auto', padding: '0 20px' }} onClick={() => window.location.reload()}>
+          Retry
+        </button>
+      </State>
+    );
+  }
 
   if (!data || !category || !level) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="text-sm font-semibold animate-pulse"
-          style={{ color: 'var(--wp-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-          Loading puzzle…
-        </div>
-      </div>
+      <State>
+        <div className="animate-pulse text-sm font-semibold" style={{ color: '#5f5e5a' }}>Loading puzzle…</div>
+      </State>
     );
   }
 
-  if (isDaily && isDailyComplete) {
-    return (
-      <DailyResultsPanel
-        category={category}
-        date={puzzleDate}
-        entry={getWordPoolDailyEntry(puzzleDate)}
-        onShare={handleShare}
-        shared={shared}
-      />
-    );
-  }
+  const keep = (e: React.MouseEvent) => e.preventDefault();
+  const total = level.words.length;
+  const unlockedLevel = isDaily ? dailyEntry.unlockedLevel : catUnlocked;
+  const lengths = Object.entries(
+    level.words.reduce((acc, w) => { acc[w.length] = (acc[w.length] || 0) + 1; return acc; }, {} as Record<number, number>),
+  ).sort(([a], [b]) => Number(a) - Number(b)).map(([len, count]) => `${count} of ${len} letters`).join(', ');
+  const nextLevel = category.levels.find((l) => l.level === level.level + 1);
 
-  const remaining = level.words.length - foundWords.length;
-  const dailyUnlockedLevel = isDaily ? getWordPoolDailyUnlockedLevel(puzzleDate) : null;
+  const summary: ResultSummary = {
+    game: 'wordpool',
+    outcome: 'solved',
+    stars: starsByHints(hintsUsed),
+    title: nextLevel ? `Level ${level.level} cleared` : 'Category cleared',
+    // Only level 1 counts the game: a share for a higher level names it.
+    resultLine: `${level.level > 1 ? `L${level.level} · ` : ''}${plural(total, 'word')}, ${plural(hintsUsed, 'hint')}`,
+    note: (
+      <>
+        <p>{category.name} · L{level.level}: {level.name}</p>
+        <p>Each level narrows the category, from broad to very specific.</p>
+      </>
+    ),
+  };
 
   return (
-    <div className="space-y-5">
-      {resumed && <ResumeBanner accent="#9FC3DA" />}
-      <section>
-        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <span className="text-xs font-bold uppercase tracking-widest"
-            style={{ color: 'var(--wp-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-            {isDaily ? `Daily · ${puzzleDate}` : 'Category'}
-          </span>
-          <span className="text-sm font-black uppercase tracking-wide"
-            style={{ color: 'var(--wp-accent-blue-side)', fontFamily: "'JetBrains Mono', monospace" }}>
-            {category.name}
-          </span>
-        </div>
-
-        <div className="flex gap-2 flex-wrap">
-          {category.levels.map((lvl) => {
-            const isActive = lvl.level === level.level;
-            const isDone = isDaily
-              ? !!dailyEntry.levels[String(lvl.level)]
-              : lvl.level < (getWordPoolUnlockedLevel(category.id) ?? 1);
-            const isLocked = isDaily
-              ? lvl.level > (dailyUnlockedLevel ?? 1)
-              : lvl.level > (getWordPoolUnlockedLevel(category.id) ?? 1);
-            return (
-              <button key={lvl.level} title={lvl.name}
-                onClick={() => !isLocked && switchLevel(lvl)}
-                disabled={isLocked}
-                className={`wp-tab ${isActive ? 'wp-tab-active' : isDone ? 'wp-tab-done' : ''}`}
-                style={isLocked ? { opacity: 0.35, cursor: 'not-allowed' } : {}}>
-                L{lvl.level}
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="text-sm mt-2 m-0" style={{ color: 'var(--wp-text-muted)' }}>
-          <span className="font-bold" style={{ color: 'var(--wp-text)' }}>Level {level.level}:</span>{' '}{level.name}
-        </p>
-        <p className="text-xs mt-1 m-0 font-semibold" style={{ color: 'var(--wp-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-          {level.words.length} words —{' '}
-          {Object.entries(
-            level.words.reduce((acc, w) => { acc[w.length] = (acc[w.length] || 0) + 1; return acc; }, {} as Record<number, number>)
-          ).sort(([a], [b]) => Number(a) - Number(b)).map(([len, count]) => `${count}×${len}L`).join(' · ')}
-        </p>
-      </section>
-
-      <section>
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-lg font-bold m-0" style={{ color: 'var(--wp-text)' }}>
-            {foundWords.length} <span style={{ color: 'var(--wp-text-muted)' }}>/</span> {level.words.length}
-            <span className="text-sm font-normal ml-2" style={{ color: 'var(--wp-text-muted)' }}>words found</span>
-          </p>
-          {!isComplete && !isReadOnly && (
-            <button onClick={handleHint} className="wp-btn-pink">Hint</button>
-          )}
-        </div>
-
-        <div className="h-2 rounded-full mb-4 overflow-hidden" style={{ background: 'var(--wp-surface-2)' }}>
-          <motion.div className="h-full rounded-full" style={{ background: 'var(--wp-accent-blue)' }}
-            initial={false} animate={{ width: `${(foundWords.length / level.words.length) * 100}%` }}
-            transition={{ duration: 0.4 }} />
-        </div>
-
-        {hintText && (
-          <motion.div key={hintText} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-            className="mb-3 px-4 py-2 rounded flex items-center justify-between gap-2"
-            style={{ background: 'rgba(232,183,181,0.15)', border: '1px solid var(--wp-accent-pink)',
-              color: 'var(--wp-accent-pink-side)', fontSize: '13px', fontWeight: 600 }}>
-            <span>💡 {hintText}</span>
-            <button onClick={() => setHint(null)}
-              style={{ color: 'var(--wp-text-muted)', fontSize: '12px' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--wp-text)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--wp-text-muted)')}>✕</button>
-          </motion.div>
-        )}
-
-        {isComplete ? (
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
-            className="rounded p-6 space-y-4"
-            style={{ background: 'var(--wp-surface)', border: '1px solid var(--wp-border)',
-              borderBottom: '3px solid var(--wp-border-dark)', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}>
-            <div className="text-center space-y-1">
-              <p className="text-2xl m-0">✓</p>
-              <p className="text-base font-black uppercase tracking-widest m-0"
-                style={{ color: 'var(--wp-accent-blue-side)', fontFamily: "'JetBrains Mono', monospace" }}>
-                Level {level.level} Complete!
-              </p>
-              {isDaily && (
-                <p className="text-xs font-semibold m-0" style={{ color: 'var(--wp-text-muted)' }}>
-                  {Math.min(Object.keys(dailyEntry.levels).length + 1, category.levels.length)} of {category.levels.length} levels done
-                </p>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-6 py-3 text-center"
-              style={{ borderTop: '1px solid var(--wp-border)', borderBottom: '1px solid var(--wp-border)' }}>
-              <div>
-                <p className="text-xl font-black m-0" style={{ color: 'var(--wp-text)' }}>{level.words.length}</p>
-                <p className="text-xs font-semibold m-0" style={{ color: 'var(--wp-text-muted)' }}>Words found</p>
-              </div>
-              <div>
-                <p className="text-xl font-black m-0" style={{ color: 'var(--wp-accent-blue-side)' }}>{hintsUsed}</p>
-                <p className="text-xs font-semibold m-0" style={{ color: 'var(--wp-text-muted)' }}>Hints used</p>
-              </div>
-              <div>
-                <Stars n={starsFor(hintsUsed)} />
-                <p className="text-xs font-semibold m-0" style={{ color: 'var(--wp-text-muted)' }}>Rating</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {foundWords.map((w, i) => <span key={i} className="wp-word-chip">{w}</span>)}
-            </div>
-            <div className="flex gap-3 justify-center flex-wrap pt-1">
-              {isDaily && level.level < category.levels.length && (
-                <button onClick={() => switchLevel(category.levels[level.level])} className="wp-btn-primary" data-haptic>
-                  Next Level →
-                </button>
-              )}
-              {isDaily && level.level === category.levels.length && (
-                <button onClick={() => setIsDailyComplete(true)} className="wp-btn-primary" data-haptic>
-                  See Full Results
-                </button>
-              )}
-              {!isDaily && level.level < category.levels.length && (
-                <button onClick={() => { switchLevel(category.levels[level.level]); }} className="wp-btn-primary" data-haptic>
-                  Next Level →
-                </button>
-              )}
-              <button onClick={handleShare} className="wp-btn-secondary">
-                {shared ? '✓ Copied!' : 'Share'}
-              </button>
-            </div>
-          </motion.div>
-        ) : isReadOnly ? (
-          <div className="space-y-3">
-            <div className="px-4 py-2 rounded text-xs font-semibold"
-              style={{ background: 'rgba(159,195,218,0.15)', border: '1px solid var(--wp-accent-blue)',
-                color: 'var(--wp-accent-blue-side)' }}>
-              ✓ Level completed · {foundWords.length} word{foundWords.length !== 1 ? 's' : ''} found
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {foundWords.map((w, i) => <span key={i} className="wp-word-chip">{w}</span>)}
-            </div>
-            <button onClick={() => {
-              const cur = Math.min(getWordPoolDailyUnlockedLevel(puzzleDate), category.levels.length);
-              switchLevel(category.levels[cur - 1]);
-            }} className="wp-btn-primary" data-haptic>Go to current level</button>
-          </div>
-        ) : (
+    <>
+      <GameScreen
+        game="wordpool"
+        date={isDaily ? puzzleDate : today}
+        cardTag={category.name}
+        card={
           <>
-            {/* Typed word display */}
-            <div className="mb-1">
-              <div className={`wp-word-display${!input ? ' wp-word-display-placeholder' : ''}`}>
-                {input ? input.toUpperCase() : 'Type a word…'}
-              </div>
-            </div>
-            {message && (
-              <motion.p key={message.text} initial={{ opacity: 0, x: message.type === 'error' ? -4 : 0 }}
-                animate={{ opacity: 1, x: 0 }} className="text-sm font-semibold mb-1 m-0"
-                style={{ color: message.type === 'success' ? 'var(--wp-accent-blue-side)' : '#c0443b' }}>
-                {message.text}
-              </motion.p>
-            )}
-            {/* QWERTY keyboard */}
-            <div className="mb-3">
-              <OnScreenKeyboard
-                theme="wp"
-                onKey={(letter) => { setInput(prev => prev + letter); setMessage(null); }}
-                onBackspace={() => { setInput(prev => prev.slice(0, -1)); setMessage(null); }}
-                onEnter={handleSubmit}
-                enterDisabled={!input.trim()}
-                enterLabel="SUBMIT"
-              />
-            </div>
-            {foundWords.length > 0 && (
-              <div className="mb-4">
-                <p className="text-xs font-bold uppercase tracking-widest mb-2"
-                  style={{ color: 'var(--wp-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>Found words</p>
-                <div className="flex flex-wrap gap-2">
-                  {foundWords.map((w, i) => <span key={i} className="wp-word-chip">{w}</span>)}
-                </div>
+            <div className="yk-card__main">L{level.level} · {level.name}</div>
+            <div className="yk-card__sub">{plural(total, 'hidden word')}: {lengths}</div>
+            {isPast && (
+              <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
+                Puzzle of {formatShareDate(puzzleDate)}
               </div>
             )}
-            <p className="text-xs m-0" style={{ color: 'var(--wp-text-muted)' }}>
-              {remaining} word{remaining !== 1 ? 's' : ''} remaining in this level
-            </p>
+            {hintText && !isComplete && (
+              <div className="yk-whint" data-yk-hint>
+                <span aria-hidden="true">💡</span> {hintText}
+              </div>
+            )}
+          </>
+        }
+        status={
+          <div className="yk-wchips">
+            {category.levels.map((lvl) => {
+              const isLocked = lvl.level > unlockedLevel;
+              const isDone = isDaily ? !!dailyEntry.levels[String(lvl.level)] : lvl.level < catUnlocked;
+              const isOn = lvl.level === level.level;
+              return (
+                <button
+                  key={lvl.level}
+                  type="button"
+                  className={`yk-wchip${isOn ? ' is-on' : isDone ? ' is-won' : ''}`}
+                  disabled={isLocked}
+                  aria-pressed={isOn}
+                  aria-label={`Level ${lvl.level}: ${lvl.name}${isDone ? ', cleared' : isLocked ? ', locked' : ''}`}
+                  onMouseDown={keep}
+                  onClick={() => switchLevel(lvl)}
+                >
+                  L{lvl.level}
+                </button>
+              );
+            })}
+          </div>
+        }
+        pill={`${foundWords.length}/${total}`}
+        feedback={feedback}
+        onHelp={openHelp}
+        deck={isComplete ? undefined : (
+          <OnScreenKeyboard
+            theme="yk"
+            showEnter={false}
+            onKey={typeLetter}
+            onBackspace={backspace}
+            onEnter={submit}
+          />
+        )}
+        actions={isComplete ? (panelClosed ? (
+          <button type="button" className="yk-btn yk-btn--lime" onClick={() => setPanelClosed(false)}>
+            See result
+          </button>
+        ) : undefined) : (
+          <>
+            <button type="button" className="yk-btn yk-wact yk-wact--hint" onMouseDown={keep} onClick={handleHint}>
+              Hint
+            </button>
+            <button type="button" data-haptic className="yk-btn yk-btn--lime yk-wact yk-wact--enter" onMouseDown={keep} onClick={submit}>
+              Enter
+            </button>
           </>
         )}
-      </section>
+      >
+        <div>
+          {foundWords.length > 0 && (
+            <div className="yk-wfounds">
+              {foundWords.map((w) => <span key={w} className="yk-wfound">{w}</span>)}
+            </div>
+          )}
+          {isComplete ? (
+            <p className="yk-wnote">Level cleared.</p>
+          ) : (
+            <div className="yk-wtyped" data-yk-typed ref={typedRef} aria-label="Your word">{input.toUpperCase()}</div>
+          )}
+        </div>
+      </GameScreen>
 
-      {!isComplete && !isReadOnly && (
-        <section>
-          <div className="wp-card" style={{ borderLeft: '3px solid var(--wp-accent-blue)' }}>
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-2"
-              style={{ color: 'var(--wp-accent-blue-side)', fontFamily: "'JetBrains Mono', monospace" }}>
-              How to play
-            </h2>
-            <p className="text-sm leading-relaxed mb-2 m-0" style={{ color: 'var(--wp-text-muted)' }}>
-              Type words that belong to the current category constraint. Each level narrows the category — from broad to very specific.
-            </p>
-            <p className="text-sm m-0" style={{ color: 'var(--wp-text-muted)' }}>
-              Find all words in a level to unlock the next. Use <strong style={{ color: 'var(--wp-text)' }}>Hint</strong> to reveal letters of a word you&apos;re missing — each hint uncovers one more position.
-            </p>
-          </div>
-        </section>
+      {isComplete && !panelClosed && (
+        <ResultPanel
+          summary={summary}
+          date={isDaily ? puzzleDate : today}
+          practice={!isDaily}
+          onClose={() => setPanelClosed(true)}
+          shareCard={{ gameId: `wordpool-${isDaily ? puzzleDate : category.id}-${level.level}`, title: 'WORD POOL', accentColor: '#7aa7ff' }}
+          secondary={nextLevel ? { label: `Next level: L${nextLevel.level}`, onClick: () => switchLevel(nextLevel) } : undefined}
+        />
       )}
-    </div>
+      <HowToPlaySheet game="wordpool" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />
+    </>
   );
 }
 

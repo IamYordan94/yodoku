@@ -1,10 +1,12 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { isNativeApp } from '../utils/platform';
 
 export default function OrderleLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -15,6 +17,10 @@ export default function OrderleLayout() {
     if (menuOpen) document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [menuOpen]);
+
+  // In the app the game screen brings its own top bar (Back, ?), so it gets no
+  // header and no padding. The About and Calendar pages keep the header.
+  if (isNativeApp() && pathname.replace(/\/+$/, '') === '/orderle/play') return <Outlet />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--ol-bg)', color: 'var(--ol-text)' }}>

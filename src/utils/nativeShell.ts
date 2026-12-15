@@ -5,6 +5,7 @@
 // the web bundle never pulls them in and web traffic is unchanged.
 
 import { isNativeApp } from './platform';
+import { hapticsOn } from './settings';
 import { track } from './telemetry';
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -16,6 +17,21 @@ const REMINDER_KEY = 'yodoku_reminder_enabled';
 export const REMINDER_HOUR = 9;
 export const REMINDER_MINUTE = 0;
 export const REMINDER_CHANNEL = 'yodoku-daily';
+
+// The player can move the reminder to another full hour (Settings).
+const REMINDER_HOUR_KEY = 'yodoku_reminder_hour';
+export const REMINDER_HOURS = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+
+/** The hour the reminder comes at: 09:00 unless the player chose another one. */
+export function getReminderHour(): number {
+  try {
+    const stored = Number(localStorage.getItem(REMINDER_HOUR_KEY));
+    if (REMINDER_HOURS.includes(stored)) return stored;
+  } catch {
+    /* ignore */
+  }
+  return REMINDER_HOUR;
+}
 
 export function reminderOptedIn(): boolean {
   try {
@@ -38,7 +54,7 @@ async function notificationsModule() {
   return import('@capacitor/local-notifications');
 }
 
-/** Schedule exactly one 09:00-local daily reminder (idempotent by fixed id). */
+/** Schedule exactly one daily reminder at the chosen hour (idempotent by fixed id). */
 async function scheduleReminderNotification(): Promise<void> {
   const { LocalNotifications } = await notificationsModule();
   await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] });
@@ -51,10 +67,10 @@ async function scheduleReminderNotification(): Promise<void> {
         channelId: REMINDER_CHANNEL,
         // Inexact on purpose: a friendly nudge does not need exact alarms, so
         // we avoid the "Alarms & reminders" prompt and the Play exact-alarm
-        // declaration. Fires around 09:00 local, repeating daily.
+        // declaration. Fires around the chosen hour, local time, repeating daily.
         isExactNotification: false,
         schedule: {
-          on: { hour: REMINDER_HOUR, minute: REMINDER_MINUTE },
+          on: { hour: getReminderHour(), minute: REMINDER_MINUTE },
           allowWhileIdle: true,
         },
       },
@@ -63,7 +79,7 @@ async function scheduleReminderNotification(): Promise<void> {
 }
 
 /**
- * Turn the daily 09:00 local reminder on or off.
+ * Turn the daily reminder on or off.
  * On: request permission, cancel any existing reminder, schedule exactly one.
  * Off: cancel the reminder.
  */
@@ -107,6 +123,22 @@ export async function setDailyReminder(enabled: boolean): Promise<{ ok: boolean;
   }
 }
 
+/** Move the reminder to another hour. If it is switched on, it is set again at once. */
+export async function setReminderHour(hour: number): Promise<void> {
+  if (!REMINDER_HOURS.includes(hour)) return;
+  try {
+    localStorage.setItem(REMINDER_HOUR_KEY, String(hour));
+  } catch {
+    /* ignore */
+  }
+  if (!isNativeApp() || !reminderOptedIn()) return;
+  try {
+    await scheduleReminderNotification();
+  } catch {
+    /* the next app start sets it again (syncDailyReminder) */
+  }
+}
+
 /** How many pending notifications share our reminder id (0 or 1). */
 export async function pendingReminderCount(): Promise<number> {
   if (!isNativeApp()) return 0;
@@ -143,6 +175,8 @@ export async function syncDailyReminder(): Promise<void> {
 /**
  * Match the status bar to the sticker theme. Most pages start with a dark
  * masthead/nav (#1E2028), so light icons; /plus starts on paper, so dark icons.
+ * The plugin names the style after the background: Style.Dark means "light
+ * icons for a dark background".
  */
 export async function applyStatusBarForPath(pathname: string): Promise<void> {
   if (!isNativeApp()) return;
@@ -150,7 +184,7 @@ export async function applyStatusBarForPath(pathname: string): Promise<void> {
   try {
     const { StatusBar, Style } = await import('@capacitor/status-bar');
     await StatusBar.setOverlaysWebView({ overlay: true });
-    await StatusBar.setStyle({ style: lightIcons ? Style.Light : Style.Dark });
+    await StatusBar.setStyle({ style: lightIcons ? Style.Dark : Style.Light });
     // No-op on Android 15 edge-to-edge, but correct on older devices.
     await StatusBar.setBackgroundColor({ color: lightIcons ? '#1E2028' : '#f6f3ec' });
   } catch {
@@ -187,7 +221,7 @@ export async function shareNative(opts: { title?: string; text: string; url?: st
 
 /** Light tap for primary game interactions. Fire-and-forget. */
 export function hapticTap(): void {
-  if (!isNativeApp()) return;
+  if (!isNativeApp() || !hapticsOn()) return;
   void import('@capacitor/haptics')
     .then(({ Haptics, ImpactStyle }) => Haptics.impact({ style: ImpactStyle.Light }))
     .catch(() => undefined);
@@ -195,7 +229,7 @@ export function hapticTap(): void {
 
 /** Slightly stronger feedback (e.g. the double-press exit confirmation). */
 export function hapticConfirm(): void {
-  if (!isNativeApp()) return;
+  if (!isNativeApp() || !hapticsOn()) return;
   void import('@capacitor/haptics')
     .then(({ Haptics, ImpactStyle }) => Haptics.impact({ style: ImpactStyle.Medium }))
     .catch(() => undefined);

@@ -1,0 +1,139 @@
+/* Word Pool's own bits on the shared game screen: level chips in the status row,
+   the card's hint, the typed word and the found words, the deck buttons and the
+   loading state. Ink #141414, paper #f6f3ec, lime #d9f24b, muted #5f5e5a. */
+
+/* Level chips. The status row may wrap on a narrow screen. */
+.yk-status:has(.yk-wchips) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+/* When the chips fill the row, the count drops below and stays at the right edge. */
+.yk-status:has(.yk-wchips) .yk-status__right {
+  margin-left: auto;
+}
+.yk-wchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.yk-wchip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 14px;
+  color: #141414;
+  cursor: pointer;
+}
+.yk-wchip.is-won {
+  background: #d9f24b;
+}
+.yk-wchip.is-on {
+  background: #141414;
+  color: #f6f3ec;
+}
+.yk-wchip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* The hint on the card. */
+.yk-whint {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #f6f3ec;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* The board: the found words, then the typed word last, directly above the deck. */
+.yk-wtyped {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 4px 10px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 #141414;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: #141414;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.yk-wtyped:empty::before {
+  content: 'Type a word…';
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #5f5e5a;
+}
+.yk-wfounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.yk-wfound {
+  padding: 5px 10px;
+  background: #d9f24b;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #141414;
+}
+.yk-wnote {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #5f5e5a;
+}
+
+/* Deck buttons: Hint, Enter. */
+.yk-actions .yk-wact {
+  width: auto;
+}
+.yk-wact--hint {
+  flex: 1 1 0;
+}
+.yk-wact--enter {
+  flex: 1.6 1 0;
+}
+
+/* Loading and error states, and the Back link in the app. */
+.yk-wstate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 16px;
+  max-width: 672px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.yk-wstate__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+}

@@ -1,8 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import AdSlot from '../components/AdSlot';
-import ShareCardModal from '../components/ShareCardModal';
 import {
   type FermiState,
   type FermiGuess,
@@ -10,7 +7,6 @@ import {
   fermiFeedback,
   fermiScale,
   formatNumber,
-  shareFermiText,
 } from '../utils/fermiLogic';
 import { readNumber } from '../utils/numberInput';
 import { fermiDaily } from '../utils/bankDaily';
@@ -20,6 +16,16 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { loadResume, saveResume } from '../utils/gameResume';
 import ResumeBanner from '../components/ResumeBanner';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { useSoundOnRise } from '../utils/sound';
+import GameScreen from '../components/game/GameScreen';
+import ResultPanel, { type ResultSummary } from '../components/game/ResultPanel';
+import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
+import { useFeedback } from '../components/game/useFeedback';
+import { markDone } from '../utils/doneLog';
+import { hasOverlay } from '../utils/overlayStack';
+import { starsFermi } from '../utils/stars';
+import { formatShareDate } from '../utils/shareText';
+import './FermiPage.css';
 
 type FermiSaved = {
   idx: number;
@@ -40,6 +46,40 @@ interface RoundProps {
 const RESUME_KEY = { daily: 'fermi', archive: 'fermi-archive' };
 
 const MARK_COLORS = { green: '#39c96b', yellow: '#ffc93c', orange: '#ff6b35', red: '#ff4d4d' };
+
+const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
+  'Read the question. Every day it asks for a real quantity, like how far the Moon is.',
+  'Tap in your best guess with the number pad. Use thousand, million or billion for big numbers. You have 6 tries, and a guess within 5% wins.',
+  <>
+    After each guess, the arrow says go Higher or Lower, and the colour says how far off you are:
+    <span className="yk-fkey" aria-hidden="true">
+      <span><i style={{ background: MARK_COLORS.green }} />within 5%</span>
+      <span><i style={{ background: MARK_COLORS.yellow }} />within 2×</span>
+      <span><i style={{ background: MARK_COLORS.orange }} />within 10×</span>
+      <span><i style={{ background: MARK_COLORS.red }} />way off</span>
+    </span>
+    <span style={{ display: 'block', marginTop: 8 }}>The orange band shows where the answer can still be.</span>
+  </>,
+];
+
+const HELP_STARS = [
+  { label: '1–2 guesses', value: '3 stars' },
+  { label: '3–4 guesses', value: '2 stars' },
+  { label: '5–6 guesses', value: '1 star' },
+];
+
+// Number pad: three short rows, so the typed number stays above it on a small phone. Typing a size
+// word replaces the one before it.
+const PAD_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫', ' thousand', ' million', ' billion'];
+const MAX_TYPED = 22;
+const ENDS_IN_WORD = /[a-z]$/i;
+
+/** "12.5" -> "12.5", 0.073 -> "7.3": a percentage short enough for a line. */
+function percentOff(guess: number, answer: number): string {
+  const pct = Math.abs(guess / answer - 1) * 100;
+  if (pct >= 100) return Math.round(pct).toLocaleString('en-US');
+  return String(Math.round(pct * 10) / 10);
+}
 
 function startRound(kind: RoundProps['kind'], date: string) {
   const pick = kind === 'practice' ? fermiDaily.practice(date) : fermiDaily.forDate(date);
@@ -89,15 +129,22 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
   const [{ pick, state: firstState, resumed }] = useState(() => startRound(kind, date));
   const [state, setState] = useState<FermiState>(firstState);
   const [inputVal, setInputVal] = useState('');
-  const [error, setError] = useState('');
-  const [copied, setCopied] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const label = kind === 'practice' ? 'practice' : `#${pick.num}`;
+  // The panel shows whenever the game is over (also on reopening it); closing
+  // it leaves the finished board on screen.
+  const [panelClosed, setPanelClosed] = useState(false);
+  const { helpOpen, openHelp, closeHelp } = useHelp('fermi');
+  const { feedback, say } = useFeedback();
+  const typedRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (state.won && kind === 'daily') markPlayed('fermi', date);
   }, [state.won, kind, date]);
+  // Over, solved or not, counts as done for that day (a past day marks that day).
+  useEffect(() => {
+    if (state.over && kind !== 'practice') markDone('fermi', date);
+  }, [state.over, kind, date]);
+  useSoundOnRise(Number(state.won), 'win');
+  useSoundOnRise(Number(state.over && !state.won), 'bad');
 
   // Persist in-progress guesses so leaving the site never resets the puzzle.
   useEffect(() => {
@@ -111,26 +158,33 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
     });
   }, [kind, date, state, pick]);
 
+  // A new guess row pushes the typed number down: keep it in view.
   useEffect(() => {
-    if (!state.over && inputRef.current) {
-      inputRef.current.focus();
-    }
-  }, [state.attempts, state.over]);
+    if (state.guesses.length > 0) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [state.guesses.length]);
 
-  const handleSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
+  const type = useCallback((key: string) => {
+    setInputVal((prev) => {
+      if (key === '⌫') return prev.replace(/(\s*[a-z]+|.)$/i, '');
+      if (key.length > 1) {
+        // A size word: only after a number, and it replaces an earlier one.
+        const base = prev.replace(/\s*[a-z]+$/i, '');
+        return /\d$/.test(base) ? base + key : prev;
+      }
+      if (prev.length >= MAX_TYPED || ENDS_IN_WORD.test(prev)) return prev;
+      return prev + key;
+    });
+  }, []);
+
+  const submit = useCallback(() => {
     if (state.over) return;
-    setError('');
-
     const v = readNumber(inputVal);
     if (v === null) {
-      setError(inputVal.trim()
-        ? 'I can’t read that as a number. Try 7000000, 7,000,000 or 7 million.'
-        : 'Type a number first.');
+      say('Not a number', 'bad');
       return;
     }
     if (v <= 0) {
-      setError('Enter a number above zero.');
+      say('Enter a number above zero', 'bad');
       return;
     }
 
@@ -150,401 +204,195 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
       };
     });
     setInputVal('');
-  }, [state.over, inputVal, pick]);
+  }, [state.over, inputVal, pick, say]);
 
-  const handleShare = useCallback(async () => {
-    const score = state.won ? `${state.attempts}/6` : 'X/6';
-    const text = shareFermiText(state.guesses, label, score, pick.item.prompt);
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  }, [state, label, pick]);
+  // Physical keys: digits, point and comma type, Backspace deletes, Enter
+  // guesses. Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (state.over) return;
+      if (/^[0-9.,]$/.test(e.key)) {
+        // A comma stays a comma: readNumber decides what "1,500" means.
+        type(e.key);
+      } else if (e.key === 'Backspace') {
+        type('⌫');
+      } else if (e.key === 'Enter') {
+        // On a button or link, Enter belongs to that control (help, back, a pad key).
+        const t = e.target;
+        if (t instanceof Element && t.closest('button, a, input, textarea, select, summary, [role="button"]')) return;
+        e.preventDefault();
+        submit();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state.over, type, submit]);
 
   const puzzle = pick.item;
   const answer = puzzle.answer;
+  const unit = puzzle.units ? ` ${puzzle.units}` : '';
+  const triesLeft = state.maxAttempts - state.attempts;
   const typed = readNumber(inputVal);
+  // Plain digits are shown as the number the game will read ("7000000" = 7 million).
+  const readsAs = typed !== null && typed > 0 && /^[\d.,\s]+$/.test(inputVal) ? spellOut(typed) : '';
+  const reads = readsAs !== inputVal ? readsAs : '';
+
   const scale = state.guesses.length > 0 ? fermiScale(state.guesses, state.over ? answer : undefined) : null;
+  // Log positioning, as the old chart: the same share of the track per power of ten.
   const pos = (x: number) => scale
     ? Math.max(2, Math.min(98, (Math.log10(x / scale.min) / Math.log10(scale.max / scale.min)) * 100))
     : 0;
 
+  const best = state.guesses.reduce<FermiGuess | null>((b, g) =>
+    !b || Math.abs(Math.log(g.guess / answer)) < Math.abs(Math.log(b.guess / answer)) ? g : b, null);
+  const note = (
+    <>
+      {state.won && <p>The answer: {formatNumber(answer)}{unit}.</p>}
+      {puzzle.reveal && <p>{puzzle.reveal}</p>}
+      {puzzle.citation && (
+        <a href={puzzle.citation} target="_blank" rel="noopener">Source</a>
+      )}
+    </>
+  );
+  const guessWord = state.attempts === 1 ? 'guess' : 'guesses';
+  const summary: ResultSummary = state.won
+    ? {
+        game: 'fermi',
+        outcome: 'solved',
+        stars: starsFermi(true, state.attempts),
+        title: 'Spot on',
+        resultLine: `Solved in ${state.attempts} of ${state.maxAttempts} ${guessWord}`,
+        note,
+      }
+    : {
+        game: 'fermi',
+        outcome: 'notSolved',
+        stars: 0,
+        title: 'Not this time',
+        resultLine: 'Not solved',
+        answer: `${formatNumber(answer)}${unit}`,
+        bestAttempt: best ? `Your best guess: ${formatNumber(best.guess)}, ${percentOff(best.guess, answer)}% off` : undefined,
+        note,
+      };
+
   return (
-    <div>
-      {/* Resume sticker */}
-      {resumed && <ResumeBanner date={`${state.attempts}/6 guesses in`} accent="var(--fm-orange)" />}
-
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-black m-0 flex items-center gap-2"
-          style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--fm-ink)' }}>
-          FERMI
-          <span className="text-xs px-2 py-0.5 font-bold"
-            style={{
-              background: 'var(--fm-orange)',
-              color: '#fff',
-              border: '2px solid var(--fm-ink)',
-              borderRadius: '4px',
-              transform: 'rotate(1deg)',
-            }}>
-            {puzzle.category}
-          </span>
-          {kind !== 'daily' && (
-            <span className="text-xs font-bold" style={{ color: 'var(--fm-ink-soft)' }}>
-              {kind === 'practice' ? 'practice puzzle' : `puzzle of ${date}`}
-            </span>
-          )}
-        </h2>
-        <span className="text-xs font-bold"
-          style={{
-            background: 'var(--fm-accent)',
-            color: '#fff',
-            padding: '3px 10px',
-            border: '2px solid var(--fm-ink)',
-            borderRadius: '4px',
-            transform: 'rotate(-1deg)',
-          }}>
-          6 tries · ±5%
-        </span>
-      </div>
-
-      {/* Prompt card */}
-      <div style={{
-        background: 'var(--fm-panel)',
-        border: '2.5px solid var(--fm-ink)',
-        borderRadius: '12px',
-        padding: '18px 20px',
-        boxShadow: '4px 4px 0 var(--fm-ink)',
-        marginBottom: '16px',
-      }}>
-        <p className="text-lg font-black m-0 mb-1" style={{ color: 'var(--fm-ink)' }}>{puzzle.prompt}</p>
-        <p className="text-sm font-bold m-0" style={{ color: 'var(--fm-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
-          {puzzle.units ? `Answer in ${puzzle.units}` : ''}
-        </p>
-      </div>
-
-      {/* Input form */}
-      {!state.over && (
-        <form onSubmit={handleSubmit} className="flex gap-2 mb-2">
-          <input
-            ref={inputRef}
-            type="text"
-            inputMode="decimal"
-            aria-label="Your guess"
-            aria-describedby="fermi-reads-as"
-            autoComplete="off"
-            value={inputVal}
-            onChange={e => { setInputVal(e.target.value); setError(''); }}
-            placeholder="e.g. 7 million"
-            disabled={state.over}
-            style={{
-              flex: 1,
-              minWidth: 0,
-              background: 'var(--fm-panel)',
-              border: '2.5px solid var(--fm-ink)',
-              borderRadius: '8px',
-              padding: '10px 14px',
-              fontWeight: 700,
-              fontSize: '16px',
-              color: 'var(--fm-ink)',
-              boxShadow: '3px 3px 0 var(--fm-ink)',
-              outline: 'none',
-              fontFamily: "'JetBrains Mono', monospace",
-            }}
-          />
-          <button type="submit" data-haptic
-            style={{
-              flexShrink: 0,
-              background: 'var(--fm-ink)',
-              color: 'var(--fm-bg)',
-              border: '2.5px solid var(--fm-ink)',
-              borderRadius: '8px',
-              padding: '10px 20px',
-              fontWeight: 700,
-              fontSize: '14px',
-              boxShadow: '3px 3px 0 rgba(0,0,0,0.25)',
-              cursor: 'pointer',
-            }}>
-            Guess
-          </button>
-        </form>
-      )}
-      {!state.over && (
-        <p id="fermi-reads-as" aria-live="polite" className="text-sm font-bold m-0 mb-3"
-          style={{ color: error ? '#c22f2f' : 'var(--fm-ink-soft)', minHeight: '20px' }}>
-          {error || (typed !== null && typed > 0
-            ? `Your guess: ${spellOut(typed)}${puzzle.units ? ' ' + puzzle.units : ''}`
-            : inputVal.trim() ? '…' : '')}
-        </p>
-      )}
-      {/* Number pad for mobile */}
-      {!state.over && (
-        <div className="grid grid-cols-3 gap-2 mb-4 max-w-[320px] mx-auto">
-          {['7','8','9','4','5','6','1','2','3','.','0','⌫',' thousand',' million',' billion'].map((key) => (
-            <button key={key} data-haptic
-              type="button"
-              onClick={() => {
-                setError('');
-                if (key === '⌫') {
-                  setInputVal(prev => prev.replace(/(\s*[a-z]+|.)$/i, ''));
-                } else {
-                  setInputVal(prev => (key.length > 1 ? prev.replace(/\s*[a-z]+$/i, '') : prev) + key);
-                }
-              }}
-              style={{
-                background: 'var(--fm-panel)',
-                border: '2.5px solid var(--fm-ink)',
-                borderRadius: '8px',
-                padding: '10px 0',
-                fontWeight: 800,
-                fontSize: key.length > 1 ? '12px' : '18px',
-                color: 'var(--fm-ink)',
-                boxShadow: '3px 3px 0 var(--fm-ink)',
-                cursor: 'pointer',
-                fontFamily: "'JetBrains Mono', monospace",
-              }}>
-              {key.trim()}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Feedback */}
-      {state.guesses.length > 0 && !state.over && (
-        (() => {
-          const last = state.guesses[state.guesses.length - 1];
-          return (
-            <div className="text-sm font-bold mb-4" style={{ color: 'var(--fm-ink)' }}>
-              {last.fb.direction === 'lower' ? '↓ Lower' : '↑ Higher'}
-              {' — your guess is '}{last.fb.times}{last.fb.direction === 'lower' ? ' too high' : ' too low'}
-            </div>
-          );
-        })()
-      )}
-
-      {/* Guess history */}
-      {state.guesses.length > 0 && (
-        <div className="flex flex-col gap-2 mb-4">
-          {state.guesses.map((g, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span style={{
-                width: '28px', height: '28px',
-                background: MARK_COLORS[g.fb.color],
-                border: '2px solid var(--fm-ink)',
-                borderRadius: '6px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }} />
-              <span className="font-bold text-sm" style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--fm-ink)' }}>
-                {formatNumber(g.guess)}
-              </span>
-              <span className="text-xs font-bold" style={{ color: 'var(--fm-ink-soft)' }}>
-                {g.fb.win ? '✓ WIN!' : g.fb.direction === 'lower' ? `↓ ${g.fb.times} too high` : `↑ ${g.fb.times} too low`}
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Log-scale chart */}
-      {scale && (
-        <div className="mb-4" style={{ display: 'block' }}>
-          <div className="flex justify-between items-center text-[10px] font-bold mb-1"
-            style={{ color: 'var(--fm-ink-soft)', fontFamily: "'JetBrains Mono', monospace" }}>
-            <span>{formatNumber(scale.min)}{scale.openLow && !state.over ? ' or less' : ''}</span>
-            <span style={{ opacity: 0.85 }}>
-              {state.over ? `your guesses${puzzle.units ? `, in ${puzzle.units}` : ''}` : 'orange: where the answer can still be'}
-            </span>
-            <span>{formatNumber(scale.max)}{scale.openHigh && !state.over ? ' or more' : ''}</span>
-          </div>
-          <div style={{
-            position: 'relative',
-            height: '24px',
-            background: 'var(--fm-panel)',
-            border: '2px solid var(--fm-ink)',
-            borderRadius: '12px',
-            overflow: 'hidden',
-          }}>
-            {/* Where the answer can still be, from the feedback so far */}
-            {!state.over && (
-              <div style={{
-                position: 'absolute',
-                left: `${pos(scale.low)}%`,
-                width: `${Math.max(1, pos(scale.high) - pos(scale.low))}%`,
-                top: 0,
-                bottom: 0,
-                background: 'var(--fm-orange)',
-                opacity: 0.35,
-              }} />
+    <>
+      <GameScreen
+        game="fermi"
+        date={date}
+        cardTag={puzzle.category}
+        card={
+          <>
+            <div className="yk-card__main">{puzzle.prompt}</div>
+            {puzzle.units && <div className="yk-card__sub">Answer in {puzzle.units}</div>}
+            {kind !== 'daily' && (
+              <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
+                {kind === 'practice' ? 'Practice puzzle' : `Puzzle of ${formatShareDate(date)}`}
+              </div>
             )}
-            {/* The answer itself: only once the game is over */}
-            {state.over && (
-              <div style={{
-                position: 'absolute',
-                left: `${pos(answer)}%`,
-                top: '3px',
-                width: '14px',
-                height: '14px',
-                background: 'var(--fm-ink)',
-                border: '2.5px solid var(--fm-ink)',
-                borderRadius: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 10,
-                boxShadow: '0 0 0 3px var(--fm-bg)',
-              }} />
-            )}
-            {/* Guess markers */}
-            {state.guesses.map((g, i) => (
-              <div key={i} style={{
-                position: 'absolute',
-                left: `${pos(g.guess)}%`,
-                top: '5px',
-                width: '8px',
-                height: '8px',
-                background: MARK_COLORS[g.fb.color],
-                border: '1.5px solid var(--fm-ink)',
-                borderRadius: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 5,
-              }} />
+          </>
+        }
+        status="Within 5% wins"
+        pill={`${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left`}
+        feedback={feedback}
+        onHelp={openHelp}
+        deck={state.over ? undefined : (
+          <div className="yk-fpad">
+            {PAD_KEYS.map((key) => (
+              <button
+                key={key}
+                type="button"
+                data-haptic
+                className={`yk-fkey-btn${key.length > 1 ? ' is-word' : ''}${key === '⌫' ? ' is-back' : ''}`}
+                aria-label={key === '⌫' ? 'Delete' : undefined}
+                // A mouse click must not leave focus here, or Enter would press this key again.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => type(key)}
+              >
+                {key.trim()}
+              </button>
             ))}
           </div>
+        )}
+        actions={state.over ? (panelClosed ? (
+          <button type="button" className="yk-btn yk-btn--lime" style={{ flex: 1 }} onClick={() => setPanelClosed(false)}>
+            See result
+          </button>
+        ) : undefined) : (
+          <button type="button" data-haptic className="yk-btn yk-btn--lime" style={{ flex: 1 }} onClick={submit}>
+            Guess
+          </button>
+        )}
+        adSlot={state.over ? 'fermi-results' : undefined}
+      >
+        {resumed && <ResumeBanner date={`${state.attempts}/6 guesses in`} accent="var(--fm-orange)" />}
+        <div className="yk-frows">
+          {state.guesses.map((g, i) => (
+            <div key={i} className="yk-frow" data-yk-guess>
+              <span className="yk-fnum">{i + 1}</span>
+              <span className="yk-fval">{formatNumber(g.guess)}</span>
+              <span className="yk-fchip" style={{ background: MARK_COLORS[g.fb.color] }}>
+                {g.fb.win ? 'Spot on ✓' : g.fb.direction === 'lower' ? 'Lower ↓' : 'Higher ↑'}
+              </span>
+              {!g.fb.win && (
+                <span className="yk-fhow">
+                  {g.fb.times} too {g.fb.direction === 'lower' ? 'high' : 'low'}
+                </span>
+              )}
+            </div>
+          ))}
         </div>
-      )}
-
-      {/* Win/lose message */}
-      {state.over && (
-        <p className="text-sm font-black mb-4" style={{ color: state.won ? '#39c96b' : 'var(--fm-accent)' }}>
-          {state.won
-            ? `🎯 Solved in ${state.attempts} guess${state.attempts === 1 ? '' : 'es'}!`
-            : `Out of tries. The answer was ${formatNumber(answer)}${puzzle.units ? ' ' + puzzle.units : ''}.`}
-        </p>
-      )}
-
-      {/* Reveal */}
-      {state.over && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{
-            background: 'var(--fm-panel)',
-            border: '3px solid var(--fm-ink)',
-            borderRadius: '12px',
-            padding: '20px',
-            boxShadow: '6px 6px 0 var(--fm-ink)',
-            position: 'relative',
-          }}
-        >
-          <span style={{
-            position: 'absolute', top: '-14px', right: '16px',
-            background: state.won ? '#39c96b' : 'var(--fm-accent)',
-            color: '#fff',
-            padding: '4px 12px',
-            border: '2.5px solid var(--fm-ink)',
-            borderRadius: '6px',
-            fontWeight: 900,
-            fontSize: '12px',
-            transform: 'rotate(2deg)',
-            fontFamily: "'JetBrains Mono', monospace",
-          }}>
-            {state.won ? 'WIN ✓' : 'ANSWER'}
-          </span>
-          <div style={{
-            display: 'inline-block',
-            background: 'var(--fm-orange)',
-            color: '#fff',
-            padding: '2px 10px',
-            border: '2px solid var(--fm-ink)',
-            borderRadius: '4px',
-            fontWeight: 800,
-            fontSize: '11px',
-            transform: 'rotate(1deg)',
-            marginBottom: '8px',
-            fontFamily: "'JetBrains Mono', monospace",
-          }}>
-            the answer
+        {scale && (
+          <div className="yk-fstrip" data-yk-strip>
+            <div className="yk-fstrip__ends">
+              <span>{formatNumber(scale.min)}{scale.openLow && !state.over ? ' or less' : ''}</span>
+              <span>{formatNumber(scale.max)}{scale.openHigh && !state.over ? ' or more' : ''}</span>
+            </div>
+            <div className="yk-fstrip__track" role="img"
+              aria-label={state.over ? 'Your guesses and the answer on a scale' : 'Your guesses, and the range where the answer can still be'}>
+              {!state.over && (
+                <span className="yk-fstrip__band" data-yk-band
+                  style={{ left: `${pos(scale.low)}%`, width: `${Math.max(1, pos(scale.high) - pos(scale.low))}%` }} />
+              )}
+              {state.over && <span className="yk-fstrip__answer" data-yk-answer style={{ left: `${pos(answer)}%` }} />}
+              {state.guesses.map((g, i) => (
+                <span key={i} className="yk-fstrip__dot" data-yk-dot
+                  style={{ left: `${pos(g.guess)}%`, background: MARK_COLORS[g.fb.color] }} />
+              ))}
+            </div>
           </div>
-          <h3 className="text-lg font-black m-0 mt-1 mb-2" style={{ color: 'var(--fm-ink)' }}>
-            {formatNumber(puzzle.answer)}{puzzle.units ? ' ' + puzzle.units : ''}
-          </h3>
-          <p className="text-sm font-bold leading-relaxed m-0 mb-2" style={{ color: 'var(--fm-ink-soft)' }}>{puzzle.reveal}</p>
-          {puzzle.citation && (
-            <a href={puzzle.citation} target="_blank" rel="noopener"
-              className="text-xs font-bold underline mb-3 inline-block"
-              style={{ color: 'var(--fm-ink-soft)' }}>
-              Source
-            </a>
-          )}
-          <div className="flex gap-2 mt-3">
-            <button onClick={handleShare}
-              style={{
-                background: 'var(--fm-ink)',
-                color: 'var(--fm-bg)',
-                border: '2.5px solid var(--fm-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.25)',
-                cursor: 'pointer',
-              }}>
-              {copied ? 'Copied!' : 'Copy share'}
-            </button>
-            <button onClick={() => setCardOpen(true)}
-              style={{
-                background: 'var(--fm-accent)',
-                color: 'var(--fm-ink)',
-                border: '2.5px solid var(--fm-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.25)',
-                cursor: 'pointer',
-              }}>
-              Share card
-            </button>
-            <button onClick={onPractice}
-              style={{
-                background: 'var(--fm-panel)',
-                color: 'var(--fm-ink)',
-                border: '2.5px solid var(--fm-ink)',
-                borderRadius: '8px',
-                padding: '8px 16px',
-                fontWeight: 700,
-                fontSize: '13px',
-                boxShadow: '3px 3px 0 rgba(0,0,0,0.15)',
-                cursor: 'pointer',
-              }}>
-              Practice another
-            </button>
+        )}
+        {!state.over && (
+          <div className="yk-ftyped" data-yk-typed ref={typedRef} aria-label="Your guess">
+            {inputVal ? (
+              <>
+                <span className="yk-ftyped__val">{inputVal}</span>
+                <span className="yk-fcaret" aria-hidden="true" />
+                {reads && <span className="yk-ftyped__reads">= {reads}</span>}
+              </>
+            ) : (
+              <>
+                <span className="yk-fcaret" aria-hidden="true" />
+                <span className="yk-ftyped__hint">e.g. 7 million</span>
+              </>
+            )}
           </div>
-        </motion.div>
-      )}
-      {state.over && <AdSlot slot="fermi-results" minHeight={110} />}
+        )}
+      </GameScreen>
 
-      <ShareCardModal
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        options={{
-          gameId: `fermi-${pick.num}`,
-          title: 'FERMI',
-          accentColor: '#ff6b35',
-          lines: [
-            state.won ? 'WIN ✓' : 'missed it',
-            puzzle.prompt,
-            `answer: ${formatNumber(answer)}${puzzle.units ? ' ' + puzzle.units : ''}`,
-          ],
-        }}
-        shareText={shareFermiText(state.guesses, label, state.won ? `${state.attempts}/6` : 'X/6', puzzle.prompt)}
-      />
-    </div>
+      {state.over && !panelClosed && (
+        <ResultPanel
+          summary={summary}
+          date={date}
+          onClose={() => setPanelClosed(true)}
+          shareCard={{ gameId: `fermi-${pick.num}`, title: 'FERMI', accentColor: '#ff6b35' }}
+          secondary={{ label: 'Practice another', onClick: onPractice }}
+          practice={kind === 'practice'}
+        />
+      )}
+      <HowToPlaySheet game="fermi" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />
+    </>
   );
 }
 

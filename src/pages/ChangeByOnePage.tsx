@@ -1,8 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import ShareCardModal from '../components/ShareCardModal';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
+import { useParams, useOutletContext, Link } from 'react-router-dom';
 import OnScreenKeyboard from '../components/OnScreenKeyboard';
-import { useParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { loadCboWords, getCboWordsByLength, isCboWordsLoaded } from '../utils/cbo-words';
 import { playableDate } from '../utils/calendar';
 import { loadCboDailyChallenge, CBO_START, getTodayCboDateStr } from '../utils/cbo-dailyChallenge';
@@ -13,10 +11,23 @@ import {
   saveCboState,
   loadCboState,
 } from '../utils/cbo-gameState';
-import type { CboDailyState, CboPuzzleState } from '../utils/cbo-gameState';
+import type { CboDailyState } from '../utils/cbo-gameState';
 import { calculateOptimalPath, getDifferingLetterIndex } from '../utils/cbo-gameLogic';
 import { getHintTargetAsync, setHintTargetAsync, clearHintTargetAsync } from '../utils/storage';
 import { ArchiveGate } from '../components/ArchiveGate';
+import { playSound } from '../utils/sound';
+import { isNativeApp } from '../utils/platform';
+import GameScreen from '../components/game/GameScreen';
+import ResultPanel, { type ResultSummary } from '../components/game/ResultPanel';
+import HowToPlaySheet, { useHelp } from '../components/game/HowToPlaySheet';
+import { useFeedback } from '../components/game/useFeedback';
+import { markDone } from '../utils/doneLog';
+import { hasOverlay } from '../utils/overlayStack';
+import { starsChangeByOne } from '../utils/stars';
+import { formatShareDate } from '../utils/shareText';
+import './ChangeByOnePage.css';
+
+type LayoutContextType = { setResetHandler: (handler: (() => void) | null) => void };
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -24,256 +35,47 @@ function ordinal(n: number) {
   return n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`;
 }
 
-// 3★ = within 2 moves of optimal (the exact shortest path is usually unique and
-// unknowable); 2★ = within 4 moves; otherwise 1★.
-function starsFor(moves: number, optimal: number): number {
-  if (moves <= optimal + 2) return 3;
-  if (moves <= optimal + 4) return 2;
-  return 1;
-}
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
-function Stars({ count }: { count: number }) {
+const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
+  'You get a start word and a target word of the same length. Change one letter at a time, and every step must be a real English word. Example: CAT, COT, DOT, DOG.',
+  'Type each new word with your keys and press Enter. Reach the target in as few moves as you can. Go past the move limit and the ladder resets to the start.',
+  'Stuck? Press Hint: each press reveals a little more about the next best step. In your ladder, the lime letter is the one you changed. Start over puts the ladder back to its first word.',
+];
+
+const HELP_STARS = [
+  { label: 'Best moves + 2 or fewer', value: '3 stars' },
+  { label: 'Best moves + 4 or fewer', value: '2 stars' },
+  { label: 'More', value: '1 star' },
+];
+
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
+
+/** Loading and error states sit in a padded box with a way back (no layout header in the app). */
+function State({ children }: { children: ReactNode }) {
   return (
-    <span style={{ letterSpacing: '0.1em' }}>
-      {[1, 2, 3].map(i => (
-        <span key={i} style={{ color: i <= count ? '#D8A93A' : 'var(--cbo-border-dark)', fontSize: '16px' }}>★</span>
-      ))}
-    </span>
-  );
-}
-
-function highlightDiff(prev: string, current: string): React.ReactElement[] {
-  return current.split('').map((ch, i) => (
-    <span key={i} style={prev[i] !== ch ? { color: 'var(--cbo-highlight)', fontWeight: 800 } : {}}>
-      {ch.toUpperCase()}
-    </span>
-  ));
-}
-
-// ─── Sub-components ─────────────────────────────────────────────────────────
-
-function WordChain({ chain }: { chain: string[] }) {
-  return (
-    <div className="w-full">
-      <p className="text-xs font-bold uppercase tracking-widest mb-3"
-        style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-        Your path
-      </p>
-      <div className="flex flex-wrap gap-2 justify-center items-center">
-        {chain.map((word, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <div className="cbo-chain-word">
-              {i > 0 ? highlightDiff(chain[i - 1], word) : word.toUpperCase()}
-            </div>
-            {i < chain.length - 1 && (
-              <span className="text-sm font-bold" style={{ color: 'var(--cbo-accent)' }}>→</span>
-            )}
-          </div>
-        ))}
-      </div>
+    <div className="yk-cstate">
+      {isNativeApp() && (
+        <Link to="/" className="yk-cstate__back">← Back</Link>
+      )}
+      {children}
     </div>
   );
 }
 
-function PuzzleTab({ ps, active, onClick }: { ps: CboPuzzleState; active: boolean; onClick: () => void }) {
+/** One word of the ladder: the letters changed since the word before are lime. */
+function LadderRow({ word, prev }: { word: string; prev?: string }) {
   return (
-    <button onClick={onClick} className={`cbo-tab ${active ? 'cbo-tab-active' : ps.status === 'won' ? 'cbo-tab-done' : ''}`}>
-      {ps.length}L
-    </button>
-  );
-}
-
-function RulesModal({ onClose }: { onClose: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }}
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-        className="max-w-md w-full p-6"
-        style={{ background: 'var(--cbo-surface)', border: '1px solid var(--cbo-border)', borderBottom: '3px solid var(--cbo-border-dark)', borderRadius: '6px', boxShadow: '0 8px 24px rgba(0,0,0,0.14)' }}
-        onClick={e => e.stopPropagation()}
-      >
-        <div className="flex justify-between items-center mb-5">
-          <h2 className="text-base font-black uppercase tracking-widest"
-            style={{ color: 'var(--cbo-accent)', fontFamily: "'JetBrains Mono', monospace" }}>
-            How to Play
-          </h2>
-          <button onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded text-lg leading-none"
-            style={{ background: 'var(--cbo-surface-2)', border: '1px solid var(--cbo-border)', color: 'var(--cbo-text-muted)' }}>
-            ✕
-          </button>
-        </div>
-        <ol className="space-y-3 list-none m-0 p-0">
-          {[
-            <><strong style={{ color: 'var(--cbo-text)' }}>Start word → target word</strong>, same length. Change one letter at a time.</>,
-            <>Every step must be a <strong style={{ color: 'var(--cbo-text)' }}>real English word</strong>.</>,
-            <>Reach the target in as few steps as possible. Exceed the move limit and the puzzle resets.</>,
-            <>Use <strong style={{ color: 'var(--cbo-text)' }}>Hint</strong> anytime — each press reveals a little more about the next best step.</>,
-          ].map((text, i) => (
-            <li key={i} className="flex gap-3 text-sm" style={{ color: 'var(--cbo-text-muted)', lineHeight: '1.6' }}>
-              <span className="flex-shrink-0 w-6 h-6 rounded flex items-center justify-center text-xs font-black"
-                style={{ background: 'rgba(62,159,168,0.12)', color: 'var(--cbo-accent)', fontFamily: "'JetBrains Mono', monospace" }}>
-                {i + 1}
-              </span>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-4 p-3 rounded" style={{ background: 'var(--cbo-surface-2)', border: '1px solid var(--cbo-border)' }}>
-          <p className="text-xs font-semibold mb-2" style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-            Example: CAT → DOG
-          </p>
-          <div className="flex items-center gap-2 flex-wrap text-sm font-mono font-bold">
-            {['CAT','COT','DOT','DOG'].map((w, i, arr) => (
-              <React.Fragment key={w}>
-                <span style={{ color: i === 0 ? 'var(--cbo-highlight)' : i === arr.length - 1 ? 'var(--cbo-accent)' : 'var(--cbo-text)' }}>{w}</span>
-                {i < arr.length - 1 && <span style={{ color: 'var(--cbo-text-muted)' }}>→</span>}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-        <button onClick={onClose} className="cbo-btn-primary mt-5 w-full justify-center py-3" style={{ fontSize: '13px' }}>
-          Got it — let&apos;s play
-        </button>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-// ─── All-Done Results Panel ──────────────────────────────────────────────────
-
-function ResultsPanel({ state, totalHints, onViewPuzzle }: {
-  state: CboDailyState;
-  totalHints: Record<number, number>;
-  onViewPuzzle: (len: number) => void;
-}) {
-  const [shared, setShared] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
-
-  const shareText = [
-    `Change by One — ${state.date}`,
-    ...state.puzzles.map(p => {
-      const s = starsFor(p.moves, p.optimal_steps);
-      const stars = '★'.repeat(s) + '☆'.repeat(3 - s);
-      return `${p.length}L ${stars}  ${p.moves} step${p.moves !== 1 ? 's' : ''} (optimal: ${p.optimal_steps})`;
-    }),
-    `Hints used: ${Object.values(totalHints).reduce((a, b) => a + b, 0)}`,
-    'yodoku.app',
-  ].join('\n');
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="rounded p-6 space-y-5"
-      style={{
-        background: 'var(--cbo-surface)',
-        border: '1px solid var(--cbo-border)',
-        borderBottom: '3px solid var(--cbo-border-dark)',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-      }}
-    >
-      {/* Header */}
-      <div className="text-center space-y-1">
-        <p className="text-2xl m-0">🎉</p>
-        <h2 className="text-base font-black uppercase tracking-widest m-0"
-          style={{ color: 'var(--cbo-accent)', fontFamily: "'JetBrains Mono', monospace" }}>
-          All Puzzles Solved!
-        </h2>
-        <p className="text-xs font-semibold m-0" style={{ color: 'var(--cbo-text-muted)' }}>{state.date}</p>
-      </div>
-
-      {/* Per-puzzle rows */}
-      <div className="space-y-2">
-        {state.puzzles.map(p => (
-          <button
-            key={p.length}
-            onClick={() => onViewPuzzle(p.length)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded text-left transition-colors"
-            style={{
-              background: 'var(--cbo-bg)',
-              border: '1px solid var(--cbo-border)',
-              borderBottom: '2px solid var(--cbo-border-dark)',
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-black uppercase tracking-wider"
-                style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace", minWidth: '20px' }}>
-                {p.length}L
-              </span>
-              <span className="text-sm font-bold" style={{ color: 'var(--cbo-text)' }}>
-                {p.start_word.toUpperCase()} → {p.end_word.toUpperCase()}
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold" style={{ color: 'var(--cbo-text-muted)' }}>
-                {p.moves}/{p.optimal_steps} steps
-              </span>
-              <Stars count={starsFor(p.moves, p.optimal_steps)} />
-            </div>
-          </button>
-        ))}
-      </div>
-
-      {/* Summary */}
-      <div className="flex items-center justify-center gap-6 py-2" style={{ borderTop: '1px solid var(--cbo-border)', borderBottom: '1px solid var(--cbo-border)' }}>
-        <div className="text-center">
-          <p className="text-xl font-black m-0" style={{ color: 'var(--cbo-accent)' }}>
-            {'★'.repeat(Math.round(state.puzzles.reduce((s, p) => s + starsFor(p.moves, p.optimal_steps), 0) / state.puzzles.length))}
-          </p>
-          <p className="text-xs font-semibold m-0" style={{ color: 'var(--cbo-text-muted)' }}>Rating</p>
-        </div>
-        <div className="text-center">
-          <p className="text-xl font-black m-0" style={{ color: 'var(--cbo-text)' }}>
-            {state.puzzles.reduce((s, p) => s + p.moves, 0)}
-          </p>
-          <p className="text-xs font-semibold m-0" style={{ color: 'var(--cbo-text-muted)' }}>Total steps</p>
-        </div>
-        <div className="text-center">
-          <p className="text-xl font-black m-0" style={{ color: 'var(--cbo-highlight)' }}>
-            {Object.values(totalHints).reduce((a, b) => a + b, 0)}
-          </p>
-          <p className="text-xs font-semibold m-0" style={{ color: 'var(--cbo-text-muted)' }}>Hints used</p>
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div className="flex gap-3 justify-center">
-        <button
-          onClick={() => { navigator.clipboard.writeText(shareText).catch(() => {}); setShared(true); setTimeout(() => setShared(false), 2000); }}
-          className="cbo-btn-primary"
-        >
-          {shared ? '✓ Copied!' : 'Share result'}
-        </button>
-        <button onClick={() => setCardOpen(true)} className="cbo-btn-primary" style={{ background: '#3E9FA8' }}>
-          Share card
-        </button>
-        <p className="text-xs font-semibold self-center m-0" style={{ color: 'var(--cbo-text-muted)' }}>
-          Come back tomorrow for a new set.
-        </p>
-      </div>
-
-      <ShareCardModal
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        options={{
-          gameId: `cbo-${state.date}`,
-          title: 'Change by One',
-          accentColor: '#3E9FA8',
-          lines: [
-            `All ${state.puzzles.length} word-lengths done`,
-            `Hints used: ${Object.values(totalHints).reduce((a, b) => a + b, 0)}`,
-            state.date,
-          ],
-        }}
-        shareText={shareText}
-      />
-    </motion.div>
+    <div className="yk-crow" data-yk-row aria-label={word.toUpperCase()}>
+      {word.split('').map((ch, i) => (
+        <span key={i} className={`yk-ccell${prev !== undefined && prev[i] !== ch ? ' is-changed' : ''}`}>
+          {ch.toUpperCase()}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -281,6 +83,7 @@ function ResultsPanel({ state, totalHints, onViewPuzzle }: {
 
 function ChangeByOneGame() {
   const { date: dateParam } = useParams<{ date?: string }>();
+  const { setResetHandler } = useOutletContext<LayoutContextType>();
   // Fixed while the page is open: a game started before midnight stays that game.
   const [todayStr] = useState(() => getTodayCboDateStr());
   const dateStr = playableDate(dateParam, CBO_START, todayStr);
@@ -303,8 +106,12 @@ function ChangeByOneGame() {
     localStorage.setItem('cbo_hintsUsed', JSON.stringify(hintsUsed));
   }, [hintsUsed]);
 
-  const [showRules, setShowRules] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  // The panel shows whenever the open ladder is solved (also on reopening it);
+  // closing it leaves the finished ladder on screen.
+  const [panelClosed, setPanelClosed] = useState(false);
+  const { helpOpen, openHelp, closeHelp } = useHelp('changebyone');
+  const { feedback, say } = useFeedback();
+  const typedRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -322,8 +129,8 @@ function ChangeByOneGame() {
         if (saved && saved.puzzles.length === challenge.puzzles.length) {
           setGameState(saved);
           const firstIncomplete = saved.puzzles.find(p => p.status !== 'won');
-          setActiveLength(firstIncomplete?.length ?? challenge.puzzles[0].length);
-          if (!firstIncomplete) setShowResults(true);
+          // Everything solved: reopen on the last ladder (its panel shows).
+          setActiveLength(firstIncomplete?.length ?? challenge.puzzles[challenge.puzzles.length - 1].length);
         } else {
           const fresh = initDailyState(date, challenge.puzzles);
           setGameState(fresh);
@@ -339,25 +146,46 @@ function ChangeByOneGame() {
   }, []);
 
   const activePuzzle = gameState?.puzzles.find(p => p.length === activeLength);
+  const solved = activePuzzle?.status === 'won';
 
   useEffect(() => {
     setHintText(null);
     setInput('');
   }, [activeLength]);
 
-  const handleSubmit = useCallback(() => {
-    if (!gameState || !activePuzzle) return;
+  // Winning the 4-letter ladder counts the game as done for that day (a past day marks that day).
+  const fourWon = gameState?.puzzles.find(p => p.length === 4)?.status === 'won';
+  useEffect(() => {
+    if (fourWon) markDone('changebyone', dateStr);
+  }, [fourWon, dateStr]);
+
+  const backspace = useCallback(() => {
+    setInput(prev => prev.slice(0, -1));
+  }, []);
+
+  const typeLetter = useCallback((letter: string) => {
+    setInput(prev => prev.length < activeLength ? prev + letter : prev);
+  }, [activeLength]);
+
+  const submit = useCallback(() => {
+    if (!gameState || !activePuzzle || activePuzzle.status === 'won') return;
     const word = input.trim().toLowerCase();
-    if (word.length !== activeLength) return;
+    if (word.length !== activeLength) { say(`Type ${activeLength} letters first`, 'bad'); return; }
     const newState = submitWordToState(gameState, activeLength, word);
     setGameState(newState);
     saveCboState(newState);
+    const after = newState.puzzles.find(p => p.length === activeLength);
     setInput('');
     setHintText(null);
-    // Show results if all done
-    const allDone = newState.puzzles.every(p => p.status === 'won');
-    if (allDone) setTimeout(() => setShowResults(true), 600);
-  }, [gameState, activePuzzle, input, activeLength]);
+    if (after?.status === 'won') {
+      playSound('win');
+    } else if (after && after.errors.length > 0) {
+      // Not a word, not one letter changed, already used, or out of moves (the chain restarts).
+      say(after.errors[0], 'bad');
+    } else {
+      say(`${word.toUpperCase()} works`, 'good');
+    }
+  }, [gameState, activePuzzle, input, activeLength, say]);
 
   const handleReset = useCallback(() => {
     if (!gameState) return;
@@ -366,26 +194,39 @@ function ChangeByOneGame() {
     saveCboState(newState);
     setInput('');
     setHintText(null);
+    setPanelClosed(false);
     setHintsUsed(prev => ({ ...prev, [activeLength]: 0 }));
     clearHintTargetAsync('changebyone', `${dateStr}_${activeLength}`);
   }, [gameState, activeLength]);
 
+  useEffect(() => { setResetHandler(() => handleReset); return () => setResetHandler(null); }, [setResetHandler, handleReset]);
+
+  // A longer ladder or typed word never hides below the deck.
+  const chainLength = activePuzzle?.wordChain.length ?? 0;
+  useEffect(() => {
+    if (input.length > 0 || chainLength > 1) typedRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [input.length, chainLength, activeLength]);
+
   // ── Physical keyboard listener ────────────────────────────────────────────
+  // Nothing while a sheet or panel is open or with Ctrl/Meta/Alt held. Enter on a
+  // focused button or link is that control's; letters and Backspace are the game's.
   useEffect(() => {
     if (!activePuzzle || activePuzzle.status === 'won') return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (yieldsToControl(e)) return;
       if (e.key === 'Backspace') {
-        setInput(prev => prev.slice(0, -1));
+        backspace();
       } else if (e.key === 'Enter') {
-        handleSubmit();
+        e.preventDefault();
+        submit();
       } else if (/^[a-zA-Z]$/.test(e.key)) {
-        setInput(prev => prev.length < activeLength ? prev + e.key.toLowerCase() : prev);
+        typeLetter(e.key.toLowerCase());
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePuzzle, activeLength, handleSubmit]);
+  }, [activePuzzle, backspace, submit, typeLetter]);
 
   // ── Progressive 3-stage hints (BFS-based) ────────────────────────────────
   const handleHint = useCallback(async () => {
@@ -421,7 +262,7 @@ function ChangeByOneGame() {
       const diffIdx = getDifferingLetterIndex(activePuzzle.currentWord, activePuzzle.end_word);
       hintTextToShow = diffIdx !== null
         ? `Try changing the ${ordinal(diffIdx + 1)} letter — it differs from the target.`
-        : 'No path found from here — try resetting and taking a different route.';
+        : 'No path found from here — tap Start over and try a different route.';
     }
 
     setHintText(hintTextToShow);
@@ -436,228 +277,164 @@ function ChangeByOneGame() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-4">
-        <div className="w-10 h-10 rounded-full border-2 animate-spin"
-          style={{ borderColor: 'var(--cbo-border)', borderTopColor: 'var(--cbo-accent)' }} />
-        <p className="text-sm font-semibold" style={{ color: 'var(--cbo-text-muted)' }}>
+      <State>
+        <div className="animate-pulse text-sm font-semibold" style={{ color: '#5f5e5a' }}>
           {isPastPuzzle ? `Loading ${dateStr} challenge…` : "Loading today's challenge…"}
-        </p>
-      </div>
+        </div>
+      </State>
     );
   }
 
   if (error || !gameState || !activePuzzle) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-3 text-center">
-        <span className="text-4xl">⚠️</span>
-        <p className="font-semibold" style={{ color: 'var(--cbo-accent)' }}>{error ?? 'Could not load game'}</p>
-        <button onClick={() => window.location.reload()} className="cbo-btn-secondary">Retry</button>
-      </div>
+      <State>
+        <p className="text-sm font-semibold m-0" style={{ color: '#141414' }}>{error ?? 'Could not load game'}</p>
+        <button type="button" className="yk-btn yk-btn--lime" style={{ width: 'auto', padding: '0 20px' }} onClick={() => window.location.reload()}>
+          Retry
+        </button>
+      </State>
     );
   }
 
-  const completedCount = gameState.puzzles.filter(p => p.status === 'won').length;
-  const totalPuzzles = gameState.puzzles.length;
-  const allDone = completedCount === totalPuzzles;
+  const keep = (e: React.MouseEvent) => e.preventDefault();
+
+  const { optimal_steps: optimal, moves, maxMoves } = activePuzzle;
+  const chain = activePuzzle.wordChain;
+  const nextLadder = gameState.puzzles.find(p => p.length > activeLength && p.status !== 'won')
+    ?? gameState.puzzles.find(p => p.status !== 'won');
+
+  const summary: ResultSummary = {
+    game: 'changebyone',
+    outcome: 'solved',
+    stars: starsChangeByOne(moves, optimal),
+    title: 'Ladder climbed',
+    // Only the 4-letter ladder counts the game: a share for another ladder names its length.
+    resultLine: `${activeLength === 4 ? '' : `${activeLength} letters · `}Solved in ${plural(moves, 'move')} (best ${optimal})`,
+    note: (
+      <>
+        <p>{chain.map(w => w.toUpperCase()).join(' → ')}</p>
+        <p>Word ladders were invented by Lewis Carroll in 1877.</p>
+      </>
+    ),
+  };
+
+  const secondary = nextLadder
+    ? { label: `Next ladder: ${nextLadder.length} letters`, onClick: () => { setActiveLength(nextLadder.length); setPanelClosed(false); } }
+    : undefined;
 
   return (
-    <div className="space-y-4">
-
-      {/* Puzzle selector bar */}
-      <div className="p-4" style={{
-        background: 'var(--cbo-surface)', border: '1px solid var(--cbo-border)',
-        borderBottom: '2px solid var(--cbo-border-dark)', borderRadius: '6px',
-        boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
-      }}>
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex gap-2 flex-wrap">
+    <>
+      <GameScreen
+        game="changebyone"
+        date={gameState.date}
+        cardTag={`${activePuzzle.length} LETTERS`}
+        card={
+          <>
+            <div className="yk-card__main yk-cgoal" data-yk-goal>
+              {activePuzzle.start_word.toUpperCase()} → {activePuzzle.end_word.toUpperCase()}
+            </div>
+            <div className="yk-card__sub">Best possible: {plural(optimal, 'move')}</div>
+            {isPastPuzzle && (
+              <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
+                Puzzle of {formatShareDate(gameState.date)}
+              </div>
+            )}
+            {hintText && !solved && (
+              <div className="yk-chint" data-yk-hint>
+                <span aria-hidden="true">💡</span> {hintText}
+              </div>
+            )}
+          </>
+        }
+        status={
+          <div className="yk-cleft">
+          <div className="yk-cchips">
             {gameState.puzzles.map(ps => (
-              <PuzzleTab key={ps.length} ps={ps} active={ps.length === activeLength}
-                onClick={() => { setActiveLength(ps.length); setShowResults(false); }} />
+              <button
+                key={ps.length}
+                type="button"
+                className={`yk-cchip${ps.length === activeLength ? ' is-on' : ps.status === 'won' ? ' is-won' : ''}`}
+                data-yk-len={ps.length}
+                aria-pressed={ps.length === activeLength}
+                aria-label={`${ps.length} letters${ps.status === 'won' ? ', solved' : ''}`}
+                onMouseDown={keep}
+                onClick={() => { setActiveLength(ps.length); setPanelClosed(false); }}
+              >
+                {ps.length}
+              </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="flex gap-1">
-              {gameState.puzzles.map(ps => (
-                <div key={ps.length} className={`cbo-dot ${ps.status === 'won' ? 'cbo-dot-won' : ''}`}
-                  title={`${ps.length}-letter: ${ps.status}`} />
+          {!solved && (
+            <button
+              type="button"
+              className="yk-cstart"
+              data-yk-startover
+              disabled={moves === 0 && chain.length < 2}
+              onMouseDown={keep}
+              onClick={handleReset}
+            >
+              Start over
+            </button>
+          )}
+          </div>
+        }
+        pill={`${moves} of ${maxMoves} moves`}
+        feedback={feedback}
+        onHelp={openHelp}
+        deck={solved ? undefined : (
+          <OnScreenKeyboard
+            theme="yk"
+            showEnter={false}
+            onKey={typeLetter}
+            onBackspace={backspace}
+            onEnter={submit}
+          />
+        )}
+        actions={solved ? (panelClosed ? (
+          <button type="button" className="yk-btn yk-btn--lime" onClick={() => setPanelClosed(false)}>
+            See result
+          </button>
+        ) : undefined) : (
+          <>
+            <button type="button" className="yk-btn yk-cact yk-cact--hint" onMouseDown={keep} onClick={handleHint}>
+              Hint
+            </button>
+            <button type="button" data-haptic className="yk-btn yk-btn--lime yk-cact yk-cact--enter" onMouseDown={keep} onClick={submit}>
+              Enter
+            </button>
+          </>
+        )}
+      >
+        <div className="yk-ladder">
+          {chain.map((w, i) => <LadderRow key={i} word={w} prev={i > 0 ? chain[i - 1] : undefined} />)}
+          {solved ? (
+            <p className="yk-cnote">Ladder solved.</p>
+          ) : (
+            <div className="yk-ctyped" data-yk-typed ref={typedRef} aria-label="Your word">
+              {Array.from({ length: activeLength }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`yk-cslot${i < input.length ? ' is-filled' : ''}${i === input.length ? ' is-cursor' : ''}`}
+                >
+                  {input[i]?.toUpperCase() ?? ''}
+                </span>
               ))}
             </div>
-            <span className="text-xs font-bold" style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-              {completedCount}/{totalPuzzles}
-            </span>
-            {allDone && (
-              <button onClick={() => setShowResults(!showResults)} className="cbo-btn-primary"
-                style={{ padding: '4px 10px', fontSize: '11px' }}>
-                {showResults ? 'Puzzles' : 'Results'}
-              </button>
-            )}
-          </div>
+          )}
         </div>
-      </div>
+      </GameScreen>
 
-      {/* Results panel */}
-      <AnimatePresence>
-        {showResults && allDone && (
-          <ResultsPanel state={gameState} totalHints={hintsUsed}
-            onViewPuzzle={len => { setActiveLength(len); setShowResults(false); }} />
-        )}
-      </AnimatePresence>
-
-      {/* Main game card */}
-      {!showResults && (
-        <div className="p-5 space-y-5" style={{
-          background: 'var(--cbo-surface)', border: '1px solid var(--cbo-border)',
-          borderBottom: '2px solid var(--cbo-border-dark)', borderRadius: '6px',
-          boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
-        }}>
-          {/* Start → target */}
-          <div className="text-center space-y-3">
-            <p className="text-xs font-bold uppercase tracking-widest"
-              style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-              {activePuzzle.length}-Letter Puzzle · {gameState.date}
-            </p>
-            <div className="flex items-center justify-center gap-3">
-              <div className="cbo-word-key cbo-word-start">{activePuzzle.start_word.toUpperCase()}</div>
-              <span className="text-lg font-bold" style={{ color: 'var(--cbo-text-muted)' }}>→</span>
-              <div className="cbo-word-key cbo-word-target">{activePuzzle.end_word.toUpperCase()}</div>
-            </div>
-            <p className="text-xs font-semibold m-0" style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-              Optimal: {activePuzzle.optimal_steps} step{activePuzzle.optimal_steps !== 1 ? 's' : ''} · Up to {activePuzzle.maxMoves} moves
-            </p>
-          </div>
-
-          {/* Next puzzle button */}
-          {activePuzzle.status === 'won' && (() => {
-            const next = gameState.puzzles.find(p => p.length > activeLength && p.status !== 'won');
-            return next ? (
-              <div className="flex justify-center">
-                <button onClick={() => setActiveLength(next.length)} className="cbo-btn-primary">
-                  Next Puzzle ({next.length}L)
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </button>
-              </div>
-            ) : null;
-          })()}
-
-          {/* Word chain */}
-          {activePuzzle.wordChain.length > 1 && <WordChain chain={activePuzzle.wordChain} />}
-
-          {/* Letter slot display + on-screen keyboard */}
-          {activePuzzle.status !== 'won' && (
-            <div className="w-full space-y-3">
-              {/* Letter slots — show typed letters in individual boxes */}
-              <div className="cbo-letter-slots">
-                {Array.from({ length: activeLength }).map((_, i) => (
-                  <div
-                    key={i}
-                    className={[
-                      'cbo-letter-slot',
-                      i < input.length ? 'cbo-letter-slot-filled' : '',
-                      i === input.length ? 'cbo-letter-slot-cursor' : '',
-                    ].join(' ')}
-                  >
-                    {input[i]?.toUpperCase() ?? ''}
-                  </div>
-                ))}
-              </div>
-              {/* QWERTY keyboard */}
-              <OnScreenKeyboard
-                theme="cbo"
-                onKey={(letter) => setInput(prev => prev.length < activeLength ? prev + letter : prev)}
-                onBackspace={() => setInput(prev => prev.slice(0, -1))}
-                onEnter={handleSubmit}
-                enterDisabled={input.length !== activeLength}
-                enterLabel="GO"
-              />
-            </div>
-          )}
-
-          {/* Error */}
-          <AnimatePresence>
-            {activePuzzle.errors.length > 0 && (
-              <motion.div key={activePuzzle.errors[activePuzzle.errors.length - 1]}
-                initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                className="rounded px-4 py-2.5 text-sm text-center font-semibold"
-                style={{ background: 'rgba(214,59,59,0.07)', border: '1px solid rgba(214,59,59,0.3)', color: '#c0392b' }}>
-                {activePuzzle.errors[activePuzzle.errors.length - 1]}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Win state */}
-          {activePuzzle.status === 'won' && (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-              className="rounded px-4 py-3 text-sm text-center space-y-2"
-              style={{ background: 'rgba(62,159,168,0.08)', border: '1px solid rgba(62,159,168,0.4)', borderBottom: '2px solid rgba(62,159,168,0.5)' }}>
-              <p className="font-bold m-0" style={{ color: 'var(--cbo-accent)' }}>
-                🎉 Solved in {activePuzzle.moves} step{activePuzzle.moves !== 1 ? 's' : ''}!
-                </p>
-                <p className="text-xs font-bold mt-2 px-4 py-2 rounded-lg" style={{
-                  background: '#5bc9ff', color: '#141414', border: '2px solid #141414',
-                  display: 'inline-block', transform: 'rotate(-0.5deg)', fontFamily: "'JetBrains Mono', monospace",
-                }}>
-                  💡 Word ladders were invented by Lewis Carroll in 1877. Every puzzle has at least one optimal path.
-                </p>
-              <div className="flex items-center justify-center gap-3">
-                <Stars count={starsFor(activePuzzle.moves, activePuzzle.optimal_steps)} />
-                <span className="text-xs" style={{ color: 'var(--cbo-text-muted)' }}>
-                  Optimal: {activePuzzle.optimal_steps} step{activePuzzle.optimal_steps !== 1 ? 's' : ''}
-                </span>
-                {(hintsUsed[activeLength] ?? 0) > 0 && (
-                  <span className="text-xs" style={{ color: 'var(--cbo-highlight)' }}>
-                    💡 {hintsUsed[activeLength]} hint{hintsUsed[activeLength] !== 1 ? 's' : ''}
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Hint display */}
-          {hintText && (
-            <motion.div key={hintText} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-              className="rounded px-4 py-2.5 text-sm text-center font-semibold flex items-center justify-between gap-2"
-              style={{ background: 'rgba(216,169,58,0.08)', border: '1px solid rgba(216,169,58,0.35)', color: 'var(--cbo-highlight)' }}>
-              <span>💡 {hintText}</span>
-              <button onClick={() => setHintText(null)} className="text-xs opacity-60 hover:opacity-100">✕</button>
-            </motion.div>
-          )}
-
-          {/* Bottom controls */}
-          <div className="flex items-center justify-between flex-wrap gap-y-2 pt-3" style={{ borderTop: '1px solid var(--cbo-border)' }}>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold" style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>Moves</span>
-              <div className="flex gap-1">
-                {Array.from({ length: activePuzzle.maxMoves }).map((_, i) => (
-                  <div key={i} className={`cbo-dot ${i < activePuzzle.moves ? activePuzzle.status === 'won' ? 'cbo-dot-won' : 'cbo-dot-used' : ''}`} />
-                ))}
-              </div>
-              <span className="text-xs font-bold" style={{ color: 'var(--cbo-text-muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-                {activePuzzle.moves}/{activePuzzle.maxMoves}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              {activePuzzle.status !== 'won' && (
-                <button onClick={handleHint} className="cbo-btn-highlight">
-                  💡 Hint
-                </button>
-              )}
-              {activePuzzle.status !== 'won' && (
-                <button onClick={handleReset} className="cbo-btn-secondary">Reset</button>
-              )}
-              <button onClick={() => setShowRules(true)} className="cbo-btn-secondary" style={{ padding: '8px 12px' }}>?</button>
-            </div>
-          </div>
-        </div>
+      {solved && !panelClosed && (
+        <ResultPanel
+          summary={summary}
+          date={gameState.date}
+          onClose={() => setPanelClosed(true)}
+          shareCard={{ gameId: `changebyone-${gameState.date}-${activeLength}`, title: 'CHANGE BY ONE', accentColor: '#5bc9ff' }}
+          secondary={secondary}
+        />
       )}
-
-      {/* Rules modal */}
-      <AnimatePresence>
-        {showRules && <RulesModal onClose={() => setShowRules(false)} />}
-      </AnimatePresence>
-    </div>
+      <HowToPlaySheet game="changebyone" open={helpOpen} onClose={closeHelp} steps={HELP_STEPS} stars={HELP_STARS} />
+    </>
   );
 }
 

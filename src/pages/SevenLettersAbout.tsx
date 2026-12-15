@@ -25,7 +25,7 @@ export default function SevenLettersAbout() {
         <p className="text-sm leading-relaxed font-bold" style={{ color: '#6f6a5e' }}>
           <strong style={{ color: '#141414' }}>The twist:</strong> every board is generated from the hub's own
           dictionary, and the daily score tiers are calibrated to each day's actual maximum possible score.
-          Some boards are generous, some are brutal — but Good / Great / Genius always means the same thing.
+          Some boards are generous, some are brutal — but Good / Great / Mastermind always means the same thing.
         </p>
       </section>
 
@@ -48,7 +48,7 @@ export default function SevenLettersAbout() {
           </li>
           <li className="flex gap-3">
             <span className="font-black w-5 flex-shrink-0" style={{ color: '#E7B10A' }}>4</span>
-            <span>Climb the tiers relative to the day's max score: <strong style={{ color: '#141414' }}>Good 35%</strong> · <strong style={{ color: '#141414' }}>Great 60%</strong> · <strong style={{ color: '#141414' }}>Genius 80%</strong>.</span>
+            <span>Climb the tiers relative to the day's max score: <strong style={{ color: '#141414' }}>Good 15%</strong> · <strong style={{ color: '#141414' }}>Great 45%</strong> · <strong style={{ color: '#141414' }}>Mastermind 80%</strong> · <strong style={{ color: '#141414' }}>Perfect 100%</strong>.</span>
           </li>
           <li className="flex gap-3">
             <span className="font-black w-5 flex-shrink-0" style={{ color: '#E7B10A' }}>5</span>

@@ -1,0 +1,218 @@
+/* 7 Letters' own bits on the shared game screen: the Done button in the status
+   row, the rank card, the found words and typed word, the seven letter tiles
+   and the deck buttons. Ink #141414, paper #f6f3ec, lime #d9f24b, muted #5f5e5a,
+   gold #e7b10a. */
+
+/* Done for today / See result, left of the points. */
+.yk-status:has(.yk-sdone) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.yk-status__left .yk-sdone {
+  width: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Rank card: the rank, a bar to the next one, the ladder and the nudge. */
+.yk-sbar {
+  height: 14px;
+  margin-top: 10px;
+  background: #f6f3ec;
+  border: 2px solid #141414;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.yk-sbar span {
+  display: block;
+  height: 100%;
+  background: #e7b10a;
+  transition: width 200ms ease-out;
+}
+.yk-slegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9a978d;
+}
+.yk-slegend .is-reached {
+  color: #141414;
+}
+.yk-snext {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #141414;
+}
+.yk-snext span {
+  color: #5f5e5a;
+}
+.yk-sgold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: 13px;
+  color: #141414;
+}
+.yk-sgold i {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: #e7b10a;
+  border: 2px solid #141414;
+  border-radius: 4px;
+}
+
+/* The board: the found words, then the typed word last, directly above the deck. */
+.yk-sfoundlbl {
+  margin-bottom: 8px;
+}
+.yk-sfounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.yk-sfound {
+  padding: 5px 10px;
+  background: #d9f24b;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #141414;
+}
+.yk-sfound.is-pan {
+  background: #e7b10a;
+}
+.yk-sfound.is-missed {
+  background: #f6f3ec;
+  border-style: dashed;
+  padding: 3px 8px;
+}
+.yk-stype {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 4px 10px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 #141414;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: #141414;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.yk-stype:empty::before {
+  content: 'Type a word…';
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #5f5e5a;
+}
+
+/* The words missed, in the result panel. */
+.yk-sanswers summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.yk-sanswers summary::before {
+  content: '▸';
+  margin-right: 8px;
+}
+.yk-sanswers[open] summary::before {
+  content: '▾';
+}
+.yk-sanswers__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 2px 2px 6px 0;
+}
+
+/* The seven letters: the gold one sits in the middle. */
+.yk-stiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 3px 3px 0;
+}
+.yk-stile {
+  min-height: 52px;
+  padding: 0;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 #141414;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 20px;
+  color: #141414;
+  cursor: pointer;
+}
+.yk-stile.is-gold {
+  background: #e7b10a;
+}
+.yk-stile:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #141414;
+}
+
+/* Deck buttons: Shuffle, Delete, Enter. */
+.yk-actions .yk-sact {
+  width: auto;
+}
+.yk-sact--icon {
+  flex: 0 0 56px;
+  padding: 0;
+}
+.yk-sact--enter {
+  flex: 1 1 0;
+}
+
+/* Loading and error states, and the Back link in the app. */
+.yk-sstate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 16px;
+  max-width: 672px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.yk-sstate__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+}

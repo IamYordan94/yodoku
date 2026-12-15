@@ -5,8 +5,8 @@ const TIER_LADDER = [
   { key: 'solid', label: 'Solid', pct: 0.3 },
   { key: 'great', label: 'Great', pct: 0.45 },
   { key: 'amazing', label: 'Amazing', pct: 0.6 },
-  { key: 'genius', label: 'Genius', pct: 0.8 },
-  { key: 'queen', label: 'Queen Bee', pct: 1 },
+  { key: 'genius', label: 'Mastermind', pct: 0.8 },
+  { key: 'queen', label: 'Perfect', pct: 1 },
 ];
 function tierCutoffs(maxScore) {
   const at = (p) => Math.ceil(maxScore * p);
@@ -53,9 +53,9 @@ assert(tierFor(30, c) === 'Solid', 'score 30 should be Solid');
 assert(tierFor(44, c) === 'Solid', 'score 44 should be Solid');
 assert(tierFor(45, c) === 'Great', 'score 45 should be Great');
 assert(tierFor(60, c) === 'Amazing', 'score 60 should be Amazing');
-assert(tierFor(80, c) === 'Genius', 'score 80 should be Genius');
-assert(tierFor(99, c) === 'Genius', 'score 99 should be Genius');
-assert(tierFor(100, c) === 'Queen Bee', 'score 100 should be Queen Bee');
+assert(tierFor(80, c) === 'Mastermind', 'score 80 should be Mastermind');
+assert(tierFor(99, c) === 'Mastermind', 'score 99 should be Mastermind');
+assert(tierFor(100, c) === 'Perfect', 'score 100 should be Perfect');
 console.log('tierFor boundaries: ok (7 tiers)');
 
 // nextTier
@@ -79,9 +79,9 @@ assert(Array.isArray(data.boards) && data.boards.length > 0, 'no seven boards');
 for (const b of data.boards.slice(0, 25)) {
   const cuts = tierCutoffs(b.maxScore);
   assert(cuts.queen === b.maxScore, `queen cutoff != maxScore for board ${b.id}`);
-  assert(tierFor(b.maxScore, cuts) === 'Queen Bee', `max score should be Queen Bee for board ${b.id}`);
+  assert(tierFor(b.maxScore, cuts) === 'Perfect', `max score should be Perfect for board ${b.id}`);
   assert(tierFor(0, cuts) === 'Beginner', `0 should be Beginner for board ${b.id}`);
 }
-console.log(`checked ${Math.min(25, data.boards.length)} real boards: Queen Bee at 100%, Beginner at 0`);
+console.log(`checked ${Math.min(25, data.boards.length)} real boards: Perfect at 100%, Beginner at 0`);
 
 console.log('\nALL CHECKS PASSED');
