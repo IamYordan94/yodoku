@@ -10,6 +10,8 @@
 //   • re-assert the daily reminder on launch (opt-in only)
 //   • ask Google Play who owns Yodoku Full on launch and on every return to
 //     the foreground (utils/full/)
+//   • get the full-screen ad ready on launch: consent, then one ad loaded
+//     (utils/full/adsService.ts; it shows only at the break after a game)
 //
 // Everything is a no-op on the web, and with ?native=1 on localhost it can be
 // exercised end-to-end (the toast + back handling are safe to test on desktop).
@@ -26,6 +28,7 @@ import {
   syncDailyReminder,
 } from '../utils/nativeShell';
 import { recheckFull, startFull } from '../utils/full/fullService';
+import { startAds } from '../utils/full/adsService';
 import { closeTopOverlay } from '../utils/overlayStack';
 import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
@@ -46,11 +49,12 @@ export default function NativeShell() {
     void applyStatusBarForPath(pathname);
   }, [pathname]);
 
-  // Launch: keep the single opt-in reminder alive, and ask Google Play who owns
-  // Yodoku Full. Both do nothing on the web.
+  // Launch: keep the single opt-in reminder alive, ask Google Play who owns
+  // Yodoku Full, and get the ad at the break ready. All do nothing on the web.
   useEffect(() => {
     void syncDailyReminder();
     void startFull();
+    void startAds();
   }, []);
 
   // Back in the foreground: ask Google Play again, so a payment that went
