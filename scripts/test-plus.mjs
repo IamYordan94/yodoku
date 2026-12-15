@@ -47,15 +47,16 @@ eq(daysBetween('2026-03-28', '2026-03-30'), 2, 'across a clock change');
 eq(daysBetween('2026-12-14', '2026-12-13'), -1, 'tomorrow');
 eq(FREE_ARCHIVE_DAYS, 7, 'free days');
 const today = '2026-12-13';
-const visitor = { paid: true, native: false, plus: false };
+const visitor = { paid: true, native: false, plus: false, full: false };
 for (let back = -1; back <= 400; back++) {
   const d = new Date(Date.UTC(2026, 11, 13 - back)).toISOString().slice(0, 10);
   eq(isLockedDay(d, today, visitor), back > 7, `visitor, ${back} days back`);
   assert(!isLockedDay(d, today, { ...visitor, plus: true }), `buyer locked out ${back} days back`);
-  assert(!isLockedDay(d, today, { ...visitor, native: true }), `Android app locked ${back} days back`);
+  eq(isLockedDay(d, today, { ...visitor, native: true }), back > 7, `Android app without Full, ${back} days back`);
+  assert(!isLockedDay(d, today, { ...visitor, native: true, full: true }), `Android app owner of Full locked ${back} days back`);
   assert(!isLockedDay(d, today, { ...visitor, paid: false }), `locked while selling is off, ${back} days back`);
 }
-console.log('7-day rule for visitor, buyer, app and switched off: ok');
+console.log('7-day rule for visitor, buyer, app (with and without Full) and switched off: ok');
 
 // The switch: selling is on only with both settings, and off in every other case.
 const LINK = 'https://buy.stripe.com/abc123';
