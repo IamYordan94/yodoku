@@ -71,15 +71,22 @@ export function daysBetween(dateStr: string, today: string): number {
 export interface LockSignals {
   /** Selling is switched on for this build of the website. */
   paid: boolean;
-  /** Running inside the Android app, which is never locked. */
+  /** Running inside the Android app, which has its own lock (Yodoku Full). */
   native: boolean;
   /** This device has Yodoku+. */
   plus: boolean;
+  /** This phone has Yodoku Full (the Google Play purchase in the app). */
+  full: boolean;
 }
 
-/** True when that day's puzzle is in the paid library and this visitor may not open it. */
+/**
+ * True when that day's puzzle is in the paid library and this visitor may not open it.
+ * On the website: locked only while selling is on, and not for a Yodoku+ buyer.
+ * In the Android app: locked for everyone without Full.
+ */
 export function isLockedDay(dateStr: string, today: string, s: LockSignals): boolean {
-  if (!s.paid || s.native || s.plus) return false;
+  if (s.native) return !s.full && daysBetween(dateStr, today) > FREE_ARCHIVE_DAYS;
+  if (!s.paid || s.plus) return false;
   return daysBetween(dateStr, today) > FREE_ARCHIVE_DAYS;
 }
 

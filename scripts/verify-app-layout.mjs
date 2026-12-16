@@ -1848,7 +1848,7 @@ async function tabsApp(ws) {
   const month = await evalJs(ws, `(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - ${earlyInMonth ? 1 : 0}); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })()`);
   const d1 = `${month}-01`;
   const d2 = `${month}-02`;
-  await evalJs(ws, `localStorage.setItem('yodoku_play_log', JSON.stringify({ '${d1}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${d2}': ['lettermix','changebyone'] })); true`);
+  await evalJs(ws, `localStorage.setItem('yodoku_play_log', JSON.stringify({ '${d1}': ['lettermix','changebyone','wordpool','orderle','fermi','quiz','seven'], '${d2}': ['lettermix','changebyone'] })); localStorage.setItem('yodoku_full', '1'); true`); // Full on: the 2nd of the month is an old day, locked in the app without it
   await nav(ws, '/past');
   check('tabs: app /past has the tab bar with Past active', (await evalJs(ws, `document.querySelector('[data-yk-tabbar] a[aria-current="page"]')?.getAttribute('href')`)) === '/past');
   if (earlyInMonth) await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`);
@@ -2353,8 +2353,594 @@ async function keysAfterHelpWeb(ws) {
   }
 }
 
+// ── Money: the full-screen ad at the break (Android app) ────────────────────
+// A fake ad plugin stands in for Google AdMob (the app takes it from
+// window.CapacitorCustomPlatform.plugins.YkAdsFake). It records every call in
+// window.__ads; prepare answers "ready" unless sessionStorage.__adsNoFill is '1',
+// and show closes the ad after 50 ms. sessionStorage.__adsConsent = 'fail' makes
+// consent fail; __adsShow = 'hang' makes show never end, 'late' ends it after
+// 1500 ms. __adsPrivacy = 'required' makes consent report that Google's privacy
+// options are required (the "Ad choices" row in More); __adsAfter = 'none' makes
+// the privacy options form end with ads no longer allowed. The ad time limit is 500 ms here (60 s in the app). The web pass gets
+// the same fake on a platform named 'web' (what a plain browser is), so a call
+// would show up there too.
+const ADS_SHOW_LIMIT_MS = 500;
+const ADS_FAKE = (web) => `(() => {
+  ${web ? "window.CapacitorCustomPlatform = { name: 'web', plugins: {} };" : ''}
+  const calls = (window.__ads = []);
+  const note = (name, arg) => calls.push({ name, arg: arg === undefined ? null : arg, at: performance.now() });
+  const mode = (k) => sessionStorage.getItem(k);
+  window.CapacitorCustomPlatform.plugins.YkAdsFake = {
+    showTimeoutMs: ${ADS_SHOW_LIMIT_MS},
+    init: async () => { note('init'); },
+    consent: async () => { note('consent'); if (mode('__adsConsent') === 'fail') throw new Error('offline'); return { privacyOptionsRequired: mode('__adsPrivacy') === 'required' }; },
+    privacyOptions: async () => { note('privacyOptions'); return mode('__adsAfter') !== 'none'; },
+    prepare: async (id) => { note('prepare', id); return mode('__adsNoFill') !== '1'; },
+    show: () => {
+      note('show');
+      if (mode('__adsShow') === 'hang') return new Promise(() => {});
+      const ms = mode('__adsShow') === 'late' ? 1500 : 50;
+      return new Promise((r) => setTimeout(() => { note('closed'); r(true); }, ms));
+    },
+  };
+})();`;
+const adCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__ads || [])')) || '[]');
+const FULL_TEXT_ADS = `document.body.innerText`;
+const callNames = (calls) => calls.map((c) => c.name).join(',');
+const countOf = (calls, name) => calls.filter((c) => c.name === name).length;
+const adLog = async (ws) => JSON.parse((await evalJs(ws, `localStorage.getItem('yodoku_ad_log')`)) || 'null');
+const ALL_HELP_SEEN = `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix', 'changebyone', 'wordpool', 'orderle', 'fermi', 'quiz', 'seven']));`;
+/** A log that lets the next break show an ad: not the day's first break, the last ad long ago. */
+const AD_LOG_OPEN = (today) => `localStorage.setItem('yodoku_ad_log', JSON.stringify({ day: '${today}', breaks: 5, shown: 1, lastShownAt: 0 }));`;
+const FULL_TOAST = `/no ads with yodoku full/i.test(document.body.innerText)`;
+/** Tap "Next game" in the result panel (`taps` times at once), then wait at most `wait` ms for the next page. */
+const TAP_NEXT = (wait, taps = 1) => `(async () => {
+  const a = [...document.querySelectorAll('[data-yk-sheet="result"] a')].find((x) => /^Next game/.test(x.textContent.trim()));
+  if (!a) return null;
+  const want = new URL(a.href).pathname; const from = location.pathname; const t0 = performance.now();
+  for (let i = 0; i < ${taps}; i++) a.click();
+  while (location.pathname === from && performance.now() - t0 < ${wait}) await new Promise((r) => setTimeout(r, 10));
+  const at = performance.now();
+  return { want, from, path: location.pathname, ms: Math.round(at - t0), at };
+})()`;
+
+/** Open ORDERLE `back` days ago (0 = today) and win it on this visit. Returns the swaps it took: more than 0 means it was not finished when it opened. */
+async function finishOrderle(ws, back) {
+  await nav(ws, back ? `/orderle/play?date=${await evalJs(ws, DAY_JS(-back))}` : '/orderle/play');
+  return solveBoard(ws);
+}
+const ORDERLE_SEE_RESULT = `(() => { const b = [...document.querySelectorAll('[data-yk-board] button')].find((x) => x.textContent.trim() === 'See result'); if (!b) return false; b.click(); return true; })()`;
+
+async function moneyAdsApp(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: ADS_FAKE(false) });
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  const today = await evalJs(ws, DAY_JS(0));
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  await nav(ws, '/orderle/play');
+  const boot = await adCalls(ws);
+  check('ads: at launch the app asks for consent, starts the ad SDK and loads one ad, in that order', callNames(boot) === 'consent,init,prepare', callNames(boot));
+  const prepId = (boot.find((c) => c.name === 'prepare') || {}).arg;
+  check('ads: the ad loaded is a full-screen ad unit id', /^ca-app-pub-\d+\/\d+$/.test(prepId || ''), String(prepId));
+
+  // Finish today's ORDERLE on this visit, the way orderleApp does: its result panel opens.
+  const swaps = await solveBoard(ws);
+  check('ads: today\'s ORDERLE won on this visit, result panel open', swaps > 0, `${swaps} swaps`);
+  check('ads: no ad at app start, during play or when the panel opens', countOf(await adCalls(ws), 'show') === 0);
+
+  // 1. The first break of the day is free.
+  const t1 = await evalJs(ws, TAP_NEXT(3000));
+  check('ads first break free: "Next game" opens the next game', !!t1 && t1.path === t1.want && t1.want !== '/orderle/play', JSON.stringify(t1));
+  check('ads first break free: no ad shown', countOf(await adCalls(ws), 'show') === 0, callNames(await adCalls(ws)));
+  const log1 = await adLog(ws);
+  check('ads first break free: one break counted for today', !!log1 && log1.day === today && log1.breaks === 1 && log1.shown === 0, JSON.stringify(log1));
+
+  // 2. A game that was already finished when its screen opened is never a break:
+  // from Today the won ORDERLE opens on its panel; close it, "See result", close
+  // again, "See result" and "Next game". With 1 break counted, any break would show an ad.
+  await nav(ws, '/');
+  const rowOpened = await evalJs(ws, `(() => { const a = [...document.querySelectorAll('[data-yk-row]')].find((x) => x.getAttribute('href') === '/orderle/play'); if (!a) return false; a.click(); return true; })()`);
+  await sleep(1500);
+  const autoOpen = (await evalJs(ws, 'location.pathname')) === '/orderle/play' && await evalJs(ws, HAS('[data-yk-sheet="result"]'));
+  await pressEscape(ws); await sleep(400);
+  const closedA = !(await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const seenA = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  const reopenedA = await evalJs(ws, HAS('[data-yk-sheet="result"]'));
+  await pressEscape(ws); await sleep(400);
+  const closedB = !(await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  const seenB = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  const tA = await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const cA = await adCalls(ws);
+  const logA = await adLog(ws);
+  check('ads already finished: from Today the won ORDERLE opens on its result panel', rowOpened && autoOpen);
+  check('ads already finished: close, "See result", close, "See result", then "Next game" opens the next game',
+    closedA && seenA && reopenedA && closedB && seenB && !!tA && tA.path === tA.want, JSON.stringify({ closedA, seenA, reopenedA, closedB, seenB, tA }));
+  check('ads already finished: no ad shown', countOf(cA, 'show') === 0, callNames(cA));
+  check('ads already finished: the day\'s break count is unchanged (1 break, 0 ads)', JSON.stringify(logA) === JSON.stringify(log1), JSON.stringify({ log1, logA }));
+
+  // 3. A second game finished on its visit (yesterday's ORDERLE) is a break: the
+  // second break of the day shows the ad, then the next game opens, then the toast.
+  const s2 = await finishOrderle(ws, 1);
+  check('ads second game: yesterday\'s ORDERLE won on this visit', s2 > 0, `${s2} swaps`);
+  const t2 = await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const c2 = await adCalls(ws);
+  const closed = c2.find((c) => c.name === 'closed');
+  check('ads second break shows: one ad shown', countOf(c2, 'show') === 1, callNames(c2));
+  check('ads second break shows: the next game opens once the ad has closed', !!t2 && t2.path === t2.want && !!closed && closed.at <= t2.at, JSON.stringify({ t2, closed }));
+  check('ads second break shows: then the toast "No ads with Yodoku Full" appears', await evalJs(ws, FULL_TOAST));
+  check('ads second break shows: the next ad is loaded after it closed', !!closed && c2.filter((c) => c.name === 'prepare' && c.at >= closed.at).length === 1, callNames(c2));
+  const log2 = await adLog(ws);
+  check('ads second break shows: 2 breaks and 1 ad counted', !!log2 && log2.breaks === 2 && log2.shown === 1 && log2.lastShownAt > 0, JSON.stringify(log2));
+  const tapped = await evalJs(ws, `(() => { const a = document.querySelector('[data-yk-toast] a'); if (!a) return false; a.click(); return true; })()`);
+  await sleep(600);
+  const there = await evalJs(ws, 'location.pathname + location.hash');
+  check('ads toast: tapping it opens /settings#full', tapped && there === '/settings#full', there);
+
+  // 4. A break right after an ad: the 3-minute gap holds the next one back.
+  const s3 = await finishOrderle(ws, 2);
+  const t3 = await evalJs(ws, TAP_NEXT(3000));
+  check('ads gap: a third game won right after the ad shows no ad, the next game opens', s3 > 0 && countOf(await adCalls(ws), 'show') === 0 && !!t3 && t3.path === t3.want, JSON.stringify({ s3, t3 }));
+  const log3 = await adLog(ws);
+  check('ads gap: the break still counts (3 breaks, 1 ad)', !!log3 && log3.breaks === 3 && log3.shown === 1, JSON.stringify(log3));
+
+  // 5. The toast shows once per app session: a second ad in the same session brings
+  // none. The second ad follows a practice round won in that session (no page load).
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s4 = await finishOrderle(ws, 3);
+  await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const firstToast = await evalJs(ws, FULL_TOAST);
+  await sleep(5000); // the toast leaves after a few seconds
+  await evalJs(ws, 'history.back(); true');
+  await sleep(1500);
+  const practiced = await evalJs(ws, CLICK_IN_PANEL('Practice another'));
+  await sleep(800);
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s4b = await solveBoard(ws);
+  await pressEscape(ws);
+  await sleep(300);
+  check('ads toast once per session: two ads in one session, the toast only after the first',
+    s4 > 0 && firstToast && practiced && s4b > 0 && countOf(await adCalls(ws), 'show') === 2 && !(await evalJs(ws, FULL_TOAST)),
+    JSON.stringify({ s4, firstToast, practiced, s4b, calls: callNames(await adCalls(ws)) }));
+
+  // 6. No ad ready at the break: the player moves on at once, with no ad.
+  await evalJs(ws, `sessionStorage.setItem('__adsNoFill', '1'); ${AD_LOG_OPEN(today)} true`);
+  const s5 = await finishOrderle(ws, 4);
+  const t5 = await evalJs(ws, TAP_NEXT(1000));
+  check('ads no ad ready: "Next game" opens the next game within 1 s', s5 > 0 && !!t5 && t5.path === t5.want && t5.ms <= 1000, JSON.stringify({ s5, t5 }));
+  check('ads no ad ready: no ad shown', countOf(await adCalls(ws), 'show') === 0, callNames(await adCalls(ws)));
+  await evalJs(ws, `sessionStorage.removeItem('__adsNoFill'); true`);
+
+  // 7. Yodoku Full owners: the ad plugin is never even started.
+  await evalJs(ws, `localStorage.setItem('yodoku_full', '1'); ${AD_LOG_OPEN(today)} true`);
+  const s6 = await finishOrderle(ws, 5);
+  const t6 = await evalJs(ws, TAP_NEXT(3000));
+  const c6 = await adCalls(ws);
+  check('ads Full owner: no init and no show', countOf(c6, 'init') === 0 && countOf(c6, 'show') === 0, callNames(c6));
+  check('ads Full owner: "Next game" opens the next game', s6 > 0 && !!t6 && t6.path === t6.want, JSON.stringify({ s6, t6 }));
+  await evalJs(ws, `localStorage.removeItem('yodoku_full'); true`);
+
+  // 8. Closing the panel is the break too. One finish, one break: "See result"
+  // and closing again afterwards is no second break.
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s7 = await finishOrderle(ws, 6);
+  await pressEscape(ws);
+  await sleep(150);
+  const log7 = await adLog(ws);
+  check('ads close: closing the result panel of a game won on this visit is a break that can show the ad',
+    s7 > 0 && !(await evalJs(ws, HAS('[data-yk-sheet="result"]'))) && countOf(await adCalls(ws), 'show') === 1 && !!log7 && log7.breaks === 6,
+    JSON.stringify({ s7, calls: callNames(await adCalls(ws)), log7 }));
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const seen7 = await evalJs(ws, ORDERLE_SEE_RESULT); await sleep(400);
+  await pressEscape(ws); await sleep(300);
+  check('ads one finish, one break: "See result" and closing again shows no second ad and counts no break',
+    seen7 && countOf(await adCalls(ws), 'show') === 1 && (await adLog(ws) || {}).breaks === 5, JSON.stringify({ seen7, calls: callNames(await adCalls(ws)), log: await adLog(ws) }));
+
+  // 9. Two quick taps on "Next game" count one break and show one ad.
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s8 = await finishOrderle(ws, 7);
+  const t8 = await evalJs(ws, TAP_NEXT(3000, 2));
+  await sleep(150);
+  const log8 = await adLog(ws);
+  check('ads one break per panel: two quick taps on "Next game" count one break and show one ad',
+    s8 > 0 && countOf(await adCalls(ws), 'show') === 1 && !!log8 && log8.breaks === 6 && !!t8 && t8.path === t8.want, JSON.stringify({ s8, calls: callNames(await adCalls(ws)), log8, t8 }));
+
+  // The last 7 days are all won now: start over with empty storage for the rest.
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+
+  // 10. The consent question fails (offline): no ads at all this session.
+  await evalJs(ws, `sessionStorage.setItem('__adsConsent', 'fail'); localStorage.setItem('yodoku_ad_log', JSON.stringify({ day: '${today}', breaks: 1, shown: 0, lastShownAt: 0 })); true`);
+  const s9 = await finishOrderle(ws, 0);
+  const c9 = await adCalls(ws);
+  check('ads consent fails: no init and no ad loaded', callNames(c9) === 'consent', callNames(c9));
+  const t9 = await evalJs(ws, TAP_NEXT(3000));
+  const log9 = await adLog(ws);
+  check('ads consent fails: the second break of the day shows no ad, the next game opens',
+    s9 > 0 && countOf(await adCalls(ws), 'show') === 0 && !!log9 && log9.breaks === 2 && log9.shown === 0 && !!t9 && t9.path === t9.want, JSON.stringify({ s9, calls: callNames(await adCalls(ws)), log9, t9 }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsConsent'); true`);
+
+  // 11. An ad that never closes: "Next game" still moves on after the time limit.
+  await evalJs(ws, `sessionStorage.setItem('__adsShow', 'hang'); ${AD_LOG_OPEN(today)} true`);
+  const s10 = await finishOrderle(ws, 1);
+  const t10 = await evalJs(ws, TAP_NEXT(5000));
+  const log10 = await adLog(ws);
+  check('ads show never ends: "Next game" opens the next game after the time limit',
+    s10 > 0 && countOf(await adCalls(ws), 'show') === 1 && !!t10 && t10.path === t10.want && t10.ms >= ADS_SHOW_LIMIT_MS - 50 && t10.ms < ADS_SHOW_LIMIT_MS + 1500, JSON.stringify({ s10, calls: callNames(await adCalls(ws)), t10 }));
+  check('ads show never ends: it counts as one ad (the gap applies)', !!log10 && log10.breaks === 6 && log10.shown === 2 && log10.lastShownAt > 0, JSON.stringify(log10));
+
+  // 12. The ad closes only after the time limit: the late close changes nothing.
+  await evalJs(ws, `sessionStorage.setItem('__adsShow', 'late'); ${AD_LOG_OPEN(today)} true`);
+  const s11 = await finishOrderle(ws, 2);
+  const t11 = await evalJs(ws, TAP_NEXT(5000));
+  const log11a = await adLog(ws);
+  await sleep(2000); // the fake's close arrives at 1500 ms
+  const c11 = await adCalls(ws);
+  const log11b = await adLog(ws);
+  check('ads late close: "Next game" moves on at the time limit, before the ad closes',
+    s11 > 0 && !!t11 && t11.path === t11.want && t11.ms < 1500 && countOf(c11, 'closed') === 1, JSON.stringify({ s11, t11, calls: callNames(c11) }));
+  check('ads late close: the ad is counted once, the late close changes nothing',
+    !!log11a && log11a.shown === 2 && JSON.stringify(log11a) === JSON.stringify(log11b) && (await evalJs(ws, 'location.pathname')) === t11.want,
+    JSON.stringify({ log11a, log11b }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsShow'); true`);
+
+  // 13. "Ad choices" in More: only where Google says privacy options are required.
+  const AD_ROW = `/ad choices/i.test(document.body.innerText)`;
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} sessionStorage.setItem('__adsPrivacy', 'required'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  const rowShown = await evalJs(ws, AD_ROW);
+  const rowText = await evalJs(ws, `/change what you allowed for ads/i.test(document.body.innerText)`);
+  const rowTapped = await evalJs(ws, CLICK_TEXT('button, a', '/Ad choices/'));
+  await sleep(400);
+  check('ads choices: privacy options REQUIRED: the row "Ad choices" is in More and its tap opens the form once',
+    rowShown && rowText && rowTapped && countOf(await adCalls(ws), 'privacyOptions') === 1, JSON.stringify({ rowShown, rowText, rowTapped, calls: callNames(await adCalls(ws)) }));
+
+  // The form ended with "no ads": the next eligible break shows none (no page load in between).
+  await evalJs(ws, `sessionStorage.setItem('__adsAfter', 'none'); ${AD_LOG_OPEN(today)} true`);
+  await evalJs(ws, CLICK_TEXT('button, a', '/Ad choices/'));
+  await sleep(400);
+  await evalJs(ws, `history.pushState({}, '', '/orderle/play?date=${await evalJs(ws, DAY_JS(-3))}'); dispatchEvent(new PopStateEvent('popstate')); true`);
+  await sleep(800);
+  const sc = await solveBoard(ws);
+  const tc = await evalJs(ws, TAP_NEXT(3000));
+  await sleep(150);
+  const cc = await adCalls(ws);
+  check('ads choices: after the form answered "no ads", the next eligible break shows no ad and the next game opens',
+    countOf(cc, 'privacyOptions') === 2 && sc > 0 && countOf(cc, 'show') === 0 && !!tc && tc.path === tc.want, JSON.stringify({ sc, calls: callNames(cc), tc }));
+  await evalJs(ws, `sessionStorage.removeItem('__adsAfter'); true`);
+
+  // Not required (or unknown): no row.
+  await evalJs(ws, `sessionStorage.removeItem('__adsPrivacy'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices: privacy options NOT_REQUIRED: no "Ad choices" row', !(await evalJs(ws, AD_ROW)) && /Yodoku Full/.test(await evalJs(ws, FULL_TEXT_ADS)));
+
+  // A Full owner: no row (the ad layer does not even start).
+  await evalJs(ws, `sessionStorage.setItem('__adsPrivacy', 'required'); localStorage.setItem('yodoku_full', '1'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices: Full owner: no "Ad choices" row', !(await evalJs(ws, AD_ROW)) && countOf(await adCalls(ws), 'consent') === 0, callNames(await adCalls(ws)));
+  await evalJs(ws, `localStorage.removeItem('yodoku_full'); sessionStorage.removeItem('__adsPrivacy'); true`);
+  await pageHealthy(ws, 'ads');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
+async function moneyAdsWeb(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: ADS_FAKE(true) });
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  await nav(ws, '/orderle/play');
+  check('ads web: the website, not the app', !(await evalJs(ws, `document.documentElement.classList.contains('yk-app')`)));
+  const swaps = await solveBoard(ws);
+  check('ads web: ORDERLE won, result panel open', swaps >= 0, `${swaps} swaps`);
+  const t = await evalJs(ws, TAP_NEXT(3000));
+  check('ads web: "Next game" is a plain link to the next game', !!t && t.path === t.want, JSON.stringify(t));
+  const calls1 = await adCalls(ws);
+  await nav(ws, '/orderle/play');
+  await pressEscape(ws);
+  const calls2 = await adCalls(ws);
+  check('ads web: the website never calls the ad plugin', calls1.length === 0 && calls2.length === 0, callNames([...calls1, ...calls2]));
+  check('ads web: no ad log on the website', (await adLog(ws)) === null);
+  const admob = await evalJs(ws, `[...[...document.scripts].map((s) => s.src), ...performance.getEntriesByType('resource').map((e) => e.name)].filter((u) => /admob/i.test(u))`);
+  check('ads web: no AdMob script on the page', admob.length === 0, admob.join(' '));
+  await evalJs(ws, `sessionStorage.setItem('__adsPrivacy', 'required'); true`);
+  await nav(ws, '/settings');
+  await sleep(800);
+  check('ads choices web: no "Ad choices" row on the website', !(await evalJs(ws, `/ad choices/i.test(document.body.innerText)`)) && /Privacy Policy/.test(await evalJs(ws, FULL_TEXT_ADS)) && (await adCalls(ws)).length === 0);
+  await evalJs(ws, `sessionStorage.removeItem('__adsPrivacy'); true`);
+  await pageHealthy(ws, 'ads web');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
+// ── Money: Yodoku Full on screen (locks, Past, More) ────────────────────────
+// A fake store stands in for Google Play (the app takes it from
+// window.CapacitorCustomPlatform.plugins.YkStoreFake). sessionStorage picks its
+// answers: __storePrice ('none' = no price; default €2.99), __storeBuy (default
+// 'bought'), __storeOwned (what owned() answers; default 'notOwned'). It records
+// every call in window.__store, and a buy takes 400 ms so a second tap can be tried.
+const STORE_FAKE = `(() => {
+  const calls = (window.__store = []);
+  const mode = (k, d) => sessionStorage.getItem(k) || d;
+  window.CapacitorCustomPlatform.plugins.YkStoreFake = {
+    init: async () => { calls.push('init'); return true; },
+    price: () => (mode('__storePrice', '€2.99') === 'none' ? null : mode('__storePrice', '€2.99')),
+    owned: async () => { calls.push('owned'); return mode('__storeOwned', 'notOwned'); },
+    buy: () => { calls.push('buy'); return new Promise((r) => setTimeout(() => r(mode('__storeBuy', 'bought')), 400)); },
+  };
+})();`;
+const STORE_SET = (o) => `${Object.entries(o).map(([k, v]) => `sessionStorage.setItem('__store${k}', '${v}');`).join(' ')} true`;
+const storeCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__store || [])')) || '[]');
+const LOCK_CARD = `(() => { const s = document.querySelector('section[aria-label="Locked puzzle"]'); return s ? s.innerText : null; })()`;
+const CLICK_TEXT = (sel, re) => `(() => { const b = [...document.querySelectorAll('${sel}')].find((x) => ${re}.test(x.textContent.trim())); if (!b || b.disabled) return false; b.click(); return true; })()`;
+const FULL_TEXT = `(() => document.body.innerText)()`;
+
+async function moneyFullApp(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  const old = await evalJs(ws, DAY_JS(-10));
+  const edge = await evalJs(ws, DAY_JS(-7));
+  const oldUrl = `/orderle/play?date=${old}`;
+
+  // Lock card, free window.
+  await nav(ws, oldUrl);
+  const card = await evalJs(ws, LOCK_CARD);
+  check('full lock: day -10 shows the lock card, not the board', !!card && !(await evalJs(ws, HAS('[data-yk-board]'))), String(card).slice(0, 80));
+  check('full lock: title and body are the exact copy', !!card && card.includes('This day is in Yodoku Full') && card.includes('Today and the last 7 days are free. Yodoku Full opens every past day of all seven games and removes the ads. One payment, no subscription.'));
+  check('full lock: the button reads "Get Yodoku Full – €2.99"', !!card && card.includes('Get Yodoku Full – €2.99'), String(card));
+  check('full lock: "Restore purchase" and "Play today\'s puzzle" are there, no link to /plus', !!card && /Restore purchase/i.test(card) && /Play today/i.test(card) && !(await evalJs(ws, `!!document.querySelector('a[href="/plus"], a[href^="/plus#"]')`)));
+  await nav(ws, `/orderle/play?date=${edge}`);
+  check('full free window: day -7 opens the board', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
+
+  // Past: Locked before buying.
+  const openPastDay = async (date) => {
+    await nav(ws, '/past');
+    if (date.slice(0, 7) !== (await evalJs(ws, DAY_JS(0))).slice(0, 7)) { await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`); await sleep(300); }
+    await evalJs(ws, `document.querySelector('[data-yk-day="${date}"]').click(); true`);
+    await sleep(400);
+  };
+  const cardLabels = `[...document.querySelectorAll('[data-yk-daycard] a[data-yk-game] .yk-mono')].map((e) => e.textContent.trim()).join(',')`;
+  await openPastDay(old);
+  const lockedLabels = await evalJs(ws, cardLabels);
+  check('full Past: day -10 shows "Locked" on all 7 games', lockedLabels === Array(7).fill('Locked').join(','), lockedLabels);
+  check('full Past: the bottom button reads "Open with Yodoku Full"', await evalJs(ws, `!![...document.querySelectorAll('[data-yk-daycard] button')].find((b) => /^open with yodoku full$/i.test(b.textContent.trim()))`));
+  await evalJs(ws, CLICK_TEXT('[data-yk-daycard] button', '/^open with yodoku full$/i'));
+  await sleep(500);
+  check('full Past: that button opens the offer with the price', /Get Yodoku Full – €2\.99/.test(await evalJs(ws, FULL_TEXT)));
+  await openPastDay(edge);
+  check('full Past: day -7 is not locked', !/Locked/.test(await evalJs(ws, cardLabels)), await evalJs(ws, cardLabels));
+
+  // More (Settings): the group with the price.
+  await nav(ws, '/settings');
+  const groupText = await evalJs(ws, `(() => { const g = document.getElementById('full'); return g ? g.innerText : null; })()`);
+  check('full More: the Yodoku Full group (id "full") shows the price button and Restore', !!groupText && /Yodoku Full/i.test(groupText) && groupText.includes('Get Yodoku Full – €2.99') && /Restore purchase/.test(groupText), String(groupText));
+  check('full More: it is the first group', await evalJs(ws, `document.querySelector('main section') === document.getElementById('full')`));
+
+  // Pending: the line shows and the board stays locked.
+  await evalJs(ws, STORE_SET({ Buy: 'pending' }));
+  await nav(ws, oldUrl);
+  await evalJs(ws, CLICK_TEXT('button', '/^get yodoku full/i'));
+  await sleep(900);
+  const pend = await evalJs(ws, FULL_TEXT);
+  check('full pending: "Waiting for Google Play to confirm your payment." shows, the board stays locked',
+    pend.includes('Waiting for Google Play to confirm your payment.') && (await evalJs(ws, LOCK_CARD)) !== null && !(await evalJs(ws, HAS('[data-yk-board]'))));
+  check('full pending: Full is not on', (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) !== '1');
+
+  // Missing product: no price, buy answers 'unavailable'.
+  await evalJs(ws, STORE_SET({ Buy: 'unavailable', Price: 'none' }));
+  await nav(ws, oldUrl);
+  const noPrice = await evalJs(ws, `[...document.querySelectorAll('button')].map((b) => b.textContent.trim()).find((t) => /^get yodoku full/i.test(t))`);
+  check('full missing product: the button reads "Get Yodoku Full" with no amount', noPrice === 'Get Yodoku Full', String(noPrice));
+  await evalJs(ws, CLICK_TEXT('button', '/^get yodoku full/i'));
+  await sleep(900);
+  check('full missing product: tapping shows "Not available right now. Try again later."', (await evalJs(ws, FULL_TEXT)).includes('Not available right now. Try again later.'));
+
+  // Buy: the board appears without a reload; a second tap while paying starts no second purchase.
+  await evalJs(ws, STORE_SET({ Buy: 'bought', Price: '€2.99' }));
+  await nav(ws, oldUrl);
+  await evalJs(ws, `window.__marker = 1; true`);
+  await evalJs(ws, `(() => { const b = [...document.querySelectorAll('button')].find((x) => /^get yodoku full/i.test(x.textContent.trim())); b.click(); b.click(); return true; })()`);
+  await sleep(100);
+  const disabledWhilePaying = await evalJs(ws, `[...document.querySelectorAll('button')].filter((x) => /^(get yodoku full|restore purchase)/i.test(x.textContent.trim())).every((x) => x.disabled)`);
+  await sleep(1200);
+  check('full buy: the buttons are disabled while the payment is open, and only one purchase started', disabledWhilePaying && (await storeCalls(ws)).filter((c) => c === 'buy').length === 1, JSON.stringify(await storeCalls(ws)));
+  check('full buy: the board appears without a reload, Full is remembered', await evalJs(ws, HAS('[data-yk-board]')) && (await evalJs(ws, 'window.__marker')) === 1 && (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1');
+
+  // Past after buying.
+  await openPastDay(old);
+  const afterLabels = await evalJs(ws, cardLabels);
+  check('full Past after buying: day -10 shows Done/Missed, not Locked', /^(Done|Missed)(,(Done|Missed)){6}$/.test(afterLabels), afterLabels);
+
+  // More after buying: owned line; one "not owned" answer from Restore keeps Full on.
+  await evalJs(ws, STORE_SET({ Owned: 'notOwned' }));
+  await nav(ws, '/settings');
+  const owned = await evalJs(ws, `document.getElementById('full')?.innerText || ''`);
+  check('full More after buying: "Yodoku Full is on: no ads, every past day open." and Restore', owned.includes('Yodoku Full is on: no ads, every past day open.') && /Restore purchase/.test(owned) && !/Get Yodoku Full/.test(owned), owned);
+  await evalJs(ws, CLICK_TEXT('#full button', '/^restore purchase$/i'));
+  await sleep(700);
+  const afterRestore = await evalJs(ws, `document.getElementById('full')?.innerText || ''`);
+  check('full More restore: "No Yodoku Full purchase found on this Google account." shows and Full stays on',
+    afterRestore.includes('No Yodoku Full purchase found on this Google account.') && (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1', afterRestore);
+  await pageHealthy(ws, 'full');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
+async function moneyFullWeb(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  const old = await evalJs(ws, DAY_JS(-10));
+  await nav(ws, `/orderle/play?date=${old}`);
+  check('full web: the same old day is not locked, the board opens', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
+  check('full web: no "Yodoku Full" text anywhere', !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
+  await nav(ws, '/settings');
+  check('full web: Settings has no Yodoku Full group', !(await evalJs(ws, HAS('#full'))) && !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
+  for (const path of CALENDARS) {
+    await nav(ws, path);
+    const locks = await evalJs(ws, LOCKED_OPENERS);
+    check(`full web: ${path} has no locked day and no "Yodoku Full" text`, locks === 0 && !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)), `${locks} locked`);
+  }
+}
+
+// ── Money: each game's calendar follows Yodoku Full at once ─────────────────
+// Locked days open the unlock sheet (PlusLocked.tsx): a "🔒 FULL" badge in the
+// list calendars, a button titled "Yodoku+ archive …" in the month grids.
+const CALENDARS = ['/orderle/calendar', '/fermi/calendar', '/quiz/archive', '/seven/archive', '/changebyone/calendar', '/lettermix/calendar', '/wordpool/previous'];
+const LOCKED_LIST = `[...document.querySelectorAll('button')].filter((b) => /🔒 FULL/.test(b.textContent) || /^Yodoku\\+ archive/.test(b.title || ''))`;
+const LOCKED_OPENERS = `${LOCKED_LIST}.length`;
+
+async function moneyFullCalendars(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  for (const path of CALENDARS) {
+    await evalJs(ws, `localStorage.removeItem('yodoku_full'); true`);
+    await nav(ws, path);
+    let before = await evalJs(ws, LOCKED_OPENERS);
+    if (!before && await evalJs(ws, HAS('[aria-label="Previous month"]'))) {
+      await evalJs(ws, `document.querySelector('[aria-label="Previous month"]').click(); true`);
+      await sleep(400);
+      before = await evalJs(ws, LOCKED_OPENERS);
+    }
+    const opened = await evalJs(ws, `(() => { const b = ${LOCKED_LIST}[0]; if (!b) return false; b.click(); return true; })()`);
+    await sleep(500);
+    const bought = await evalJs(ws, CLICK_TEXT('[data-yk-full-offer] button', '/^get yodoku full/i'));
+    await sleep(1200);
+    const after = await evalJs(ws, LOCKED_OPENERS);
+    const on = (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1';
+    check(`full calendar ${path}: a buy in its lock sheet opens every locked day at once, without a revisit`,
+      before > 0 && opened && bought && on && after === 0, JSON.stringify({ before, opened, bought, on, after }));
+  }
+  await pageHealthy(ws, 'full calendars');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
+// ── Money: Past keeps the player's own results on locked days ───────────────
+// A version 4 player finished ORDERLE and FERMI 10 days ago, before Full existed.
+async function moneyPastLocks(ws) {
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  const today = await evalJs(ws, DAY_JS(0));
+  const old = await evalJs(ws, DAY_JS(-10));
+  const lastLocked = await evalJs(ws, DAY_JS(-8));
+  await evalJs(ws, `${ALL_HELP_SEEN} localStorage.setItem('yodoku_done_v1', JSON.stringify({ '${old}': ['orderle', 'fermi'] })); true`);
+  const GRID = `[...document.querySelectorAll('button[data-yk-day]')].map((b) => ({ d: b.getAttribute('data-yk-day'), lock: !!b.querySelector('[data-yk-lock]'), label: b.getAttribute('aria-label') || '' }))`;
+  const gridRight = (cells) => cells.length > 0 && cells.every((c) => c.lock === (c.d <= lastLocked && c.d !== today) && /locked/i.test(c.label) === c.lock);
+  const showMonth = async (date) => {
+    await nav(ws, '/past');
+    if (date.slice(0, 7) !== today.slice(0, 7)) { await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`); await sleep(300); }
+  };
+
+  await showMonth(today);
+  const thisMonth = await evalJs(ws, GRID);
+  await evalJs(ws, `document.querySelector('[data-yk-prev]').click(); true`);
+  await sleep(300);
+  const lastMonth = await evalJs(ws, GRID);
+  check('full Past grid: every day older than 7 shows a small lock (and says "locked"), the last 7 days and today do not',
+    gridRight(thisMonth) && gridRight(lastMonth) && [...thisMonth, ...lastMonth].some((c) => c.lock) && [...thisMonth, ...lastMonth].some((c) => !c.lock),
+    JSON.stringify([...thisMonth, ...lastMonth].filter((c) => c.lock !== (c.d <= lastLocked && c.d !== today)).slice(0, 4)));
+
+  await showMonth(old);
+  await evalJs(ws, `document.querySelector('[data-yk-day="${old}"]').click(); true`);
+  await sleep(400);
+  const labels = await evalJs(ws, `Object.fromEntries([...document.querySelectorAll('[data-yk-daycard] a[data-yk-game]')].map((a) => [a.getAttribute('data-yk-game'), a.querySelector('.yk-mono').textContent.trim()]))`);
+  const others = Object.entries(labels).filter(([id]) => id !== 'orderle' && id !== 'fermi').map(([, l]) => l);
+  check('full Past locked day: the player\'s own finished games still say "Done", the others "Locked"',
+    labels.orderle === 'Done' && labels.fermi === 'Done' && others.length === 5 && others.every((l) => l === 'Locked'), JSON.stringify(labels));
+  check('full Past locked day: "2 of 7 done" and the button "Open with Yodoku Full" stay',
+    /2 of 7 done/.test(await evalJs(ws, `document.querySelector('[data-yk-daycard]').innerText`)) && await evalJs(ws, HAS('[data-yk-daycard] [data-yk-open-full]')));
+  await evalJs(ws, `document.querySelector('[data-yk-daycard] a[data-yk-game="orderle"]').click(); true`);
+  await sleep(1500);
+  check('full Past locked day: opening a finished game still needs Full (the lock card, not the board)',
+    (await evalJs(ws, 'location.pathname + location.search')) === `/orderle/play?date=${old}` && (await evalJs(ws, LOCK_CARD)) !== null && !(await evalJs(ws, HAS('[data-yk-board]'))),
+    await evalJs(ws, 'location.pathname + location.search'));
+
+  // Full owners: no lock anywhere, the card as before.
+  await evalJs(ws, `localStorage.setItem('yodoku_full', '1'); true`);
+  await showMonth(old);
+  const ownerLocks = await evalJs(ws, `document.querySelectorAll('[data-yk-lock]').length`);
+  await evalJs(ws, `document.querySelector('[data-yk-day="${old}"]').click(); true`);
+  await sleep(400);
+  const ownerLabels = await evalJs(ws, `[...document.querySelectorAll('[data-yk-daycard] a[data-yk-game]')].map((a) => a.getAttribute('data-yk-game') + ':' + a.querySelector('.yk-mono').textContent.trim()).join(',')`);
+  check('full Past Full owner: no lock in the grid, the card says Done and Missed, no "Open with Yodoku Full"',
+    ownerLocks === 0 && /orderle:Done/.test(ownerLabels) && /fermi:Done/.test(ownerLabels) && !/Locked/.test(ownerLabels) && !(await evalJs(ws, HAS('[data-yk-open-full]'))),
+    JSON.stringify({ ownerLocks, ownerLabels }));
+  await pageHealthy(ws, 'full Past locks');
+}
+
+// ── Money: the app's own AdMob door (ads.ts) with a fake native plugin ──────
+// Capacitor's core sends a plugin's calls to window.Capacitor.nativePromise and
+// nativeCallback when window.Capacitor.PluginHeaders names the plugin (what the
+// Android app's bridge does). So this fake stands in for the native AdMob plugin
+// and the app runs its real googleAdsPort, not YkAdsFake. sessionStorage
+// __admobInit = 'reject' makes initialize() fail (the plugin can reject after
+// Google's SDK itself started); __admobPrepare = 'fail' makes loading an ad fail.
+// Every call is recorded in window.__admob.
+const ADMOB_NATIVE_FAKE = `(() => {
+  const calls = (window.__admob = []);
+  const mode = (k) => sessionStorage.getItem(k);
+  const listeners = new Map();
+  let nextId = 1;
+  const note = (name, arg) => calls.push({ name, arg: arg === undefined ? null : arg, at: performance.now() });
+  const promised = ['requestConsentInfo', 'showConsentForm', 'showPrivacyOptionsForm', 'initialize', 'prepareInterstitial', 'showInterstitial', 'removeListener', 'removeAllListeners'];
+  window.Capacitor.PluginHeaders = [{ name: 'AdMob', methods: [...promised.map((name) => ({ name, rtype: 'promise' })), { name: 'addListener', rtype: 'callback' }] }];
+  window.Capacitor.nativePromise = async (plugin, method, options) => {
+    if (plugin !== 'AdMob') throw new Error('not faked: ' + plugin);
+    note(method, options && options.adId);
+    if (method === 'requestConsentInfo') return { status: 'NOT_REQUIRED', isConsentFormAvailable: false, canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' };
+    if (method === 'initialize' && mode('__admobInit') === 'reject') throw new Error('banner parent view');
+    if (method === 'prepareInterstitial') { if (mode('__admobPrepare') === 'fail') throw new Error('no fill'); return { adUnitId: options.adId }; }
+    if (method === 'showInterstitial') setTimeout(() => { note('dismissed'); for (const l of listeners.values()) if (l.eventName === 'interstitialAdDismissed') l.cb({}); }, 50);
+    if (method === 'removeListener') listeners.delete(options.callbackId);
+    return undefined;
+  };
+  window.Capacitor.nativeCallback = (plugin, method, options, cb) => { const id = String(nextId++); listeners.set(id, { eventName: options.eventName, cb }); return id; };
+})();`;
+
+async function moneyAdsRealPlugin(ws) {
+  const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: ADMOB_NATIVE_FAKE });
+  await setViewport(ws, PHONE);
+  const admobCalls = async () => JSON.parse((await evalJs(ws, 'JSON.stringify(window.__admob || [])')) || '[]');
+  const run = async (modes, wait) => {
+    await clearStorage(ws);
+    const today = await evalJs(ws, DAY_JS(0));
+    await evalJs(ws, `${ALL_HELP_SEEN} ${AD_LOG_OPEN(today)} ${Object.entries(modes).map(([k, v]) => `sessionStorage.setItem('${k}', '${v}');`).join(' ')} true`);
+    const swaps = await finishOrderle(ws, 0);
+    const boot = await admobCalls();
+    const t = await evalJs(ws, TAP_NEXT(wait));
+    await sleep(200);
+    return { swaps, boot, t, calls: await admobCalls() };
+  };
+  const loaded = (calls) => calls.filter((c) => c.name === 'prepareInterstitial' && /^ca-app-pub-\d+\/\d+$/.test(c.arg || '')).length;
+  const prepares = (calls) => calls.filter((c) => c.name === 'prepareInterstitial').length;
+
+  const a = await run({}, 3000);
+  check('ads real plugin: the app\'s own AdMob door asks consent, starts the SDK and loads one ad',
+    a.swaps > 0 && countOf(a.boot, 'requestConsentInfo') === 1 && countOf(a.boot, 'initialize') === 1 && loaded(a.boot) === 1, callNames(a.boot));
+  check('ads real plugin: the next eligible break shows it, then the next game opens',
+    countOf(a.calls, 'showInterstitial') === 1 && countOf(a.calls, 'dismissed') === 1 && !!a.t && a.t.path === a.t.want, JSON.stringify({ calls: callNames(a.calls), t: a.t }));
+
+  const b = await run({ __admobInit: 'reject' }, 3000);
+  check('ads real plugin, initialize rejects: an ad is still loaded (counted as started)',
+    b.swaps > 0 && countOf(b.boot, 'initialize') === 1 && loaded(b.boot) === 1, callNames(b.boot));
+  check('ads real plugin, initialize rejects: the next eligible break shows that ad, then the next game opens',
+    countOf(b.calls, 'showInterstitial') === 1 && !!b.t && b.t.path === b.t.want, JSON.stringify({ calls: callNames(b.calls), t: b.t }));
+
+  const c = await run({ __admobInit: 'reject', __admobPrepare: 'fail' }, 1000);
+  check('ads real plugin, initialize rejects and loading fails: no ad, "Next game" opens the next game within 1 s',
+    c.swaps > 0 && prepares(c.calls) >= 1 && countOf(c.calls, 'showInterstitial') === 0 && !!c.t && c.t.path === c.t.want && c.t.ms <= 1000,
+    JSON.stringify({ calls: callNames(c.calls), t: c.t }));
+  await pageHealthy(ws, 'ads real plugin');
+  await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: fake.identifier });
+}
+
 async function main() {
-  const profile = `${process.env.TEMP || process.env.TMP || '/tmp'}/yodoku-app-layout-${Date.now()}`;
+  const profile =`${process.env.TEMP || process.env.TMP || '/tmp'}/yodoku-app-layout-${Date.now()}`;
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`,
     // Only this computer: a test must not reach the ad company or count as a visitor.
     '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost', 'about:blank'], { stdio: 'ignore' });
@@ -2407,6 +2993,11 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await tabsUpdateDay(ws);
     if (!ONLY || ONLY === 'tabs') await playLogMidnight(ws);
     if (ONLY === 'supply') await tabsSupply(ws, true);
+    if (!ONLY || ONLY === 'money') await moneyAdsApp(ws);
+    if (!ONLY || ONLY === 'money') await moneyFullApp(ws);
+    if (!ONLY || ONLY === 'money') await moneyFullCalendars(ws);
+    if (!ONLY || ONLY === 'money') await moneyPastLocks(ws);
+    if (!ONLY || ONLY === 'money') await moneyAdsRealPlugin(ws);
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });
       await orderleShots(ws);
@@ -2439,6 +3030,8 @@ async function main() {
     if (!ONLY || ONLY === 'seven') await sevenWeb(ws);
     if (!ONLY || ONLY === 'tabs') await tabsWeb(ws);
     if (!ONLY || ONLY === 'keys') await keysAfterHelpWeb(ws);
+    if (!ONLY || ONLY === 'money') await moneyAdsWeb(ws);
+    if (!ONLY || ONLY === 'money') await moneyFullWeb(ws);
 
     ws.close();
   } finally {

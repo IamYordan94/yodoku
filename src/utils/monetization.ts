@@ -15,14 +15,15 @@
 //
 // THE RULE
 //   Today and the 7 days before it are free for everyone. Older puzzles are the
-//   library and open with Yodoku+. The Android app is never locked: inside an
-//   app Google requires its own payment system, which Yodoku does not use yet.
+//   library and open with Yodoku+. The Android app has its own lock: past the
+//   free days it opens with Yodoku Full, the Google Play purchase (utils/fullCore.ts).
 //
 // On your own computer (npm run dev) ?plus=1 pretends to be a buyer and
 // ?pluspreview=1 shows the locks. Neither does anything on the live site.
 
 import { getTodayDateStr } from './dailySeed';
 import { isNativeApp } from './platform';
+import { hasFull } from './fullCore';
 import { FREE_ARCHIVE_DAYS, PASS_KEY, PLUS_KEY, daysBetween, isLockedDay, isPassId, sellingOn } from './plusCore';
 
 export { FREE_ARCHIVE_DAYS };
@@ -61,6 +62,15 @@ export function isPlusActive(): boolean {
   }
 }
 
+/** True when this phone remembers owning Yodoku Full. */
+function ownsFull(): boolean {
+  try {
+    return hasFull(window.localStorage);
+  } catch {
+    return false;
+  }
+}
+
 /** True when that day's puzzle is locked for this visitor (it is in the paid library). */
 export function showsPlusHint(dateStr: string): boolean {
   const today = getTodayDateStr();
@@ -69,6 +79,7 @@ export function showsPlusHint(dateStr: string): boolean {
     paid: PAID_ENABLED,
     native: isNativeApp(),
     plus: isPlusActive(),
+    full: ownsFull(),
   });
 }
 

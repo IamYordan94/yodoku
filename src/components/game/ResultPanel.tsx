@@ -1,8 +1,11 @@
 // The panel at the end of a game: Win (SOLVED / DONE) or Not solved
 // (OUT OF TRIES / STUCK). Drawings "Win panel" and "Not solved panel".
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+// In the Android app, "Next game" or closing the panel (whichever comes first)
+// is the break where a full-screen ad may show (utils/full/adsService.ts).
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import Sheet from './Sheet';
+import { claimFinishBreak } from './finishBreak';
 import { useDoneIds } from './useDoneIds';
 import ShareCardModal from '../ShareCardModal';
 import type { ShareCardOptions } from '../../utils/shareCard';
@@ -14,6 +17,8 @@ import { loadPlayLog, recordToday } from '../../utils/playLog';
 import { currentStreak, type PlayLog } from '../../utils/playLogCore';
 import { getTodayDateStr } from '../../utils/dailySeed';
 import { pushOverlay } from '../../utils/overlayStack';
+import { adAtBreak } from '../../utils/full/adsService';
+import { isNativeApp } from '../../utils/platform';
 
 export type ResultSummary = {
   game: GameId;
@@ -81,7 +86,33 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
   const plusOne = !lost && !isPast && !practice && todayDone[0] === game;
 
   const next = practice ? null : (nextUndone(GAME_ORDER, done, game) as GameId | null);
+  const nextPath = next ? (isPast ? gamePath(next, date) : gamePath(next)) : null;
   const doneCount = GAME_ORDER.filter((id) => done.includes(id)).length;
+
+  // The break: the first of "Next game" or closing this panel, and only for a
+  // game the player finished on this screen visit (finishBreak.ts), never for
+  // one opened already finished or reopened with "See result".
+  const navigate = useNavigate();
+  const breakTaken = useRef(false);
+  const takeBreak = (): Promise<boolean> => {
+    if (breakTaken.current) return Promise.resolve(false);
+    breakTaken.current = true;
+    return claimFinishBreak() ? adAtBreak() : Promise.resolve(false);
+  };
+  const close = () => {
+    void takeBreak();
+    onClose();
+  };
+  // On the website "Next game" stays a plain link. In the app the next game
+  // opens once the ad (if one shows) is closed; a second tap meanwhile does nothing.
+  const leaving = useRef(false);
+  const onNext = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!isNativeApp() || !nextPath) return;
+    e.preventDefault();
+    if (leaving.current) return;
+    leaving.current = true;
+    void takeBreak().then(() => navigate(nextPath));
+  };
 
   const [shareOpen, setShareOpen] = useState(false);
   useEffect(() => {
@@ -108,7 +139,7 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
   return (
     <Sheet
       open
-      onClose={onClose}
+      onClose={close}
       kind="result"
       label={`${meta.name}: ${tag.text.toLowerCase()}`}
       style={{ '--yk-accent': meta.accent, '--yk-shadow': lost ? meta.accent : '#d9f24b' } as CSSProperties}
@@ -166,8 +197,8 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
           ))}
         </div>
 
-        {next && (
-          <Link to={isPast ? gamePath(next, date) : gamePath(next)} className="yk-btn yk-btn--lime yk-btn--big">
+        {next && nextPath && (
+          <Link to={nextPath} onClick={onNext} className="yk-btn yk-btn--lime yk-btn--big">
             Next game: {GAME_META[next].name}
             <svg className="yk-ic" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />

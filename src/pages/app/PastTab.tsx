@@ -9,6 +9,9 @@ import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMe
 import { ALL_GAMES_START } from '../../utils/gameStarts';
 import { doneIdsFor, loadDoneLog } from '../../utils/doneLog';
 import { loadPlayLog } from '../../utils/playLog';
+import { showsPlusHint } from '../../utils/monetization';
+import { useFullActive } from '../../utils/full/useFull';
+import { PlusSheet } from '../../components/PlusLocked';
 
 const WEEKDAYS: [string, string][] = [
   ['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday'],
@@ -21,6 +24,7 @@ const longDate = (date: string) =>
 
 export default function PastTab() {
   const today = useToday();
+  useFullActive(); // the day card opens up as soon as Yodoku Full is bought
   const todayDone = useDoneIds(today);
   // Read when the tab opens: nothing here changes while the tab is on screen except today.
   const [logs] = useState(() => ({ play: loadPlayLog(), done: loadDoneLog() }));
@@ -76,6 +80,7 @@ export default function PastTab() {
             }
             const n = doneOn(date).length;
             const isToday = date === today;
+            const locked = !isToday && showsPlusHint(date); // older than 7 days, without Yodoku Full
             return (
               <button
                 key={date}
@@ -87,11 +92,17 @@ export default function PastTab() {
                 data-empty={!isToday && n === 0 ? '' : undefined}
                 data-selected={selected === date ? '' : undefined}
                 aria-pressed={selected === date}
-                aria-label={`${longDate(date)}, ${n} of 7 done`}
+                aria-label={`${longDate(date)}, ${n} of 7 done${locked ? ', locked' : ''}`}
                 onClick={() => setSelected(date)}
               >
                 {d}
                 {(isToday || (n > 0 && n < 7)) && <small>{n}/7</small>}
+                {locked && (
+                  <svg className="yk-day__lock" data-yk-lock viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                )}
               </button>
             );
           })}
@@ -111,6 +122,8 @@ export default function PastTab() {
 }
 
 function DayCard({ date, today, done }: { date: string; today: string; done: string[] }) {
+  const [offer, setOffer] = useState(false);
+  const locked = date !== today && showsPlusHint(date);
   const missed = GAME_ORDER.filter((id) => !done.includes(id));
   // Today's games open as today's puzzle; a past day opens that day's.
   const to = (id: GameId) => (date === today ? gamePath(id) : gamePath(id, date));
@@ -134,18 +147,24 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
             >
               <span className="yk-daycard__tile" aria-hidden="true">{GAME_META[id].initial}</span>
               <span className="yk-daycard__name">{GAME_META[id].name}</span>
-              <span className="yk-mono">{isDone ? 'Done' : 'Missed'}</span>
+              {/* A locked day keeps the player's own results; opening a game still needs Full. */}
+              <span className="yk-mono">{isDone ? 'Done' : locked ? 'Locked' : 'Missed'}</span>
             </Link>
           );
         })}
       </div>
-      {missed.length > 0 ? (
+      {locked ? (
+        <button type="button" className="yk-abtn" data-yk-open-full onClick={() => setOffer(true)}>
+          Open with Yodoku Full
+        </button>
+      ) : missed.length > 0 ? (
         <Link to={to(missed[0])} className="yk-abtn" data-yk-missed>
           Play the {missed.length} you missed
         </Link>
       ) : (
         <div className="yk-abtn yk-abtn--quiet" role="status">All 7 done</div>
       )}
+      <PlusSheet open={offer} onClose={() => setOffer(false)} />
     </section>
   );
 }

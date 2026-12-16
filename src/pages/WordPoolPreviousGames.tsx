@@ -5,6 +5,7 @@ import { wordpoolDaily, WORDPOOL_START } from '../utils/wordpoolDaily';
 import { getWordPoolDailyEntry, isWordPoolDailyAllDone } from '../utils/storage';
 import { showsPlusHint } from '../utils/monetization';
 import { PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 type Category = { id: string; name: string; levels: { level: number; name: string }[] };
 type WordPoolData = { categories: Category[] };
@@ -16,6 +17,7 @@ export default function WordPoolPreviousGames() {
   const [currentYear, setCurrentYear] = useState(todayDate.getFullYear());
   const [data, setData] = useState<WordPoolData | null>(null);
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
 
   useEffect(() => {
     fetch('/data/wordpool-categories.json')

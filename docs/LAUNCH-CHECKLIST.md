@@ -172,15 +172,54 @@ Built by Yordan Creatives.
 ### 5b. Content rating (the shape of the answers)
 Category: **Game → Puzzle**. Violence / sexuality / language / substances / gambling: **No**.
 Real-money gambling: **No** (Yodoku+ is a subscription; nothing is wagered). Users interact: basic
-sharing of your own scores only. Location sharing: **No**. Digital purchases: **Yes** once Play billing
-is added — **No** for the first release.
+sharing of your own scores only. Location sharing: **No**. Digital purchases: **Yes**: from version 5
+(1.4) the app sells one Google Play in-app product, Yodoku Full (`yodoku_full`), a one-time purchase.
 
 ### 5c. Data safety (the shape of the answers)
 - Data collected: **Email address** — only if the user voluntarily types it into the newsletter form.
   Purpose: newsletter (app functionality / marketing), not shared with third parties, encrypted in transit.
-- **No** location, no contacts, no photos, no health data, no in-app activity profiling; no ads SDK in
-  the Android build today.
+- **Contains ads: Yes** (App content section).
+- Google AdMob (the Google Mobile Ads SDK in the app). Source: Google's own page
+  https://developers.google.com/admob/android/privacy/play-data-disclosure (read 2026-12-15; it lists SDK
+  version 25.5.0, our plugin asks for 25.4.+ - re-read the page when the SDK version changes). The page says
+  the SDK "collects and shares" these data types automatically, for "advertising, analytics, and fraud
+  prevention purposes" (one purpose statement for all four, no split per type), and that all of it is
+  encrypted in transit (TLS):
+  - IP address (may be used to estimate the device's general location) - collected, **shared**.
+  - User product interactions (app launch, taps, video views) - collected, **shared**.
+  - Diagnostic information (crash logs, app launch time, hang rate, energy usage) - collected, **shared**.
+  - Device and account identifiers (Android advertising ID, app set ID, and other identifiers of signed-in
+    accounts on the device, if applicable) - collected, **shared**.
+  - The page also says the advertising ID is optional: users can reset or delete it in Android settings.
+  - In the Play form, answer each of these as collected and shared, with the purposes the page names
+    (advertising, analytics, fraud prevention). Pick the form's category that matches each row; do not
+    leave one out.
+- Google's consent form (User Messaging Platform) has no data page of its own that I could fetch; the URL
+  https://developers.google.com/admob/ump/android/play-data-disclosure shows the same Mobile Ads SDK table.
+  Check on Google's page: https://developers.google.com/admob/ump/android/play-data-disclosure.
+- Google Play Billing Library (Yodoku Full purchase): I could not find a Data safety page for it. Check on
+  Google's page: https://developer.android.com/google/play/billing . General form help:
+  https://support.google.com/googleplay/android-developer/answer/10787469 . Until checked, do not claim
+  the purchase adds no data types.
+- **No** GPS location (only the IP-based estimate above), no contacts, no photos, no health data, no in-app activity profiling by Yodoku itself.
+  Purchases go through Google Play.
 - Data deletion: unsubscribe link in every email + contact address `hello@yodoku.app`.
+
+### 5d. Real ad ids in a release build
+The two AdMob ids are public, not secrets. Without them a build carries Google's test ids, and
+`bash scripts/build-android.sh` stops at the end with "both AdMob ids are Google's test ids". One real id
+with one test id always stops it too.
+- **App id** (`ca-app-pub-…~…`): the gradle property `ADMOB_APP_ID`, read by `android/app/build.gradle`.
+  Either add the line `ADMOB_APP_ID=ca-app-pub-…~…` to `android/gradle.properties`, or set the environment
+  variable `ORG_GRADLE_PROJECT_ADMOB_APP_ID` for one build.
+- **Ad unit id** (`ca-app-pub-…/…`): the Vite setting `VITE_ADMOB_INTERSTITIAL_ID`, read by
+  `src/utils/full/ads.ts` during `npm run build`. Either add the line
+  `VITE_ADMOB_INTERSTITIAL_ID=ca-app-pub-…/…` to a file `.env.production.local` in the project folder (Vite's
+  own name for local production settings; git ignores it), or set the environment variable for one build.
+- Both for one build, changing no file:
+  `ORG_GRADLE_PROJECT_ADMOB_APP_ID='ca-app-pub-…~…' VITE_ADMOB_INTERSTITIAL_ID='ca-app-pub-…/…' bash scripts/build-android.sh`
+- The check at the end prints the app id and ad unit id it found in the bundle. A test build on purpose:
+  `TEST_ADS=1 bash scripts/build-android.sh` (it prints a WARNING line; never upload that one as a release).
 
 ## 6. RevenueCat — Android subscriptions (~15 min, after §5)
 

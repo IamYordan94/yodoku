@@ -35,6 +35,13 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Google AdMob app id (the full-screen ad after a finished game). It
+             comes from build.gradle: Google's test app in test builds,
+             ADMOB_APP_ID in release. Without it the app stops at start. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}"/>
     </application>
 
     <!-- Permissions -->

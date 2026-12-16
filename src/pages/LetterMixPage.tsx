@@ -417,6 +417,8 @@ function LetterMixGame() {
       <GameScreen
         game="lettermix"
         date={puzzle.date}
+        puzzle={`${puzzle.date}-${puzzle.level}`}
+        finished={over}
         cardTag="HIDDEN WORDS"
         card={
           <>

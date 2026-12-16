@@ -58,7 +58,9 @@ export function playSound(name: SoundName): void {
   try {
     const now = ac.currentTime;
     if (name === 'tap') {
-      tone(ac, now, 520, 0.045, { volume: 0.05 });
+      // A soft, low tick: a pure tone that drops a little, at under half the old
+      // volume (the owner found the first one too loud on a real phone).
+      tone(ac, now, 420, 0.035, { type: 'sine', volume: 0.02, slideTo: 320 });
     } else if (name === 'good') {
       tone(ac, now, 660, 0.09);
       tone(ac, now + 0.08, 990, 0.15);

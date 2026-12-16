@@ -3,11 +3,14 @@
 
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import FullOffer from '../components/FullOffer';
 import NativeReminderCard from '../components/NativeReminderCard';
 import SubPageHeader from '../components/SubPageHeader';
 import Switch from '../components/Switch';
 import { APP_VERSION, CONTACT_EMAIL } from '../utils/appInfo';
 import { PLAY_STORE_URL } from '../utils/appSupply';
+import { openAdChoices } from '../utils/full/adsService';
+import { useAdChoices } from '../utils/full/useAdChoices';
 import { hapticTap } from '../utils/nativeShell';
 import { isNativeApp } from '../utils/platform';
 import { hapticsOn, setHapticsOn, setSoundOn, soundOn } from '../utils/settings';
@@ -15,9 +18,9 @@ import { playSound } from '../utils/sound';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section style={{ marginBottom: '26px' }}>
+    <section id={id} style={{ marginBottom: '26px' }}>
       <h2
         className="m-0 mb-2 text-[11px] font-black uppercase"
         style={{ fontFamily: mono, letterSpacing: '0.16em', color: 'var(--yodoku-ink-soft)' }}
@@ -89,6 +92,7 @@ function OutRow({ href, title, text }: { href: string; title: string; text?: str
 
 export default function Settings() {
   const native = isNativeApp();
+  const adChoices = useAdChoices();
   const [sound, setSound] = useState(() => soundOn());
   const [haptics, setHaptics] = useState(() => hapticsOn());
 
@@ -109,6 +113,14 @@ export default function Settings() {
       <SubPageHeader title="Settings" />
 
       <main className="max-w-[680px] mx-auto px-4 py-6">
+        {native && (
+          <Group title="Yodoku Full" id="full">
+            <div style={{ ...rowStyle, display: 'block', padding: '16px' }}>
+              <FullOffer />
+            </div>
+          </Group>
+        )}
+
         <Group title="Play">
           <SwitchRow
             title="Sound"
@@ -129,6 +141,20 @@ export default function Settings() {
         {native && (
           <Group title="Reminder">
             <NativeReminderCard variant="settings" />
+          </Group>
+        )}
+
+        {adChoices && (
+          <Group title="Ads">
+            <button
+              type="button"
+              onClick={() => void openAdChoices()}
+              style={{ ...rowStyle, width: '100%', textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+              data-haptic
+            >
+              <RowText title="Ad choices" text="Change what you allowed for ads." />
+              {arrow}
+            </button>
           </Group>
         )}
 

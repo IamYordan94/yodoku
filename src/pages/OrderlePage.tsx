@@ -220,6 +220,8 @@ function OrderleRound({ kind, date, onPractice }: RoundProps) {
       <GameScreen
         game="orderle"
         date={date}
+        puzzle={`${kind}-${pick.num}`}
+        finished={state.over}
         cardTag={puzzle.category || 'ORDERLE'}
         card={
           <>

@@ -312,6 +312,8 @@ function WordPoolGame() {
       <GameScreen
         game="wordpool"
         date={isDaily ? puzzleDate : today}
+        puzzle={`${isDaily ? puzzleDate : category.id}-${level.level}`}
+        finished={isComplete}
         cardTag={category.name}
         card={
           <>

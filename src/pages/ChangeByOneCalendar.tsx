@@ -4,6 +4,7 @@ import { getTodayCboDateStr } from '../utils/cbo-dailyChallenge';
 import { loadCboState } from '../utils/cbo-gameState';
 import { showsPlusHint } from '../utils/monetization';
 import { PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 const FIRST_PUZZLE_DATE = '2026-03-01';
 
@@ -13,6 +14,7 @@ export default function ChangeByOneCalendar() {
   const [currentMonth, setCurrentMonth] = useState(todayDate.getMonth());
   const [currentYear, setCurrentYear] = useState(todayDate.getFullYear());
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
 
   const monthNames = [
     'January','February','March','April','May','June',

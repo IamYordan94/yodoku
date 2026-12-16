@@ -12,13 +12,14 @@
     "serve:dist": "node scripts/serve-dist.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node scripts/test-calendar.mjs && node scripts/plan-calendar.mjs --check && node scripts/test-quiz-logic.mjs && node scripts/test-quiz-storage.mjs && node scripts/test-ad-guard.mjs && node scripts/test-answer-words.mjs && node scripts/test-lettermix-logic.mjs && node scripts/validate-cbo.mjs && node scripts/test-fermi-logic.mjs && node scripts/test-seven-boards.mjs && node scripts/test-seven-tiers.mjs && node scripts/test-wordpool-hints.mjs && node scripts/validate-wordpool.mjs && node scripts/test-next-reset.mjs && node scripts/test-plus.mjs && node scripts/test-supply.mjs && node scripts/test-play-log.mjs && node scripts/test-app-core.mjs",
+    "test": "node scripts/test-calendar.mjs && node scripts/plan-calendar.mjs --check && node scripts/test-quiz-logic.mjs && node scripts/test-quiz-storage.mjs && node scripts/test-ad-guard.mjs && node scripts/test-answer-words.mjs && node scripts/test-lettermix-logic.mjs && node scripts/validate-cbo.mjs && node scripts/test-fermi-logic.mjs && node scripts/test-seven-boards.mjs && node scripts/test-seven-tiers.mjs && node scripts/test-wordpool-hints.mjs && node scripts/validate-wordpool.mjs && node scripts/test-next-reset.mjs && node scripts/test-full.mjs && node scripts/test-plus.mjs && node scripts/test-supply.mjs && node scripts/test-play-log.mjs && node scripts/test-app-core.mjs",
     "test:cbo": "node scripts/validate-cbo.mjs",
     "test:lettermix": "node scripts/test-lettermix-logic.mjs",
     "cbo:words": "node scripts/build-cbo-words.mjs",
     "cbo:pairs": "node scripts/gen-cbo-pairs.mjs"
   },
   "dependencies": {
+    "@capacitor-community/admob": "8.5.1",
     "@capacitor/android": "^8.5.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.2",
@@ -31,6 +32,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.1.18",
     "@vercel/analytics": "^2.0.1",
+    "capacitor-plugin-cdv-purchase": "13.20.1",
     "framer-motion": "^12.34.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

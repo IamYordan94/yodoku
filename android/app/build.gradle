@@ -8,6 +8,11 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+// Google AdMob app id. Google's own test app unless the real one is handed in:
+// gradle -PADMOB_APP_ID=ca-app-pub-…~… (or ADMOB_APP_ID in gradle.properties).
+// Test builds always use the test app.
+def admobTestAppId = 'ca-app-pub-3940256099942544~3347511713'
+
 android {
     namespace = "app.yodoku"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,9 +21,10 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Google Play refuses a number it has seen before: add 1 for every upload.
-        versionCode 3
-        versionName "1.2"
+        versionCode 5
+        versionName "1.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders = [admobAppId: (project.findProperty('ADMOB_APP_ID') ?: admobTestAppId)]
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -36,6 +42,13 @@ android {
         }
     }
     buildTypes {
+        // A test build installs next to the Google Play app as "Yodoku test"
+        // (src/debug/res), so trying it never replaces the real app or its streaks.
+        debug {
+            applicationIdSuffix ".test"
+            versionNameSuffix "-test"
+            manifestPlaceholders = [admobAppId: admobTestAppId]
+        }
         release {
             if (keystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release

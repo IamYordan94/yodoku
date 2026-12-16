@@ -6,6 +6,7 @@ import { getTodayDateStr } from '../utils/dailySeed';
 import { PAID_ENABLED, showsPlusHint } from '../utils/monetization';
 import { usePlusActive } from '../utils/usePlusActive';
 import { LockBadge, PlusSheet } from '../components/PlusLocked';
+import { useFullActive } from '../utils/full/useFull';
 
 // Past Quiz Master puzzles: /quiz/play?date=YYYY-MM-DD shows the same 10
 // questions players had that day.
@@ -15,6 +16,7 @@ const MORE_DAYS = 60;
 
 export default function QuizArchive() {
   const [lockOpen, setLockOpen] = useState(false);
+  useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
   const [extraDays, setExtraDays] = useState(0);
   const plus = usePlusActive();
   const today = getTodayDateStr();

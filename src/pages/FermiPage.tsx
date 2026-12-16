@@ -281,6 +281,8 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
       <GameScreen
         game="fermi"
         date={date}
+        puzzle={`${kind}-${pick.num}`}
+        finished={state.over}
         cardTag={puzzle.category}
         card={
           <>

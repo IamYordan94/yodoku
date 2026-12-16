@@ -5,6 +5,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { PLUS_PRICE } from '../utils/monetization';
+import { isNativeApp } from '../utils/platform';
+import FullOffer from './FullOffer';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -26,7 +28,7 @@ export function LockBadge() {
         flexShrink: 0,
       }}
     >
-      🔒 PLUS
+      {isNativeApp() ? '🔒 FULL' : '🔒 PLUS'}
     </span>
   );
 }
@@ -41,6 +43,7 @@ export function PlusSheet({
   onClose: () => void;
   context?: string;
 }) {
+  const full = isNativeApp(); // the app sells Yodoku Full; the website's wording stays as it was
   return (
     <AnimatePresence>
       {open && (
@@ -72,31 +75,40 @@ export function PlusSheet({
             }}
           >
             <div style={{ fontSize: 34, lineHeight: 1.1 }}>🔒</div>
-            <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This one&rsquo;s in the library</h4>
-            <p style={{ color: 'rgba(20,20,20,0.62)', fontSize: 14, margin: '0 0 18px' }}>
-              {context ? `${context} puzzles` : 'Puzzles'} older than 7 days are in the library.
-              Yodoku+ opens every past puzzle of all seven games: one payment, no subscription.
-            </p>
-            <Link
-              to="/plus"
-              onClick={onClose}
-              style={{
-                display: 'inline-block',
-                width: '100%',
-                textAlign: 'center',
-                textDecoration: 'none',
-                border: '2.5px solid #141414',
-                borderRadius: '10px',
-                padding: '13px 16px',
-                fontWeight: 800,
-                fontSize: 15,
-                boxShadow: '4px 4px 0 #141414',
-                background: '#d9f24b',
-                color: '#141414',
-              }}
-            >
-              See Yodoku+ — {PLUS_PRICE} once
-            </Link>
+            {full ? (
+              <>
+                <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This day is in Yodoku Full</h4>
+                <FullOffer compact />
+              </>
+            ) : (
+              <>
+                <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This one&rsquo;s in the library</h4>
+                <p style={{ color: 'rgba(20,20,20,0.62)', fontSize: 14, margin: '0 0 18px' }}>
+                  {context ? `${context} puzzles` : 'Puzzles'} older than 7 days are in the library.
+                  Yodoku+ opens every past puzzle of all seven games: one payment, no subscription.
+                </p>
+                <Link
+                  to="/plus"
+                  onClick={onClose}
+                  style={{
+                    display: 'inline-block',
+                    width: '100%',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    border: '2.5px solid #141414',
+                    borderRadius: '10px',
+                    padding: '13px 16px',
+                    fontWeight: 800,
+                    fontSize: 15,
+                    boxShadow: '4px 4px 0 #141414',
+                    background: '#d9f24b',
+                    color: '#141414',
+                  }}
+                >
+                  See Yodoku+ — {PLUS_PRICE} once
+                </Link>
+              </>
+            )}
             <button
               type="button"
               onClick={onClose}

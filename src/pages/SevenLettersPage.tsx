@@ -320,6 +320,8 @@ function SevenLettersGame() {
       <GameScreen
         game="seven"
         date={practice ? today : date}
+        puzzle={`${practiceRound}-${board.id}`}
+        finished={done}
         cardTag={tag}
         card={
           <>

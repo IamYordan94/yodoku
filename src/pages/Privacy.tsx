@@ -38,13 +38,17 @@ export default function Privacy() {
 
       <main className="max-w-[680px] mx-auto px-5 py-10" style={{ color: 'var(--yodoku-ink)' }}>
         <p className="text-xs font-semibold mb-8" style={{ color: 'var(--yodoku-ink-soft)' }}>
-          Last updated: 13 December 2026
+          Last updated: 15 December 2026
         </p>
 
         <Section title="The short version">
           <ul className="list-disc pl-5 m-0">
             <li>You can play without an account, and your scores stay on your device.</li>
-            <li>On the website, ads load only if you say yes. The Android app has no ads.</li>
+            <li>
+              On the website, ads load only if you say yes. The Android app shows Google ads. In the EEA, the UK and
+              Switzerland it asks you first. Elsewhere it does not ask, and Google may personalise the ads; you can
+              limit that in your phone's ad settings.
+            </li>
             <li>We have your email address only if you sign up for the daily email.</li>
             {PAID_ENABLED && <li>If you buy Yodoku+, Stripe handles the payment. We never see your card details.</li>}
             <li>We do not sell your email address or your scores.</li>
@@ -63,7 +67,7 @@ export default function Privacy() {
           your phone's own backup may keep a copy in your Google account if you have backup switched on.
         </Section>
 
-        <Section title="Ads (website only)" id="ads">
+        <Section title="Ads on the website" id="ads">
           <p className="m-0">
             The website asks if it may show ads. Until you say yes, nothing from the ad company is loaded and
             none of its cookies are set. The games work the same if you say no.
@@ -113,12 +117,40 @@ export default function Privacy() {
         </Section>
 
         <Section title="The Android app">
-          The app has no ads, no account and no sign-up form. If you switch on the daily reminder, your phone
-          creates it by itself and nothing is sent to us. If you share a result, it goes only where you send it.
+          <p className="m-0">
+            The app has no account and no sign-up form, and Yodoku itself collects nothing from the app. If you
+            switch on the daily reminder, your phone creates it by itself and nothing is sent to us. If you share
+            a result, it goes only where you send it.
+          </p>
+          <p className="m-0 mt-3">
+            The app shows ads from Google AdMob. They are full-screen ads, shown between games. Google may use your
+            phone's advertising ID, your IP address and information about your device to choose and show ads, and
+            Google's ad software in the app also collects how you use the app (such as app launches and taps) and
+            diagnostic information (such as crash logs). We do not give Google your scores or your email address.
+          </p>
+          <p className="m-0 mt-3">
+            In the EEA, the UK and Switzerland, where the law requires it, the app asks you first with Google's own
+            question about ads, and shows no ads until you have answered. There the ads are personalised only if
+            you agree. If you do not, any ads you see are not personalised. You can change your answer at any time
+            under More → Ad choices.
+          </p>
+          <p className="m-0 mt-3">
+            Everywhere else, the app does not ask first: it shows ads, and Google may personalise them. You can
+            limit that in your phone's ad settings, where you can reset or delete your advertising ID. Read{' '}
+            <Out href="https://policies.google.com/privacy">Google's privacy policy</Out> and{' '}
+            <Out href="https://policies.google.com/technologies/partner-sites">how Google uses information from
+            sites or apps that use its services</Out>.
+          </p>
+          <p className="m-0 mt-3">
+            Yodoku Full, the one-time purchase that removes ads and unlocks the whole archive, is handled by
+            Google Play. Google takes the payment. We never see your card details.
+          </p>
         </Section>
 
         <Section title="Why we may use this data">
-          For ads and for the daily email, we rely on your permission, and you can take it back at any time. For running the
+          For ads on the website and for the daily email, we rely on your permission, and you can take it back at
+          any time. For ads in the app, we rely on your permission in the EEA, the UK and Switzerland, where the app
+          asks first; you can take it back there at any time under More → Ad choices. For running the
           website, keeping it safe and counting visits, we rely on our legitimate interest in a site that works.
           {PAID_ENABLED && ' For a Yodoku+ purchase, we use your data to carry out that purchase.'}
         </Section>
