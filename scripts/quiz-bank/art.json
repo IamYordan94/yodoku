@@ -1348,5 +1348,824 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-110",
+    "question": "Who wrote the Harry Potter books?",
+    "options": [
+      "Roald Dahl",
+      "C. S. Lewis",
+      "J. K. Rowling",
+      "J. R. R. Tolkien"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-111",
+    "question": "Which author wrote 'The Cat in the Hat'?",
+    "options": [
+      "Roald Dahl",
+      "Beatrix Potter",
+      "Enid Blyton",
+      "Dr. Seuss"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-112",
+    "question": "Which author wrote 'Matilda' and 'Charlie and the Chocolate Factory'?",
+    "options": [
+      "Roald Dahl",
+      "Lewis Carroll",
+      "Enid Blyton",
+      "Dr. Seuss"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-113",
+    "question": "Which fairy tale tells of a girl in a red hood who meets a wolf?",
+    "options": [
+      "Cinderella",
+      "Little Red Riding Hood",
+      "Snow White",
+      "Rapunzel"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-114",
+    "question": "In which fairy tale does a girl eat a little bear's porridge and sleep in his bed?",
+    "options": [
+      "Hansel and Gretel",
+      "The Three Little Pigs",
+      "Goldilocks",
+      "Little Red Riding Hood"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-115",
+    "question": "Which German brothers collected fairy tales such as 'Hansel and Gretel'?",
+    "options": [
+      "The Wright Brothers",
+      "The Lumière Brothers",
+      "The Marx Brothers",
+      "The Brothers Grimm"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-116",
+    "question": "What do we call the board on which a painter mixes colours?",
+    "options": [
+      "A palette",
+      "An easel",
+      "A canvas",
+      "A frame"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-117",
+    "question": "What do we call a painting of a person?",
+    "options": [
+      "A landscape",
+      "A portrait",
+      "A still life",
+      "A mural"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-118",
+    "question": "What do we call a painting of countryside or scenery?",
+    "options": [
+      "A portrait",
+      "A sketch",
+      "A landscape",
+      "A mosaic"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-119",
+    "question": "What do we call an artist who makes statues?",
+    "options": [
+      "A painter",
+      "A potter",
+      "A weaver",
+      "A sculptor"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-120",
+    "question": "What do we call the story of a person's life written by that person?",
+    "options": [
+      "An autobiography",
+      "A biography",
+      "A novel",
+      "A diary"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-121",
+    "question": "What do we call a long story that is made up and fills a whole book?",
+    "options": [
+      "A poem",
+      "A novel",
+      "A biography",
+      "An essay"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-122",
+    "question": "Which author created the detective Sherlock Holmes?",
+    "options": [
+      "Agatha Christie",
+      "Charles Dickens",
+      "Arthur Conan Doyle",
+      "Edgar Allan Poe"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-123",
+    "question": "In the 'Peanuts' comic strip, what kind of animal is Snoopy?",
+    "options": [
+      "A cat",
+      "A bird",
+      "A rabbit",
+      "A dog"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-124",
+    "question": "What are Japanese comic books called?",
+    "options": [
+      "Manga",
+      "Anime",
+      "Origami",
+      "Haiku"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-125",
+    "question": "What is Japanese animated film and TV usually called?",
+    "options": [
+      "Manga",
+      "Anime",
+      "Kabuki",
+      "Karaoke"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-126",
+    "question": "In Greek myths, what is the name of the winged horse?",
+    "options": [
+      "Cerberus",
+      "Minotaur",
+      "Pegasus",
+      "Centaur"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-127",
+    "question": "Which Greek hero could only be hurt in his heel?",
+    "options": [
+      "Hercules",
+      "Odysseus",
+      "Perseus",
+      "Achilles"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-128",
+    "question": "In Greek myths, whose look could turn people to stone?",
+    "options": [
+      "Medusa",
+      "Athena",
+      "Pandora",
+      "Helen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-129",
+    "question": "Which Greek goddess ruled over love and beauty?",
+    "options": [
+      "Athena",
+      "Aphrodite",
+      "Hera",
+      "Artemis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-130",
+    "question": "What do we call the art of beautiful handwriting?",
+    "options": [
+      "Typography",
+      "Photography",
+      "Calligraphy",
+      "Choreography"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-131",
+    "question": "What is a mosaic made of?",
+    "options": [
+      "Folded sheets of paper",
+      "Threads woven together",
+      "Carved blocks of wood",
+      "Small pieces of tile or glass"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-132",
+    "question": "What soft material do potters shape on a wheel?",
+    "options": [
+      "Clay",
+      "Wax",
+      "Plaster",
+      "Dough"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-133",
+    "question": "In the best-known version of 'Cinderella', what does she leave behind at the ball?",
+    "options": [
+      "A gold ring",
+      "A glass slipper",
+      "A red ribbon",
+      "A silver glove"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-134",
+    "question": "Which fairy-tale princess falls asleep for 100 years?",
+    "options": [
+      "Snow White",
+      "Cinderella",
+      "Sleeping Beauty",
+      "Rapunzel"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-135",
+    "question": "Which story character is a boy who never grows up?",
+    "options": [
+      "Pinocchio",
+      "Oliver Twist",
+      "Tom Sawyer",
+      "Peter Pan"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-136",
+    "question": "Someone who writes poetry is called what?",
+    "options": [
+      "A poet",
+      "A painter",
+      "A potter",
+      "A pilot"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-137",
+    "question": "In the story 'Snow White', how many dwarfs does she live with?",
+    "options": [
+      "Five",
+      "Seven",
+      "Six",
+      "Twelve"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-138",
+    "question": "What do we call a book or film that continues the story of an earlier one?",
+    "options": [
+      "A prequel",
+      "A remake",
+      "A sequel",
+      "A trailer"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-139",
+    "question": "In the fable 'The Tortoise and the Hare', who wins the race?",
+    "options": [
+      "The hare",
+      "Neither",
+      "Both together",
+      "The tortoise"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-140",
+    "question": "Who wrote 'The Jungle Book'?",
+    "options": [
+      "Rudyard Kipling",
+      "Lewis Carroll",
+      "Jack London",
+      "Robert Louis Stevenson"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-141",
+    "question": "Who wrote the stories about Winnie-the-Pooh?",
+    "options": [
+      "Beatrix Potter",
+      "A. A. Milne",
+      "Kenneth Grahame",
+      "Roald Dahl"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-143",
+    "question": "What do we call a painting of objects such as fruit, flowers and bowls?",
+    "options": [
+      "A landscape",
+      "A portrait",
+      "A seascape",
+      "A still life"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-144",
+    "question": "Agatha Christie's detective Hercule Poirot comes from which country?",
+    "options": [
+      "Belgium",
+      "France",
+      "Switzerland",
+      "Luxembourg"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-145",
+    "question": "Which Belgian artist created the comic hero Tintin?",
+    "options": [
+      "Uderzo",
+      "Hergé",
+      "Goscinny",
+      "Morris"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-146",
+    "question": "Which comic hero is a small Gaul who gets strength from a magic potion?",
+    "options": [
+      "Tintin",
+      "Lucky Luke",
+      "Asterix",
+      "Spirou"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-147",
+    "question": "Who wrote 'The Little Prince'?",
+    "options": [
+      "Victor Hugo",
+      "Jules Verne",
+      "Albert Camus",
+      "Antoine de Saint-Exupéry"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-148",
+    "question": "In Greek myths, which god ruled the land of the dead?",
+    "options": [
+      "Hades",
+      "Ares",
+      "Apollo",
+      "Hermes"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-149",
+    "question": "The Prado, a famous art museum, is in which city?",
+    "options": [
+      "Barcelona",
+      "Madrid",
+      "Lisbon",
+      "Rome"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-150",
+    "question": "The painter Frida Kahlo came from which country?",
+    "options": [
+      "Spain",
+      "Cuba",
+      "Mexico",
+      "Argentina"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-151",
+    "question": "Which Swedish author created Pippi Longstocking?",
+    "options": [
+      "Selma Lagerlöf",
+      "Tove Jansson",
+      "Hans Christian Andersen",
+      "Astrid Lindgren"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-152",
+    "question": "Who wrote 'Around the World in Eighty Days'?",
+    "options": [
+      "Jules Verne",
+      "H. G. Wells",
+      "Mark Twain",
+      "Alexandre Dumas"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-153",
+    "question": "Who wrote 'The Three Musketeers'?",
+    "options": [
+      "Victor Hugo",
+      "Alexandre Dumas",
+      "Jules Verne",
+      "Gustave Flaubert"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-154",
+    "question": "Shakespeare's 'Romeo and Juliet' is set in which Italian city?",
+    "options": [
+      "Venice",
+      "Florence",
+      "Verona",
+      "Rome"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-155",
+    "question": "The children's book 'Heidi' is set in which country?",
+    "options": [
+      "Austria",
+      "Norway",
+      "Germany",
+      "Switzerland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-156",
+    "question": "Who wrote the story of Pinocchio?",
+    "options": [
+      "Hans Christian Andersen",
+      "Italo Calvino",
+      "Carlo Collodi",
+      "Charles Perrault"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-157",
+    "question": "In Norse myths, what is the name of Thor's hammer?",
+    "options": [
+      "Gungnir",
+      "Excalibur",
+      "Yggdrasil",
+      "Mjölnir"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-158",
+    "question": "The Hermitage, one of the world's largest art museums, is in which city?",
+    "options": [
+      "Saint Petersburg",
+      "Moscow",
+      "Vienna",
+      "Prague"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-159",
+    "question": "In which Spanish city is the Guggenheim Museum designed by Frank Gehry?",
+    "options": [
+      "Madrid",
+      "Bilbao",
+      "Barcelona",
+      "Seville"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-160",
+    "question": "Which Japanese artist made the print 'The Great Wave off Kanagawa'?",
+    "options": [
+      "Utagawa Hiroshige",
+      "Kitagawa Utamaro",
+      "Katsushika Hokusai",
+      "Yayoi Kusama"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-161",
+    "question": "Which French artist is famous for his paintings of ballet dancers?",
+    "options": [
+      "Claude Monet",
+      "Paul Cézanne",
+      "Henri Matisse",
+      "Edgar Degas"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-162",
+    "question": "Who painted 'American Gothic' (1930), showing a farmer holding a pitchfork?",
+    "options": [
+      "Grant Wood",
+      "Edward Hopper",
+      "Norman Rockwell",
+      "Andrew Wyeth"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-163",
+    "question": "Which Nigerian author wrote 'Things Fall Apart' (1958)?",
+    "options": [
+      "Wole Soyinka",
+      "Chinua Achebe",
+      "Ngũgĩ wa Thiong'o",
+      "Ben Okri"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-164",
+    "question": "Who wrote 'The Tale of Genji', a Japanese classic from about the year 1000?",
+    "options": [
+      "Sei Shōnagon",
+      "Matsuo Bashō",
+      "Murasaki Shikibu",
+      "Yukio Mishima"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-165",
+    "question": "Which German writer wrote the play 'Faust'?",
+    "options": [
+      "Friedrich Schiller",
+      "Heinrich Heine",
+      "Thomas Mann",
+      "Johann Wolfgang von Goethe"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-166",
+    "question": "Who wrote 'The Metamorphosis', in which a man wakes up as a giant insect?",
+    "options": [
+      "Franz Kafka",
+      "Albert Camus",
+      "Hermann Hesse",
+      "Thomas Mann"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-167",
+    "question": "The Moomins were created by an author from which country?",
+    "options": [
+      "Sweden",
+      "Finland",
+      "Norway",
+      "Denmark"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-168",
+    "question": "Who wrote 'Gulliver's Travels' (1726)?",
+    "options": [
+      "Daniel Defoe",
+      "Henry Fielding",
+      "Jonathan Swift",
+      "Laurence Sterne"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-169",
+    "question": "In 'One Thousand and One Nights', who tells the stories to the king?",
+    "options": [
+      "Aladdin",
+      "Sinbad",
+      "Jasmine",
+      "Scheherazade"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-170",
+    "question": "The Monkey King, Sun Wukong, is a hero of which Chinese classic novel?",
+    "options": [
+      "Journey to the West",
+      "Romance of the Three Kingdoms",
+      "Dream of the Red Chamber",
+      "Water Margin"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-171",
+    "question": "What do we call a word that sounds like what it describes, such as 'buzz' or 'splash'?",
+    "options": [
+      "Alliteration",
+      "Onomatopoeia",
+      "Metaphor",
+      "Simile"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-172",
+    "question": "What do we call words close together that start with the same sound, as in 'big brown bear'?",
+    "options": [
+      "Onomatopoeia",
+      "Rhyme",
+      "Alliteration",
+      "Irony"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-173",
+    "question": "Which Indian poet won the Nobel Prize in Literature in 1913?",
+    "options": [
+      "Mirza Ghalib",
+      "Sarojini Naidu",
+      "R. K. Narayan",
+      "Rabindranath Tagore"
+    ],
+    "answer": 3,
+    "difficulty": 3
   }
 ]

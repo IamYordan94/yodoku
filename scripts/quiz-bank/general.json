@@ -1514,5 +1514,785 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-410",
+    "question": "How many seconds are there in one minute?",
+    "options": [
+      "60",
+      "100",
+      "30",
+      "90"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-411",
+    "question": "How many years are there in a century?",
+    "options": [
+      "10",
+      "100",
+      "50",
+      "1,000"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-412",
+    "question": "What do we call a period of 1,000 years?",
+    "options": [
+      "A century",
+      "A decade",
+      "A millennium",
+      "An era"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-413",
+    "question": "How many sides does an octagon have?",
+    "options": [
+      "Six",
+      "Ten",
+      "Seven",
+      "Eight"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-414",
+    "question": "A pentagon is a flat shape with how many sides?",
+    "options": [
+      "Five",
+      "Four",
+      "Six",
+      "Seven"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-415",
+    "question": "How many wheels does a tricycle have?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-416",
+    "question": "What is 12 multiplied by 12?",
+    "options": [
+      "124",
+      "132",
+      "144",
+      "154"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-417",
+    "question": "What colour do you get when you mix red and yellow paint?",
+    "options": [
+      "Green",
+      "Purple",
+      "Brown",
+      "Orange"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-418",
+    "question": "What is the solid, frozen form of water called?",
+    "options": [
+      "Ice",
+      "Steam",
+      "Dew",
+      "Mist"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-419",
+    "question": "In which direction does the Sun rise?",
+    "options": [
+      "West",
+      "East",
+      "North",
+      "South"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-420",
+    "question": "How many items are in a dozen?",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "6"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-421",
+    "question": "Which instrument shows you which way is north?",
+    "options": [
+      "A ruler",
+      "A clock",
+      "A scale",
+      "A compass"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-422",
+    "question": "What is the square root of 81?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "11"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-423",
+    "question": "Which Roman numeral stands for the number 10?",
+    "options": [
+      "V",
+      "X",
+      "L",
+      "C"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-424",
+    "question": "How many grams are in one kilogram?",
+    "options": [
+      "100",
+      "10",
+      "1,000",
+      "10,000"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-425",
+    "question": "How many centimetres are in one metre?",
+    "options": [
+      "10",
+      "1,000",
+      "50",
+      "100"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-426",
+    "question": "How many minutes are there in a quarter of an hour?",
+    "options": [
+      "15",
+      "25",
+      "10",
+      "20"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-427",
+    "question": "What colour is an emerald?",
+    "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-428",
+    "question": "What do we call a person who designs buildings?",
+    "options": [
+      "A plumber",
+      "A surgeon",
+      "An architect",
+      "A pilot"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-429",
+    "question": "What do we call a doctor who looks after teeth?",
+    "options": [
+      "A vet",
+      "An optician",
+      "A pharmacist",
+      "A dentist"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-430",
+    "question": "On a clock with hands, what does the short hand show?",
+    "options": [
+      "The hour",
+      "The minute",
+      "The second",
+      "The date"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-431",
+    "question": "What is the highest total you can roll with two normal dice?",
+    "options": [
+      "10",
+      "12",
+      "11",
+      "14"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-432",
+    "question": "In which board game do players buy streets and build hotels?",
+    "options": [
+      "Chess",
+      "Scrabble",
+      "Monopoly",
+      "Ludo"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-433",
+    "question": "What is the plural of 'mouse' when it means the animal?",
+    "options": [
+      "Mouses",
+      "Meese",
+      "Mousen",
+      "Mice"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-434",
+    "question": "How many degrees are in a right angle?",
+    "options": [
+      "90",
+      "45",
+      "180",
+      "60"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-435",
+    "question": "On the 24-hour clock, how is 3 p.m. written?",
+    "options": [
+      "13:00",
+      "15:00",
+      "03:00",
+      "17:00"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-436",
+    "question": "How many hours are there in two full days?",
+    "options": [
+      "36",
+      "24",
+      "48",
+      "72"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-437",
+    "question": "Which of these letters is a vowel in English?",
+    "options": [
+      "B",
+      "K",
+      "T",
+      "E"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-438",
+    "question": "What is half of 250?",
+    "options": [
+      "125",
+      "150",
+      "120",
+      "105"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-439",
+    "question": "Which instrument would you use to measure the length of a line?",
+    "options": [
+      "A thermometer",
+      "A ruler",
+      "A compass",
+      "A scale"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-440",
+    "question": "What is 25% of 200?",
+    "options": [
+      "25",
+      "75",
+      "50",
+      "40"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-441",
+    "question": "An hour is made up of how many seconds?",
+    "options": [
+      "3,600",
+      "360",
+      "6,000",
+      "1,200"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-442",
+    "question": "What is a word that means the opposite of another word called?",
+    "options": [
+      "A synonym",
+      "An antonym",
+      "An acronym",
+      "A homonym"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-443",
+    "question": "Which number does the Roman numeral L stand for?",
+    "options": [
+      "100",
+      "500",
+      "50",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-444",
+    "question": "How many squares are there on a chessboard?",
+    "options": [
+      "48",
+      "81",
+      "100",
+      "64"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-445",
+    "question": "Facing the front of a ship, which side is called 'port'?",
+    "options": [
+      "The left side",
+      "The right side",
+      "The back",
+      "The front"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-446",
+    "question": "What does 'RSVP' on an invitation ask you to do?",
+    "options": [
+      "Bring a gift",
+      "Reply",
+      "Dress formally",
+      "Arrive early"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-447",
+    "question": "How many years of marriage does a golden wedding anniversary mark?",
+    "options": [
+      "25",
+      "40",
+      "50",
+      "60"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-448",
+    "question": "What does the abbreviation 'i.e.' mean?",
+    "options": [
+      "For example",
+      "And so on",
+      "In the end",
+      "That is"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-449",
+    "question": "What is the name of the symbol '&'?",
+    "options": [
+      "Ampersand",
+      "Asterisk",
+      "Tilde",
+      "Caret"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-450",
+    "question": "How many items are in a 'baker's dozen'?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-451",
+    "question": "What is the Japanese art of growing small trees in pots called?",
+    "options": [
+      "Origami",
+      "Ikebana",
+      "Bonsai",
+      "Haiku"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-452",
+    "question": "From which language does the word 'kindergarten' come?",
+    "options": [
+      "Dutch",
+      "Danish",
+      "French",
+      "German"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-453",
+    "question": "How many stars are on the flag of the European Union?",
+    "options": [
+      "12",
+      "27",
+      "15",
+      "28"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-454",
+    "question": "On a standard six-sided die, what do opposite faces always add up to?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-455",
+    "question": "In the NATO phonetic alphabet, which word stands for the letter Z?",
+    "options": [
+      "Zebra",
+      "Zero",
+      "Zulu",
+      "Zeta"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-456",
+    "question": "What does an anemometer measure?",
+    "options": [
+      "Air pressure",
+      "Rainfall",
+      "Humidity",
+      "Wind speed"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-457",
+    "question": "What number is a 'googol'?",
+    "options": [
+      "1 followed by 100 zeros",
+      "1 followed by 1,000 zeros",
+      "1 followed by 50 zeros",
+      "1 followed by 12 zeros"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-458",
+    "question": "In Roman numerals, what value does the letter D have?",
+    "options": [
+      "50",
+      "500",
+      "1,000",
+      "5,000"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-459",
+    "question": "A dodecagon is a flat shape with how many straight edges?",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-460",
+    "question": "How many minutes are there in one full day?",
+    "options": [
+      "1,240",
+      "1,400",
+      "2,400",
+      "1,440"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-461",
+    "question": "The word 'safari' comes into English from which language?",
+    "options": [
+      "Swahili",
+      "Hindi",
+      "Portuguese",
+      "Zulu"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-462",
+    "question": "The word 'robot' comes from which language?",
+    "options": [
+      "Russian",
+      "Czech",
+      "German",
+      "Japanese"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-463",
+    "question": "From which language did English borrow the word 'algebra'?",
+    "options": [
+      "Greek",
+      "Latin",
+      "Arabic",
+      "Persian"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-464",
+    "question": "What is the Japanese art of flower arranging called?",
+    "options": [
+      "Bonsai",
+      "Kintsugi",
+      "Origami",
+      "Ikebana"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-465",
+    "question": "How long is one nautical mile?",
+    "options": [
+      "1,852 metres",
+      "1,609 metres",
+      "1,000 metres",
+      "2,000 metres"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-466",
+    "question": "How many raised dots make up one full Braille cell?",
+    "options": [
+      "Four",
+      "Six",
+      "Eight",
+      "Five"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-467",
+    "question": "How many letters are in the Greek alphabet?",
+    "options": [
+      "26",
+      "22",
+      "24",
+      "28"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-468",
+    "question": "Which is the last letter of the Greek alphabet?",
+    "options": [
+      "Zeta",
+      "Sigma",
+      "Psi",
+      "Omega"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-469",
+    "question": "What is the word for a set of three related books or films?",
+    "options": [
+      "A trilogy",
+      "A triad",
+      "A trinity",
+      "A triptych"
+    ],
+    "answer": 0,
+    "difficulty": 3
   }
 ]

@@ -1354,5 +1354,824 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-110",
+    "question": "Three musicians playing together are called what?",
+    "options": [
+      "A trio",
+      "A duo",
+      "A quartet",
+      "A quintet"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-111",
+    "question": "What do we call a part of a song sung or played by one person alone?",
+    "options": [
+      "A chorus",
+      "A solo",
+      "A duet",
+      "A choir"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-112",
+    "question": "What do we call a large group of people who sing together?",
+    "options": [
+      "An orchestra",
+      "A band",
+      "A choir",
+      "A quartet"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-113",
+    "question": "Flamenco music and dance come from which country?",
+    "options": [
+      "Mexico",
+      "Italy",
+      "Portugal",
+      "Spain"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-114",
+    "question": "Which dance and music style was born around Buenos Aires and Montevideo?",
+    "options": [
+      "Tango",
+      "Samba",
+      "Salsa",
+      "Flamenco"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-115",
+    "question": "Which country is the home of samba?",
+    "options": [
+      "Cuba",
+      "Brazil",
+      "Argentina",
+      "Spain"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-116",
+    "question": "The pop group BTS comes from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "South Korea",
+      "Thailand"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-117",
+    "question": "The Great Highland bagpipe comes from which country?",
+    "options": [
+      "Ireland",
+      "Wales",
+      "Norway",
+      "Scotland"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-118",
+    "question": "The didgeridoo is a traditional instrument from which country?",
+    "options": [
+      "Australia",
+      "New Zealand",
+      "South Africa",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-119",
+    "question": "Which large instrument has many strings that are plucked with the fingers?",
+    "options": [
+      "The trumpet",
+      "The harp",
+      "The drum",
+      "The flute"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-120",
+    "question": "Bob Marley is famous for which style of music?",
+    "options": [
+      "Jazz",
+      "Opera",
+      "Reggae",
+      "Heavy metal"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-121",
+    "question": "Which singer is known as 'the King of Pop'?",
+    "options": [
+      "Elvis Presley",
+      "Prince",
+      "Stevie Wonder",
+      "Michael Jackson"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-122",
+    "question": "Which instrument is Jimi Hendrix famous for playing?",
+    "options": [
+      "Electric guitar",
+      "Drum kit",
+      "Grand piano",
+      "Saxophone"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-123",
+    "question": "What do we call the words of a song?",
+    "options": [
+      "Notes",
+      "Lyrics",
+      "Chords",
+      "Beats"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-124",
+    "question": "What do we call a play in which the story is sung, with an orchestra?",
+    "options": [
+      "A ballet",
+      "A sonata",
+      "An opera",
+      "A symphony"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-125",
+    "question": "What do we call a story told through dance to music, such as 'Swan Lake'?",
+    "options": [
+      "An opera",
+      "A musical",
+      "A concerto",
+      "A ballet"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-126",
+    "question": "Singer Shakira comes from which country?",
+    "options": [
+      "Colombia",
+      "Mexico",
+      "Spain",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-127",
+    "question": "What do we call a song performed by two people?",
+    "options": [
+      "A solo",
+      "A duet",
+      "A trio",
+      "A choir"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-128",
+    "question": "Mick Jagger became famous as the singer of which band?",
+    "options": [
+      "The Beatles",
+      "Queen",
+      "The Rolling Stones",
+      "The Who"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-129",
+    "question": "Which song contest is held every year between mainly European countries?",
+    "options": [
+      "Grammy",
+      "Brit Awards",
+      "MTV Awards",
+      "Eurovision"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-130",
+    "question": "Which brass instrument has a long slide to change notes?",
+    "options": [
+      "Trombone",
+      "Trumpet",
+      "Tuba",
+      "French horn"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-131",
+    "question": "What do we call a person who writes music?",
+    "options": [
+      "A conductor",
+      "A composer",
+      "A soloist",
+      "A critic"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-132",
+    "question": "Which instrument do you squeeze in and out while pressing keys or buttons?",
+    "options": [
+      "Harmonica",
+      "Xylophone",
+      "Accordion",
+      "Banjo"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-133",
+    "question": "Which large brass instrument plays the lowest notes in an orchestra?",
+    "options": [
+      "Trumpet",
+      "Trombone",
+      "French horn",
+      "Tuba"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-134",
+    "question": "Mariachi bands come from which country?",
+    "options": [
+      "Mexico",
+      "Spain",
+      "Cuba",
+      "Argentina"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-135",
+    "question": "What do we call music played without any singing?",
+    "options": [
+      "Vocal",
+      "Instrumental",
+      "A cappella",
+      "Lyrical"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-136",
+    "question": "What do we call the thin stick a conductor uses to lead an orchestra?",
+    "options": [
+      "A bow",
+      "A wand",
+      "A baton",
+      "A mallet"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-137",
+    "question": "Which instrument is named after its inventor, Adolphe Sax?",
+    "options": [
+      "The sousaphone",
+      "The xylophone",
+      "The clarinet",
+      "The saxophone"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-138",
+    "question": "In music, what does 'DJ' stand for?",
+    "options": [
+      "Disc jockey",
+      "Digital jukebox",
+      "Dance judge",
+      "Disco jam"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-139",
+    "question": "What do we call a soft, gentle song sung to help a baby sleep?",
+    "options": [
+      "An anthem",
+      "A lullaby",
+      "A ballad",
+      "A hymn"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-140",
+    "question": "How many lines are there on a standard musical staff?",
+    "options": [
+      "Four",
+      "Five",
+      "Six",
+      "Seven"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-141",
+    "question": "Ravi Shankar was a famous player of which Indian instrument?",
+    "options": [
+      "Tabla",
+      "Veena",
+      "Sitar",
+      "Sarod"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-142",
+    "question": "The ukulele became popular in which place?",
+    "options": [
+      "Jamaica",
+      "Mexico",
+      "Ireland",
+      "Hawaii"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-143",
+    "question": "Who composed 'The Blue Danube' waltz?",
+    "options": [
+      "Johann Strauss II",
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Richard Wagner"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-144",
+    "question": "Although it is made of metal, the saxophone belongs to which instrument family?",
+    "options": [
+      "Brass",
+      "Woodwind",
+      "Percussion",
+      "Strings"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-145",
+    "question": "In music, what does 'forte' mean?",
+    "options": [
+      "Soft",
+      "Fast",
+      "Loud",
+      "Slow"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-146",
+    "question": "What do we call the device that ticks to help musicians keep a steady beat?",
+    "options": [
+      "A tuner",
+      "A pendulum",
+      "A conductor",
+      "A metronome"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-147",
+    "question": "Singer Björk comes from which country?",
+    "options": [
+      "Iceland",
+      "Norway",
+      "Sweden",
+      "Finland"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-148",
+    "question": "The composer Frédéric Chopin was born in which country?",
+    "options": [
+      "France",
+      "Poland",
+      "Austria",
+      "Hungary"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-149",
+    "question": "Who composed the opera 'Aida', set in ancient Egypt?",
+    "options": [
+      "Giacomo Puccini",
+      "Richard Wagner",
+      "Giuseppe Verdi",
+      "Gioachino Rossini"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-150",
+    "question": "What is the highest of the usual female singing voices?",
+    "options": [
+      "Alto",
+      "Mezzo-soprano",
+      "Tenor",
+      "Soprano"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-151",
+    "question": "Which US city is widely called the birthplace of jazz?",
+    "options": [
+      "New Orleans",
+      "Chicago",
+      "New York",
+      "Memphis"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-152",
+    "question": "Which singer was known as 'the Godfather of Soul'?",
+    "options": [
+      "Ray Charles",
+      "James Brown",
+      "Marvin Gaye",
+      "Stevie Wonder"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-153",
+    "question": "Which band recorded 'Stairway to Heaven'?",
+    "options": [
+      "Pink Floyd",
+      "The Rolling Stones",
+      "Led Zeppelin",
+      "Deep Purple"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-154",
+    "question": "The Nigerian musician Fela Kuti is famous for creating which style of music?",
+    "options": [
+      "Afrobeat",
+      "Highlife",
+      "Reggae",
+      "Juju"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-155",
+    "question": "The steelpan, or steel drum, was invented in which country?",
+    "options": [
+      "Jamaica",
+      "Trinidad and Tobago",
+      "Dominican Republic",
+      "Barbados"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-156",
+    "question": "The koto is a traditional stringed instrument from which country?",
+    "options": [
+      "China",
+      "India",
+      "Japan",
+      "Indonesia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-157",
+    "question": "The bouzouki is a stringed instrument from which country?",
+    "options": [
+      "Turkey",
+      "Spain",
+      "Romania",
+      "Greece"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-158",
+    "question": "Fado is a traditional style of song from which country?",
+    "options": [
+      "Portugal",
+      "Spain",
+      "Brazil",
+      "Italy"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-159",
+    "question": "The polka dance first became popular in the 1830s in which region?",
+    "options": [
+      "Poland",
+      "Bohemia",
+      "Bavaria",
+      "Hungary"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-160",
+    "question": "Who composed the orchestral piece 'Boléro' (1928)?",
+    "options": [
+      "Claude Debussy",
+      "Erik Satie",
+      "Maurice Ravel",
+      "Georges Bizet"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-161",
+    "question": "Which Norwegian composer wrote the music for 'Peer Gynt', including 'In the Hall of the Mountain King'?",
+    "options": [
+      "Jean Sibelius",
+      "Carl Nielsen",
+      "Johan Halvorsen",
+      "Edvard Grieg"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-162",
+    "question": "Which Finnish composer wrote 'Finlandia'?",
+    "options": [
+      "Jean Sibelius",
+      "Edvard Grieg",
+      "Carl Nielsen",
+      "Antonín Dvořák"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-163",
+    "question": "Which Czech composer wrote 'The Moldau', about the river Vltava?",
+    "options": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Gustav Mahler"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-164",
+    "question": "Who composed 'Peter and the Wolf', in which each character is played by a different instrument?",
+    "options": [
+      "Igor Stravinsky",
+      "Dmitri Shostakovich",
+      "Sergei Prokofiev",
+      "Nikolai Rimsky-Korsakov"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-165",
+    "question": "Who composed 'Rhapsody in Blue' (1924)?",
+    "options": [
+      "Leonard Bernstein",
+      "Aaron Copland",
+      "Cole Porter",
+      "George Gershwin"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-166",
+    "question": "Which German composer is known for the 'Canon in D'?",
+    "options": [
+      "Johann Pachelbel",
+      "Johann Sebastian Bach",
+      "Georg Philipp Telemann",
+      "Dietrich Buxtehude"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-167",
+    "question": "Which instruments make up a string quartet?",
+    "options": [
+      "Four violins",
+      "Two violins, a viola and a cello",
+      "A violin, a viola, a cello and a double bass",
+      "Two violins and two cellos"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-168",
+    "question": "Which Jamaican music style of the late 1950s and 1960s came before rocksteady and reggae?",
+    "options": [
+      "Calypso",
+      "Dancehall",
+      "Ska",
+      "Soca"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-169",
+    "question": "Which French singer was nicknamed 'the Little Sparrow'?",
+    "options": [
+      "Juliette Gréco",
+      "Brigitte Bardot",
+      "Françoise Hardy",
+      "Édith Piaf"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-170",
+    "question": "Which Brazilian music style became famous worldwide with 'The Girl from Ipanema'?",
+    "options": [
+      "Bossa nova",
+      "Samba-reggae",
+      "Forró",
+      "Tropicália"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-171",
+    "question": "How many semitones are there in one octave?",
+    "options": [
+      "8",
+      "12",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-172",
+    "question": "In which country was the first Eurovision Song Contest held, in 1956?",
+    "options": [
+      "France",
+      "Italy",
+      "Switzerland",
+      "Belgium"
+    ],
+    "answer": 2,
+    "difficulty": 3
   }
 ]

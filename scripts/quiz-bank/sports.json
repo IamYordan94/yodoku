@@ -1404,5 +1404,759 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-110",
+    "question": "In which sport do players try to get a ball into a hole in as few strokes as possible?",
+    "options": [
+      "Cricket",
+      "Polo",
+      "Hockey",
+      "Golf"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-111",
+    "question": "In which sport do the two teams form a 'scrum'?",
+    "options": [
+      "Rugby",
+      "Basketball",
+      "Tennis",
+      "Baseball"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-112",
+    "question": "How many players are on each team in beach volleyball?",
+    "options": [
+      "Four",
+      "Two",
+      "Six",
+      "Three"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-113",
+    "question": "How many players are in a cricket team?",
+    "options": [
+      "9",
+      "13",
+      "11",
+      "15"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-114",
+    "question": "In which of these sports do players hit balls with a long stick called a cue?",
+    "options": [
+      "Golf",
+      "Hockey",
+      "Polo",
+      "Snooker"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-115",
+    "question": "What shape is a rugby ball?",
+    "options": [
+      "Oval",
+      "Round",
+      "Square",
+      "Flat"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-116",
+    "question": "What is the raised square area where boxers fight called?",
+    "options": [
+      "The pitch",
+      "The ring",
+      "The court",
+      "The track"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-117",
+    "question": "Which sport is played on ice by sliding heavy stones towards a target?",
+    "options": [
+      "Bowling",
+      "Ice hockey",
+      "Curling",
+      "Biathlon"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-118",
+    "question": "In which sport do players hit a flat rubber disc called a puck?",
+    "options": [
+      "Baseball",
+      "Lacrosse",
+      "Cricket",
+      "Ice hockey"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-119",
+    "question": "In football (soccer), what colour card does a referee show to send a player off?",
+    "options": [
+      "Red",
+      "Yellow",
+      "Green",
+      "Blue"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-120",
+    "question": "How long is a normal football (soccer) match, not counting added or extra time?",
+    "options": [
+      "60 minutes",
+      "90 minutes",
+      "80 minutes",
+      "120 minutes"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-121",
+    "question": "In basketball, how many points is a basket from behind the long-distance line worth?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-122",
+    "question": "In which sport do people ride waves on a board?",
+    "options": [
+      "Rowing",
+      "Diving",
+      "Sailing",
+      "Surfing"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-123",
+    "question": "How often are the Summer Olympic Games normally held?",
+    "options": [
+      "Every four years",
+      "Every year",
+      "Every two years",
+      "Every five years"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-124",
+    "question": "Which three sports make up a triathlon?",
+    "options": [
+      "Rowing, cycling, running",
+      "Swimming, cycling, running",
+      "Swimming, rowing, running",
+      "Skiing, cycling, running"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-125",
+    "question": "What colour medal is given for second place at the Olympic Games?",
+    "options": [
+      "Gold",
+      "Bronze",
+      "Silver",
+      "Copper"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-126",
+    "question": "In football (soccer), what is it called when one player scores three goals in a match?",
+    "options": [
+      "A treble",
+      "A triple",
+      "A full house",
+      "A hat-trick"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-127",
+    "question": "What is it called when a player accidentally puts the ball into their own team's net?",
+    "options": [
+      "An own goal",
+      "A penalty",
+      "An offside",
+      "A free kick"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-128",
+    "question": "In motor racing, what does the chequered flag show?",
+    "options": [
+      "Danger on the track",
+      "The end of the race",
+      "A pit stop",
+      "The start of the race"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-129",
+    "question": "Muay Thai is a combat sport from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "Thailand",
+      "Brazil"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-130",
+    "question": "In which sport do players use a racket to hit a ball against the walls of a closed court?",
+    "options": [
+      "Badminton",
+      "Tennis",
+      "Golf",
+      "Squash"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-131",
+    "question": "In which sport might you see a slalom race down a snowy mountain?",
+    "options": [
+      "Skiing",
+      "Cycling",
+      "Rowing",
+      "Running"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-132",
+    "question": "In which sport do athletes jump into a pool from a board or a high platform?",
+    "options": [
+      "Rowing",
+      "Diving",
+      "Surfing",
+      "Sailing"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-133",
+    "question": "In which sport do players hit a small light ball over a net on a table?",
+    "options": [
+      "Badminton",
+      "Squash",
+      "Table tennis",
+      "Volleyball"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-134",
+    "question": "Which sport uses a net, a ball, and players who 'spike' the ball over?",
+    "options": [
+      "Football",
+      "Golf",
+      "Rugby",
+      "Volleyball"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-135",
+    "question": "In which sport do riders on horseback hit a ball with long mallets?",
+    "options": [
+      "Polo",
+      "Cricket",
+      "Croquet",
+      "Golf"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-136",
+    "question": "In which sport do two people try to throw each other to the mat using holds?",
+    "options": [
+      "Archery",
+      "Wrestling",
+      "Rowing",
+      "Diving"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-137",
+    "question": "In which sport do athletes shoot arrows at a target?",
+    "options": [
+      "Fencing",
+      "Shooting",
+      "Archery",
+      "Darts"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-138",
+    "question": "What do you call the person in charge of a football (soccer) match on the field?",
+    "options": [
+      "The umpire",
+      "The judge",
+      "The coach",
+      "The referee"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-139",
+    "question": "In which sport do teams use oars to move a boat?",
+    "options": [
+      "Rowing",
+      "Sailing",
+      "Surfing",
+      "Swimming"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-140",
+    "question": "In tennis, what is a serve that the other player cannot touch called?",
+    "options": [
+      "An ace",
+      "A let",
+      "A fault",
+      "A smash"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-141",
+    "question": "Which sport is fought with a foil, an épée or a sabre?",
+    "options": [
+      "Archery",
+      "Fencing",
+      "Judo",
+      "Kendo"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-142",
+    "question": "Taekwondo is a martial art from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "South Korea",
+      "Vietnam"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-143",
+    "question": "How long is an Olympic swimming pool?",
+    "options": [
+      "25 metres",
+      "100 metres",
+      "40 metres",
+      "50 metres"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-144",
+    "question": "In which year did Barcelona host the Summer Olympic Games?",
+    "options": [
+      "1992",
+      "1988",
+      "1996",
+      "2000"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-145",
+    "question": "The 2010 FIFA World Cup took place in which country?",
+    "options": [
+      "Brazil",
+      "South Africa",
+      "Germany",
+      "Nigeria"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-146",
+    "question": "How many balls are bowled in a standard over in cricket?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "10"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-147",
+    "question": "How many events make up a decathlon?",
+    "options": [
+      "7",
+      "8",
+      "12",
+      "10"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-148",
+    "question": "In tennis, what is the score called when both players have 40?",
+    "options": [
+      "Deuce",
+      "Love",
+      "Advantage",
+      "Set point"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-149",
+    "question": "In football (soccer), what is a 'nutmeg'?",
+    "options": [
+      "A shot that hits the crossbar",
+      "Kicking the ball between an opponent's legs",
+      "A goal scored with the head",
+      "A pass back to the goalkeeper"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-150",
+    "question": "Capoeira, a mix of martial art and dance, comes from which country?",
+    "options": [
+      "Cuba",
+      "Portugal",
+      "Brazil",
+      "Mexico"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-151",
+    "question": "Which Japanese martial art's name means 'empty hand'?",
+    "options": [
+      "Judo",
+      "Karate",
+      "Aikido",
+      "Kendo"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-152",
+    "question": "In which athletics event is the 'Fosbury Flop' used?",
+    "options": [
+      "Long jump",
+      "Pole vault",
+      "High jump",
+      "Triple jump"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-153",
+    "question": "What do golfers call finishing a hole three strokes under par?",
+    "options": [
+      "Eagle",
+      "Condor",
+      "Birdie",
+      "Albatross"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-154",
+    "question": "In which sport do nations compete for the Thomas Cup?",
+    "options": [
+      "Badminton",
+      "Tennis",
+      "Table tennis",
+      "Squash"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-155",
+    "question": "What does 'LBW' stand for in cricket?",
+    "options": [
+      "Long ball wide",
+      "Leg before wicket",
+      "Last batter waiting",
+      "Low bounce wicket"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-156",
+    "question": "How many red balls are on the table at the start of a frame of snooker?",
+    "options": [
+      "10",
+      "12",
+      "15",
+      "21"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-157",
+    "question": "In which sport do teams compete for the Webb Ellis Cup?",
+    "options": [
+      "Cricket",
+      "Football",
+      "Field hockey",
+      "Rugby union"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-158",
+    "question": "In which sport do yachts compete for the America's Cup?",
+    "options": [
+      "Sailing",
+      "Rowing",
+      "Canoeing",
+      "Powerboat racing"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-159",
+    "question": "Hurling is a traditional field sport of which country?",
+    "options": [
+      "Scotland",
+      "Ireland",
+      "Wales",
+      "Iceland"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-160",
+    "question": "Sepak takraw is like volleyball, but players may not touch the ball with their…",
+    "options": [
+      "Head",
+      "Knees",
+      "Hands",
+      "Feet"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-161",
+    "question": "In darts, what is the line a player must stand behind called?",
+    "options": [
+      "The baseline",
+      "The crease",
+      "The tee",
+      "The oche"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-162",
+    "question": "How many players from one team are in the pool at a time in water polo?",
+    "options": [
+      "7",
+      "6",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-163",
+    "question": "The ancient team sport kabaddi comes from which part of the world?",
+    "options": [
+      "East Asia",
+      "South Asia",
+      "South America",
+      "North Africa"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-164",
+    "question": "How many players from one team are on the field in rugby league?",
+    "options": [
+      "15",
+      "11",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-165",
+    "question": "The 1988 Summer Olympics took place in which city?",
+    "options": [
+      "Tokyo",
+      "Moscow",
+      "Los Angeles",
+      "Seoul"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-166",
+    "question": "How many events does the women's heptathlon have?",
+    "options": [
+      "7",
+      "5",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-167",
+    "question": "In Olympic artistic gymnastics, on how many apparatus do women compete?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 1,
+    "difficulty": 3
   }
 ]

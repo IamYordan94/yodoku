@@ -1342,5 +1342,837 @@
     ],
     "answer": 0,
     "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-110",
+    "question": "Counting outwards from the Sun, which planet is third?",
+    "options": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Earth"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-111",
+    "question": "Which organ do we use to think?",
+    "options": [
+      "The brain",
+      "The heart",
+      "The liver",
+      "The stomach"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-112",
+    "question": "Which bone protects the brain?",
+    "options": [
+      "The spine",
+      "The skull",
+      "The ribs",
+      "The pelvis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-113",
+    "question": "Which organs do we use to breathe?",
+    "options": [
+      "The kidneys",
+      "The liver",
+      "The lungs",
+      "The stomach"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-114",
+    "question": "Which state of matter keeps its own fixed shape?",
+    "options": [
+      "Liquid",
+      "Gas",
+      "Steam",
+      "Solid"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-115",
+    "question": "What is the curved path of a planet around the Sun called?",
+    "options": [
+      "An orbit",
+      "An axis",
+      "An eclipse",
+      "A phase"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-116",
+    "question": "What causes day and night on Earth?",
+    "options": [
+      "The Moon moving",
+      "The Earth spinning",
+      "The Sun switching off",
+      "Clouds covering the Sun"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-117",
+    "question": "How long does it take the Earth to travel once around the Sun?",
+    "options": [
+      "One day",
+      "One month",
+      "One year",
+      "Ten years"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-118",
+    "question": "What happens when you put the north pole of one magnet next to the south pole of another?",
+    "options": [
+      "They push apart",
+      "Nothing happens",
+      "They lose their magnetism",
+      "They pull together"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-119",
+    "question": "Which gas do plants give off during the day?",
+    "options": [
+      "Oxygen",
+      "Carbon dioxide",
+      "Helium",
+      "Nitrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-120",
+    "question": "Which two elements make up water?",
+    "options": [
+      "Carbon and oxygen",
+      "Hydrogen and oxygen",
+      "Hydrogen and helium",
+      "Nitrogen and oxygen"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-121",
+    "question": "What are the tiny living units that make up all plants and animals?",
+    "options": [
+      "Fibres",
+      "Seeds",
+      "Cells",
+      "Crystals"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-122",
+    "question": "Which sense do we use our nose for?",
+    "options": [
+      "Taste",
+      "Hearing",
+      "Touch",
+      "Smell"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-123",
+    "question": "What do we call balls of ice that fall from storm clouds?",
+    "options": [
+      "Hail",
+      "Snow",
+      "Sleet",
+      "Frost"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-124",
+    "question": "Which instrument helps us see faraway stars and planets?",
+    "options": [
+      "A microscope",
+      "A telescope",
+      "A periscope",
+      "A stethoscope"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-125",
+    "question": "Which instrument helps us see very tiny things like cells?",
+    "options": [
+      "A telescope",
+      "A periscope",
+      "A microscope",
+      "A kaleidoscope"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-126",
+    "question": "What colour is chlorophyll, the substance plants use to catch sunlight?",
+    "options": [
+      "Red",
+      "Blue",
+      "Yellow",
+      "Green"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-127",
+    "question": "Which force slows down a box sliding across the floor?",
+    "options": [
+      "Friction",
+      "Magnetism",
+      "Electricity",
+      "Buoyancy"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-128",
+    "question": "What does a rainbow need to form?",
+    "options": [
+      "Wind and snow",
+      "Sunlight and raindrops",
+      "Moonlight and fog",
+      "Lightning and clouds"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-129",
+    "question": "What do we call animals that are active at night?",
+    "options": [
+      "Diurnal",
+      "Migratory",
+      "Nocturnal",
+      "Dormant"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-130",
+    "question": "What do we call the layer of gases around the Earth?",
+    "options": [
+      "The crust",
+      "The ozone hole",
+      "The orbit",
+      "The atmosphere"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-131",
+    "question": "Which gas do humans breathe out?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Helium",
+      "Hydrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-132",
+    "question": "What do we call the centre of the Earth?",
+    "options": [
+      "The crust",
+      "The core",
+      "The mantle",
+      "The surface"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-133",
+    "question": "What do we call a scientist who studies living things?",
+    "options": [
+      "A geologist",
+      "A chemist",
+      "A biologist",
+      "An astronomer"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-134",
+    "question": "What is the scientific idea of how the universe began called?",
+    "options": [
+      "The Big Crunch",
+      "The Black Hole",
+      "The Solar Wind",
+      "The Big Bang"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-135",
+    "question": "Which gas is used to make party balloons float?",
+    "options": [
+      "Helium",
+      "Oxygen",
+      "Carbon dioxide",
+      "Nitrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-136",
+    "question": "Is lemon juice an acid or a base?",
+    "options": [
+      "A base",
+      "An acid",
+      "Neither",
+      "Both"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-137",
+    "question": "Which of these metals is attracted by a magnet?",
+    "options": [
+      "Gold",
+      "Copper",
+      "Iron",
+      "Aluminium"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-138",
+    "question": "What is it called when bees carry pollen from flower to flower?",
+    "options": [
+      "Germination",
+      "Photosynthesis",
+      "Evaporation",
+      "Pollination"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-139",
+    "question": "What do we call a group of stars that forms a pattern in the sky?",
+    "options": [
+      "A constellation",
+      "A galaxy",
+      "A comet",
+      "A planet"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-140",
+    "question": "Which of these is a fossil fuel?",
+    "options": [
+      "Wind",
+      "Coal",
+      "Sunlight",
+      "Water"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-141",
+    "question": "What is the centre of an atom called?",
+    "options": [
+      "The electron",
+      "The nucleus",
+      "The shell",
+      "The orbit"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-142",
+    "question": "What do we call animals without a backbone?",
+    "options": [
+      "Vertebrates",
+      "Mammals",
+      "Invertebrates",
+      "Reptiles"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-143",
+    "question": "In which part of the body is the smallest bone?",
+    "options": [
+      "The hand",
+      "The foot",
+      "The nose",
+      "The ear"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-144",
+    "question": "Which is the biggest organ inside the human body?",
+    "options": [
+      "The liver",
+      "The heart",
+      "The brain",
+      "The stomach"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-145",
+    "question": "Which unit is used to measure how loud a sound is?",
+    "options": [
+      "Hertz",
+      "Decibel",
+      "Watt",
+      "Volt"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-146",
+    "question": "Titan is the largest moon of which planet?",
+    "options": [
+      "Jupiter",
+      "Uranus",
+      "Saturn",
+      "Neptune"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-147",
+    "question": "Which astronomer said the Earth moves around the Sun, in a book of 1543?",
+    "options": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Edwin Hubble",
+      "Nicolaus Copernicus"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-148",
+    "question": "Which scientist is known for creating the periodic table of the elements?",
+    "options": [
+      "Dmitri Mendeleev",
+      "Marie Curie",
+      "Michael Faraday",
+      "Niels Bohr"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-149",
+    "question": "What does a light-year measure?",
+    "options": [
+      "Time",
+      "Distance",
+      "Speed",
+      "Brightness"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-150",
+    "question": "Which particle in an atom has no electric charge?",
+    "options": [
+      "The proton",
+      "The electron",
+      "The neutron",
+      "The ion"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-151",
+    "question": "Diamond and graphite are both forms of which element?",
+    "options": [
+      "Silicon",
+      "Iron",
+      "Sulphur",
+      "Carbon"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-152",
+    "question": "What is 'dry ice'?",
+    "options": [
+      "Frozen carbon dioxide",
+      "Frozen water",
+      "Frozen nitrogen",
+      "Frozen oxygen"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-153",
+    "question": "What is a 'shooting star' really?",
+    "options": [
+      "A dying star",
+      "A meteor",
+      "A comet",
+      "A satellite"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-154",
+    "question": "Which pigment gives human skin and hair their colour?",
+    "options": [
+      "Keratin",
+      "Collagen",
+      "Melanin",
+      "Haemoglobin"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-155",
+    "question": "In 2006, Pluto was reclassified as what?",
+    "options": [
+      "A moon",
+      "A comet",
+      "An asteroid",
+      "A dwarf planet"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-156",
+    "question": "Zinc's chemical symbol is what?",
+    "options": [
+      "Zi",
+      "Z",
+      "Zn",
+      "Zc"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-157",
+    "question": "How many moons does Mars have?",
+    "options": [
+      "None",
+      "One",
+      "Four",
+      "Two"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-158",
+    "question": "Which scientist discovered the electron in 1897?",
+    "options": [
+      "J. J. Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "Michael Faraday"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-159",
+    "question": "Whose X-ray photograph, known as 'Photo 51', helped show the structure of DNA?",
+    "options": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Barbara McClintock",
+      "Dorothy Hodgkin"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-160",
+    "question": "Which large spiral galaxy is the Milky Way's nearest big neighbour?",
+    "options": [
+      "Triangulum",
+      "Sombrero",
+      "Andromeda",
+      "Whirlpool"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-161",
+    "question": "What is the edge of a black hole, from which nothing can escape, called?",
+    "options": [
+      "The photon ring",
+      "The singularity",
+      "The accretion disc",
+      "The event horizon"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-162",
+    "question": "Which gas is known as 'laughing gas'?",
+    "options": [
+      "Nitrous oxide",
+      "Carbon monoxide",
+      "Methane",
+      "Ammonia"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-163",
+    "question": "In which organ are the tiny air sacs called alveoli?",
+    "options": [
+      "The kidneys",
+      "The lungs",
+      "The liver",
+      "The heart"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-164",
+    "question": "What is the name of the body's largest artery?",
+    "options": [
+      "The carotid artery",
+      "The femoral artery",
+      "The aorta",
+      "The pulmonary artery"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-165",
+    "question": "How many lobes does the right human lung have?",
+    "options": [
+      "Two",
+      "Four",
+      "One",
+      "Three"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-166",
+    "question": "People with which blood type can receive red blood cells from any blood type?",
+    "options": [
+      "AB positive",
+      "O negative",
+      "A positive",
+      "B negative"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-167",
+    "question": "Which scientist first used the word 'cell' after looking at cork under a microscope in 1665?",
+    "options": [
+      "Isaac Newton",
+      "Robert Hooke",
+      "Antonie van Leeuwenhoek",
+      "Galileo Galilei"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-168",
+    "question": "The change in pitch of a siren as it passes you is called what?",
+    "options": [
+      "The echo effect",
+      "The greenhouse effect",
+      "The Doppler effect",
+      "The butterfly effect"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-169",
+    "question": "What is the process in which one cell divides into two identical cells called?",
+    "options": [
+      "Meiosis",
+      "Osmosis",
+      "Fusion",
+      "Mitosis"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-170",
+    "question": "Which vitamin does the body need to make blood clot?",
+    "options": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin D"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-171",
+    "question": "Apart from mercury, which element is a liquid at room temperature?",
+    "options": [
+      "Iodine",
+      "Bromine",
+      "Chlorine",
+      "Sodium"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-172",
+    "question": "Which scale is used to compare the hardness of minerals?",
+    "options": [
+      "The Richter scale",
+      "The Kelvin scale",
+      "The Mohs scale",
+      "The Beaufort scale"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-173",
+    "question": "What does an ohm measure?",
+    "options": [
+      "Electric current",
+      "Electrical power",
+      "Electric charge",
+      "Electrical resistance"
+    ],
+    "answer": 3,
+    "difficulty": 3
   }
 ]
