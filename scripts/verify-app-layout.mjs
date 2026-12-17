@@ -1216,6 +1216,65 @@ async function changebyoneApp(ws) {
   await pageHealthy(ws, 'changebyone 7 letters');
 }
 
+/** Tap a slot, then a letter: the row starts from the last word and only that slot changes. Enter still needed. */
+async function changebyoneSlots(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['changebyone'])); true`);
+  await nav(ws, '/changebyone/play');
+  const start = (await cboReadGoals(ws))[4].start;
+  const SLOTS = `[...document.querySelectorAll('[data-yk-typed] [data-yk-cslot]')]`;
+  const ST = `(() => { const s = ${SLOTS}; return { n: s.length, buttons: s.every((b) => b.tagName === 'BUTTON'), ghost: s.map((b) => b.getAttribute('data-ghost') || '').join(''),
+    picked: s.map((b, i) => (b.getAttribute('aria-pressed') === 'true' ? i : -1)).filter((i) => i >= 0), small: s.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).length,
+    chain: document.querySelectorAll('[data-yk-row]').length, pill: document.querySelector('.yk-pill').textContent.trim() }; })()`;
+  const tapSlot = (i) => evalJs(ws, `(() => { const b = ${SLOTS}[${i}]; if (!b) return false; b.click(); return true; })()`);
+  let st = await evalJs(ws, ST);
+  check('changebyone slots: four slots, each a button of at least 44 x 44', st.n === 4 && st.buttons && st.small === 0, JSON.stringify(st));
+  check('changebyone slots: an empty row shows the last word as a ghost, not as text', st.ghost === start.toUpperCase() && (await cboTypedText(ws)) === '', `${st.ghost} / "${await cboTypedText(ws)}"`);
+  await tapSlot(1); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: tapping slot 2 fills the row with the last word and picks that slot', (await cboTypedText(ws)) === start.toUpperCase() && JSON.stringify(st.picked) === '[1]', `${await cboTypedText(ws)} ${JSON.stringify(st.picked)}`);
+  check('changebyone slots: no ghost while the row is filled', st.ghost === '', st.ghost);
+  const other = start[1] === 'x' ? 'Z' : 'X';
+  await evalJs(ws, KEY_PD(other)); await sleep(150);
+  const want = (start.slice(0, 1) + other + start.slice(2)).toUpperCase();
+  st = await evalJs(ws, ST);
+  check('changebyone slots: the next letter replaces only the picked slot', (await cboTypedText(ws)) === want, await cboTypedText(ws));
+  check('changebyone slots: nothing is submitted by itself', st.chain === 1 && st.pill === '0 of 10 moves', JSON.stringify(st));
+  await tapSlot(2); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: another slot starts again from the last word with that slot picked', (await cboTypedText(ws)) === start.toUpperCase() && JSON.stringify(st.picked) === '[2]', `${await cboTypedText(ws)} ${JSON.stringify(st.picked)}`);
+  await tapSlot(2); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: tapping the picked slot again cancels to the empty row', (await cboTypedText(ws)) === '' && st.picked.length === 0 && st.ghost === start.toUpperCase(), JSON.stringify(st));
+  await tapSlot(0); await sleep(100);
+  await evalJs(ws, KEY_PD('⌫')); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: ⌫ after picking a slot cancels to the empty row', (await cboTypedText(ws)) === '' && st.picked.length === 0, JSON.stringify(st));
+  // A real one-letter step: slot, real key, then a real Enter with the slot focused.
+  const step = CBO_WORDS()['4'].find((w) => w !== start && [...w].filter((c, i) => c !== start[i]).length === 1);
+  const p = [...step].findIndex((c, i) => c !== start[i]);
+  await tapSlot(p); await sleep(100);
+  await evalJs(ws, KEY_DOWN(step[p])); await sleep(100);
+  check('changebyone slots: a real key replaces the picked slot', (await cboTypedText(ws)) === step.toUpperCase(), `${await cboTypedText(ws)} / ${step}`);
+  await evalJs(ws, `${SLOTS}[${p}].focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: Enter with a slot focused submits the step', st.chain === 2 && st.pill === '1 of 10 moves' && (await cboTypedText(ws)) === '', JSON.stringify(st));
+  check('changebyone slots: the ghost now shows the new last word', st.ghost === step.toUpperCase() && st.picked.length === 0, st.ghost);
+  await pageHealthy(ws, 'changebyone slots');
+  // Seven slots on a small phone: still 44 x 44 and inside the screen.
+  await evalJs(ws, cboChip(7)); await sleep(300);
+  st = await evalJs(ws, ST);
+  check('changebyone slots 7: seven slot buttons of at least 44 x 44 at 360 px', st.n === 7 && st.small === 0, JSON.stringify(st));
+  check('changebyone slots 7: the row fits the screen', await evalJs(ws, `(() => { const r = document.querySelector('[data-yk-typed]').getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; })()`));
+  await tapSlot(6); await sleep(150);
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]'); return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('changebyone slots 7: typed row above the deck at 360 x 640 after a slot tap', geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await pageHealthy(ws, 'changebyone slots 7');
+}
+
 async function changebyoneWeb(ws) {
   await clearStorage(ws);
   await nav(ws, '/changebyone/play');
@@ -3099,6 +3158,7 @@ async function main() {
     if (!ONLY || ONLY === 'lettermix' || ONLY === 'lmnarrow') await lettermixNarrow(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneShare(ws);
+    if (!ONLY || ONLY === 'changebyone' || ONLY === 'cboslots') await changebyoneSlots(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolShare(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);

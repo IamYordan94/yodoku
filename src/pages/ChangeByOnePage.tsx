@@ -39,7 +39,7 @@ const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
 const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
   'You get a start word and a target word of the same length. Change one letter at a time, and every step must be a real English word. Example: CAT, COT, DOT, DOG.',
-  'Type each new word with your keys and press Enter. Reach the target in as few moves as you can. Go past the move limit and the ladder resets to the start.',
+  'Type each new word with your keys, or tap one letter of your last word and then its new letter. Press Enter to play it. Reach the target in as few moves as you can. Go past the move limit and the ladder resets to the start.',
   'Stuck? Press Hint: each press reveals a little more about the next best step. In your ladder, the lime letter is the one you changed. Start over puts the ladder back to its first word.',
 ];
 
@@ -49,10 +49,12 @@ const HELP_STARS = [
   { label: 'More', value: '1 star' },
 ];
 
-/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here). */
+/** Enter and Space belong to a focused button, link or the like. Letters and Backspace always go to the game (no text boxes here).
+ *  Enter on a typed-row slot is the game's (it submits), so a tapped slot never swallows it. */
 const yieldsToControl = (e: KeyboardEvent) =>
   (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
-  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]')
+  && !(e.key === 'Enter' && e.target.closest('[data-yk-cslot]'));
 
 /** Loading and error states sit in a padded box with a way back (no layout header in the app). */
 function State({ children }: { children: ReactNode }) {
@@ -93,6 +95,8 @@ function ChangeByOneGame() {
   const [gameState, setGameState] = useState<CboDailyState | null>(null);
   const [activeLength, setActiveLength] = useState<number>(4);
   const [input, setInput] = useState('');
+  // The slot picked by a tap: the row then holds the last word and a letter replaces only this slot.
+  const [picked, setPicked] = useState<number | null>(null);
   const [hintText, setHintText] = useState<string | null>(null);
   const [hintsUsed, setHintsUsed] = useState<Record<number, number>>(() => {
     try {
@@ -151,6 +155,7 @@ function ChangeByOneGame() {
   useEffect(() => {
     setHintText(null);
     setInput('');
+    setPicked(null);
   }, [activeLength]);
 
   // Winning the 4-letter ladder counts the game as done for that day (a past day marks that day).
@@ -159,13 +164,27 @@ function ChangeByOneGame() {
     if (fourWon) markDone('changebyone', dateStr);
   }, [fourWon, dateStr]);
 
+  // With a slot picked, ⌫ cancels back to the empty row; otherwise it drops the last letter.
   const backspace = useCallback(() => {
+    if (picked !== null) { setPicked(null); setInput(''); return; }
     setInput(prev => prev.slice(0, -1));
-  }, []);
+  }, [picked]);
 
   const typeLetter = useCallback((letter: string) => {
+    if (picked !== null) {
+      setInput(prev => prev.slice(0, picked) + letter + prev.slice(picked + 1));
+      return;
+    }
     setInput(prev => prev.length < activeLength ? prev + letter : prev);
-  }, [activeLength]);
+  }, [activeLength, picked]);
+
+  // Tap a slot: the row becomes the last word with that slot picked. Another slot starts
+  // again from the last word (only one letter may change); the same slot again cancels.
+  const tapSlot = useCallback((i: number, lastWord: string) => {
+    if (picked === i) { setPicked(null); setInput(''); return; }
+    setPicked(i);
+    setInput(lastWord);
+  }, [picked]);
 
   const submit = useCallback(() => {
     if (!gameState || !activePuzzle || activePuzzle.status === 'won') return;
@@ -176,6 +195,7 @@ function ChangeByOneGame() {
     saveCboState(newState);
     const after = newState.puzzles.find(p => p.length === activeLength);
     setInput('');
+    setPicked(null);
     setHintText(null);
     if (after?.status === 'won') {
       playSound('win');
@@ -193,6 +213,7 @@ function ChangeByOneGame() {
     setGameState(newState);
     saveCboState(newState);
     setInput('');
+    setPicked(null);
     setHintText(null);
     setPanelClosed(false);
     setHintsUsed(prev => ({ ...prev, [activeLength]: 0 }));
@@ -413,14 +434,26 @@ function ChangeByOneGame() {
             <p className="yk-cnote">Ladder solved.</p>
           ) : (
             <div className="yk-ctyped" data-yk-typed ref={typedRef} aria-label="Your word">
-              {Array.from({ length: activeLength }).map((_, i) => (
-                <span
-                  key={i}
-                  className={`yk-cslot${i < input.length ? ' is-filled' : ''}${i === input.length ? ' is-cursor' : ''}`}
-                >
-                  {input[i]?.toUpperCase() ?? ''}
-                </span>
-              ))}
+              {Array.from({ length: activeLength }).map((_, i) => {
+                const last = activePuzzle.currentWord;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    data-yk-cslot
+                    // The last word, drawn faintly by CSS while nothing is typed (kept out of the row's text).
+                    data-ghost={input === '' ? last[i]?.toUpperCase() : undefined}
+                    className={`yk-cslot${i < input.length ? ' is-filled' : ''}${picked === null && i === input.length ? ' is-cursor' : ''}${picked === i ? ' is-picked' : ''}`}
+                    aria-pressed={picked === i}
+                    aria-label={`Change letter ${i + 1}`}
+                    // A mouse click must not leave focus here, or typing would stop working.
+                    onMouseDown={keep}
+                    onClick={() => tapSlot(i, last)}
+                  >
+                    {input[i]?.toUpperCase() ?? ''}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

@@ -82,7 +82,7 @@
 .yk-ctyped {
   display: flex;
   justify-content: center;
-  gap: 4px;
+  gap: 3px; /* seven 44 px slots fit a 360 px screen */
 }
 .yk-ccell,
 .yk-cslot {
@@ -114,6 +114,23 @@
 .yk-cslot.is-cursor {
   background: #f6f3ec;
   border-style: dashed;
+}
+/* Every slot is a button: tap one to change just that letter of the last word. */
+.yk-cslot {
+  min-width: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+/* The last word, faint, while nothing is typed. */
+.yk-cslot[data-ghost]::before {
+  content: attr(data-ghost);
+  color: #c9c5ba;
+}
+.yk-cslot.is-picked {
+  background: #141414;
+  color: #d9f24b;
+  box-shadow: none;
+  transform: translate(2px, 2px);
 }
 .yk-cnote {
   margin: 4px 0 0;
