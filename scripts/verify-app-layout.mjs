@@ -607,6 +607,49 @@ async function quizAnswerAll(ws, from = 1) {
   }
 }
 
+/** Keyboard only: A-D or 1-4 pick, Enter goes on; same guards as the other games; a held key skips nothing. */
+async function quizKeys(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['quiz'])); true`);
+  await nav(ws, '/quiz/play');
+  const Q = async () => (await evalJs(ws, QZ_STATUS)).trim();
+  const PICKED = `[...document.querySelectorAll('[data-yk-deck] [data-yk-opt]')].map((b, i) => (/is-right|is-wrong/.test(b.className) ? i : -1)).filter((i) => i >= 0)`;
+  check('quiz keys: starts on Question 1 of 10', (await Q()) === 'Question 1 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('Enter')); await sleep(200);
+  check('quiz keys: Enter before an answer does nothing', (await Q()) === 'Question 1 of 10' && (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, KEY_DOWN('a', { ctrlKey: true })); await sleep(200);
+  check('quiz keys: Ctrl+A picks nothing', (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, KEY_DOWN('b')); await sleep(200);
+  check('quiz keys: B picks the second answer', JSON.stringify(await evalJs(ws, PICKED)) === '[1]', JSON.stringify(await evalJs(ws, PICKED)));
+  await evalJs(ws, KEY_DOWN('c')); await sleep(200);
+  check('quiz keys: a second letter cannot change the answer', JSON.stringify(await evalJs(ws, PICKED)) === '[1]');
+  await evalJs(ws, KEY_DOWN('Enter', { repeat: true })); await sleep(200);
+  check('quiz keys: a held-down Enter (repeat) does not move on', (await Q()) === 'Question 1 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('Enter')); await sleep(300);
+  check('quiz keys: Enter goes on to Question 2', (await Q()) === 'Question 2 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('3', { repeat: true })); await sleep(200);
+  check('quiz keys: a held-down number picks nothing', (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, `document.querySelector('[data-yk-help]').click(); true`); await sleep(400);
+  await evalJs(ws, KEY_DOWN('a')); await sleep(200);
+  check('quiz keys: keys ignored while a sheet is open', (await evalJs(ws, PICKED)).length === 0);
+  await pressEscape(ws);
+  await evalJs(ws, KEY_DOWN('3')); await sleep(200);
+  check('quiz keys: 3 picks the third answer', JSON.stringify(await evalJs(ws, PICKED)) === '[2]', JSON.stringify(await evalJs(ws, PICKED)));
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('quiz keys: Enter on the focused ? button opens help and does not move on', (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await Q()) === 'Question 2 of 10', await Q());
+  await pressEscape(ws);
+  await evalJs(ws, `document.activeElement && document.activeElement.blur(); true`);
+  for (let n = 2; n <= 10; n++) {
+    if (n > 2) { await evalJs(ws, KEY_DOWN('1')); await sleep(150); }
+    await evalJs(ws, KEY_DOWN('Enter')); await sleep(300);
+  }
+  check('quiz keys: Enter on the last question opens the result', await evalJs(ws, HAS('[data-yk-sheet="result"]')), await Q());
+  await pageHealthy(ws, 'quiz keys');
+}
+
 async function quizApp(ws) {
   await clearStorage(ws);
   await evalJs(ws, `localStorage.setItem('yodoku_quiz_streak', ${JSON.stringify(QZ_SEED)}); true`);
@@ -3266,6 +3309,7 @@ async function main() {
     if (!ONLY || ONLY === 'fermi' || ONLY === 'fermirange') await fermiRange(ws);
     if (!ONLY || ONLY === 'quiz') await quizApp(ws);
     if (!ONLY || ONLY === 'quiz') await quizStates(ws);
+    if (!ONLY || ONLY === 'quiz' || ONLY === 'quizkeys') await quizKeys(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixApp(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixRestart(ws);
