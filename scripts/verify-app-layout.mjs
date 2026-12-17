@@ -416,6 +416,44 @@ const KEY_DOWN = (key, mods = {}) => `window.dispatchEvent(new KeyboardEvent('ke
 const CLICK_DECK = (label) => `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.click(); return true; })()`;
 const TYPED = `(document.querySelector('[data-yk-typed]') || {}).textContent || ''`;
 
+/** The strip says the band's own range in words: "Between A and B", or "More than" / "Less than" while a side is open. */
+async function fermiRange(ws) {
+  const UNIT = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
+  const num = (t) => { const m = t.trim().match(/^([\d.,e+-]+)(?: (thousand|million|billion|trillion))?$/); return m ? Number(m[1].replace(/,/g, '')) * (UNIT[m[2]] || 1) : NaN; };
+  const RANGE = `((document.querySelector('[data-yk-strip] [data-yk-range]') || {}).textContent || '').trim()`;
+  const STRIP_H = `(document.querySelector('[data-yk-strip]') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height`;
+  const GEO = `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]'); return t && d ? { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top } : null; })()`;
+  const guess = async (digits) => { for (const ch of digits) await evalJs(ws, KEY_DOWN(ch)); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500); };
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['fermi'])); true`);
+  await nav(ws, '/fermi/play');
+  check('fermi range: no range line before any guess', (await evalJs(ws, RANGE)) === '');
+  await guess('0.001');
+  let r = await evalJs(ws, RANGE);
+  const row = await evalJs(ws, `(document.querySelector('[data-yk-board] [data-yk-guess]') || {}).textContent || ''`);
+  check('fermi range: a guess far too low says "More than ..."', /Higher/.test(row) ? /^More than /.test(r) || /^Between /.test(r) : /^Less than /.test(r) || /^Between /.test(r), `${r} / ${row}`);
+  await guess('3');
+  r = await evalJs(ws, RANGE);
+  const rows = await evalJs(ws, `[...document.querySelectorAll('[data-yk-board] [data-yk-guess]')].map((g) => g.textContent)`);
+  const m = r.match(/^Between (.+) and (.+)$/) || r.match(/^(More) than (.+)$/) || r.match(/^(Less) than (.+)$/);
+  check('fermi range: the line reads Between / More than / Less than', !!m, r);
+  if (m && /^Between/.test(r)) {
+    const lo = num(m[1]), hi = num(m[2]);
+    check('fermi range: low is below high', lo < hi, `${lo} ${hi}`);
+    const last = rows[rows.length - 1];
+    check('fermi range: the range agrees with the last guess (3)', /Higher/.test(last) ? lo >= 3 * 0.9 : hi <= 3 * 1.1, `${r} / ${last}`);
+  }
+  const h = await evalJs(ws, STRIP_H);
+  check('fermi range: strip still 36 px or less with a short range', h <= 36, String(h));
+  const geo = await evalJs(ws, GEO);
+  check('fermi range: typed number above the deck at 360 x 640', !!geo && geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await pageHealthy(ws, 'fermi range');
+  for (const g of ['5', '7', '9', '11']) { if (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) break; await guess(g); }
+  check('fermi range: game over (set-up)', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+  check('fermi range: no range line when the game is over', (await evalJs(ws, RANGE)) === '', await evalJs(ws, RANGE));
+}
+
 async function fermiApp(ws) {
   await clearStorage(ws);
   await nav(ws, '/fermi/play');
@@ -3189,6 +3227,7 @@ async function main() {
     console.log('── app pass');
     if (!ONLY || ONLY === 'orderle') await orderleApp(ws);
     if (!ONLY || ONLY === 'fermi') await fermiApp(ws);
+    if (!ONLY || ONLY === 'fermi' || ONLY === 'fermirange') await fermiRange(ws);
     if (!ONLY || ONLY === 'quiz') await quizApp(ws);
     if (!ONLY || ONLY === 'quiz') await quizStates(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixApp(ws);
