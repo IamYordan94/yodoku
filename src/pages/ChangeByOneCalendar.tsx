@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getTodayCboDateStr } from '../utils/cbo-dailyChallenge';
 import { loadCboState } from '../utils/cbo-gameState';
-import { showsPlusHint } from '../utils/monetization';
-import { PlusSheet } from '../components/PlusLocked';
+import { isDayLocked } from '../utils/monetization';
+import { LockSheet } from '../components/LockSheet';
 import { useFullActive } from '../utils/full/useFull';
 
 const FIRST_PUZZLE_DATE = '2026-03-01';
@@ -78,7 +78,7 @@ export default function ChangeByOneCalendar() {
     const available = isDateAvailable(day);
     const isToday = dateStr === todayStr;
     const status = available ? getStatus(dateStr) : 'available';
-    const locked = available && showsPlusHint(dateStr);
+    const locked = available && isDayLocked(dateStr);
 
     days.push(
       <div key={day} className="aspect-square">
@@ -87,7 +87,7 @@ export default function ChangeByOneCalendar() {
             <button
               type="button"
               onClick={() => setLockOpen(true)}
-              title="Yodoku+ archive — tap to unlock"
+              title="Locked day — tap for details"
               className="w-full h-full flex items-center justify-center rounded text-sm font-semibold transition-colors"
               style={{
                 border: '1px solid var(--cbo-border-dark)',
@@ -146,7 +146,7 @@ export default function ChangeByOneCalendar() {
 
   return (
     <div className="space-y-6">
-      <PlusSheet open={lockOpen} onClose={() => setLockOpen(false)} context="Change by One" />
+      <LockSheet open={lockOpen} onClose={() => setLockOpen(false)} context="Change by One" />
       <div className="flex items-center justify-between flex-wrap gap-y-2">
         <h2
           className="text-xl font-semibold"

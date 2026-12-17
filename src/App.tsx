@@ -14,8 +14,6 @@ import NativeShell from './components/NativeShell';
 import { ToastHost } from './components/Toast';
 import { AdConsentBanner } from './components/AdConsent';
 import { isNativeApp } from './utils/platform';
-import { PAID_ENABLED } from './utils/monetization';
-import { refreshPass } from './utils/plusPass';
 import { recordToday } from './utils/playLog';
 
 // Lazy-loaded game pages for code splitting
@@ -65,7 +63,6 @@ const SevenLettersPage = lazy(() => import('./pages/SevenLettersPage'));
 const SevenArchive = lazy(() => import('./pages/SevenArchive'));
 const SevenLettersAbout = lazy(() => import('./pages/SevenLettersAbout'));
 
-const PlusPage = lazy(() => import('./pages/PlusPage'));
 
 const GAME_TITLES: Record<string, string> = {
   '/': 'Yodoku — Daily Word Games',
@@ -76,7 +73,6 @@ const GAME_TITLES: Record<string, string> = {
   '/fermi': 'FERMI — Yodoku',
   '/quiz': 'Quiz Master — Yodoku',
   '/seven': '7 Letters — Yodoku',
-  '/plus': 'Yodoku+ — Yodoku',
   '/settings': 'Settings — Yodoku',
   '/stats': 'Statistics — Yodoku',
 };
@@ -117,15 +113,6 @@ function ExternalLinks() {
   return null;
 }
 
-// Yodoku+: checks the buyer's stored pass again now and then (a refund ends it).
-// Does nothing while selling is switched off.
-function PlusRefresh() {
-  useEffect(() => {
-    void refreshPass();
-  }, []);
-  return null;
-}
-
 // The streak and the statistics are counted from a list of played days
 // (utils/playLog.ts). Today's line is written whenever the player moves to
 // another screen and when the app or the tab goes into the background, so no
@@ -149,23 +136,14 @@ function PlayLogKeeper() {
   return null;
 }
 
-// A buyer comes back from Stripe on /plus?pass=…. That pass is their purchase,
-// so it is not sent along with the page count.
-function hidePass<T extends { url: string }>(event: T): T {
-  return event.url.includes('pass=')
-    ? { ...event, url: event.url.replace(/([?#&]pass=)[^&#]*/g, '$1hidden') }
-    : event;
-}
-
 function App() {
   return (
     <ErrorBoundary>
     <BrowserRouter>
       {/* Visit counts come from the web server, so the app has none. */}
-      {!isNativeApp() && <Analytics beforeSend={hidePass} />}
+      {!isNativeApp() && <Analytics />}
       <RouteTitle />
       <ExternalLinks />
-      <PlusRefresh />
       <PlayLogKeeper />
       <NativeShell />
       <ToastHost />
@@ -178,7 +156,7 @@ function App() {
           <Route path="terms" element={<Terms />} />
           <Route path="settings" element={<Settings />} />
           <Route path="stats" element={<Stats />} />
-          <Route path="plus" element={PAID_ENABLED ? <PlusPage /> : <Navigate to="/" replace />} />
+          <Route path="plus" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/lettermix">
           <Route index element={<LetterMixHome />} />

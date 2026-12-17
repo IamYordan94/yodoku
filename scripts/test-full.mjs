@@ -5,7 +5,7 @@ import {
   FULL_KEY, FULL_MISSES_KEY, FULL_PRODUCT_ID, FULL_MISS_DAYS, FULL_CHANGE_EVENT,
   hasFull, applyOwnAnswer,
 } from '../src/utils/fullCore.ts';
-import { isLockedDay } from '../src/utils/plusCore.ts';
+import { isLockedDay } from '../src/utils/lockCore.ts';
 import { createFullService } from '../src/utils/full/fullServiceCore.ts';
 import { ownedFromPlayPurchases, PLAY_PURCHASED, PLAY_PENDING } from '../src/utils/full/playPurchases.ts';
 import { TEST_PUBLISHER, isTestId, appIdIn, adUnitIn, adIdsVerdict } from './admob-ids.mjs';
@@ -131,18 +131,18 @@ console.log('ownership (owned, unknown, refund after 3 days, reset, broken stora
 
 // ------------------------------------------------------------ the lock
 const today = '2026-12-15';
-const appVisitor = { paid: false, native: true, plus: false, full: false };
+const appVisitor = { native: true, full: false };
 assert(isLockedDay('2026-12-07', today, appVisitor), 'app: 8 days back is not locked');
 assert(!isLockedDay('2026-12-08', today, appVisitor), 'app: 7 days back is locked');
 assert(!isLockedDay('2026-12-15', today, appVisitor), 'app: today is locked');
 assert(!isLockedDay('2026-12-07', today, { ...appVisitor, full: true }), 'app: an owner of Full is locked');
-assert(isLockedDay('2026-12-07', today, { ...appVisitor, paid: true }), 'app: paid flag changes the app lock');
-// the website keeps its rule
-assert(!isLockedDay('2026-12-01', today, { paid: false, native: false, plus: false, full: true }), 'web: locked while selling is off');
-assert(!isLockedDay('2026-12-01', today, { paid: false, native: false, plus: false, full: false }), 'web: locked while selling is off (no Full)');
-assert(isLockedDay('2026-12-01', today, { paid: true, native: false, plus: false, full: false }), 'web: not locked for a visitor');
-assert(!isLockedDay('2026-12-01', today, { paid: true, native: false, plus: true, full: false }), 'web: locked for a Yodoku+ buyer');
-assert(isLockedDay('2026-12-01', today, { paid: true, native: false, plus: false, full: true }), 'web: Full opened the website');
+// the website: today only (decided 2026-12-17), Full on this browser changes nothing
+const webVisitor = { native: false, full: false };
+assert(!isLockedDay('2026-12-15', today, webVisitor), 'web: today is locked');
+assert(isLockedDay('2026-12-14', today, webVisitor), 'web: yesterday is open');
+assert(isLockedDay('2026-12-01', today, webVisitor), 'web: two weeks back is open');
+assert(isLockedDay('2026-12-14', today, { ...webVisitor, full: true }), 'web: Full opened a past day on the website');
+assert(!isLockedDay('2026-12-16', today, webVisitor), 'web: a day still to come counts as locked');
 console.log('lock in the app and on the web: ok');
 
 // ------------------------------------------------------------ the Full service

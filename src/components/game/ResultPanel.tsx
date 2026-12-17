@@ -19,6 +19,7 @@ import { getTodayDateStr } from '../../utils/dailySeed';
 import { pushOverlay } from '../../utils/overlayStack';
 import { adAtBreak } from '../../utils/full/adsService';
 import { isNativeApp } from '../../utils/platform';
+import { AfterGameApp } from '../GetTheApp';
 
 export type ResultSummary = {
   game: GameId;
@@ -224,6 +225,8 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
             Today
           </Link>
         </div>
+        {/* Website only, once the app is public (APP_ON_PLAY in utils/appLink.ts). */}
+        {!isNativeApp() && <AfterGameApp />}
       </div>
       {/* Inside the sheet, so its buttons are part of the dialog for Tab. */}
       <ShareCardModal

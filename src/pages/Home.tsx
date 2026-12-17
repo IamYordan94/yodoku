@@ -13,7 +13,7 @@ import { getTodayProgress } from '../utils/dailyProgress';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { recordToday } from '../utils/playLog';
 import { currentStreak } from '../utils/playLogCore';
-import { PAID_ENABLED } from '../utils/monetization';
+import { AppBand } from '../components/GetTheApp';
 import { isNativeApp } from '../utils/platform';
 
 type GameCardProps = {
@@ -265,7 +265,7 @@ export default function Home() {
     }
   };
 
-  // Deep link: /#games scrolls straight to the games grid (used by the "Keep playing free" button on /plus).
+  // Deep link: /#games scrolls straight to the games grid.
   const location = useLocation();
   useEffect(() => {
     if (location.hash !== '#games') return;
@@ -329,25 +329,6 @@ export default function Home() {
                 <circle cx="8" cy="17" r="2.6" />
               </svg>
             </Link>
-          {PAID_ENABLED && (
-            <Link
-              to="/plus"
-              style={{
-                background: 'linear-gradient(180deg,#2a2d38,#1E2028)',
-                color: 'var(--yodoku-lime)',
-                border: '2px solid var(--yodoku-lime)',
-                borderRadius: '999px',
-                padding: '5px 13px',
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: '11px',
-                fontWeight: 800,
-                letterSpacing: '0.08em',
-                textDecoration: 'none',
-              }}
-            >
-              YODOKU+ ✦
-            </Link>
-          )}
           </div>
         </div>
         <p
@@ -476,6 +457,9 @@ export default function Home() {
 
       {/* Install prompt */}
       <InstallSticker />
+
+      {/* Website only: past days live in the Yodoku app */}
+      {!native && <AppBand />}
 
       {/* Games section - its own band, clearly separated from the info blocks above */}
       <section id="games" style={{ marginTop: '40px', scrollMarginTop: '14px' }}>

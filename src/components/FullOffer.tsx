@@ -1,6 +1,6 @@
 // FullOffer.tsx — the one block that sells Yodoku Full in the app: what it gives,
 // the price button, "Restore purchase" and what the store answered. Used by the
-// lock card (ArchiveGate), the unlock sheet (PlusLocked), Past and Settings.
+// lock card (ArchiveGate), the lock sheet (LockSheet), Past and Settings.
 // The price is always Google Play's own text (useFullPrice); never an amount written here.
 
 import { useRef, useState } from 'react';
