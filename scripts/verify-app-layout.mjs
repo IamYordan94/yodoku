@@ -921,6 +921,42 @@ async function lettermixHard(ws) {
   await pageHealthy(ws, 'lettermix emptied group');
 }
 
+/** Narrow phones: seven tile columns from 360 px up, the action row as before, wide screens untouched. */
+async function lettermixNarrow(ws) {
+  const { byLevel } = todayLetterMix();
+  const big = bigHardLetterMix();
+  const VOW = (p) => [...p.scrambledLetters].filter((ch) => LM_VOWELS.has(ch)).length;
+  const bestRows = (p, cols) => { const v = VOW(p), c = p.scrambledLetters.length - v; let best = Infinity;
+    for (let a = 1; a < cols; a++) best = Math.min(best, Math.max(Math.ceil(v / a), Math.ceil(c / (cols - a)))); return best; };
+  const STATE = `(() => { const tracks = (k) => getComputedStyle(document.querySelector('[data-yk-group="' + k + '"] .yk-lgroup__tiles')).gridTemplateColumns.split(' ').length;
+    const g = document.querySelector('.yk-ltiles'); const rows = new Set([...document.querySelectorAll('[data-yk-letter]')].map((b) => b.offsetTop)).size;
+    const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); const a = document.querySelector('[data-yk-deck] .yk-actions').getBoundingClientRect();
+    const t = document.querySelector('[data-yk-typed]').getBoundingClientRect();
+    return { cols: tracks('vowels') + tracks('consonants'), rows, hidden: g.scrollHeight > g.clientHeight + 4, more: !!document.querySelector('[data-yk-more]'),
+      actLeft: Math.round(a.left - d.left), actRight: Math.round(d.right - a.right), deckTop: Math.round(d.top), typedBottom: t.bottom, deckTopExact: d.top }; })()`;
+  for (const [vp, label, cols] of [[{ width: 360, height: 712 }, '360 x 712', 7], [{ width: 384, height: 760 }, '384 x 760', 7], [{ width: 411, height: 891 }, '411 x 891', 7], [PHONE, '360 x 640', 7]]) {
+    await setViewport(ws, vp);
+    for (const [p, lvl] of [[byLevel.easy, 'easy'], [big, 'hard']]) {
+      await clearStorage(ws);
+      await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+      await nav(ws, lvl === 'easy' ? '/lettermix/play' : `/lettermix/play/${p.date}/hard`);
+      const st = await evalJs(ws, STATE);
+      const want = bestRows(p, cols);
+      check(`lettermix narrow ${label} ${lvl}: ${cols} tile columns in all`, st.cols === cols, JSON.stringify(st));
+      check(`lettermix narrow ${label} ${lvl}: ${want} rows (the fewest ${cols} columns allow)`, st.rows === want, `${st.rows} rows`);
+      if (label === '360 x 712' && lvl === 'easy' && want <= 3) check('lettermix narrow 360 x 712 easy: nothing hidden, no More letters cue', !st.hidden && !st.more, JSON.stringify(st));
+      check(`lettermix narrow ${label} ${lvl}: Hint / ⌫ / Submit row keeps its 16 px sides`, st.actLeft === 16 && st.actRight === 16, JSON.stringify(st));
+      await lmSplitChecks(ws, `lettermix narrow ${label} ${lvl}`, p.scrambledLetters);
+      for (const ch of p.solutionWords[0].slice(0, 3)) await evalJs(ws, KEY_DOWN(ch));
+      await sleep(300);
+      const after = await evalJs(ws, STATE);
+      check(`lettermix narrow ${label} ${lvl}: no jump while typing, typed word above the deck`, after.deckTop === st.deckTop && after.typedBottom <= after.deckTopExact + 0.5, JSON.stringify([st.deckTop, after.deckTop, after.typedBottom]));
+      await pageHealthy(ws, `lettermix narrow ${label} ${lvl}`);
+    }
+  }
+  await setViewport(ws, PHONE);
+}
+
 async function lettermixWeb(ws) {
   const easy = todayLetterMix().byLevel.easy;
   await clearStorage(ws);
@@ -3060,6 +3096,7 @@ async function main() {
     if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixRestart(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixShare(ws);
+    if (!ONLY || ONLY === 'lettermix' || ONLY === 'lmnarrow') await lettermixNarrow(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneShare(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);

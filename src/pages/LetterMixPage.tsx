@@ -54,16 +54,18 @@ const HELP_STARS = [
 
 /** The deck splits the letters into these and the rest (Y counts as a consonant). */
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
-// Sizes from LetterMixPage.css: a tile is at least 44 x 44 with 6 px between tiles, and
-// the two groups take 18 px of width between them (gap, divider line and its padding).
-const TILE = 44, GAP = 6, SIDE_GAP = 18;
+// A tile is at least 44 x 44. The gap between tiles and the room between the two groups
+// (gap, 2 px divider line and its padding) are read from LetterMixPage.css (--yk-lgap,
+// --yk-lsep-gap, --yk-lsep-pad), which makes them smaller on narrow phones.
+const TILE = 44;
 type Split = { v: number; c: number };
 
 /** Vowels and Consonants sit side by side, so both are always in view. The columns that fit
  *  are shared out so the taller group is as short as it can be. Decided from the full string,
  *  so the columns stay put while tiles vanish. */
-function splitColumns(width: number, v: number, c: number): Split {
-  const cols = Math.max(2, Math.floor((width - SIDE_GAP + GAP) / (TILE + GAP)));
+function splitColumns(width: number, v: number, c: number, gap: number, sep: number): Split {
+  // cols tiles with a gap inside each group (cols - 2 gaps in all) plus the room between the groups.
+  const cols = Math.max(2, Math.floor((width - sep + 2 * gap) / (TILE + gap)));
   const rows = (n: number, k: number) => Math.ceil(n / k);
   let best: Split = { v: 1, c: cols - 1 };
   for (let a = 2; a < cols; a++) {
@@ -276,7 +278,11 @@ function LetterMixGame() {
     // Columns for the two letter groups, from the full string's counts and the width (less the 3 px shadow room).
     const wrap = grid.parentElement;
     if (wrap) {
-      const next = splitColumns(wrap.clientWidth - 3, Number(wrap.dataset.vowels), Number(wrap.dataset.consonants));
+      const css = getComputedStyle(wrap);
+      const px = (name: string, fallback: number) => parseFloat(css.getPropertyValue(name)) || fallback;
+      const gap = px('--yk-lgap', 6);
+      const sep = px('--yk-lsep-gap', 8) + px('--yk-lsep-pad', 8) + 2;
+      const next = splitColumns(wrap.clientWidth - 3, Number(wrap.dataset.vowels), Number(wrap.dataset.consonants), gap, sep);
       setSplit(prev => (prev.v === next.v && prev.c === next.c ? prev : next));
     }
     const game = grid.closest<HTMLElement>('.yk-game--app');
