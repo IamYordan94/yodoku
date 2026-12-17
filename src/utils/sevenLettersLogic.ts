@@ -7,7 +7,11 @@ export interface SevenLettersBoard {
   letters: string[];   // exactly 7 distinct lowercase letters
   center: string;      // one of letters
   words: string[];     // every valid word for this board
-  maxScore: number;
+  /** Accepted words that are not on the easy answer list: a bonus. They do not
+   * count toward maxScore, so the top rank never needs one, and they are never
+   * shown as "missed". */
+  rare?: string[];
+  maxScore: number;      // total of the easy words (every word but `rare`)
   tiers: {
     good: number;      // score cutoffs (35% / 60% / 80% of maxScore)
     great: number;
@@ -150,7 +154,8 @@ export function wordsToNextTier(
 ): { label: SevenTier; points: number; words: number } | null {
   const next = nextTier(score, tierCutoffs(board.maxScore));
   if (!next) return null;
-  const avg = board.words.length > 0 ? board.maxScore / board.words.length : 3;
+  const counted = board.words.length - (board.rare?.length ?? 0);
+  const avg = counted > 0 ? board.maxScore / counted : 3;
   const words = Math.max(1, Math.ceil(next.pointsAway / Math.max(avg, 1)));
   return { label: next.label, points: next.pointsAway, words };
 }

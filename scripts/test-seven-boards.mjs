@@ -6,15 +6,14 @@
 // Checks: sequential ids, every word in the curated universe
 // (english-common.txt minus answer-blocklist.txt), every word contains the center,
 // every word is formable from the board's letters, >=1 pangram per board, no
-// duplicate boards, and maxScore == a recomputed score.
-// Stats: words/board (min/median/max), maxScore range, and the share of boards a
-// player using only very common words (wordfreq zipf >= 4) can still reach
-// Good (15%) and Solid (30%) on. The last stat needs `uv` + wordfreq.
+// duplicate boards, "rare" lists exactly the words not on answer-easy.txt, and
+// maxScore == the easy words' recomputed score (rare words are a bonus).
+// Stats: words/board (min/median/max), maxScore range, easy words per board.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { loadEasy } from './lib/easy-words.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -50,6 +49,7 @@ function formable(word, letters) {
   return true;
 }
 
+const easy = loadEasy();
 const data = JSON.parse(readFileSync(BOARDS_PATH, 'utf-8'));
 const boards = data.boards;
 
@@ -77,8 +77,12 @@ for (let i = 0; i < boards.length; i++) {
   for (const w of universe) {
     assert(accepted.has(w) || !w.includes(b.center) || !formable(w, b.letters), `board ${b.id}: refuses the valid word "${w}"`);
   }
-  const rec = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
-  assert(rec === b.maxScore, `board ${b.id}: maxScore ${b.maxScore} != recomputed ${rec}`);
+  const rare = b.words.filter((w) => !easy.has(w));
+  assert(JSON.stringify(b.rare) === JSON.stringify(rare), `board ${b.id}: "rare" is not the list of non-easy words`);
+  const rec = b.words.filter((w) => easy.has(w)).reduce((s, w) => s + scoreWord(w, b.letters), 0);
+  assert(rec === b.maxScore, `board ${b.id}: maxScore ${b.maxScore} != easy words' total ${rec}`);
+  // A rank must never need more than every word gives: saved scores keep their rank.
+  assert(b.maxScore <= b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0), `board ${b.id}: maxScore above all words`);
   const key = [...b.letters].sort().join('') + '|' + b.center;
   assert(!keys.has(key), `duplicate board ${key}`);
   keys.add(key);
@@ -94,40 +98,8 @@ console.log(`maxScore: min ${ms[0]}, median ${median(ms)}, max ${ms[ms.length - 
 const pangramCount = boards.reduce((n, b) => n + b.words.filter((w) => isPangram(w, b.letters)).length, 0);
 console.log(`pangrams: ${pangramCount} total, every board has >=1`);
 
-// ── Common-words-only reachability (wordfreq zipf >= 4) ────────────────────
-const py = `
-import json, sys, math
-from wordfreq import zipf_frequency
-data = json.load(open(sys.argv[1], encoding='utf-8'))
-good = solid = 0
-shares = []
-for b in data['boards']:
-    letters = set(b['letters'])
-    def score(w):
-        pan = len(w) == 7 and set(w) == letters
-        base = 1 if len(w) == 3 else len(w)
-        return base + 7 if pan else base
-    common = sum(score(w) for w in b['words'] if zipf_frequency(w, 'en') >= 4)
-    g = math.ceil(b['maxScore'] * 0.15)
-    s = math.ceil(b['maxScore'] * 0.30)
-    good += 1 if common >= g else 0
-    solid += 1 if common >= s else 0
-    shares.append(common / b['maxScore'])
-n = len(data['boards'])
-print(json.dumps({"n": n, "good": good, "solid": solid,
-                  "avgShare": sum(shares) / n, "minShare": min(shares), "maxShare": max(shares)}))
-`;
-const pyRes = spawnSync('uv', ['run', '--with', 'wordfreq', 'python', '-', BOARDS_PATH], {
-  input: py, encoding: 'utf-8', timeout: 180000,
-});
-if (pyRes.status === 0 && pyRes.stdout.trim()) {
-  const r = JSON.parse(pyRes.stdout.trim());
-  const pct = (x) => `${((x / r.n) * 100).toFixed(1)}%`;
-  console.log(`common-words-only (zipf>=4): Good reachable on ${r.good}/${r.n} (${pct(r.good)}), Solid on ${r.solid}/${r.n} (${pct(r.solid)})`);
-  console.log(`common-word score share: avg ${(r.avgShare * 100).toFixed(0)}%, min ${(r.minShare * 100).toFixed(0)}%, max ${(r.maxShare * 100).toFixed(0)}%`);
-} else {
-  console.log('common-words-only reachability: SKIPPED (uv + wordfreq unavailable)');
-  console.log((pyRes.stderr || '').trim().split('\n').slice(-2).join(' | '));
-}
+// ── Easy words per board ───────────────────────────────────────────────────
+const ew = boards.map((b) => b.words.length - b.rare.length).sort((a, b) => a - b);
+console.log(`easy words/board (they make maxScore): min ${ew[0]}, median ${median(ew)}, max ${ew[ew.length - 1]}`);
 
 console.log('\nALL CHECKS PASSED');

@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { generateOne, loadPools, CONFIG } from './generateLetterMixPuzzles.js';
+import { generateOne, loadPools, loadEasyPools, poolFor, CONFIG } from './generateLetterMixPuzzles.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FILE = join(__dirname, '..', 'public', 'data', 'lettermix-puzzles.json');
@@ -38,6 +38,7 @@ const BANDS = Object.fromEntries(
 
 const puzzles = JSON.parse(fs.readFileSync(FILE, 'utf-8'));
 const pools = loadPools();
+const easyPools = loadEasyPools(pools);
 const curated = new Set(Object.values(pools).flat());
 
 let replaced = 0;
@@ -46,7 +47,8 @@ const out = [];
 
 for (const p of puzzles) {
   if (p.date >= FROM) {
-    const fresh = generateOne(p.date, p.level, pools);
+    // From EASY_FROM on the words come from the easy list (answer-easy.txt).
+    const fresh = generateOne(p.date, p.level, poolFor(p.date, p.level, pools, easyPools));
     if (!fresh) throw new Error(`generator produced nothing for ${p.date} ${p.level}`);
     const [count, minLen, maxLen] = BANDS[p.level];
     if (fresh.solutionWords.length !== count) throw new Error(`word count ${p.date} ${p.level}`);

@@ -24,7 +24,8 @@ function nextTier(score, cutoffs) {
 function wordsToNextTier(score, board) {
   const next = nextTier(score, tierCutoffs(board.maxScore));
   if (!next) return null;
-  const avg = board.words.length > 0 ? board.maxScore / board.words.length : 3;
+  const counted = board.words.length - (board.rare?.length ?? 0);
+  const avg = counted > 0 ? board.maxScore / counted : 3;
   const words = Math.max(1, Math.ceil(next.pointsAway / Math.max(avg, 1)));
   return { label: next.label, points: next.pointsAway, words };
 }
