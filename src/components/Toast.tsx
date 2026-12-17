@@ -13,7 +13,9 @@ let listener: Listener | null = null;
 
 /**
  * Show a short-lived toast. Safe to call from anywhere (no-op before mount).
- * With `to`, the toast is a link to that page and stays a little longer.
+ * With `to`, the toast is a link to that page and stays a little longer. It then
+ * sits over the title in the top bar: at the bottom it would cover the game's
+ * main button, and a player's next tap would open that page by accident.
  */
 export function showToast(message: string, options: { to?: string } = {}): void {
   listener?.({ message, to: options.to });
@@ -47,7 +49,9 @@ export function ToastHost() {
         position: 'fixed',
         left: '50%',
         transform: 'translateX(-50%)',
-        bottom: 'calc(env(safe-area-inset-bottom, 0px) + 26px)',
+        ...(to
+          ? { top: 'calc(env(safe-area-inset-top, 0px) + 14px)' }
+          : { bottom: 'calc(env(safe-area-inset-bottom, 0px) + 26px)' }),
         zIndex: 1400,
         pointerEvents: 'none',
       }}
@@ -57,16 +61,17 @@ export function ToastHost() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 360, damping: 24 }}
         style={{
-          background: 'var(--yodoku-ink, #141414)',
-          color: 'var(--yodoku-bg, #f6f3ec)',
+          background: to ? 'var(--yodoku-lime, #d9f24b)' : 'var(--yodoku-ink, #141414)',
+          color: to ? 'var(--yodoku-ink, #141414)' : 'var(--yodoku-bg, #f6f3ec)',
           border: '2.5px solid var(--yodoku-ink, #141414)',
           borderRadius: '10px',
           boxShadow: '5px 5px 0 rgba(20,20,20,0.35)',
           padding: to ? 0 : '10px 16px',
           fontFamily: "'JetBrains Mono', ui-monospace, monospace",
           fontWeight: 800,
-          fontSize: '12.5px',
-          letterSpacing: '0.05em',
+          fontSize: to ? '11.5px' : '12.5px',
+          letterSpacing: to ? '0.02em' : '0.05em',
+          whiteSpace: to ? 'nowrap' : undefined,
           textTransform: 'uppercase',
           textAlign: 'center',
           maxWidth: 'min(320px, calc(100vw - 40px))',
@@ -76,7 +81,7 @@ export function ToastHost() {
           <Link
             to={to}
             onClick={() => setToast(null)}
-            style={{ display: 'block', padding: '13px 18px', color: 'inherit', textDecoration: 'none', pointerEvents: 'auto' }}
+            style={{ display: 'block', padding: '14px 12px', color: 'inherit', textDecoration: 'none', pointerEvents: 'auto' }}
           >
             {message}
           </Link>

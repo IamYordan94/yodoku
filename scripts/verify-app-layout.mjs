@@ -2470,6 +2470,12 @@ async function moneyAdsApp(ws) {
   check('ads second break shows: one ad shown', countOf(c2, 'show') === 1, callNames(c2));
   check('ads second break shows: the next game opens once the ad has closed', !!t2 && t2.path === t2.want && !!closed && closed.at <= t2.at, JSON.stringify({ t2, closed }));
   check('ads second break shows: then the toast "No ads with Yodoku Full" appears', await evalJs(ws, FULL_TOAST));
+  await sleep(500); // the toast has settled
+  const covered = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-toast] a'); if (!t) return ['no toast'];
+    const r = t.getBoundingClientRect(); const out = r.left < 0 || r.right > innerWidth || r.top < 0 ? ['off the screen'] : [];
+    for (const b of document.querySelectorAll('button, a')) { if (b === t) continue; const q = b.getBoundingClientRect(); if (q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top) out.push(b.textContent.trim() || b.getAttribute('aria-label')); }
+    return out; })()`);
+  check('ads toast: on the screen and over no other button', covered.length === 0, covered.join(','));
   check('ads second break shows: the next ad is loaded after it closed', !!closed && c2.filter((c) => c.name === 'prepare' && c.at >= closed.at).length === 1, callNames(c2));
   const log2 = await adLog(ws);
   check('ads second break shows: 2 breaks and 1 ad counted', !!log2 && log2.breaks === 2 && log2.shown === 1 && log2.lastShownAt > 0, JSON.stringify(log2));
