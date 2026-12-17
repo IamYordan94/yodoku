@@ -184,9 +184,10 @@ export function shareSevenText(
     .sort()
     .map((w) => (isPangram(w, board) ? PANGRAM_EMOJI : WORD_EMOJI))
     .join('');
-  const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+  // Rare words are a bonus, so a score can pass the maximum: then only the score is shown.
+  const pct = maxScore > 0 ? Math.min(100, Math.round((score / maxScore) * 100)) : 0;
   const lines = [
-    `7 LETTERS ${label} ${score}/${maxScore} (${pct}%)`,
+    `7 LETTERS ${label} ${score > maxScore ? score : `${score}/${maxScore}`} (${pct}%)`,
     `${board.center.toUpperCase()} + ${board.letters.filter((l) => l !== board.center).map((l) => l.toUpperCase()).join(' ')}`,
   ];
   lines.push(grid.slice(0, 60));

@@ -75,6 +75,7 @@ console.log(`wordsToNextTier(0): ${w.words} words / ${w.points} pts to ${w.label
 
 // real board sanity from data
 import { readFileSync } from 'node:fs';
+import { shareSevenText } from '../src/utils/sevenLettersLogic.ts';
 const data = JSON.parse(readFileSync('public/data/seven-boards.json', 'utf8'));
 assert(Array.isArray(data.boards) && data.boards.length > 0, 'no seven boards');
 for (const b of data.boards.slice(0, 25)) {
@@ -84,5 +85,14 @@ for (const b of data.boards.slice(0, 25)) {
   assert(tierFor(0, cuts) === 'Beginner', `0 should be Beginner for board ${b.id}`);
 }
 console.log(`checked ${Math.min(25, data.boards.length)} real boards: Perfect at 100%, Beginner at 0`);
+
+// Rare words are a bonus: the shared result never reads "130/120 (108%)".
+{
+  const b = { id: 0, letters: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], center: 'a', words: [], maxScore: 120, tiers: tierCutoffs(120) };
+  const first = (score) => shareSevenText([], 'Perfect', score, 120, b).split('\n')[0];
+  assert(first(130) === '7 LETTERS Perfect 130 (100%)', `share above the maximum: ${first(130)}`);
+  assert(first(60) === '7 LETTERS Perfect 60/120 (50%)', `share below the maximum: ${first(60)}`);
+  console.log('share text: never above 100%');
+}
 
 console.log('\nALL CHECKS PASSED');
