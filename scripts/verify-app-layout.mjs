@@ -2551,6 +2551,30 @@ async function moneyAdsApp(ws) {
   await clearStorage(ws);
   await evalJs(ws, `${ALL_HELP_SEEN} true`);
 
+  // 9b. The panel's second button ("Practice another" here; "Try again", "Next
+  // level", "Play again" in other games) leaves the panel too: it is the break.
+  // Two quick taps: one break, one ad, and the new round starts once the ad has closed.
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s2nd = await finishOrderle(ws, 1);
+  const t2nd = await evalJs(ws, `(async () => {
+    const b = [...document.querySelectorAll('[data-yk-sheet="result"] button')].find((x) => x.textContent.trim() === 'Practice another');
+    if (!b) return null;
+    const t0 = performance.now();
+    b.click(); b.click();
+    while (document.querySelector('[data-yk-sheet="result"]') && performance.now() - t0 < 3000) await new Promise((r) => setTimeout(r, 10));
+    return { gone: !document.querySelector('[data-yk-sheet="result"]'), at: performance.now() };
+  })()`);
+  await sleep(300);
+  const c2nd = await adCalls(ws);
+  const closed2nd = c2nd.find((c) => c.name === 'closed');
+  const log2nd = await adLog(ws);
+  check('ads second button: "Practice another" on a game won on this visit is a break that shows the ad (two taps, one ad, one break)',
+    s2nd > 0 && countOf(c2nd, 'show') === 1 && !!log2nd && log2nd.breaks === 6 && log2nd.shown === 2, JSON.stringify({ s2nd, calls: callNames(c2nd), log2nd }));
+  check('ads second button: the practice round opens once the ad has closed',
+    !!t2nd && t2nd.gone && !!closed2nd && closed2nd.at <= t2nd.at, JSON.stringify({ t2nd, closed2nd }));
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+
   // 10. The consent question fails (offline): no ads at all this session.
   await evalJs(ws, `sessionStorage.setItem('__adsConsent', 'fail'); localStorage.setItem('yodoku_ad_log', JSON.stringify({ day: '${today}', breaks: 1, shown: 0, lastShownAt: 0 })); true`);
   const s9 = await finishOrderle(ws, 0);

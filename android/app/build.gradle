@@ -21,8 +21,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Google Play refuses a number it has seen before: add 1 for every upload.
-        versionCode 5
-        versionName "1.4"
+        versionCode 7
+        versionName "1.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [admobAppId: (project.findProperty('ADMOB_APP_ID') ?: admobTestAppId)]
         aaptOptions {

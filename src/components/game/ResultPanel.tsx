@@ -90,7 +90,7 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
   const nextPath = next ? (isPast ? gamePath(next, date) : gamePath(next)) : null;
   const doneCount = GAME_ORDER.filter((id) => done.includes(id)).length;
 
-  // The break: the first of "Next game" or closing this panel, and only for a
+  // The break: the first of "Next game", the second button or closing this panel, and only for a
   // game the player finished on this screen visit (finishBreak.ts), never for
   // one opened already finished or reopened with "See result".
   const navigate = useNavigate();
@@ -113,6 +113,19 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
     if (leaving.current) return;
     leaving.current = true;
     void takeBreak().then(() => navigate(nextPath));
+  };
+  // The second button ("Try again", "Next level", "Play again", "Practice
+  // another") leaves this panel too, so it is the same break: the new round
+  // starts once the ad (if one shows) is closed; a second tap meanwhile does nothing.
+  const acting = useRef(false);
+  const onSecondary = () => {
+    if (!secondary || acting.current) return;
+    acting.current = true;
+    const run = secondary.onClick;
+    void takeBreak().then(() => {
+      acting.current = false;
+      run();
+    });
   };
 
   const [shareOpen, setShareOpen] = useState(false);
@@ -207,7 +220,7 @@ export default function ResultPanel({ summary, date, onClose, shareCard, seconda
           </Link>
         )}
         {secondary && (
-          <button type="button" className="yk-btn" style={{ marginTop: 10 }} onClick={secondary.onClick}>
+          <button type="button" className="yk-btn" style={{ marginTop: 10 }} onClick={onSecondary}>
             {secondary.label}
           </button>
         )}
