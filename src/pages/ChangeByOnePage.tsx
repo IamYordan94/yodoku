@@ -445,7 +445,7 @@ function ChangeByOneGame() {
                     data-ghost={input === '' ? last[i]?.toUpperCase() : undefined}
                     className={`yk-cslot${i < input.length ? ' is-filled' : ''}${picked === null && i === input.length ? ' is-cursor' : ''}${picked === i ? ' is-picked' : ''}`}
                     aria-pressed={picked === i}
-                    aria-label={`Change letter ${i + 1}`}
+                    aria-label={`Letter ${i + 1}, ${(input === '' ? last[i] : input[i] ?? 'empty').toUpperCase()}`}
                     // A mouse click must not leave focus here, or typing would stop working.
                     onMouseDown={keep}
                     onClick={() => tapSlot(i, last)}

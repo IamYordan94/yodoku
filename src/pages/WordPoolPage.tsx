@@ -324,11 +324,11 @@ function WordPoolGame() {
               {lengths.map(({ len, left }) => (
                 <span
                   key={len}
-                  className={`yk-wlen${left === 0 ? ' is-done' : ''}${!isComplete && input.length === len ? ' is-lit' : ''}`}
+                  className={`yk-wlen${left === 0 ? ' is-done' : input.length === len ? ' is-lit' : ''}`}
                   data-yk-len={len}
                   data-left={left}
                   data-done={left === 0 ? '' : undefined}
-                  data-lit={!isComplete && input.length === len ? '' : undefined}
+                  data-lit={left > 0 && input.length === len ? '' : undefined}
                 >
                   {len} letters · {left === 0 ? 'done ✓' : `${left} left`}
                 </span>

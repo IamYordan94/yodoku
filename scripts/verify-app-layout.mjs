@@ -416,7 +416,7 @@ const KEY_DOWN = (key, mods = {}) => `window.dispatchEvent(new KeyboardEvent('ke
 const CLICK_DECK = (label) => `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.click(); return true; })()`;
 const TYPED = `(document.querySelector('[data-yk-typed]') || {}).textContent || ''`;
 
-/** The strip says the band's own range in words: "Between A and B", or "More than" / "Less than" while a side is open. */
+/** The strip says the band's own range in words: "Between A and B", or "A or more" / "B or less" while a side is open. */
 async function fermiRange(ws) {
   const UNIT = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
   const num = (t) => { const m = t.trim().match(/^([\d.,e+-]+)(?: (thousand|million|billion|trillion))?$/); return m ? Number(m[1].replace(/,/g, '')) * (UNIT[m[2]] || 1) : NaN; };
@@ -431,12 +431,12 @@ async function fermiRange(ws) {
   await guess('0.001');
   let r = await evalJs(ws, RANGE);
   const row = await evalJs(ws, `(document.querySelector('[data-yk-board] [data-yk-guess]') || {}).textContent || ''`);
-  check('fermi range: a guess far too low says "More than ..."', /Higher/.test(row) ? /^More than /.test(r) || /^Between /.test(r) : /^Less than /.test(r) || /^Between /.test(r), `${r} / ${row}`);
+  check('fermi range: a guess far too low says "... or more"', /Higher/.test(row) ? / or more$/.test(r) || /^Between /.test(r) : / or less$/.test(r) || /^Between /.test(r), `${r} / ${row}`);
   await guess('3');
   r = await evalJs(ws, RANGE);
   const rows = await evalJs(ws, `[...document.querySelectorAll('[data-yk-board] [data-yk-guess]')].map((g) => g.textContent)`);
-  const m = r.match(/^Between (.+) and (.+)$/) || r.match(/^(More) than (.+)$/) || r.match(/^(Less) than (.+)$/);
-  check('fermi range: the line reads Between / More than / Less than', !!m, r);
+  const m = r.match(/^Between (.+) and (.+)$/) || r.match(/^(.+) or (more|less)$/) || r.match(/^(About) (.+)$/);
+  check('fermi range: the line reads Between / or more / or less', !!m, r);
   if (m && /^Between/.test(r)) {
     const lo = num(m[1]), hi = num(m[2]);
     check('fermi range: low is below high', lo < hi, `${lo} ${hi}`);
@@ -1310,6 +1310,9 @@ async function changebyoneSlots(ws) {
   const tapSlot = (i) => evalJs(ws, `(() => { const b = ${SLOTS}[${i}]; if (!b) return false; b.click(); return true; })()`);
   let st = await evalJs(ws, ST);
   check('changebyone slots: four slots, each a button of at least 44 x 44', st.n === 4 && st.buttons && st.small === 0, JSON.stringify(st));
+  const NAMES = `${SLOTS}.map((b) => b.getAttribute('aria-label') || '').join('|')`;
+  const named = (w) => [...w.toUpperCase()].map((c, i) => `Letter ${i + 1}, ${c}`).join('|');
+  check('changebyone slots: a screen reader hears the letters of the last word', (await evalJs(ws, NAMES)) === named(start), await evalJs(ws, NAMES));
   check('changebyone slots: an empty row shows the last word as a ghost, not as text', st.ghost === start.toUpperCase() && (await cboTypedText(ws)) === '', `${st.ghost} / "${await cboTypedText(ws)}"`);
   await tapSlot(1); await sleep(150);
   st = await evalJs(ws, ST);
@@ -1320,6 +1323,7 @@ async function changebyoneSlots(ws) {
   const want = (start.slice(0, 1) + other + start.slice(2)).toUpperCase();
   st = await evalJs(ws, ST);
   check('changebyone slots: the next letter replaces only the picked slot', (await cboTypedText(ws)) === want, await cboTypedText(ws));
+  check('changebyone slots: a screen reader hears the changed letter', (await evalJs(ws, NAMES)) === named(want), await evalJs(ws, NAMES));
   check('changebyone slots: nothing is submitted by itself', st.chain === 1 && st.pill === '0 of 10 moves', JSON.stringify(st));
   await tapSlot(2); await sleep(150);
   st = await evalJs(ws, ST);
@@ -1471,6 +1475,9 @@ async function wordpoolLens(ws) {
   chips = await evalJs(ws, CHIPS);
   const c2 = chips.find((c) => c.len === len);
   check(`wordpool lens: all ${len}-letter words found shows that length as done`, !!c2 && c2.done && c2.left === 0 && /done|✓/i.test(c2.text), JSON.stringify(c2));
+  await wpKeyWord(ws, 'q'.repeat(len));
+  check(`wordpool lens: the finished ${len}-letter chip does not light up again`, (await evalJs(ws, CHIPS)).every((c) => !c.lit), JSON.stringify((await evalJs(ws, CHIPS)).map((c) => [c.len, c.lit])));
+  for (let i = 0; i < len; i++) await evalJs(ws, KEY_DOWN('Backspace'));
   check('wordpool lens: other lengths unchanged', chips.filter((c) => c.len !== len).every((c) => c.left === want[c.len]), JSON.stringify(chips.map((c) => [c.len, c.left])));
   await pageHealthy(ws, 'wordpool lens');
 }
@@ -2980,7 +2987,8 @@ async function moneyAdsWeb(ws) {
 // A fake store stands in for Google Play (the app takes it from
 // window.CapacitorCustomPlatform.plugins.YkStoreFake). sessionStorage picks its
 // answers: __storePrice ('none' = no price; default €2.99), __storeBuy (default
-// 'bought'), __storeOwned (what owned() answers; default 'notOwned'). It records
+// 'bought'), __storeOwned (what owned() answers; default 'notOwned'), __storeWait
+// (ms before owned() answers; 'never' = no answer at all). It records
 // every call in window.__store, and a buy takes 400 ms so a second tap can be tried.
 const STORE_FAKE = `(() => {
   const calls = (window.__store = []);
@@ -2988,7 +2996,13 @@ const STORE_FAKE = `(() => {
   window.CapacitorCustomPlatform.plugins.YkStoreFake = {
     init: async () => { calls.push('init'); return true; },
     price: () => (mode('__storePrice', '€2.99') === 'none' ? null : mode('__storePrice', '€2.99')),
-    owned: async () => { calls.push('owned'); return mode('__storeOwned', 'notOwned'); },
+    owned: async () => {
+      calls.push('owned');
+      const wait = mode('__storeWait', '0');
+      if (wait === 'never') return new Promise(() => {});
+      if (wait !== '0') await new Promise((r) => setTimeout(r, Number(wait)));
+      return mode('__storeOwned', 'notOwned');
+    },
     buy: () => { calls.push('buy'); return new Promise((r) => setTimeout(() => r(mode('__storeBuy', 'bought')), 400)); },
   };
 })();`;
@@ -2997,6 +3011,27 @@ const storeCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(wi
 const LOCK_CARD = `(() => { const s = document.querySelector('section[aria-label="Locked puzzle"]'); return s ? s.innerText : null; })()`;
 const CLICK_TEXT = (sel, re) => `(() => { const b = [...document.querySelectorAll('${sel}')].find((x) => ${re}.test(x.textContent.trim())); if (!b || b.disabled) return false; b.click(); return true; })()`;
 const FULL_TEXT = `(() => document.body.innerText)()`;
+
+/** A new phone (nothing remembered): the ads wait for Google Play's answer, but never for long. */
+async function moneyNewPhone(ws) {
+  const fakes = [];
+  for (const source of [ADS_FAKE(false), STORE_FAKE]) fakes.push(await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source }));
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await evalJs(ws, STORE_SET({ Owned: 'owned', Wait: '900' }));
+  await nav(ws, '/');
+  await sleep(2500);
+  check('new phone: Google Play says this player owns Full', (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1');
+  check('new phone: a buyer gets no ad question and no ad is loaded', callNames(await adCalls(ws)) === '', callNames(await adCalls(ws)));
+
+  await evalJs(ws, `localStorage.clear(); true`);
+  await evalJs(ws, STORE_SET({ Owned: 'notOwned', Wait: 'never' }));
+  await nav(ws, '/');
+  await sleep(5000);
+  check('new phone: without an answer from Google Play the ads still start within 5 seconds', callNames(await adCalls(ws)) === 'consent,init,prepare', callNames(await adCalls(ws)));
+  await evalJs(ws, `sessionStorage.clear(); localStorage.clear(); true`);
+  for (const f of fakes) await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: f.identifier });
+}
 
 async function moneyFullApp(ws) {
   const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });
@@ -3332,6 +3367,7 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await playLogMidnight(ws);
     if (ONLY === 'supply') await tabsSupply(ws, true);
     if (!ONLY || ONLY === 'money') await moneyAdsApp(ws);
+    if (!ONLY || ONLY === 'money') await moneyNewPhone(ws);
     if (!ONLY || ONLY === 'money') await moneyFullApp(ws);
     if (!ONLY || ONLY === 'money') await moneyFullCalendars(ws);
     if (!ONLY || ONLY === 'money') await moneyPastLocks(ws);

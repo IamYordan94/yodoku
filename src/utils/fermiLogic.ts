@@ -138,8 +138,9 @@ export function fermiRange({ low, high, openLow, openHigh }: FermiScale): string
     return formatNumber((up ? Math.ceil(x / p - 1e-9) : Math.floor(x / p + 1e-9)) * p);
   };
   if (openLow && openHigh) return '';
-  if (openLow) return `Less than ${two(high, true)}`;
-  if (openHigh) return `More than ${two(low, false)}`;
+  // "or less" / "or more": a miss of exactly 1,000× puts the answer on the edge itself.
+  if (openLow) return `${two(high, true)} or less`;
+  if (openHigh) return `${two(low, false)} or more`;
   const from = two(low, false);
   const to = two(high, true);
   // Two guesses exactly on the edges of their hints leave a single number.

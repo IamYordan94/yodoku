@@ -58,7 +58,9 @@ console.log(`scale: ${rounds} rounds, answer always in the shaded part and never
 // The same range in words: true for every round, and never "Between 600 and 600".
 const say = (answer, ...guesses) => fermiRange(fermiScale(guesses.map((guess) => ({ guess, fb: fermiFeedback(guess, answer) }))));
 const said = { '200 then 1800 for 600': [say(600, 200, 1800), 'About 600'], '200 for 600': [say(600, 200), 'Between 600 and 2 thousand'],
-  '1 for 1e9': [say(1e9, 1), 'More than 1 thousand'], '1e9 for 1': [say(1, 1e9), 'Less than 1 million'] };
+  '1 for 1e9': [say(1e9, 1), '1 thousand or more'], '1e9 for 1': [say(1, 1e9), '1 million or less'],
+  // Exactly 1,000× off: the answer is the edge itself, so the words must include it.
+  '1e8 for 1e5': [say(1e5, 1e8), '100 thousand or less'], '100 for 1e5': [say(1e5, 100), '100 thousand or more'] };
 for (const [what, [got, want]] of Object.entries(said)) assert(got === want, `range ${what}: "${got}", expected "${want}"`);
 const UNITS = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 const value = (t) => { const [n, u] = t.split(' '); return Number(n) * (UNITS[u] ?? 1); };
@@ -66,7 +68,7 @@ for (const { prompt, answer } of FERMI_BANK) {
   for (const [x, y] of [[0.2, 4], [0.34, 2.9], [0.7, 1.4], [0.011, 90], [1 / 3, 3], [0.0001, 5000]]) {
     const text = say(answer, answer * x, answer * y);
     const m = text.match(/^Between (.+) and (.+)$/);
-    const one = text.match(/^(About|More than|Less than) (.+)$/);
+    const one = text.match(/^(About) (.+)$/) ?? text.match(/^(.+) or (more|less)$/);
     assert(m || one || text === '', `${prompt}: odd range "${text}"`);
     if (m) assert(value(m[1]) < value(m[2]) && value(m[1]) <= answer * 1.0001 && value(m[2]) >= answer * 0.9999, `${prompt}: "${text}" leaves out ${answer}`);
     if (one?.[1] === 'About') assert(Math.abs(value(one[2]) / answer - 1) < 0.1, `${prompt}: "${text}" for ${answer}`);
