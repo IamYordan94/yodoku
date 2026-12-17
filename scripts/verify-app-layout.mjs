@@ -1715,6 +1715,42 @@ async function svKeyWord(ws, word) { for (const ch of word) await evalJs(ws, KEY
 async function svSubmit(ws, word) { await svKeyWord(ws, word); await evalJs(ws, KEY_DOWN('Enter')); await sleep(250); }
 const svTyped = async (ws) => ((await evalJs(ws, TYPED)) || '').trim();
 
+/** Letters in the typed word get a mark (none fade), with "N of 7 used" or a gold-letter reminder beside the word. */
+async function sevenMarks(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, svSeen + ' true');
+  await nav(ws, '/seven/play');
+  const b = await svBoard(ws);
+  check('seven marks: board found (check set-up)', !!b);
+  if (!b) return;
+  const outer = [...b.letters].filter((c) => c !== b.center);
+  const ST = `(() => { const t = ${SV_TILES}; const row = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+    return { used: t.filter((x) => x.hasAttribute('data-used')).map((x) => x.textContent.trim().toLowerCase()).sort().join(''),
+      faded: t.filter((x) => Number(getComputedStyle(x).opacity) < 1).length, gold: getComputedStyle(t[3]).backgroundColor,
+      note: row.getAttribute('data-note') || '', rowH: row.getBoundingClientRect().height, deckTop: d.top, typedBottom: row.getBoundingClientRect().bottom }; })()`;
+  const s0 = await evalJs(ws, ST);
+  check('seven marks: nothing marked and no note with nothing typed', s0.used === '' && s0.note === '', JSON.stringify(s0));
+  await evalJs(ws, `${SV_TILES}.find((x) => x.textContent.trim().toLowerCase() === '${outer[0]}').click(); true`);
+  await evalJs(ws, `${SV_TILES}.find((x) => x.textContent.trim().toLowerCase() === '${outer[0]}').click(); true`);
+  await sleep(150);
+  let st = await evalJs(ws, ST);
+  check('seven marks: a tapped letter is marked, used twice still counts once', st.used === outer[0] && st.note === '1 of 7 used', JSON.stringify(st));
+  check('seven marks: no tile fades, the gold tile stays gold', st.faded === 0 && st.gold === s0.gold, JSON.stringify(st));
+  check('seven marks: the typed row text is the typed word only', (await svTyped(ws)) === (outer[0] + outer[0]).toUpperCase(), await svTyped(ws));
+  check('seven marks: no jump while typing (row and deck stay put)', st.rowH === s0.rowH && st.deckTop === s0.deckTop && st.typedBottom <= st.deckTop + 0.5, JSON.stringify([s0, st]));
+  await evalJs(ws, KEY_DOWN(outer[1])); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: three letters without the gold one show a quiet reminder', /needs the gold letter/i.test(st.note) && (await svTyped(ws)) === (outer[0] + outer[0] + outer[1]).toUpperCase(), JSON.stringify(st));
+  await evalJs(ws, KEY_DOWN(b.center)); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: with the gold letter the count comes back (3 of 7 used)', st.note === '3 of 7 used' && st.used === [outer[0], outer[1], b.center].sort().join(''), JSON.stringify(st));
+  for (let i = 0; i < 4; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: cleared word, no marks and no note', st.used === '' && st.note === '', JSON.stringify(st));
+  await pageHealthy(ws, 'seven marks');
+}
+
 async function sevenApp(ws) {
   const today = await evalJs(ws, DAY_JS(0));
   const yesterday = await evalJs(ws, DAY_JS(-1));
@@ -3243,6 +3279,7 @@ async function main() {
     if (!ONLY || ONLY === 'wordpool' || ONLY === 'wplens') await wordpoolLens(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
     if (!ONLY || ONLY === 'seven') await sevenAutoDone(ws);
+    if (!ONLY || ONLY === 'seven' || ONLY === 'sevenmarks') await sevenMarks(ws);
     if (!ONLY || ONLY === 'sticky') await stickyStatus(ws);
     if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
     if (!ONLY || ONLY === 'tabs') await tabsBack(ws);
