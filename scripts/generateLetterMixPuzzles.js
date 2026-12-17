@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
+import { loadEasy, EASY_FROM } from './lib/easy-words.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -14,10 +15,13 @@ const LEVELS = ['easy', 'medium', 'hard'];
 // Bands eased 2026-10-08 (vocabulary audit, docs/vocab-audit/01-clear-the-string.md):
 // 5/7/9 words -> 4/5/6; the minLen 4 floor excludes the 3-letter abbreviation
 // class ('jai', 'mus', 'abc'); hard was 76.5 taps = 61s of pure typing minimum.
+// minZipf (2026-12-17): from EASY_FROM on, answers come only from the easy word
+// list (scripts/data/answer-easy.txt). Easy takes the most common of them,
+// Medium and Hard may go a little further down the list.
 export const CONFIG = {
-  easy: { targetWords: 4, minLen: 4, maxLen: 5 },
-  medium: { targetWords: 5, minLen: 5, maxLen: 6 },
-  hard: { targetWords: 6, minLen: 6, maxLen: 7 },
+  easy: { targetWords: 4, minLen: 4, maxLen: 5, minZipf: 4.2 },
+  medium: { targetWords: 5, minLen: 5, maxLen: 6, minZipf: 3.9 },
+  hard: { targetWords: 6, minLen: 6, maxLen: 7, minZipf: 3.6 },
 };
 
 // NOTE: the old module-level used-words set was removed 2026-10-08 - it made
@@ -136,21 +140,42 @@ export function loadPools() {
 }
 
 /**
+ * Per level, the curated pool cut down to easy words at or above the level's
+ * minZipf. Used for every date from EASY_FROM on.
+ */
+export function loadEasyPools(wordsByLen = loadPools()) {
+  const easy = loadEasy();
+  const out = {};
+  for (const level of LEVELS) {
+    const { minZipf } = CONFIG[level];
+    out[level] = Object.fromEntries(Object.entries(wordsByLen)
+      .map(([len, words]) => [len, words.filter((w) => (easy.get(w) ?? 0) >= minZipf)]));
+  }
+  return out;
+}
+
+/** The pool a (date, level) draws from: easy words from EASY_FROM on. */
+export function poolFor(date, level, wordsByLen, easyPools) {
+  return date >= EASY_FROM ? easyPools[level] : wordsByLen;
+}
+
+/**
  * --clean --from=YYYY-MM-DD: replace only the coming puzzles that use a blocked
  * word, and add a puzzle for any day that has none. Everything else keeps its
  * exact bytes; days before --from are never replaced.
  */
-export function cleanPuzzles(puzzles, from, wordsByLen) {
+export function cleanPuzzles(puzzles, from, wordsByLen, easyPools = loadEasyPools(wordsByLen)) {
   const allowed = new Set(Object.values(wordsByLen).flat());
+  const easyOk = (p) => p.date < EASY_FROM || p.solutionWords.every((w) => easyPools[p.level][String(w.length)]?.includes(w));
   let replaced = 0;
   // Two days were in the file twice (a clock-change bug when it was made). The
   // game shows the first one, so that is the one to keep.
   const seen = new Set();
   const unique = puzzles.filter((p) => !seen.has(p.date + p.level) && seen.add(p.date + p.level));
   const out = unique.map((p) => {
-    if (p.date < from || p.solutionWords.every((w) => allowed.has(w))) return p;
+    if (p.date < from || (p.solutionWords.every((w) => allowed.has(w)) && easyOk(p))) return p;
     replaced++;
-    return generateOne(p.date, p.level, wordsByLen, '-clean');
+    return generateOne(p.date, p.level, poolFor(p.date, p.level, wordsByLen, easyPools), '-clean');
   });
   const have = new Set(out.map((p) => `${p.date}|${p.level}`));
   const dates = out.map((p) => p.date).sort();
@@ -159,7 +184,7 @@ export function cleanPuzzles(puzzles, from, wordsByLen) {
     const date = new Date(t).toISOString().slice(0, 10);
     for (const level of LEVELS) {
       if (have.has(`${date}|${level}`)) continue;
-      out.push(generateOne(date, level, wordsByLen));
+      out.push(generateOne(date, level, poolFor(date, level, wordsByLen, easyPools)));
       added++;
     }
   }
@@ -169,7 +194,14 @@ export function cleanPuzzles(puzzles, from, wordsByLen) {
 
 function main() {
   const wordsByLen = loadPools();
+  const easyPools = loadEasyPools(wordsByLen);
   console.log('Loaded words by length:', Object.keys(wordsByLen).map((k) => `${k}:${wordsByLen[k].length}`).join(', '));
+  for (const level of LEVELS) {
+    const { minLen, maxLen } = CONFIG[level];
+    const sizes = [];
+    for (let n = minLen; n <= maxLen; n++) sizes.push(`${n}:${easyPools[level][String(n)]?.length ?? 0}`);
+    console.log(`Easy words for ${level} (from ${EASY_FROM}):`, sizes.join(', '));
+  }
 
   // CLI:
   //   --from=YYYY-MM-DD  --to=YYYY-MM-DD   range to cover
@@ -190,7 +222,7 @@ function main() {
     const from = getArg('from');
     if (!from) throw new Error('--clean needs --from=YYYY-MM-DD');
     const file = join(__dirname, '..', 'public', 'data', 'lettermix-puzzles.json');
-    const res = cleanPuzzles(JSON.parse(readFileSync(file, 'utf-8')), from, wordsByLen);
+    const res = cleanPuzzles(JSON.parse(readFileSync(file, 'utf-8')), from, wordsByLen, easyPools);
     writeFileSync(file, JSON.stringify(res.puzzles, null, 2) + '\n');
     console.log(`Replaced ${res.replaced} puzzles that used a blocked word, added ${res.added} missing.`);
     return;
@@ -232,7 +264,7 @@ function main() {
 
     for (const level of LEVELS) {
       if (publishedKeys.has(`${dateStr}|${level}`)) continue;
-      const puzzle = generateOne(dateStr, level, wordsByLen);
+      const puzzle = generateOne(dateStr, level, poolFor(dateStr, level, wordsByLen, easyPools));
       if (puzzle) {
         puzzles.push(puzzle);
       } else {

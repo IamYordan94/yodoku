@@ -34,6 +34,7 @@ import { playSound } from '../utils/sound';
 import { showToast } from './Toast';
 
 const EXIT_WINDOW_MS = 2000;
+const OWNER_WAIT_MS = 4000;
 
 export default function NativeShell() {
   const { pathname } = useLocation();
@@ -51,10 +52,13 @@ export default function NativeShell() {
 
   // Launch: keep the single opt-in reminder alive, ask Google Play who owns
   // Yodoku Full, and get the ad at the break ready. All do nothing on the web.
+  // The ads wait for Google Play's answer (at most OWNER_WAIT_MS): on a new
+  // phone nothing is remembered yet, and a buyer must not get the ad question.
   useEffect(() => {
     void syncDailyReminder();
-    void startFull();
-    void startAds();
+    const asked = startFull().catch(() => undefined);
+    const limit = new Promise((resolve) => setTimeout(resolve, OWNER_WAIT_MS));
+    void Promise.race([asked, limit]).then(() => startAds());
   }, []);
 
   // Back in the foreground: ask Google Play again, so a payment that went

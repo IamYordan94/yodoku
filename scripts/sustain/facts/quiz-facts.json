@@ -570,5 +570,8858 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-410",
+    "question": "How many seconds are there in one minute?",
+    "options": [
+      "60",
+      "100",
+      "30",
+      "90"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-411",
+    "question": "How many years are there in a century?",
+    "options": [
+      "10",
+      "100",
+      "50",
+      "1,000"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-412",
+    "question": "What do we call a period of 1,000 years?",
+    "options": [
+      "A century",
+      "A decade",
+      "A millennium",
+      "An era"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-413",
+    "question": "How many sides does an octagon have?",
+    "options": [
+      "Six",
+      "Ten",
+      "Seven",
+      "Eight"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-414",
+    "question": "A pentagon is a flat shape with how many sides?",
+    "options": [
+      "Five",
+      "Four",
+      "Six",
+      "Seven"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-415",
+    "question": "How many wheels does a tricycle have?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-416",
+    "question": "What is 12 multiplied by 12?",
+    "options": [
+      "124",
+      "132",
+      "144",
+      "154"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-417",
+    "question": "What colour do you get when you mix red and yellow paint?",
+    "options": [
+      "Green",
+      "Purple",
+      "Brown",
+      "Orange"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-418",
+    "question": "What is the solid, frozen form of water called?",
+    "options": [
+      "Ice",
+      "Steam",
+      "Dew",
+      "Mist"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-419",
+    "question": "In which direction does the Sun rise?",
+    "options": [
+      "West",
+      "East",
+      "North",
+      "South"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-420",
+    "question": "How many items are in a dozen?",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "6"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-421",
+    "question": "Which instrument shows you which way is north?",
+    "options": [
+      "A ruler",
+      "A clock",
+      "A scale",
+      "A compass"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-422",
+    "question": "What is the square root of 81?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "11"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-423",
+    "question": "Which Roman numeral stands for the number 10?",
+    "options": [
+      "V",
+      "X",
+      "L",
+      "C"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-424",
+    "question": "How many grams are in one kilogram?",
+    "options": [
+      "100",
+      "10",
+      "1,000",
+      "10,000"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-425",
+    "question": "How many centimetres are in one metre?",
+    "options": [
+      "10",
+      "1,000",
+      "50",
+      "100"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-426",
+    "question": "How many minutes are there in a quarter of an hour?",
+    "options": [
+      "15",
+      "25",
+      "10",
+      "20"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-427",
+    "question": "What colour is an emerald?",
+    "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-428",
+    "question": "What do we call a person who designs buildings?",
+    "options": [
+      "A plumber",
+      "A surgeon",
+      "An architect",
+      "A pilot"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-429",
+    "question": "What do we call a doctor who looks after teeth?",
+    "options": [
+      "A vet",
+      "An optician",
+      "A pharmacist",
+      "A dentist"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-430",
+    "question": "On a clock with hands, what does the short hand show?",
+    "options": [
+      "The hour",
+      "The minute",
+      "The second",
+      "The date"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-431",
+    "question": "What is the highest total you can roll with two normal dice?",
+    "options": [
+      "10",
+      "12",
+      "11",
+      "14"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-432",
+    "question": "In which board game do players buy streets and build hotels?",
+    "options": [
+      "Chess",
+      "Scrabble",
+      "Monopoly",
+      "Ludo"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-433",
+    "question": "What is the plural of 'mouse' when it means the animal?",
+    "options": [
+      "Mouses",
+      "Meese",
+      "Mousen",
+      "Mice"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-434",
+    "question": "How many degrees are in a right angle?",
+    "options": [
+      "90",
+      "45",
+      "180",
+      "60"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-435",
+    "question": "On the 24-hour clock, how is 3 p.m. written?",
+    "options": [
+      "13:00",
+      "15:00",
+      "03:00",
+      "17:00"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-436",
+    "question": "How many hours are there in two full days?",
+    "options": [
+      "36",
+      "24",
+      "48",
+      "72"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-437",
+    "question": "Which of these letters is a vowel in English?",
+    "options": [
+      "B",
+      "K",
+      "T",
+      "E"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-438",
+    "question": "What is half of 250?",
+    "options": [
+      "125",
+      "150",
+      "120",
+      "105"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-439",
+    "question": "Which instrument would you use to measure the length of a line?",
+    "options": [
+      "A thermometer",
+      "A ruler",
+      "A compass",
+      "A scale"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-440",
+    "question": "What is 25% of 200?",
+    "options": [
+      "25",
+      "75",
+      "50",
+      "40"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "general",
+    "id": "gen-441",
+    "question": "An hour is made up of how many seconds?",
+    "options": [
+      "3,600",
+      "360",
+      "6,000",
+      "1,200"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-442",
+    "question": "What is a word that means the opposite of another word called?",
+    "options": [
+      "A synonym",
+      "An antonym",
+      "An acronym",
+      "A homonym"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-443",
+    "question": "Which number does the Roman numeral L stand for?",
+    "options": [
+      "100",
+      "500",
+      "50",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-444",
+    "question": "How many squares are there on a chessboard?",
+    "options": [
+      "48",
+      "81",
+      "100",
+      "64"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-445",
+    "question": "Facing the front of a ship, which side is called 'port'?",
+    "options": [
+      "The left side",
+      "The right side",
+      "The back",
+      "The front"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-446",
+    "question": "What does 'RSVP' on an invitation ask you to do?",
+    "options": [
+      "Bring a gift",
+      "Reply",
+      "Dress formally",
+      "Arrive early"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-447",
+    "question": "How many years of marriage does a golden wedding anniversary mark?",
+    "options": [
+      "25",
+      "40",
+      "50",
+      "60"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-448",
+    "question": "What does the abbreviation 'i.e.' mean?",
+    "options": [
+      "For example",
+      "And so on",
+      "In the end",
+      "That is"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-449",
+    "question": "What is the name of the symbol '&'?",
+    "options": [
+      "Ampersand",
+      "Asterisk",
+      "Tilde",
+      "Caret"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-450",
+    "question": "How many items are in a 'baker's dozen'?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-451",
+    "question": "What is the Japanese art of growing small trees in pots called?",
+    "options": [
+      "Origami",
+      "Ikebana",
+      "Bonsai",
+      "Haiku"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-452",
+    "question": "From which language does the word 'kindergarten' come?",
+    "options": [
+      "Dutch",
+      "Danish",
+      "French",
+      "German"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "general",
+    "id": "gen-453",
+    "question": "How many stars are on the flag of the European Union?",
+    "options": [
+      "12",
+      "27",
+      "15",
+      "28"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-454",
+    "question": "On a standard six-sided die, what do opposite faces always add up to?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-455",
+    "question": "In the NATO phonetic alphabet, which word stands for the letter Z?",
+    "options": [
+      "Zebra",
+      "Zero",
+      "Zulu",
+      "Zeta"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-456",
+    "question": "What does an anemometer measure?",
+    "options": [
+      "Air pressure",
+      "Rainfall",
+      "Humidity",
+      "Wind speed"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-457",
+    "question": "What number is a 'googol'?",
+    "options": [
+      "1 followed by 100 zeros",
+      "1 followed by 1,000 zeros",
+      "1 followed by 50 zeros",
+      "1 followed by 12 zeros"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-458",
+    "question": "In Roman numerals, what value does the letter D have?",
+    "options": [
+      "50",
+      "500",
+      "1,000",
+      "5,000"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-459",
+    "question": "A dodecagon is a flat shape with how many straight edges?",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-460",
+    "question": "How many minutes are there in one full day?",
+    "options": [
+      "1,240",
+      "1,400",
+      "2,400",
+      "1,440"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-461",
+    "question": "The word 'safari' comes into English from which language?",
+    "options": [
+      "Swahili",
+      "Hindi",
+      "Portuguese",
+      "Zulu"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-462",
+    "question": "The word 'robot' comes from which language?",
+    "options": [
+      "Russian",
+      "Czech",
+      "German",
+      "Japanese"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-463",
+    "question": "From which language did English borrow the word 'algebra'?",
+    "options": [
+      "Greek",
+      "Latin",
+      "Arabic",
+      "Persian"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-464",
+    "question": "What is the Japanese art of flower arranging called?",
+    "options": [
+      "Bonsai",
+      "Kintsugi",
+      "Origami",
+      "Ikebana"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-465",
+    "question": "How long is one nautical mile?",
+    "options": [
+      "1,852 metres",
+      "1,609 metres",
+      "1,000 metres",
+      "2,000 metres"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-466",
+    "question": "How many raised dots make up one full Braille cell?",
+    "options": [
+      "Four",
+      "Six",
+      "Eight",
+      "Five"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-467",
+    "question": "How many letters are in the Greek alphabet?",
+    "options": [
+      "26",
+      "22",
+      "24",
+      "28"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-468",
+    "question": "Which is the last letter of the Greek alphabet?",
+    "options": [
+      "Zeta",
+      "Sigma",
+      "Psi",
+      "Omega"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "general",
+    "id": "gen-469",
+    "question": "What is the word for a set of three related books or films?",
+    "options": [
+      "A trilogy",
+      "A triad",
+      "A trinity",
+      "A triptych"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-110",
+    "question": "In which sport do players try to get a ball into a hole in as few strokes as possible?",
+    "options": [
+      "Cricket",
+      "Polo",
+      "Hockey",
+      "Golf"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-111",
+    "question": "In which sport do the two teams form a 'scrum'?",
+    "options": [
+      "Rugby",
+      "Basketball",
+      "Tennis",
+      "Baseball"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-112",
+    "question": "How many players are on each team in beach volleyball?",
+    "options": [
+      "Four",
+      "Two",
+      "Six",
+      "Three"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-113",
+    "question": "How many players are in a cricket team?",
+    "options": [
+      "9",
+      "13",
+      "11",
+      "15"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-114",
+    "question": "In which of these sports do players hit balls with a long stick called a cue?",
+    "options": [
+      "Golf",
+      "Hockey",
+      "Polo",
+      "Snooker"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-115",
+    "question": "What shape is a rugby ball?",
+    "options": [
+      "Oval",
+      "Round",
+      "Square",
+      "Flat"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-116",
+    "question": "What is the raised square area where boxers fight called?",
+    "options": [
+      "The pitch",
+      "The ring",
+      "The court",
+      "The track"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-117",
+    "question": "Which sport is played on ice by sliding heavy stones towards a target?",
+    "options": [
+      "Bowling",
+      "Ice hockey",
+      "Curling",
+      "Biathlon"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-118",
+    "question": "In which sport do players hit a flat rubber disc called a puck?",
+    "options": [
+      "Baseball",
+      "Lacrosse",
+      "Cricket",
+      "Ice hockey"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-119",
+    "question": "In football (soccer), what colour card does a referee show to send a player off?",
+    "options": [
+      "Red",
+      "Yellow",
+      "Green",
+      "Blue"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-120",
+    "question": "How long is a normal football (soccer) match, not counting added or extra time?",
+    "options": [
+      "60 minutes",
+      "90 minutes",
+      "80 minutes",
+      "120 minutes"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-121",
+    "question": "In basketball, how many points is a basket from behind the long-distance line worth?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-122",
+    "question": "In which sport do people ride waves on a board?",
+    "options": [
+      "Rowing",
+      "Diving",
+      "Sailing",
+      "Surfing"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-123",
+    "question": "How often are the Summer Olympic Games normally held?",
+    "options": [
+      "Every four years",
+      "Every year",
+      "Every two years",
+      "Every five years"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-124",
+    "question": "Which three sports make up a triathlon?",
+    "options": [
+      "Rowing, cycling, running",
+      "Swimming, cycling, running",
+      "Swimming, rowing, running",
+      "Skiing, cycling, running"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-125",
+    "question": "What colour medal is given for second place at the Olympic Games?",
+    "options": [
+      "Gold",
+      "Bronze",
+      "Silver",
+      "Copper"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-126",
+    "question": "In football (soccer), what is it called when one player scores three goals in a match?",
+    "options": [
+      "A treble",
+      "A triple",
+      "A full house",
+      "A hat-trick"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-127",
+    "question": "What is it called when a player accidentally puts the ball into their own team's net?",
+    "options": [
+      "An own goal",
+      "A penalty",
+      "An offside",
+      "A free kick"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-128",
+    "question": "In motor racing, what does the chequered flag show?",
+    "options": [
+      "Danger on the track",
+      "The end of the race",
+      "A pit stop",
+      "The start of the race"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-129",
+    "question": "Muay Thai is a combat sport from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "Thailand",
+      "Brazil"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-130",
+    "question": "In which sport do players use a racket to hit a ball against the walls of a closed court?",
+    "options": [
+      "Badminton",
+      "Tennis",
+      "Golf",
+      "Squash"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-131",
+    "question": "In which sport might you see a slalom race down a snowy mountain?",
+    "options": [
+      "Skiing",
+      "Cycling",
+      "Rowing",
+      "Running"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-132",
+    "question": "In which sport do athletes jump into a pool from a board or a high platform?",
+    "options": [
+      "Rowing",
+      "Diving",
+      "Surfing",
+      "Sailing"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-133",
+    "question": "In which sport do players hit a small light ball over a net on a table?",
+    "options": [
+      "Badminton",
+      "Squash",
+      "Table tennis",
+      "Volleyball"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-134",
+    "question": "Which sport uses a net, a ball, and players who 'spike' the ball over?",
+    "options": [
+      "Football",
+      "Golf",
+      "Rugby",
+      "Volleyball"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-135",
+    "question": "In which sport do riders on horseback hit a ball with long mallets?",
+    "options": [
+      "Polo",
+      "Cricket",
+      "Croquet",
+      "Golf"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-136",
+    "question": "In which sport do two people try to throw each other to the mat using holds?",
+    "options": [
+      "Archery",
+      "Wrestling",
+      "Rowing",
+      "Diving"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-137",
+    "question": "In which sport do athletes shoot arrows at a target?",
+    "options": [
+      "Fencing",
+      "Shooting",
+      "Archery",
+      "Darts"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-138",
+    "question": "What do you call the person in charge of a football (soccer) match on the field?",
+    "options": [
+      "The umpire",
+      "The judge",
+      "The coach",
+      "The referee"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-139",
+    "question": "In which sport do teams use oars to move a boat?",
+    "options": [
+      "Rowing",
+      "Sailing",
+      "Surfing",
+      "Swimming"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "sports",
+    "id": "spo-140",
+    "question": "In tennis, what is a serve that the other player cannot touch called?",
+    "options": [
+      "An ace",
+      "A let",
+      "A fault",
+      "A smash"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-141",
+    "question": "Which sport is fought with a foil, an épée or a sabre?",
+    "options": [
+      "Archery",
+      "Fencing",
+      "Judo",
+      "Kendo"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-142",
+    "question": "Taekwondo is a martial art from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "South Korea",
+      "Vietnam"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-143",
+    "question": "How long is an Olympic swimming pool?",
+    "options": [
+      "25 metres",
+      "100 metres",
+      "40 metres",
+      "50 metres"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-144",
+    "question": "In which year did Barcelona host the Summer Olympic Games?",
+    "options": [
+      "1992",
+      "1988",
+      "1996",
+      "2000"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-145",
+    "question": "The 2010 FIFA World Cup took place in which country?",
+    "options": [
+      "Brazil",
+      "South Africa",
+      "Germany",
+      "Nigeria"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-146",
+    "question": "How many balls are bowled in a standard over in cricket?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "10"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-147",
+    "question": "How many events make up a decathlon?",
+    "options": [
+      "7",
+      "8",
+      "12",
+      "10"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-148",
+    "question": "In tennis, what is the score called when both players have 40?",
+    "options": [
+      "Deuce",
+      "Love",
+      "Advantage",
+      "Set point"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-149",
+    "question": "In football (soccer), what is a 'nutmeg'?",
+    "options": [
+      "A shot that hits the crossbar",
+      "Kicking the ball between an opponent's legs",
+      "A goal scored with the head",
+      "A pass back to the goalkeeper"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-150",
+    "question": "Capoeira, a mix of martial art and dance, comes from which country?",
+    "options": [
+      "Cuba",
+      "Portugal",
+      "Brazil",
+      "Mexico"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "sports",
+    "id": "spo-151",
+    "question": "Which Japanese martial art's name means 'empty hand'?",
+    "options": [
+      "Judo",
+      "Karate",
+      "Aikido",
+      "Kendo"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-152",
+    "question": "In which athletics event is the 'Fosbury Flop' used?",
+    "options": [
+      "Long jump",
+      "Pole vault",
+      "High jump",
+      "Triple jump"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-153",
+    "question": "What do golfers call finishing a hole three strokes under par?",
+    "options": [
+      "Eagle",
+      "Condor",
+      "Birdie",
+      "Albatross"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-154",
+    "question": "In which sport do nations compete for the Thomas Cup?",
+    "options": [
+      "Badminton",
+      "Tennis",
+      "Table tennis",
+      "Squash"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-155",
+    "question": "What does 'LBW' stand for in cricket?",
+    "options": [
+      "Long ball wide",
+      "Leg before wicket",
+      "Last batter waiting",
+      "Low bounce wicket"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-156",
+    "question": "How many red balls are on the table at the start of a frame of snooker?",
+    "options": [
+      "10",
+      "12",
+      "15",
+      "21"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-157",
+    "question": "In which sport do teams compete for the Webb Ellis Cup?",
+    "options": [
+      "Cricket",
+      "Football",
+      "Field hockey",
+      "Rugby union"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-158",
+    "question": "In which sport do yachts compete for the America's Cup?",
+    "options": [
+      "Sailing",
+      "Rowing",
+      "Canoeing",
+      "Powerboat racing"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-159",
+    "question": "Hurling is a traditional field sport of which country?",
+    "options": [
+      "Scotland",
+      "Ireland",
+      "Wales",
+      "Iceland"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-160",
+    "question": "Sepak takraw is like volleyball, but players may not touch the ball with their…",
+    "options": [
+      "Head",
+      "Knees",
+      "Hands",
+      "Feet"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-161",
+    "question": "In darts, what is the line a player must stand behind called?",
+    "options": [
+      "The baseline",
+      "The crease",
+      "The tee",
+      "The oche"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-162",
+    "question": "How many players from one team are in the pool at a time in water polo?",
+    "options": [
+      "7",
+      "6",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-163",
+    "question": "The ancient team sport kabaddi comes from which part of the world?",
+    "options": [
+      "East Asia",
+      "South Asia",
+      "South America",
+      "North Africa"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-164",
+    "question": "How many players from one team are on the field in rugby league?",
+    "options": [
+      "15",
+      "11",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-165",
+    "question": "The 1988 Summer Olympics took place in which city?",
+    "options": [
+      "Tokyo",
+      "Moscow",
+      "Los Angeles",
+      "Seoul"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-166",
+    "question": "How many events does the women's heptathlon have?",
+    "options": [
+      "7",
+      "5",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "sports",
+    "id": "spo-167",
+    "question": "In Olympic artistic gymnastics, on how many apparatus do women compete?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-110",
+    "question": "Which giant ape climbs the Empire State Building in a famous 1933 film?",
+    "options": [
+      "Mighty Joe",
+      "King Kong",
+      "Godzilla",
+      "Bigfoot"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-111",
+    "question": "In the Harry Potter films, which sport do players play on flying broomsticks?",
+    "options": [
+      "Croquet",
+      "Polo",
+      "Quidditch",
+      "Hockey"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-112",
+    "question": "In Disney's 'The Lion King', who is Simba's father?",
+    "options": [
+      "Scar",
+      "Rafiki",
+      "Pumbaa",
+      "Mufasa"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-113",
+    "question": "In 'The Wizard of Oz', what is the name of Dorothy's dog?",
+    "options": [
+      "Toto",
+      "Rex",
+      "Buddy",
+      "Max"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-114",
+    "question": "Which superhero is secretly Peter Parker?",
+    "options": [
+      "Batman",
+      "Spider-Man",
+      "Iron Man",
+      "The Flash"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-115",
+    "question": "Which superhero is the Amazon princess Diana?",
+    "options": [
+      "Supergirl",
+      "Black Widow",
+      "Wonder Woman",
+      "Storm"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-116",
+    "question": "Scientist Bruce Banner turns into which green superhero?",
+    "options": [
+      "Thor",
+      "Green Lantern",
+      "Iron Man",
+      "The Hulk"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-117",
+    "question": "Which superhero was born on the planet Krypton?",
+    "options": [
+      "Superman",
+      "Batman",
+      "Captain America",
+      "Aquaman"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-118",
+    "question": "In 'The Jungle Book', what kind of animal is Baloo?",
+    "options": [
+      "A tiger",
+      "A bear",
+      "A panther",
+      "A monkey"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-119",
+    "question": "In Disney's 'Aladdin', who grants three wishes?",
+    "options": [
+      "Jafar",
+      "Abu",
+      "The Genie",
+      "The Sultan"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-120",
+    "question": "What kind of animal is Dumbo?",
+    "options": [
+      "A mouse",
+      "A horse",
+      "A donkey",
+      "An elephant"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-121",
+    "question": "What kind of animal is Bambi?",
+    "options": [
+      "A deer",
+      "A rabbit",
+      "A fox",
+      "A horse"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-122",
+    "question": "Which character in 'The Simpsons' is famous for saying 'D'oh!'?",
+    "options": [
+      "Bart",
+      "Homer",
+      "Marge",
+      "Lisa"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-123",
+    "question": "In 'Star Wars', what is the glowing sword of a Jedi called?",
+    "options": [
+      "A laser blade",
+      "A plasma sword",
+      "A lightsaber",
+      "A star blade"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-124",
+    "question": "What is Indiana Jones's job in the films?",
+    "options": [
+      "Pilot",
+      "Detective",
+      "Doctor",
+      "Archaeologist"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-125",
+    "question": "Which fictional spy has the code number 007?",
+    "options": [
+      "James Bond",
+      "Jason Bourne",
+      "Ethan Hunt",
+      "Jack Ryan"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-126",
+    "question": "In 'Peter Pan', which pirate captain is afraid of a ticking crocodile?",
+    "options": [
+      "Long John Silver",
+      "Captain Hook",
+      "Blackbeard",
+      "Captain Flint"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-127",
+    "question": "In Disney's 'Frozen', what is the name of Elsa's sister?",
+    "options": [
+      "Ariel",
+      "Belle",
+      "Anna",
+      "Aurora"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-128",
+    "question": "In the 'Ice Age' films, what kind of animal is Manny?",
+    "options": [
+      "A rhino",
+      "A bear",
+      "A sloth",
+      "A mammoth"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-129",
+    "question": "Which Pixar film follows a small robot cleaning up an empty Earth?",
+    "options": [
+      "WALL-E",
+      "Robots",
+      "Big Hero 6",
+      "Toy Story"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-130",
+    "question": "In which country is the Cannes Film Festival held?",
+    "options": [
+      "Italy",
+      "France",
+      "Spain",
+      "Monaco"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-131",
+    "question": "What is the golden statuette given at the Academy Awards usually called?",
+    "options": [
+      "A Grammy",
+      "An Emmy",
+      "An Oscar",
+      "A Tony"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-132",
+    "question": "Which Disney princess has very long magic hair and lives in a tower?",
+    "options": [
+      "Cinderella",
+      "Jasmine",
+      "Mulan",
+      "Rapunzel"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-133",
+    "question": "In the Pixar film 'Up', what lifts the old man's house into the sky?",
+    "options": [
+      "Balloons",
+      "A rocket",
+      "A tornado",
+      "A plane"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-134",
+    "question": "In 'Cinderella', what does the fairy godmother turn into a coach?",
+    "options": [
+      "An apple",
+      "A pumpkin",
+      "A melon",
+      "A shoe"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-135",
+    "question": "The monster Godzilla first appeared in a film from which country?",
+    "options": [
+      "USA",
+      "China",
+      "Japan",
+      "South Korea"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-136",
+    "question": "Which comic actor plays the nearly silent character Mr. Bean?",
+    "options": [
+      "Hugh Grant",
+      "Jim Carrey",
+      "Sacha Baron Cohen",
+      "Rowan Atkinson"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-137",
+    "question": "Which silent-film star played a character called 'The Tramp'?",
+    "options": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-138",
+    "question": "In the cartoon 'Tom and Jerry', what kind of animal is Tom?",
+    "options": [
+      "A dog",
+      "A cat",
+      "A mouse",
+      "A fox"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-139",
+    "question": "Which cartoon rabbit often asks 'What's up, Doc?'",
+    "options": [
+      "Peter Rabbit",
+      "Roger Rabbit",
+      "Bugs Bunny",
+      "Thumper"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-140",
+    "question": "In 'Star Wars', which small green Jedi Master trains Luke Skywalker?",
+    "options": [
+      "Obi-Wan",
+      "Chewbacca",
+      "Jabba",
+      "Yoda"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-141",
+    "question": "Which city does Batman protect?",
+    "options": [
+      "Gotham City",
+      "Metropolis",
+      "Star City",
+      "Central City"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-142",
+    "question": "What is the name of the hidden African kingdom in 'Black Panther'?",
+    "options": [
+      "Zamunda",
+      "Genovia",
+      "Latveria",
+      "Wakanda"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-143",
+    "question": "In which town do the Simpsons live?",
+    "options": [
+      "Springfield",
+      "Shelbyville",
+      "Riverdale",
+      "Quahog"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-144",
+    "question": "Bollywood is the Hindi-language film industry based in which city?",
+    "options": [
+      "Delhi",
+      "Mumbai",
+      "Kolkata",
+      "Chennai"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-145",
+    "question": "Nollywood is the film industry of which country?",
+    "options": [
+      "Ghana",
+      "Kenya",
+      "Nigeria",
+      "South Africa"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-146",
+    "question": "In the TV series 'Friends', what is the name of the friends' favourite coffee shop?",
+    "options": [
+      "Java Joe's",
+      "The Coffee Bean",
+      "Moondance",
+      "Central Perk"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-147",
+    "question": "In Pixar's 'Inside Out', which emotion is blue?",
+    "options": [
+      "Sadness",
+      "Fear",
+      "Disgust",
+      "Anger"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-148",
+    "question": "Which Pixar film follows a Mexican boy into the Land of the Dead?",
+    "options": [
+      "Luca",
+      "Coco",
+      "Onward",
+      "Soul"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-149",
+    "question": "In the Harry Potter films, what kind of animal is Hedwig?",
+    "options": [
+      "A black cat",
+      "A toad",
+      "A snowy owl",
+      "A rat"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-150",
+    "question": "'The Sound of Music' is set in which country?",
+    "options": [
+      "Germany",
+      "Switzerland",
+      "Italy",
+      "Austria"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-151",
+    "question": "In 'Back to the Future', which car is turned into a time machine?",
+    "options": [
+      "A DeLorean",
+      "A Ford Mustang",
+      "A Volkswagen Beetle",
+      "A Cadillac"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-152",
+    "question": "In 'Star Trek', Spock is half human and half what?",
+    "options": [
+      "Klingon",
+      "Vulcan",
+      "Romulan",
+      "Borg"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-153",
+    "question": "In 'Doctor Who', what is the Doctor's time machine called?",
+    "options": [
+      "The DeLorean",
+      "The Enterprise",
+      "The TARDIS",
+      "The Falcon"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-154",
+    "question": "Which was the first James Bond film, released in 1962?",
+    "options": [
+      "Goldfinger",
+      "From Russia with Love",
+      "Thunderball",
+      "Dr. No"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-155",
+    "question": "Which was the first non-English-language film to win the Oscar for Best Picture?",
+    "options": [
+      "Roma",
+      "Amélie",
+      "Parasite",
+      "Life Is Beautiful"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-156",
+    "question": "What is the top prize of the Cannes Film Festival called?",
+    "options": [
+      "Golden Lion",
+      "Golden Bear",
+      "Golden Shell",
+      "Palme d'Or"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-157",
+    "question": "Which award is the main prize at the Berlinale, Berlin's film festival?",
+    "options": [
+      "Golden Bear",
+      "Golden Lion",
+      "Palme d'Or",
+      "Golden Eagle"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-158",
+    "question": "Who directed the Japanese animated films 'My Neighbor Totoro' and 'Spirited Away'?",
+    "options": [
+      "Akira Kurosawa",
+      "Hayao Miyazaki",
+      "Makoto Shinkai",
+      "Isao Takahata"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-159",
+    "question": "Which actress played Mary Poppins in the 1964 film?",
+    "options": [
+      "Audrey Hepburn",
+      "Judy Garland",
+      "Julie Andrews",
+      "Doris Day"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-160",
+    "question": "Which 2001 Indian film, about villagers playing cricket against British officers, was nominated for an Oscar?",
+    "options": [
+      "Sholay",
+      "Dangal",
+      "Devdas",
+      "Lagaan"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-161",
+    "question": "The song 'Naatu Naatu', which won an Oscar in 2023, comes from which Indian film?",
+    "options": [
+      "RRR",
+      "Lagaan",
+      "Pathaan",
+      "Baahubali"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-162",
+    "question": "Which 1927 film was the first feature-length film with synchronised speech?",
+    "options": [
+      "Metropolis",
+      "The Jazz Singer",
+      "Wings",
+      "Sunrise"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-163",
+    "question": "Which 1927 German silent film by Fritz Lang features a famous robot?",
+    "options": [
+      "Nosferatu",
+      "The Golem",
+      "Metropolis",
+      "Faust"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-164",
+    "question": "The 1922 silent film 'Nosferatu' is an unofficial version of which story?",
+    "options": [
+      "Frankenstein",
+      "Faust",
+      "The Wolf Man",
+      "Dracula"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-165",
+    "question": "Which 1937 film was Disney's first full-length animated feature?",
+    "options": [
+      "Snow White",
+      "Pinocchio",
+      "Fantasia",
+      "Bambi"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-166",
+    "question": "Which Italian director made 'La Dolce Vita' (1960)?",
+    "options": [
+      "Sergio Leone",
+      "Federico Fellini",
+      "Roberto Rossellini",
+      "Luchino Visconti"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-167",
+    "question": "Which Swedish director made 'The Seventh Seal' (1957)?",
+    "options": [
+      "Lars von Trier",
+      "Carl Dreyer",
+      "Ingmar Bergman",
+      "Bille August"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-168",
+    "question": "Which Indian director made the 'Apu Trilogy'?",
+    "options": [
+      "Raj Kapoor",
+      "Guru Dutt",
+      "Mani Ratnam",
+      "Satyajit Ray"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-169",
+    "question": "Which Mexican director made 'Pan's Labyrinth' (2006)?",
+    "options": [
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Alejandro G. Iñárritu",
+      "Luis Buñuel"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-170",
+    "question": "The Brazilian film 'City of God' (2002) is set in which city?",
+    "options": [
+      "São Paulo",
+      "Rio de Janeiro",
+      "Salvador",
+      "Brasília"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-171",
+    "question": "In the X-Men films, which metal covers Wolverine's skeleton?",
+    "options": [
+      "Vibranium",
+      "Titanium",
+      "Adamantium",
+      "Uru"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-172",
+    "question": "Which Spanish director made 'All About My Mother' (1999)?",
+    "options": [
+      "Luis Buñuel",
+      "Carlos Saura",
+      "Alejandro Amenábar",
+      "Pedro Almodóvar"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-110",
+    "question": "What is the capital of China?",
+    "options": [
+      "Shanghai",
+      "Beijing",
+      "Hong Kong",
+      "Guangzhou"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-111",
+    "question": "What is the capital of Belgium?",
+    "options": [
+      "Antwerp",
+      "Bruges",
+      "Brussels",
+      "Ghent"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-112",
+    "question": "What is the capital of Thailand?",
+    "options": [
+      "Phuket",
+      "Chiang Mai",
+      "Pattaya",
+      "Bangkok"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-113",
+    "question": "What is the capital of Denmark?",
+    "options": [
+      "Copenhagen",
+      "Aarhus",
+      "Odense",
+      "Aalborg"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-114",
+    "question": "What is the capital of Scotland?",
+    "options": [
+      "Glasgow",
+      "Edinburgh",
+      "Aberdeen",
+      "Dundee"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-115",
+    "question": "The Leaning Tower of Pisa is in which country?",
+    "options": [
+      "Spain",
+      "Greece",
+      "Italy",
+      "France"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-116",
+    "question": "The clock tower known as Big Ben is in which city?",
+    "options": [
+      "Paris",
+      "Dublin",
+      "Edinburgh",
+      "London"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-117",
+    "question": "The Statue of Liberty stands in which city?",
+    "options": [
+      "New York",
+      "Washington",
+      "Boston",
+      "Chicago"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-118",
+    "question": "In which country is the Taj Mahal?",
+    "options": [
+      "Pakistan",
+      "India",
+      "Iran",
+      "Bangladesh"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-119",
+    "question": "In which country is the ancient city of Machu Picchu?",
+    "options": [
+      "Mexico",
+      "Chile",
+      "Peru",
+      "Bolivia"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-120",
+    "question": "In which country is the Sydney Opera House?",
+    "options": [
+      "New Zealand",
+      "South Africa",
+      "Canada",
+      "Australia"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-121",
+    "question": "The giant Christ the Redeemer statue looks over which city?",
+    "options": [
+      "Rio de Janeiro",
+      "Buenos Aires",
+      "Lisbon",
+      "Mexico City"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-122",
+    "question": "The Acropolis, with the Parthenon temple, is in which city?",
+    "options": [
+      "Rome",
+      "Athens",
+      "Istanbul",
+      "Cairo"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-123",
+    "question": "On which continent is India?",
+    "options": [
+      "Africa",
+      "Europe",
+      "Asia",
+      "Oceania"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-124",
+    "question": "Which currency is used in the United States?",
+    "options": [
+      "The euro",
+      "The pound",
+      "The peso",
+      "The dollar"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-125",
+    "question": "Mount Everest is part of which mountain range?",
+    "options": [
+      "The Himalayas",
+      "The Alps",
+      "The Andes",
+      "The Rockies"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-126",
+    "question": "Which mountain range covers much of Switzerland?",
+    "options": [
+      "The Andes",
+      "The Alps",
+      "The Pyrenees",
+      "The Urals"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-127",
+    "question": "Which country lies directly north of the United States?",
+    "options": [
+      "Mexico",
+      "Russia",
+      "Canada",
+      "Greenland"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-128",
+    "question": "Which country shares the southern border of the United States?",
+    "options": [
+      "Canada",
+      "Cuba",
+      "Brazil",
+      "Mexico"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-129",
+    "question": "Which country lies between France and Portugal?",
+    "options": [
+      "Spain",
+      "Italy",
+      "Belgium",
+      "Andorra"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-130",
+    "question": "Which island country lies south-east of Australia?",
+    "options": [
+      "Fiji",
+      "New Zealand",
+      "Japan",
+      "Madagascar"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-131",
+    "question": "In which ocean are the islands of Hawaii?",
+    "options": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-132",
+    "question": "Which canal joins the Atlantic and Pacific Oceans through Central America?",
+    "options": [
+      "Suez Canal",
+      "Kiel Canal",
+      "Erie Canal",
+      "Panama Canal"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-133",
+    "question": "England, Scotland, Wales and Northern Ireland together form which country?",
+    "options": [
+      "The United Kingdom",
+      "Great Britain",
+      "The British Isles",
+      "Ireland"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-134",
+    "question": "In which country is the old temple city of Kyoto?",
+    "options": [
+      "China",
+      "Japan",
+      "South Korea",
+      "Vietnam"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-135",
+    "question": "Which country is famous for its many deep fjords?",
+    "options": [
+      "Spain",
+      "Egypt",
+      "Norway",
+      "Hungary"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-136",
+    "question": "Which Italian city is famous for its canals and gondolas?",
+    "options": [
+      "Milan",
+      "Naples",
+      "Turin",
+      "Venice"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-137",
+    "question": "Australia lies in which half of the world?",
+    "options": [
+      "The Southern Hemisphere",
+      "The Northern Hemisphere",
+      "On the equator",
+      "Both halves equally"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-138",
+    "question": "Niagara Falls lies on the border between the United States and which country?",
+    "options": [
+      "Mexico",
+      "Canada",
+      "Cuba",
+      "Greenland"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-139",
+    "question": "The Ganges River flows mainly through which country?",
+    "options": [
+      "China",
+      "Egypt",
+      "India",
+      "Brazil"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-140",
+    "question": "What is the capital of the Netherlands?",
+    "options": [
+      "Amsterdam",
+      "Rotterdam",
+      "Utrecht",
+      "Eindhoven"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-141",
+    "question": "What is the capital of Peru?",
+    "options": [
+      "Cusco",
+      "Lima",
+      "Quito",
+      "Bogotá"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-142",
+    "question": "What is the capital of Pakistan?",
+    "options": [
+      "Karachi",
+      "Lahore",
+      "Islamabad",
+      "Peshawar"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-143",
+    "question": "What is the currency of India?",
+    "options": [
+      "The rand",
+      "The ringgit",
+      "The baht",
+      "The rupee"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-144",
+    "question": "What is the currency of South Korea?",
+    "options": [
+      "The won",
+      "The yen",
+      "The yuan",
+      "The baht"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-145",
+    "question": "The Prime Meridian, the line of 0° longitude, passes through which part of London?",
+    "options": [
+      "Westminster",
+      "Greenwich",
+      "Camden",
+      "Chelsea"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-146",
+    "question": "The island of Bali belongs to which country?",
+    "options": [
+      "Thailand",
+      "Malaysia",
+      "Indonesia",
+      "The Philippines"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-147",
+    "question": "In which country is Mount Kilimanjaro?",
+    "options": [
+      "Kenya",
+      "Uganda",
+      "Ethiopia",
+      "Tanzania"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-148",
+    "question": "Which canal connects the Mediterranean Sea and the Red Sea?",
+    "options": [
+      "Suez Canal",
+      "Panama Canal",
+      "Corinth Canal",
+      "Kiel Canal"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-149",
+    "question": "The tiny country of Monaco has a land border with only one country. Which one?",
+    "options": [
+      "Italy",
+      "France",
+      "Spain",
+      "Switzerland"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-150",
+    "question": "Table Mountain overlooks which city?",
+    "options": [
+      "Nairobi",
+      "Rio de Janeiro",
+      "Cape Town",
+      "Sydney"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-151",
+    "question": "Which European capital was formed by joining the towns of Buda and Pest?",
+    "options": [
+      "Bucharest",
+      "Belgrade",
+      "Bratislava",
+      "Budapest"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-152",
+    "question": "Which sea lies between the Arabian Peninsula and north-east Africa?",
+    "options": [
+      "The Red Sea",
+      "The Black Sea",
+      "The Caspian Sea",
+      "The North Sea"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-153",
+    "question": "What is the capital of Nigeria?",
+    "options": [
+      "Abuja",
+      "Lagos",
+      "Kano",
+      "Ibadan"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-154",
+    "question": "What is the capital of Ghana?",
+    "options": [
+      "Kumasi",
+      "Accra",
+      "Lagos",
+      "Dakar"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-155",
+    "question": "What is the capital of Ethiopia?",
+    "options": [
+      "Asmara",
+      "Nairobi",
+      "Addis Ababa",
+      "Mogadishu"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-156",
+    "question": "What is the capital of Mongolia?",
+    "options": [
+      "Almaty",
+      "Bishkek",
+      "Tashkent",
+      "Ulaanbaatar"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-157",
+    "question": "What is the capital of Bhutan?",
+    "options": [
+      "Thimphu",
+      "Kathmandu",
+      "Dhaka",
+      "Lhasa"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-158",
+    "question": "What is the capital of Slovenia?",
+    "options": [
+      "Bratislava",
+      "Ljubljana",
+      "Zagreb",
+      "Skopje"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-159",
+    "question": "What is the official capital of Tanzania?",
+    "options": [
+      "Dar es Salaam",
+      "Arusha",
+      "Dodoma",
+      "Zanzibar City"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-160",
+    "question": "What is the capital of Ecuador?",
+    "options": [
+      "Guayaquil",
+      "Lima",
+      "Bogotá",
+      "Quito"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-161",
+    "question": "What is the largest island in the Mediterranean Sea?",
+    "options": [
+      "Sicily",
+      "Sardinia",
+      "Cyprus",
+      "Crete"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-162",
+    "question": "Which river flows through Baghdad?",
+    "options": [
+      "Euphrates",
+      "Tigris",
+      "Jordan",
+      "Nile"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-163",
+    "question": "Victoria Falls lies on the border between Zambia and which country?",
+    "options": [
+      "Botswana",
+      "Mozambique",
+      "Zimbabwe",
+      "Namibia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-164",
+    "question": "Which river flows through Rome?",
+    "options": [
+      "Po",
+      "Arno",
+      "Adige",
+      "Tiber"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-165",
+    "question": "Which strait runs through the city of Istanbul?",
+    "options": [
+      "Bosphorus",
+      "Dardanelles",
+      "Strait of Hormuz",
+      "Strait of Messina"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-166",
+    "question": "Which small republic is completely surrounded by Italy?",
+    "options": [
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Andorra"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-167",
+    "question": "Which river forms part of the border between France and Germany?",
+    "options": [
+      "Danube",
+      "Elbe",
+      "Rhine",
+      "Seine"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-168",
+    "question": "In which country is the Okavango Delta?",
+    "options": [
+      "Namibia",
+      "Zambia",
+      "Kenya",
+      "Botswana"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-169",
+    "question": "Lake Titicaca lies on the border between Peru and which country?",
+    "options": [
+      "Bolivia",
+      "Chile",
+      "Ecuador",
+      "Argentina"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-170",
+    "question": "South Africa's money is called what?",
+    "options": [
+      "The shilling",
+      "The rand",
+      "The naira",
+      "The kwacha"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-110",
+    "question": "Counting outwards from the Sun, which planet is third?",
+    "options": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Earth"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-111",
+    "question": "Which organ do we use to think?",
+    "options": [
+      "The brain",
+      "The heart",
+      "The liver",
+      "The stomach"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-112",
+    "question": "Which bone protects the brain?",
+    "options": [
+      "The spine",
+      "The skull",
+      "The ribs",
+      "The pelvis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-113",
+    "question": "Which organs do we use to breathe?",
+    "options": [
+      "The kidneys",
+      "The liver",
+      "The lungs",
+      "The stomach"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-114",
+    "question": "Which state of matter keeps its own fixed shape?",
+    "options": [
+      "Liquid",
+      "Gas",
+      "Steam",
+      "Solid"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-115",
+    "question": "What is the curved path of a planet around the Sun called?",
+    "options": [
+      "An orbit",
+      "An axis",
+      "An eclipse",
+      "A phase"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-116",
+    "question": "What causes day and night on Earth?",
+    "options": [
+      "The Moon moving",
+      "The Earth spinning",
+      "The Sun switching off",
+      "Clouds covering the Sun"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-117",
+    "question": "How long does it take the Earth to travel once around the Sun?",
+    "options": [
+      "One day",
+      "One month",
+      "One year",
+      "Ten years"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-118",
+    "question": "What happens when you put the north pole of one magnet next to the south pole of another?",
+    "options": [
+      "They push apart",
+      "Nothing happens",
+      "They lose their magnetism",
+      "They pull together"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-119",
+    "question": "Which gas do plants give off during the day?",
+    "options": [
+      "Oxygen",
+      "Carbon dioxide",
+      "Helium",
+      "Nitrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-120",
+    "question": "Which two elements make up water?",
+    "options": [
+      "Carbon and oxygen",
+      "Hydrogen and oxygen",
+      "Hydrogen and helium",
+      "Nitrogen and oxygen"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-121",
+    "question": "What are the tiny living units that make up all plants and animals?",
+    "options": [
+      "Fibres",
+      "Seeds",
+      "Cells",
+      "Crystals"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-122",
+    "question": "Which sense do we use our nose for?",
+    "options": [
+      "Taste",
+      "Hearing",
+      "Touch",
+      "Smell"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-123",
+    "question": "What do we call balls of ice that fall from storm clouds?",
+    "options": [
+      "Hail",
+      "Snow",
+      "Sleet",
+      "Frost"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-124",
+    "question": "Which instrument helps us see faraway stars and planets?",
+    "options": [
+      "A microscope",
+      "A telescope",
+      "A periscope",
+      "A stethoscope"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-125",
+    "question": "Which instrument helps us see very tiny things like cells?",
+    "options": [
+      "A telescope",
+      "A periscope",
+      "A microscope",
+      "A kaleidoscope"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-126",
+    "question": "What colour is chlorophyll, the substance plants use to catch sunlight?",
+    "options": [
+      "Red",
+      "Blue",
+      "Yellow",
+      "Green"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-127",
+    "question": "Which force slows down a box sliding across the floor?",
+    "options": [
+      "Friction",
+      "Magnetism",
+      "Electricity",
+      "Buoyancy"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-128",
+    "question": "What does a rainbow need to form?",
+    "options": [
+      "Wind and snow",
+      "Sunlight and raindrops",
+      "Moonlight and fog",
+      "Lightning and clouds"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-129",
+    "question": "What do we call animals that are active at night?",
+    "options": [
+      "Diurnal",
+      "Migratory",
+      "Nocturnal",
+      "Dormant"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-130",
+    "question": "What do we call the layer of gases around the Earth?",
+    "options": [
+      "The crust",
+      "The ozone hole",
+      "The orbit",
+      "The atmosphere"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-131",
+    "question": "Which gas do humans breathe out?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Helium",
+      "Hydrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-132",
+    "question": "What do we call the centre of the Earth?",
+    "options": [
+      "The crust",
+      "The core",
+      "The mantle",
+      "The surface"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-133",
+    "question": "What do we call a scientist who studies living things?",
+    "options": [
+      "A geologist",
+      "A chemist",
+      "A biologist",
+      "An astronomer"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-134",
+    "question": "What is the scientific idea of how the universe began called?",
+    "options": [
+      "The Big Crunch",
+      "The Black Hole",
+      "The Solar Wind",
+      "The Big Bang"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-135",
+    "question": "Which gas is used to make party balloons float?",
+    "options": [
+      "Helium",
+      "Oxygen",
+      "Carbon dioxide",
+      "Nitrogen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-136",
+    "question": "Is lemon juice an acid or a base?",
+    "options": [
+      "A base",
+      "An acid",
+      "Neither",
+      "Both"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-137",
+    "question": "Which of these metals is attracted by a magnet?",
+    "options": [
+      "Gold",
+      "Copper",
+      "Iron",
+      "Aluminium"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-138",
+    "question": "What is it called when bees carry pollen from flower to flower?",
+    "options": [
+      "Germination",
+      "Photosynthesis",
+      "Evaporation",
+      "Pollination"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-139",
+    "question": "What do we call a group of stars that forms a pattern in the sky?",
+    "options": [
+      "A constellation",
+      "A galaxy",
+      "A comet",
+      "A planet"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-140",
+    "question": "Which of these is a fossil fuel?",
+    "options": [
+      "Wind",
+      "Coal",
+      "Sunlight",
+      "Water"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "science",
+    "id": "sci-141",
+    "question": "What is the centre of an atom called?",
+    "options": [
+      "The electron",
+      "The nucleus",
+      "The shell",
+      "The orbit"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-142",
+    "question": "What do we call animals without a backbone?",
+    "options": [
+      "Vertebrates",
+      "Mammals",
+      "Invertebrates",
+      "Reptiles"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-143",
+    "question": "In which part of the body is the smallest bone?",
+    "options": [
+      "The hand",
+      "The foot",
+      "The nose",
+      "The ear"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-144",
+    "question": "Which is the biggest organ inside the human body?",
+    "options": [
+      "The liver",
+      "The heart",
+      "The brain",
+      "The stomach"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-145",
+    "question": "Which unit is used to measure how loud a sound is?",
+    "options": [
+      "Hertz",
+      "Decibel",
+      "Watt",
+      "Volt"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-146",
+    "question": "Titan is the largest moon of which planet?",
+    "options": [
+      "Jupiter",
+      "Uranus",
+      "Saturn",
+      "Neptune"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-147",
+    "question": "Which astronomer said the Earth moves around the Sun, in a book of 1543?",
+    "options": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Edwin Hubble",
+      "Nicolaus Copernicus"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-148",
+    "question": "Which scientist is known for creating the periodic table of the elements?",
+    "options": [
+      "Dmitri Mendeleev",
+      "Marie Curie",
+      "Michael Faraday",
+      "Niels Bohr"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-149",
+    "question": "What does a light-year measure?",
+    "options": [
+      "Time",
+      "Distance",
+      "Speed",
+      "Brightness"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-150",
+    "question": "Which particle in an atom has no electric charge?",
+    "options": [
+      "The proton",
+      "The electron",
+      "The neutron",
+      "The ion"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-151",
+    "question": "Diamond and graphite are both forms of which element?",
+    "options": [
+      "Silicon",
+      "Iron",
+      "Sulphur",
+      "Carbon"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-152",
+    "question": "What is 'dry ice'?",
+    "options": [
+      "Frozen carbon dioxide",
+      "Frozen water",
+      "Frozen nitrogen",
+      "Frozen oxygen"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-153",
+    "question": "What is a 'shooting star' really?",
+    "options": [
+      "A dying star",
+      "A meteor",
+      "A comet",
+      "A satellite"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-154",
+    "question": "Which pigment gives human skin and hair their colour?",
+    "options": [
+      "Keratin",
+      "Collagen",
+      "Melanin",
+      "Haemoglobin"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-155",
+    "question": "In 2006, Pluto was reclassified as what?",
+    "options": [
+      "A moon",
+      "A comet",
+      "An asteroid",
+      "A dwarf planet"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "science",
+    "id": "sci-156",
+    "question": "Zinc's chemical symbol is what?",
+    "options": [
+      "Zi",
+      "Z",
+      "Zn",
+      "Zc"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-157",
+    "question": "How many moons does Mars have?",
+    "options": [
+      "None",
+      "One",
+      "Four",
+      "Two"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-158",
+    "question": "Which scientist discovered the electron in 1897?",
+    "options": [
+      "J. J. Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "Michael Faraday"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-159",
+    "question": "Whose X-ray photograph, known as 'Photo 51', helped show the structure of DNA?",
+    "options": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Barbara McClintock",
+      "Dorothy Hodgkin"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-160",
+    "question": "Which large spiral galaxy is the Milky Way's nearest big neighbour?",
+    "options": [
+      "Triangulum",
+      "Sombrero",
+      "Andromeda",
+      "Whirlpool"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-161",
+    "question": "What is the edge of a black hole, from which nothing can escape, called?",
+    "options": [
+      "The photon ring",
+      "The singularity",
+      "The accretion disc",
+      "The event horizon"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-162",
+    "question": "Which gas is known as 'laughing gas'?",
+    "options": [
+      "Nitrous oxide",
+      "Carbon monoxide",
+      "Methane",
+      "Ammonia"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-163",
+    "question": "In which organ are the tiny air sacs called alveoli?",
+    "options": [
+      "The kidneys",
+      "The lungs",
+      "The liver",
+      "The heart"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-164",
+    "question": "What is the name of the body's largest artery?",
+    "options": [
+      "The carotid artery",
+      "The femoral artery",
+      "The aorta",
+      "The pulmonary artery"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-165",
+    "question": "How many lobes does the right human lung have?",
+    "options": [
+      "Two",
+      "Four",
+      "One",
+      "Three"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-166",
+    "question": "People with which blood type can receive red blood cells from any blood type?",
+    "options": [
+      "AB positive",
+      "O negative",
+      "A positive",
+      "B negative"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-167",
+    "question": "Which scientist first used the word 'cell' after looking at cork under a microscope in 1665?",
+    "options": [
+      "Isaac Newton",
+      "Robert Hooke",
+      "Antonie van Leeuwenhoek",
+      "Galileo Galilei"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-168",
+    "question": "The change in pitch of a siren as it passes you is called what?",
+    "options": [
+      "The echo effect",
+      "The greenhouse effect",
+      "The Doppler effect",
+      "The butterfly effect"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-169",
+    "question": "What is the process in which one cell divides into two identical cells called?",
+    "options": [
+      "Meiosis",
+      "Osmosis",
+      "Fusion",
+      "Mitosis"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-170",
+    "question": "Which vitamin does the body need to make blood clot?",
+    "options": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin D"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-171",
+    "question": "Apart from mercury, which element is a liquid at room temperature?",
+    "options": [
+      "Iodine",
+      "Bromine",
+      "Chlorine",
+      "Sodium"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-172",
+    "question": "Which scale is used to compare the hardness of minerals?",
+    "options": [
+      "The Richter scale",
+      "The Kelvin scale",
+      "The Mohs scale",
+      "The Beaufort scale"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "science",
+    "id": "sci-173",
+    "question": "What does an ohm measure?",
+    "options": [
+      "Electric current",
+      "Electrical power",
+      "Electric charge",
+      "Electrical resistance"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-110",
+    "question": "Samurai were warriors in which country?",
+    "options": [
+      "China",
+      "Korea",
+      "Japan",
+      "Mongolia"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-111",
+    "question": "Ancient Egyptians preserved the bodies of their dead as what?",
+    "options": [
+      "Statues",
+      "Fossils",
+      "Skeletons",
+      "Mummies"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-112",
+    "question": "Knights in armour and stone castles belong to which period of history?",
+    "options": [
+      "The Middle Ages",
+      "The Stone Age",
+      "The Space Age",
+      "The Ice Age"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-113",
+    "question": "Mahatma Gandhi led a peaceful struggle for the independence of which country?",
+    "options": [
+      "Egypt",
+      "India",
+      "South Africa",
+      "Kenya"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-114",
+    "question": "The Aztecs lived in what is now which country?",
+    "options": [
+      "Peru",
+      "Brazil",
+      "Mexico",
+      "Chile"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-115",
+    "question": "Which ancient empire built Hadrian's Wall in northern Britain?",
+    "options": [
+      "The Greek Empire",
+      "The Persian Empire",
+      "The Mongol Empire",
+      "The Roman Empire"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-116",
+    "question": "Rulers called tsars once ruled which country?",
+    "options": [
+      "Russia",
+      "Japan",
+      "Spain",
+      "India"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-117",
+    "question": "Mao Zedong was the leader of which country?",
+    "options": [
+      "Japan",
+      "China",
+      "Vietnam",
+      "Korea"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-119",
+    "question": "Which language did the ancient Romans speak?",
+    "options": [
+      "Greek",
+      "Italian",
+      "French",
+      "Latin"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-120",
+    "question": "The old trade routes called the Silk Road linked Europe with which country, where silk was made?",
+    "options": [
+      "China",
+      "India",
+      "Egypt",
+      "Persia"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-121",
+    "question": "The Cold War was mainly a rivalry between the United States and which country?",
+    "options": [
+      "China",
+      "The Soviet Union",
+      "Germany",
+      "Cuba"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-122",
+    "question": "Queen Victoria ruled which country?",
+    "options": [
+      "France",
+      "Spain",
+      "The United Kingdom",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-123",
+    "question": "What did the ancient Romans build to carry water into their cities?",
+    "options": [
+      "Pyramids",
+      "Canals",
+      "Windmills",
+      "Aqueducts"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-124",
+    "question": "What were the long, narrow ships of the Vikings called?",
+    "options": [
+      "Longships",
+      "Galleons",
+      "Junks",
+      "Canoes"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-126",
+    "question": "What loose robe did men wear in ancient Rome?",
+    "options": [
+      "A kimono",
+      "A sari",
+      "A toga",
+      "A poncho"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-127",
+    "question": "What do we call the time before people invented writing?",
+    "options": [
+      "The Middle Ages",
+      "The Renaissance",
+      "Antiquity",
+      "Prehistory"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-128",
+    "question": "What do we call people who dig up and study objects from the past?",
+    "options": [
+      "Archaeologists",
+      "Astronomers",
+      "Geologists",
+      "Botanists"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-129",
+    "question": "The conquistadors who conquered the Aztec and Inca empires came from which country?",
+    "options": [
+      "Portugal",
+      "Spain",
+      "England",
+      "France"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-130",
+    "question": "Which American refused to give up her bus seat in 1955, a key moment in the civil rights movement?",
+    "options": [
+      "Harriet Tubman",
+      "Maya Angelou",
+      "Rosa Parks",
+      "Coretta Scott King"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-131",
+    "question": "What was the currency of France before the euro?",
+    "options": [
+      "The mark",
+      "The lira",
+      "The peseta",
+      "The franc"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-133",
+    "question": "Which explosive powder used in fireworks was invented in China?",
+    "options": [
+      "Dynamite",
+      "Gunpowder",
+      "TNT",
+      "Baking powder"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-134",
+    "question": "Which explorer sailed with the ships Niña, Pinta and Santa María?",
+    "options": [
+      "Vasco da Gama",
+      "Ferdinand Magellan",
+      "Christopher Columbus",
+      "James Cook"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-135",
+    "question": "The Māori were the first people to settle which country?",
+    "options": [
+      "Australia",
+      "Hawaii",
+      "Fiji",
+      "New Zealand"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-136",
+    "question": "Who were the first people to live in Australia?",
+    "options": [
+      "Aboriginal Australians",
+      "The Māori",
+      "The Inuit",
+      "The Vikings"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-137",
+    "question": "What was a pirate flag with a skull and crossbones called?",
+    "options": [
+      "The Union Jack",
+      "The Jolly Roger",
+      "The Black Prince",
+      "The Red Baron"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-138",
+    "question": "Which nurse was known as 'the Lady with the Lamp'?",
+    "options": [
+      "Mary Seacole",
+      "Clara Barton",
+      "Florence Nightingale",
+      "Edith Cavell"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-139",
+    "question": "Joan of Arc is a national hero of which country?",
+    "options": [
+      "England",
+      "Spain",
+      "Italy",
+      "France"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-140",
+    "question": "In 1963, who became the first woman to travel into space?",
+    "options": [
+      "Valentina Tereshkova",
+      "Sally Ride",
+      "Mae Jemison",
+      "Helen Sharman"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-141",
+    "question": "Which civilisation built the city of Chichén Itzá in Mexico?",
+    "options": [
+      "The Aztecs",
+      "The Maya",
+      "The Inca",
+      "The Olmecs"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-142",
+    "question": "In which year did India become independent?",
+    "options": [
+      "1950",
+      "1945",
+      "1947",
+      "1960"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-143",
+    "question": "What was the city of Istanbul officially called before 1930?",
+    "options": [
+      "Alexandria",
+      "Ankara",
+      "Smyrna",
+      "Constantinople"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-144",
+    "question": "What was Iran called in other countries until 1935?",
+    "options": [
+      "Persia",
+      "Mesopotamia",
+      "Arabia",
+      "Babylon"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-145",
+    "question": "Who wrote 'The Communist Manifesto' together with Friedrich Engels?",
+    "options": [
+      "Vladimir Lenin",
+      "Karl Marx",
+      "Leon Trotsky",
+      "Joseph Stalin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-146",
+    "question": "Which Portuguese explorer was the first European to reach India by sea, in 1498?",
+    "options": [
+      "Ferdinand Magellan",
+      "Bartolomeu Dias",
+      "Vasco da Gama",
+      "Pedro Cabral"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-147",
+    "question": "Which South American country is named after Simón Bolívar?",
+    "options": [
+      "Paraguay",
+      "Colombia",
+      "Ecuador",
+      "Bolivia"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-148",
+    "question": "What was launched as Sputnik 1 in 1957?",
+    "options": [
+      "The first artificial satellite",
+      "The first space station",
+      "The first rocket to the Moon",
+      "The first space telescope"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-149",
+    "question": "Which Greek philosopher was the teacher of Alexander the Great?",
+    "options": [
+      "Socrates",
+      "Aristotle",
+      "Plato",
+      "Pythagoras"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-150",
+    "question": "The Hanging Gardens, one of the Seven Wonders of the Ancient World, were said to be in which city?",
+    "options": [
+      "Athens",
+      "Alexandria",
+      "Babylon",
+      "Rome"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-151",
+    "question": "Ancient Egyptians wrote on a paper-like material made from which plant?",
+    "options": [
+      "Bamboo",
+      "Cotton",
+      "Flax",
+      "Papyrus"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-152",
+    "question": "After Neil Armstrong, who stepped onto the Moon next?",
+    "options": [
+      "Buzz Aldrin",
+      "Michael Collins",
+      "Yuri Gagarin",
+      "John Glenn"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-153",
+    "question": "Which is the only one of the Seven Wonders of the Ancient World still standing?",
+    "options": [
+      "The Colossus of Rhodes",
+      "The Great Pyramid of Giza",
+      "The Lighthouse of Alexandria",
+      "The Temple of Artemis"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-154",
+    "question": "Which explorer gave the Pacific Ocean its name?",
+    "options": [
+      "Christopher Columbus",
+      "James Cook",
+      "Ferdinand Magellan",
+      "Abel Tasman"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-155",
+    "question": "The huge stone heads called moai stand on which island?",
+    "options": [
+      "Crete",
+      "Madagascar",
+      "Sri Lanka",
+      "Easter Island"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-156",
+    "question": "In which year did the Soviet Union break up?",
+    "options": [
+      "1991",
+      "1989",
+      "1985",
+      "1995"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-157",
+    "question": "Which was the first self-governing country to give all women the vote in national elections, in 1893?",
+    "options": [
+      "New Zealand",
+      "Finland",
+      "Norway",
+      "Australia"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-158",
+    "question": "Which city was called Edo until 1868?",
+    "options": [
+      "Kyoto",
+      "Tokyo",
+      "Osaka",
+      "Nagasaki"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-159",
+    "question": "Which country was called Ceylon until 1972?",
+    "options": [
+      "Myanmar",
+      "Bangladesh",
+      "Sri Lanka",
+      "Malaysia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-160",
+    "question": "Which country was known as Siam?",
+    "options": [
+      "Cambodia",
+      "Laos",
+      "Vietnam",
+      "Thailand"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-161",
+    "question": "Which African country was called the Gold Coast before 1957?",
+    "options": [
+      "Ghana",
+      "Nigeria",
+      "Ivory Coast",
+      "Senegal"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-162",
+    "question": "The great 14th-century traveller Ibn Battuta came from which country?",
+    "options": [
+      "Egypt",
+      "Morocco",
+      "Persia",
+      "India"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-163",
+    "question": "Zheng He led great sea voyages in the 1400s for which country?",
+    "options": [
+      "Japan",
+      "Portugal",
+      "China",
+      "Korea"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-164",
+    "question": "Mansa Musa, famous for his great wealth, ruled which empire?",
+    "options": [
+      "The Ottoman Empire",
+      "The Mughal Empire",
+      "The Persian Empire",
+      "The Mali Empire"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-165",
+    "question": "Who founded the Mughal Empire in India in 1526?",
+    "options": [
+      "Babur",
+      "Akbar",
+      "Shah Jahan",
+      "Aurangzeb"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-166",
+    "question": "Emperor Ashoka ruled which ancient Indian empire?",
+    "options": [
+      "The Gupta Empire",
+      "The Maurya Empire",
+      "The Mughal Empire",
+      "The Chola Empire"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-167",
+    "question": "Most of the Great Wall of China that still stands was built under which dynasty?",
+    "options": [
+      "Han",
+      "Qin",
+      "Ming",
+      "Tang"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-168",
+    "question": "Who became the world's first woman prime minister, in 1960?",
+    "options": [
+      "Indira Gandhi",
+      "Golda Meir",
+      "Margaret Thatcher",
+      "Sirimavo Bandaranaike"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-169",
+    "question": "Which ancient people invented the cuneiform writing system?",
+    "options": [
+      "The Sumerians",
+      "The Egyptians",
+      "The Greeks",
+      "The Phoenicians"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-170",
+    "question": "In which year is the Western Roman Empire usually said to have ended?",
+    "options": [
+      "1066",
+      "476",
+      "312",
+      "800"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-171",
+    "question": "The Eiffel Tower was built for the World's Fair of which year?",
+    "options": [
+      "1900",
+      "1851",
+      "1889",
+      "1925"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-172",
+    "question": "Who made the first flight across the English Channel in an aeroplane, in 1909?",
+    "options": [
+      "Charles Lindbergh",
+      "Orville Wright",
+      "Roland Garros",
+      "Louis Blériot"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-173",
+    "question": "The ruins of the ancient city of Carthage are in which modern country?",
+    "options": [
+      "Tunisia",
+      "Libya",
+      "Egypt",
+      "Morocco"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-174",
+    "question": "The Great Pyramid of Giza was built for which pharaoh?",
+    "options": [
+      "Tutankhamun",
+      "Khufu",
+      "Ramesses II",
+      "Akhenaten"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-175",
+    "question": "Which ancient Greek writer is called 'the Father of History'?",
+    "options": [
+      "Homer",
+      "Plato",
+      "Herodotus",
+      "Thucydides"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-176",
+    "question": "What was the name of the Apollo 11 lunar module that landed on the Moon?",
+    "options": [
+      "Columbia",
+      "Falcon",
+      "Discovery",
+      "Eagle"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-110",
+    "question": "Three musicians playing together are called what?",
+    "options": [
+      "A trio",
+      "A duo",
+      "A quartet",
+      "A quintet"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-111",
+    "question": "What do we call a part of a song sung or played by one person alone?",
+    "options": [
+      "A chorus",
+      "A solo",
+      "A duet",
+      "A choir"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-112",
+    "question": "What do we call a large group of people who sing together?",
+    "options": [
+      "An orchestra",
+      "A band",
+      "A choir",
+      "A quartet"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-113",
+    "question": "Flamenco music and dance come from which country?",
+    "options": [
+      "Mexico",
+      "Italy",
+      "Portugal",
+      "Spain"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-114",
+    "question": "Which dance and music style was born around Buenos Aires and Montevideo?",
+    "options": [
+      "Tango",
+      "Samba",
+      "Salsa",
+      "Flamenco"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-115",
+    "question": "Which country is the home of samba?",
+    "options": [
+      "Cuba",
+      "Brazil",
+      "Argentina",
+      "Spain"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-116",
+    "question": "The pop group BTS comes from which country?",
+    "options": [
+      "Japan",
+      "China",
+      "South Korea",
+      "Thailand"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-117",
+    "question": "The Great Highland bagpipe comes from which country?",
+    "options": [
+      "Ireland",
+      "Wales",
+      "Norway",
+      "Scotland"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-118",
+    "question": "The didgeridoo is a traditional instrument from which country?",
+    "options": [
+      "Australia",
+      "New Zealand",
+      "South Africa",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-119",
+    "question": "Which large instrument has many strings that are plucked with the fingers?",
+    "options": [
+      "The trumpet",
+      "The harp",
+      "The drum",
+      "The flute"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-120",
+    "question": "Bob Marley is famous for which style of music?",
+    "options": [
+      "Jazz",
+      "Opera",
+      "Reggae",
+      "Heavy metal"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-121",
+    "question": "Which singer is known as 'the King of Pop'?",
+    "options": [
+      "Elvis Presley",
+      "Prince",
+      "Stevie Wonder",
+      "Michael Jackson"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-122",
+    "question": "Which instrument is Jimi Hendrix famous for playing?",
+    "options": [
+      "Electric guitar",
+      "Drum kit",
+      "Grand piano",
+      "Saxophone"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-123",
+    "question": "What do we call the words of a song?",
+    "options": [
+      "Notes",
+      "Lyrics",
+      "Chords",
+      "Beats"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-124",
+    "question": "What do we call a play in which the story is sung, with an orchestra?",
+    "options": [
+      "A ballet",
+      "A sonata",
+      "An opera",
+      "A symphony"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-125",
+    "question": "What do we call a story told through dance to music, such as 'Swan Lake'?",
+    "options": [
+      "An opera",
+      "A musical",
+      "A concerto",
+      "A ballet"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-126",
+    "question": "Singer Shakira comes from which country?",
+    "options": [
+      "Colombia",
+      "Mexico",
+      "Spain",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-127",
+    "question": "What do we call a song performed by two people?",
+    "options": [
+      "A solo",
+      "A duet",
+      "A trio",
+      "A choir"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-128",
+    "question": "Mick Jagger became famous as the singer of which band?",
+    "options": [
+      "The Beatles",
+      "Queen",
+      "The Rolling Stones",
+      "The Who"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-129",
+    "question": "Which song contest is held every year between mainly European countries?",
+    "options": [
+      "Grammy",
+      "Brit Awards",
+      "MTV Awards",
+      "Eurovision"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-130",
+    "question": "Which brass instrument has a long slide to change notes?",
+    "options": [
+      "Trombone",
+      "Trumpet",
+      "Tuba",
+      "French horn"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-131",
+    "question": "What do we call a person who writes music?",
+    "options": [
+      "A conductor",
+      "A composer",
+      "A soloist",
+      "A critic"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-132",
+    "question": "Which instrument do you squeeze in and out while pressing keys or buttons?",
+    "options": [
+      "Harmonica",
+      "Xylophone",
+      "Accordion",
+      "Banjo"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-133",
+    "question": "Which large brass instrument plays the lowest notes in an orchestra?",
+    "options": [
+      "Trumpet",
+      "Trombone",
+      "French horn",
+      "Tuba"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-134",
+    "question": "Mariachi bands come from which country?",
+    "options": [
+      "Mexico",
+      "Spain",
+      "Cuba",
+      "Argentina"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-135",
+    "question": "What do we call music played without any singing?",
+    "options": [
+      "Vocal",
+      "Instrumental",
+      "A cappella",
+      "Lyrical"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-136",
+    "question": "What do we call the thin stick a conductor uses to lead an orchestra?",
+    "options": [
+      "A bow",
+      "A wand",
+      "A baton",
+      "A mallet"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-137",
+    "question": "Which instrument is named after its inventor, Adolphe Sax?",
+    "options": [
+      "The sousaphone",
+      "The xylophone",
+      "The clarinet",
+      "The saxophone"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-138",
+    "question": "In music, what does 'DJ' stand for?",
+    "options": [
+      "Disc jockey",
+      "Digital jukebox",
+      "Dance judge",
+      "Disco jam"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-139",
+    "question": "What do we call a soft, gentle song sung to help a baby sleep?",
+    "options": [
+      "An anthem",
+      "A lullaby",
+      "A ballad",
+      "A hymn"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "music",
+    "id": "mus-140",
+    "question": "How many lines are there on a standard musical staff?",
+    "options": [
+      "Four",
+      "Five",
+      "Six",
+      "Seven"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-141",
+    "question": "Ravi Shankar was a famous player of which Indian instrument?",
+    "options": [
+      "Tabla",
+      "Veena",
+      "Sitar",
+      "Sarod"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-142",
+    "question": "The ukulele became popular in which place?",
+    "options": [
+      "Jamaica",
+      "Mexico",
+      "Ireland",
+      "Hawaii"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-143",
+    "question": "Who composed 'The Blue Danube' waltz?",
+    "options": [
+      "Johann Strauss II",
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Richard Wagner"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-144",
+    "question": "Although it is made of metal, the saxophone belongs to which instrument family?",
+    "options": [
+      "Brass",
+      "Woodwind",
+      "Percussion",
+      "Strings"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-145",
+    "question": "In music, what does 'forte' mean?",
+    "options": [
+      "Soft",
+      "Fast",
+      "Loud",
+      "Slow"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-146",
+    "question": "What do we call the device that ticks to help musicians keep a steady beat?",
+    "options": [
+      "A tuner",
+      "A pendulum",
+      "A conductor",
+      "A metronome"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-147",
+    "question": "Singer Björk comes from which country?",
+    "options": [
+      "Iceland",
+      "Norway",
+      "Sweden",
+      "Finland"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-148",
+    "question": "The composer Frédéric Chopin was born in which country?",
+    "options": [
+      "France",
+      "Poland",
+      "Austria",
+      "Hungary"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-149",
+    "question": "Who composed the opera 'Aida', set in ancient Egypt?",
+    "options": [
+      "Giacomo Puccini",
+      "Richard Wagner",
+      "Giuseppe Verdi",
+      "Gioachino Rossini"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-150",
+    "question": "What is the highest of the usual female singing voices?",
+    "options": [
+      "Alto",
+      "Mezzo-soprano",
+      "Tenor",
+      "Soprano"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-151",
+    "question": "Which US city is widely called the birthplace of jazz?",
+    "options": [
+      "New Orleans",
+      "Chicago",
+      "New York",
+      "Memphis"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-152",
+    "question": "Which singer was known as 'the Godfather of Soul'?",
+    "options": [
+      "Ray Charles",
+      "James Brown",
+      "Marvin Gaye",
+      "Stevie Wonder"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-153",
+    "question": "Which band recorded 'Stairway to Heaven'?",
+    "options": [
+      "Pink Floyd",
+      "The Rolling Stones",
+      "Led Zeppelin",
+      "Deep Purple"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "music",
+    "id": "mus-154",
+    "question": "The Nigerian musician Fela Kuti is famous for creating which style of music?",
+    "options": [
+      "Afrobeat",
+      "Highlife",
+      "Reggae",
+      "Juju"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-155",
+    "question": "The steelpan, or steel drum, was invented in which country?",
+    "options": [
+      "Jamaica",
+      "Trinidad and Tobago",
+      "Dominican Republic",
+      "Barbados"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-156",
+    "question": "The koto is a traditional stringed instrument from which country?",
+    "options": [
+      "China",
+      "India",
+      "Japan",
+      "Indonesia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-157",
+    "question": "The bouzouki is a stringed instrument from which country?",
+    "options": [
+      "Turkey",
+      "Spain",
+      "Romania",
+      "Greece"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-158",
+    "question": "Fado is a traditional style of song from which country?",
+    "options": [
+      "Portugal",
+      "Spain",
+      "Brazil",
+      "Italy"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-159",
+    "question": "The polka dance first became popular in the 1830s in which region?",
+    "options": [
+      "Poland",
+      "Bohemia",
+      "Bavaria",
+      "Hungary"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-160",
+    "question": "Who composed the orchestral piece 'Boléro' (1928)?",
+    "options": [
+      "Claude Debussy",
+      "Erik Satie",
+      "Maurice Ravel",
+      "Georges Bizet"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-161",
+    "question": "Which Norwegian composer wrote the music for 'Peer Gynt', including 'In the Hall of the Mountain King'?",
+    "options": [
+      "Jean Sibelius",
+      "Carl Nielsen",
+      "Johan Halvorsen",
+      "Edvard Grieg"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-162",
+    "question": "Which Finnish composer wrote 'Finlandia'?",
+    "options": [
+      "Jean Sibelius",
+      "Edvard Grieg",
+      "Carl Nielsen",
+      "Antonín Dvořák"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-163",
+    "question": "Which Czech composer wrote 'The Moldau', about the river Vltava?",
+    "options": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Gustav Mahler"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-164",
+    "question": "Who composed 'Peter and the Wolf', in which each character is played by a different instrument?",
+    "options": [
+      "Igor Stravinsky",
+      "Dmitri Shostakovich",
+      "Sergei Prokofiev",
+      "Nikolai Rimsky-Korsakov"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-165",
+    "question": "Who composed 'Rhapsody in Blue' (1924)?",
+    "options": [
+      "Leonard Bernstein",
+      "Aaron Copland",
+      "Cole Porter",
+      "George Gershwin"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-166",
+    "question": "Which German composer is known for the 'Canon in D'?",
+    "options": [
+      "Johann Pachelbel",
+      "Johann Sebastian Bach",
+      "Georg Philipp Telemann",
+      "Dietrich Buxtehude"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-167",
+    "question": "Which instruments make up a string quartet?",
+    "options": [
+      "Four violins",
+      "Two violins, a viola and a cello",
+      "A violin, a viola, a cello and a double bass",
+      "Two violins and two cellos"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-168",
+    "question": "Which Jamaican music style of the late 1950s and 1960s came before rocksteady and reggae?",
+    "options": [
+      "Calypso",
+      "Dancehall",
+      "Ska",
+      "Soca"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-169",
+    "question": "Which French singer was nicknamed 'the Little Sparrow'?",
+    "options": [
+      "Juliette Gréco",
+      "Brigitte Bardot",
+      "Françoise Hardy",
+      "Édith Piaf"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-170",
+    "question": "Which Brazilian music style became famous worldwide with 'The Girl from Ipanema'?",
+    "options": [
+      "Bossa nova",
+      "Samba-reggae",
+      "Forró",
+      "Tropicália"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-171",
+    "question": "How many semitones are there in one octave?",
+    "options": [
+      "8",
+      "12",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "music",
+    "id": "mus-172",
+    "question": "In which country was the first Eurovision Song Contest held, in 1956?",
+    "options": [
+      "France",
+      "Italy",
+      "Switzerland",
+      "Belgium"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-110",
+    "question": "On Windows, what does pressing Ctrl+Z usually do?",
+    "options": [
+      "Close the window",
+      "Zoom in",
+      "Undo the last action",
+      "Save the file"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-111",
+    "question": "On Windows, which action does the shortcut Ctrl+S perform?",
+    "options": [
+      "Send an email",
+      "Select everything",
+      "Search the page",
+      "Save the file"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-112",
+    "question": "What do we call the small picture you click on to open a program?",
+    "options": [
+      "An icon",
+      "A cursor",
+      "A window",
+      "A pixel"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-113",
+    "question": "Which wireless technology connects headphones to a phone over a short distance?",
+    "options": [
+      "Ethernet",
+      "Bluetooth",
+      "Fibre optic",
+      "HDMI"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-114",
+    "question": "What do we call a photo you take of yourself?",
+    "options": [
+      "A snapshot",
+      "A portrait mode",
+      "A selfie",
+      "A screenshot"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-115",
+    "question": "What does 'PIN' stand for, as in a bank card PIN?",
+    "options": [
+      "Private Internet Network",
+      "Personal Internet Name",
+      "Protected Identity Note",
+      "Personal Identification Number"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-116",
+    "question": "What is an 'e-book'?",
+    "options": [
+      "A book you read on a screen",
+      "A book about electricity",
+      "A very old book",
+      "A book with pictures only"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-117",
+    "question": "What do we call unwanted junk email sent to many people?",
+    "options": [
+      "Cookies",
+      "Spam",
+      "Bugs",
+      "Pop-ups"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-118",
+    "question": "On social media, what do we call a word that starts with the # symbol?",
+    "options": [
+      "A handle",
+      "A hyperlink",
+      "A hashtag",
+      "A headline"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-119",
+    "question": "What does antivirus software protect a computer from?",
+    "options": [
+      "Power cuts",
+      "Dust",
+      "Overheating",
+      "Harmful programs"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-120",
+    "question": "Which two digits does the binary system use?",
+    "options": [
+      "0 and 1",
+      "1 and 2",
+      "0 and 9",
+      "1 and 10"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-121",
+    "question": "In file sizes, what does 'GB' stand for?",
+    "options": [
+      "Great byte",
+      "Gigabyte",
+      "Global bit",
+      "Gigabit"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-122",
+    "question": "Which of these is the largest amount of data?",
+    "options": [
+      "A gigabyte",
+      "A megabyte",
+      "A terabyte",
+      "A kilobyte"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-123",
+    "question": "What does 'VR' stand for?",
+    "options": [
+      "Very real",
+      "Video recording",
+      "Visual radio",
+      "Virtual reality"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-124",
+    "question": "What is a drone?",
+    "options": [
+      "An aircraft with no pilot on board",
+      "A kind of robot vacuum",
+      "A type of satellite",
+      "A small submarine"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-125",
+    "question": "Which company makes the Galaxy range of smartphones?",
+    "options": [
+      "Apple",
+      "Samsung",
+      "Nokia",
+      "Sony"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-126",
+    "question": "Which company created the Super Mario video games?",
+    "options": [
+      "Sony",
+      "Sega",
+      "Nintendo",
+      "Microsoft"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-127",
+    "question": "In which video game do you fit falling blocks together to clear lines?",
+    "options": [
+      "Pac-Man",
+      "Minecraft",
+      "Pong",
+      "Tetris"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-128",
+    "question": "In the game Minecraft, what is the world made of?",
+    "options": [
+      "Blocks",
+      "Bubbles",
+      "Clouds",
+      "Coins"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-129",
+    "question": "Who co-founded Facebook in 2004 while a student at Harvard?",
+    "options": [
+      "Bill Gates",
+      "Mark Zuckerberg",
+      "Jeff Bezos",
+      "Elon Musk"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-130",
+    "question": "Who founded the online shop Amazon in 1994?",
+    "options": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Jeff Bezos",
+      "Larry Page"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-131",
+    "question": "On a keyboard, what is the 'Esc' key short for?",
+    "options": [
+      "Escort",
+      "Estimate",
+      "Escalate",
+      "Escape"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-132",
+    "question": "What does the Caps Lock key do?",
+    "options": [
+      "Makes letters type as capitals",
+      "Locks the computer",
+      "Turns off the screen",
+      "Deletes a word"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-133",
+    "question": "Where does the keyboard name 'QWERTY' come from?",
+    "options": [
+      "A typewriter company's name",
+      "The first letters of a keyboard row",
+      "The inventor's initials",
+      "A code word in Morse"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-134",
+    "question": "What does a solar panel turn into electricity?",
+    "options": [
+      "Wind",
+      "Water",
+      "Sunlight",
+      "Heat from the ground"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-135",
+    "question": "What is a chatbot?",
+    "options": [
+      "A robot toy",
+      "A video phone",
+      "A web browser",
+      "A program you can talk to"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-136",
+    "question": "What is a podcast?",
+    "options": [
+      "An audio show",
+      "A phone case",
+      "A video game",
+      "A small speaker"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-137",
+    "question": "Morse code sends messages using what?",
+    "options": [
+      "Colours",
+      "Dots and dashes",
+      "Pictures",
+      "Numbers only"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-138",
+    "question": "What does '3D' stand for?",
+    "options": [
+      "Three digital",
+      "Triple display",
+      "Three-dimensional",
+      "Third device"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-139",
+    "question": "If a device is 'offline', what does that mean?",
+    "options": [
+      "Switched off for good",
+      "Broken beyond repair",
+      "Charging its battery",
+      "Not connected to the internet"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-140",
+    "question": "On Windows, which keyboard shortcut selects everything?",
+    "options": [
+      "Ctrl+S",
+      "Ctrl+E",
+      "Ctrl+X",
+      "Ctrl+A"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-141",
+    "question": "What does 'QR' stand for in 'QR code'?",
+    "options": [
+      "Quick Response",
+      "Quality Rating",
+      "Quick Reader",
+      "Query Result"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-142",
+    "question": "'Emoji' is a word borrowed from which language?",
+    "options": [
+      "English",
+      "Japanese",
+      "Chinese",
+      "Korean"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-143",
+    "question": "What is the main circuit board inside a computer called?",
+    "options": [
+      "The keyboard",
+      "The dashboard",
+      "The motherboard",
+      "The switchboard"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-144",
+    "question": "The phone company Nokia comes from which country?",
+    "options": [
+      "Sweden",
+      "Japan",
+      "Germany",
+      "Finland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-145",
+    "question": "The arcade game Pac-Man was made in which country?",
+    "options": [
+      "Japan",
+      "USA",
+      "South Korea",
+      "United Kingdom"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-146",
+    "question": "Who founded Google in 1998?",
+    "options": [
+      "Bill Gates and Paul Allen",
+      "Larry Page and Sergey Brin",
+      "Steve Jobs and Steve Wozniak",
+      "Jeff Bezos and Elon Musk"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-147",
+    "question": "Which British mathematician proposed a famous test of whether a machine can think?",
+    "options": [
+      "Isaac Newton",
+      "Charles Darwin",
+      "Alan Turing",
+      "Stephen Hawking"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-148",
+    "question": "What does 'LCD' stand for in screens?",
+    "options": [
+      "Light colour diode",
+      "Low current display",
+      "Laser crystal device",
+      "Liquid crystal display"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-149",
+    "question": "In email, what does 'CC' stand for?",
+    "options": [
+      "Carbon copy",
+      "Computer copy",
+      "Copy check",
+      "Common contact"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-150",
+    "question": "What is the binary number 101 in our everyday numbers?",
+    "options": [
+      "101",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-151",
+    "question": "What does sonar use to find objects under water?",
+    "options": [
+      "Light",
+      "Magnets",
+      "Sound waves",
+      "Radio waves"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-152",
+    "question": "Which Swedish inventor created dynamite?",
+    "options": [
+      "Anders Celsius",
+      "Carl Linnaeus",
+      "Ivar Kreuger",
+      "Alfred Nobel"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-153",
+    "question": "Which country uses the internet domain '.de'?",
+    "options": [
+      "Germany",
+      "Denmark",
+      "Spain",
+      "Netherlands"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-154",
+    "question": "James Watt is famous for improving which machine?",
+    "options": [
+      "The printing press",
+      "The steam engine",
+      "The telephone",
+      "The light bulb"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-155",
+    "question": "The QR code was invented in 1994 in which country?",
+    "options": [
+      "USA",
+      "South Korea",
+      "Germany",
+      "Japan"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-156",
+    "question": "What does 'SIM' stand for in 'SIM card'?",
+    "options": [
+      "Subscriber Identity Module",
+      "Secure Internet Mobile",
+      "System Integrated Memory",
+      "Signal Input Module"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-157",
+    "question": "What does 'PNG' stand for in image files?",
+    "options": [
+      "Picture Network Group",
+      "Portable Network Graphics",
+      "Pixel Number Graphic",
+      "Printed Normal Graphics"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-158",
+    "question": "At which research centre was the World Wide Web invented in 1989?",
+    "options": [
+      "NASA",
+      "MIT",
+      "CERN",
+      "Bell Labs"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-159",
+    "question": "In which year did Ray Tomlinson send the first email between two computers on a network?",
+    "options": [
+      "1981",
+      "1965",
+      "1991",
+      "1971"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-160",
+    "question": "Moore's law is about the number of what on a computer chip?",
+    "options": [
+      "Transistors",
+      "Pixels",
+      "Wires",
+      "Batteries"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-161",
+    "question": "Which company sold the first commercial microprocessor, the 4004, in 1971?",
+    "options": [
+      "IBM",
+      "Intel",
+      "Apple",
+      "Texas Instruments"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-162",
+    "question": "What colour is an aircraft's 'black box' flight recorder?",
+    "options": [
+      "Black",
+      "Silver",
+      "Bright orange",
+      "Dark blue"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-163",
+    "question": "What does 'radar' stand for?",
+    "options": [
+      "Radio detector and receiver",
+      "Rapid detection and response",
+      "Range and direction alarm",
+      "Radio detection and ranging"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-164",
+    "question": "What does the 'L' in 'laser' stand for?",
+    "options": [
+      "Light",
+      "Line",
+      "Lens",
+      "Long"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-165",
+    "question": "Which Scottish inventor gave the first public demonstration of a working television in 1926?",
+    "options": [
+      "Alexander Graham Bell",
+      "John Logie Baird",
+      "James Watt",
+      "Guglielmo Marconi"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-166",
+    "question": "The video game Tetris was created in 1984 in which country?",
+    "options": [
+      "Japan",
+      "USA",
+      "The Soviet Union",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-167",
+    "question": "Websites ending in '.ch' belong to which country?",
+    "options": [
+      "China",
+      "Chile",
+      "Chad",
+      "Switzerland"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-168",
+    "question": "Charles Babbage designed which early mechanical computer?",
+    "options": [
+      "The Analytical Engine",
+      "The Enigma machine",
+      "ENIAC",
+      "The abacus"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-169",
+    "question": "In 1886, Karl Benz patented what?",
+    "options": [
+      "A bicycle",
+      "A motor car",
+      "A telephone",
+      "An electric light"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-170",
+    "question": "The word 'wiki', as in Wikipedia, comes from a Hawaiian word meaning what?",
+    "options": [
+      "Knowledge",
+      "Together",
+      "Quick",
+      "Open"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-171",
+    "question": "Who invented the computer mouse in the 1960s?",
+    "options": [
+      "Steve Jobs",
+      "Bill Gates",
+      "Alan Turing",
+      "Douglas Engelbart"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-110",
+    "question": "Which vegetable are French fries made from?",
+    "options": [
+      "Potatoes",
+      "Carrots",
+      "Onions",
+      "Turnips"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-111",
+    "question": "Popcorn is made from which grain?",
+    "options": [
+      "Rice",
+      "Corn",
+      "Wheat",
+      "Barley"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-112",
+    "question": "What colour is the inside of a ripe green kiwi fruit?",
+    "options": [
+      "Orange",
+      "Purple",
+      "Green",
+      "White"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-113",
+    "question": "Which fruit has a crown of spiky leaves on top?",
+    "options": [
+      "Mango",
+      "Papaya",
+      "Melon",
+      "Pineapple"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-114",
+    "question": "Which vegetable can make your eyes water when you cut it?",
+    "options": [
+      "Onion",
+      "Carrot",
+      "Potato",
+      "Cucumber"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-115",
+    "question": "Prunes are dried versions of which fruit?",
+    "options": [
+      "Grapes",
+      "Plums",
+      "Apricots",
+      "Figs"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-116",
+    "question": "The baguette, a long thin loaf of bread, is a symbol of which country?",
+    "options": [
+      "Italy",
+      "Germany",
+      "France",
+      "Spain"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-117",
+    "question": "What do we call a meal eaten outdoors, often on a blanket?",
+    "options": [
+      "A banquet",
+      "A buffet",
+      "A brunch",
+      "A picnic"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-118",
+    "question": "Butter is made by churning what?",
+    "options": [
+      "Cream",
+      "Water",
+      "Oil",
+      "Cheese"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-119",
+    "question": "Which large brown nut has a hairy shell and liquid inside?",
+    "options": [
+      "Walnut",
+      "Coconut",
+      "Chestnut",
+      "Almond"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-120",
+    "question": "Ramen is a noodle soup closely linked with which country?",
+    "options": [
+      "Mexico",
+      "India",
+      "Japan",
+      "Italy"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-121",
+    "question": "Tapas, small plates of food, come from which country?",
+    "options": [
+      "Greece",
+      "Turkey",
+      "Brazil",
+      "Spain"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-123",
+    "question": "What colour is wasabi, often served with sushi?",
+    "options": [
+      "Red",
+      "Green",
+      "Yellow",
+      "White"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-124",
+    "question": "Champagne, a sparkling wine, comes from which country?",
+    "options": [
+      "Italy",
+      "Spain",
+      "France",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-125",
+    "question": "Pickles, or gherkins, are usually made from which vegetable?",
+    "options": [
+      "Carrots",
+      "Peppers",
+      "Courgettes",
+      "Cucumbers"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-126",
+    "question": "'Granny Smith' and 'Gala' are types of which fruit?",
+    "options": [
+      "Apple",
+      "Pear",
+      "Plum",
+      "Grape"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-127",
+    "question": "Porridge is usually made from which grain?",
+    "options": [
+      "Rice",
+      "Oats",
+      "Corn",
+      "Barley"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-128",
+    "question": "Marmalade is a jam usually made from which fruit?",
+    "options": [
+      "Strawberries",
+      "Apples",
+      "Oranges",
+      "Grapes"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-129",
+    "question": "What does a vegan not eat?",
+    "options": [
+      "Any vegetables",
+      "Any bread",
+      "Any fruit",
+      "Any food from animals"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-130",
+    "question": "A cappuccino is espresso topped with what?",
+    "options": [
+      "Steamed milk and foam",
+      "Whipped cream",
+      "Hot water",
+      "Chocolate sauce"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-131",
+    "question": "Basmati is a type of what?",
+    "options": [
+      "Bread",
+      "Rice",
+      "Cheese",
+      "Tea"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-132",
+    "question": "Which green vegetable looks like a small tree?",
+    "options": [
+      "Spinach",
+      "Lettuce",
+      "Broccoli",
+      "Cabbage"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-133",
+    "question": "Gelato is a type of ice cream from which country?",
+    "options": [
+      "France",
+      "Greece",
+      "Spain",
+      "Italy"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-134",
+    "question": "Which nut looks like a tiny brain?",
+    "options": [
+      "Walnut",
+      "Peanut",
+      "Cashew",
+      "Pistachio"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-135",
+    "question": "Which orange vegetable is carved into lanterns at Halloween?",
+    "options": [
+      "Carrot",
+      "Pumpkin",
+      "Sweet potato",
+      "Orange pepper"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-136",
+    "question": "What do we call meat that comes from a pig?",
+    "options": [
+      "Beef",
+      "Mutton",
+      "Pork",
+      "Veal"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-137",
+    "question": "Which Mexican dish is a tortilla folded around melted cheese?",
+    "options": [
+      "Burrito",
+      "Nachos",
+      "Guacamole",
+      "Quesadilla"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-138",
+    "question": "What do we call the yellow part of an egg?",
+    "options": [
+      "The yolk",
+      "The white",
+      "The shell",
+      "The skin"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-139",
+    "question": "Which leafy vegetable is the main ingredient of a Caesar salad?",
+    "options": [
+      "Spinach",
+      "Lettuce",
+      "Cabbage",
+      "Kale"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-140",
+    "question": "Jollof rice is a famous dish from which part of the world?",
+    "options": [
+      "South America",
+      "East Asia",
+      "West Africa",
+      "Northern Europe"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-141",
+    "question": "Haggis is a traditional dish of which country?",
+    "options": [
+      "Ireland",
+      "Wales",
+      "Norway",
+      "Scotland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-142",
+    "question": "Cheese fondue is a famous dish from which country?",
+    "options": [
+      "Switzerland",
+      "Belgium",
+      "Austria",
+      "Denmark"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-143",
+    "question": "Tequila is made from which plant?",
+    "options": [
+      "Sugarcane",
+      "Agave",
+      "Cactus",
+      "Potato"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-144",
+    "question": "Rum is made from which plant?",
+    "options": [
+      "Rice",
+      "Barley",
+      "Sugarcane",
+      "Grapes"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-145",
+    "question": "Port, a sweet wine, comes from which country?",
+    "options": [
+      "Spain",
+      "Italy",
+      "France",
+      "Portugal"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-146",
+    "question": "Which spice comes from the bark of a tree?",
+    "options": [
+      "Cinnamon",
+      "Pepper",
+      "Nutmeg",
+      "Ginger"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-147",
+    "question": "What is a sommelier an expert in?",
+    "options": [
+      "Cheese",
+      "Wine",
+      "Bread",
+      "Coffee"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-148",
+    "question": "Where do peanuts grow?",
+    "options": [
+      "On trees",
+      "On bushes",
+      "Under the ground",
+      "Under water"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-149",
+    "question": "Bubble tea, with chewy tapioca balls, comes from which place?",
+    "options": [
+      "Thailand",
+      "Japan",
+      "South Korea",
+      "Taiwan"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-150",
+    "question": "Gouda cheese comes from which country?",
+    "options": [
+      "The Netherlands",
+      "Switzerland",
+      "France",
+      "Denmark"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-151",
+    "question": "Nori, used to wrap sushi, is a type of what?",
+    "options": [
+      "Rice paper",
+      "Seaweed",
+      "Leaf",
+      "Fish skin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-152",
+    "question": "True caviar is the eggs of which fish?",
+    "options": [
+      "Salmon",
+      "Cod",
+      "Sturgeon",
+      "Tuna"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-153",
+    "question": "Polenta is made from which ingredient?",
+    "options": [
+      "Rice",
+      "Potato",
+      "Semolina",
+      "Cornmeal"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-154",
+    "question": "Which spiky fruit, famous for its strong smell, is called the 'king of fruits' in South-East Asia?",
+    "options": [
+      "Durian",
+      "Jackfruit",
+      "Rambutan",
+      "Mangosteen"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-155",
+    "question": "Smørrebrød, an open sandwich on rye bread, comes from which country?",
+    "options": [
+      "Germany",
+      "Denmark",
+      "Poland",
+      "Russia"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-156",
+    "question": "Injera, the spongy flatbread of Ethiopia, is made from which grain?",
+    "options": [
+      "Wheat",
+      "Corn",
+      "Teff",
+      "Rice"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-157",
+    "question": "Which spice is made from dried flower buds?",
+    "options": [
+      "Cinnamon",
+      "Nutmeg",
+      "Cumin",
+      "Cloves"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-158",
+    "question": "Dulce de leche, popular in Latin America, is made by slowly heating what?",
+    "options": [
+      "Milk and sugar",
+      "Cream and eggs",
+      "Honey and butter",
+      "Coconut and rice"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-159",
+    "question": "Quinoa was first grown as food in which mountain range?",
+    "options": [
+      "The Himalayas",
+      "The Andes",
+      "The Alps",
+      "The Atlas Mountains"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-160",
+    "question": "A cashew nut grows attached to the bottom of what?",
+    "options": [
+      "An underground root",
+      "A pine cone",
+      "A cashew apple",
+      "A long bean pod"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-161",
+    "question": "What is the largest fruit that grows on trees?",
+    "options": [
+      "Watermelon",
+      "Coconut",
+      "Pumpkin",
+      "Jackfruit"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-162",
+    "question": "Kombucha is a fizzy drink made by fermenting what?",
+    "options": [
+      "Sweet tea",
+      "Apple juice",
+      "Milk",
+      "Coconut water"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-163",
+    "question": "Roquefort cheese is made from the milk of which animal?",
+    "options": [
+      "Goat",
+      "Sheep",
+      "Cow",
+      "Buffalo"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-164",
+    "question": "Arepas, round corn cakes, are a classic food of Venezuela and which other country?",
+    "options": [
+      "Chile",
+      "Argentina",
+      "Colombia",
+      "Cuba"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-165",
+    "question": "Bobotie, a baked dish of spiced minced meat with an egg topping, comes from which country?",
+    "options": [
+      "India",
+      "Indonesia",
+      "Jamaica",
+      "South Africa"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-166",
+    "question": "What is ghee, widely used in Indian cooking?",
+    "options": [
+      "Clarified butter",
+      "Chickpea flour",
+      "Fresh cheese",
+      "Coconut oil"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-167",
+    "question": "Tapioca comes from which plant?",
+    "options": [
+      "Potato",
+      "Cassava",
+      "Rice",
+      "Wheat"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-168",
+    "question": "Basil pesto first came from which Italian city?",
+    "options": [
+      "Naples",
+      "Venice",
+      "Genoa",
+      "Bologna"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-169",
+    "question": "The French liqueur crème de cassis is made from which fruit?",
+    "options": [
+      "Cherries",
+      "Raspberries",
+      "Plums",
+      "Blackcurrants"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-170",
+    "question": "Which soft Italian cheese is used in tiramisu?",
+    "options": [
+      "Mascarpone",
+      "Ricotta",
+      "Mozzarella",
+      "Gorgonzola"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-171",
+    "question": "Mirin, used in Japanese cooking, is a sweet kind of what?",
+    "options": [
+      "Soy sauce",
+      "Rice wine",
+      "Vinegar",
+      "Fish sauce"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-110",
+    "question": "Who wrote the Harry Potter books?",
+    "options": [
+      "Roald Dahl",
+      "C. S. Lewis",
+      "J. K. Rowling",
+      "J. R. R. Tolkien"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-111",
+    "question": "Which author wrote 'The Cat in the Hat'?",
+    "options": [
+      "Roald Dahl",
+      "Beatrix Potter",
+      "Enid Blyton",
+      "Dr. Seuss"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-112",
+    "question": "Which author wrote 'Matilda' and 'Charlie and the Chocolate Factory'?",
+    "options": [
+      "Roald Dahl",
+      "Lewis Carroll",
+      "Enid Blyton",
+      "Dr. Seuss"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-113",
+    "question": "Which fairy tale tells of a girl in a red hood who meets a wolf?",
+    "options": [
+      "Cinderella",
+      "Little Red Riding Hood",
+      "Snow White",
+      "Rapunzel"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-114",
+    "question": "In which fairy tale does a girl eat a little bear's porridge and sleep in his bed?",
+    "options": [
+      "Hansel and Gretel",
+      "The Three Little Pigs",
+      "Goldilocks",
+      "Little Red Riding Hood"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-115",
+    "question": "Which German brothers collected fairy tales such as 'Hansel and Gretel'?",
+    "options": [
+      "The Wright Brothers",
+      "The Lumière Brothers",
+      "The Marx Brothers",
+      "The Brothers Grimm"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-116",
+    "question": "What do we call the board on which a painter mixes colours?",
+    "options": [
+      "A palette",
+      "An easel",
+      "A canvas",
+      "A frame"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-117",
+    "question": "What do we call a painting of a person?",
+    "options": [
+      "A landscape",
+      "A portrait",
+      "A still life",
+      "A mural"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-118",
+    "question": "What do we call a painting of countryside or scenery?",
+    "options": [
+      "A portrait",
+      "A sketch",
+      "A landscape",
+      "A mosaic"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-119",
+    "question": "What do we call an artist who makes statues?",
+    "options": [
+      "A painter",
+      "A potter",
+      "A weaver",
+      "A sculptor"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-120",
+    "question": "What do we call the story of a person's life written by that person?",
+    "options": [
+      "An autobiography",
+      "A biography",
+      "A novel",
+      "A diary"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-121",
+    "question": "What do we call a long story that is made up and fills a whole book?",
+    "options": [
+      "A poem",
+      "A novel",
+      "A biography",
+      "An essay"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-122",
+    "question": "Which author created the detective Sherlock Holmes?",
+    "options": [
+      "Agatha Christie",
+      "Charles Dickens",
+      "Arthur Conan Doyle",
+      "Edgar Allan Poe"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-123",
+    "question": "In the 'Peanuts' comic strip, what kind of animal is Snoopy?",
+    "options": [
+      "A cat",
+      "A bird",
+      "A rabbit",
+      "A dog"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-124",
+    "question": "What are Japanese comic books called?",
+    "options": [
+      "Manga",
+      "Anime",
+      "Origami",
+      "Haiku"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-125",
+    "question": "What is Japanese animated film and TV usually called?",
+    "options": [
+      "Manga",
+      "Anime",
+      "Kabuki",
+      "Karaoke"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-126",
+    "question": "In Greek myths, what is the name of the winged horse?",
+    "options": [
+      "Cerberus",
+      "Minotaur",
+      "Pegasus",
+      "Centaur"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-127",
+    "question": "Which Greek hero could only be hurt in his heel?",
+    "options": [
+      "Hercules",
+      "Odysseus",
+      "Perseus",
+      "Achilles"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-128",
+    "question": "In Greek myths, whose look could turn people to stone?",
+    "options": [
+      "Medusa",
+      "Athena",
+      "Pandora",
+      "Helen"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-129",
+    "question": "Which Greek goddess ruled over love and beauty?",
+    "options": [
+      "Athena",
+      "Aphrodite",
+      "Hera",
+      "Artemis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-130",
+    "question": "What do we call the art of beautiful handwriting?",
+    "options": [
+      "Typography",
+      "Photography",
+      "Calligraphy",
+      "Choreography"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-131",
+    "question": "What is a mosaic made of?",
+    "options": [
+      "Folded sheets of paper",
+      "Threads woven together",
+      "Carved blocks of wood",
+      "Small pieces of tile or glass"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-132",
+    "question": "What soft material do potters shape on a wheel?",
+    "options": [
+      "Clay",
+      "Wax",
+      "Plaster",
+      "Dough"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-133",
+    "question": "In the best-known version of 'Cinderella', what does she leave behind at the ball?",
+    "options": [
+      "A gold ring",
+      "A glass slipper",
+      "A red ribbon",
+      "A silver glove"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-134",
+    "question": "Which fairy-tale princess falls asleep for 100 years?",
+    "options": [
+      "Snow White",
+      "Cinderella",
+      "Sleeping Beauty",
+      "Rapunzel"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-135",
+    "question": "Which story character is a boy who never grows up?",
+    "options": [
+      "Pinocchio",
+      "Oliver Twist",
+      "Tom Sawyer",
+      "Peter Pan"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-136",
+    "question": "Someone who writes poetry is called what?",
+    "options": [
+      "A poet",
+      "A painter",
+      "A potter",
+      "A pilot"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-137",
+    "question": "In the story 'Snow White', how many dwarfs does she live with?",
+    "options": [
+      "Five",
+      "Seven",
+      "Six",
+      "Twelve"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-138",
+    "question": "What do we call a book or film that continues the story of an earlier one?",
+    "options": [
+      "A prequel",
+      "A remake",
+      "A sequel",
+      "A trailer"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-139",
+    "question": "In the fable 'The Tortoise and the Hare', who wins the race?",
+    "options": [
+      "The hare",
+      "Neither",
+      "Both together",
+      "The tortoise"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "art",
+    "id": "art-140",
+    "question": "Who wrote 'The Jungle Book'?",
+    "options": [
+      "Rudyard Kipling",
+      "Lewis Carroll",
+      "Jack London",
+      "Robert Louis Stevenson"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-141",
+    "question": "Who wrote the stories about Winnie-the-Pooh?",
+    "options": [
+      "Beatrix Potter",
+      "A. A. Milne",
+      "Kenneth Grahame",
+      "Roald Dahl"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-143",
+    "question": "What do we call a painting of objects such as fruit, flowers and bowls?",
+    "options": [
+      "A landscape",
+      "A portrait",
+      "A seascape",
+      "A still life"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-144",
+    "question": "Agatha Christie's detective Hercule Poirot comes from which country?",
+    "options": [
+      "Belgium",
+      "France",
+      "Switzerland",
+      "Luxembourg"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-145",
+    "question": "Which Belgian artist created the comic hero Tintin?",
+    "options": [
+      "Uderzo",
+      "Hergé",
+      "Goscinny",
+      "Morris"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-146",
+    "question": "Which comic hero is a small Gaul who gets strength from a magic potion?",
+    "options": [
+      "Tintin",
+      "Lucky Luke",
+      "Asterix",
+      "Spirou"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-147",
+    "question": "Who wrote 'The Little Prince'?",
+    "options": [
+      "Victor Hugo",
+      "Jules Verne",
+      "Albert Camus",
+      "Antoine de Saint-Exupéry"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-148",
+    "question": "In Greek myths, which god ruled the land of the dead?",
+    "options": [
+      "Hades",
+      "Ares",
+      "Apollo",
+      "Hermes"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-149",
+    "question": "The Prado, a famous art museum, is in which city?",
+    "options": [
+      "Barcelona",
+      "Madrid",
+      "Lisbon",
+      "Rome"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-150",
+    "question": "The painter Frida Kahlo came from which country?",
+    "options": [
+      "Spain",
+      "Cuba",
+      "Mexico",
+      "Argentina"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-151",
+    "question": "Which Swedish author created Pippi Longstocking?",
+    "options": [
+      "Selma Lagerlöf",
+      "Tove Jansson",
+      "Hans Christian Andersen",
+      "Astrid Lindgren"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-152",
+    "question": "Who wrote 'Around the World in Eighty Days'?",
+    "options": [
+      "Jules Verne",
+      "H. G. Wells",
+      "Mark Twain",
+      "Alexandre Dumas"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-153",
+    "question": "Who wrote 'The Three Musketeers'?",
+    "options": [
+      "Victor Hugo",
+      "Alexandre Dumas",
+      "Jules Verne",
+      "Gustave Flaubert"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-154",
+    "question": "Shakespeare's 'Romeo and Juliet' is set in which Italian city?",
+    "options": [
+      "Venice",
+      "Florence",
+      "Verona",
+      "Rome"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-155",
+    "question": "The children's book 'Heidi' is set in which country?",
+    "options": [
+      "Austria",
+      "Norway",
+      "Germany",
+      "Switzerland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "art",
+    "id": "art-156",
+    "question": "Who wrote the story of Pinocchio?",
+    "options": [
+      "Hans Christian Andersen",
+      "Italo Calvino",
+      "Carlo Collodi",
+      "Charles Perrault"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-157",
+    "question": "In Norse myths, what is the name of Thor's hammer?",
+    "options": [
+      "Gungnir",
+      "Excalibur",
+      "Yggdrasil",
+      "Mjölnir"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-158",
+    "question": "The Hermitage, one of the world's largest art museums, is in which city?",
+    "options": [
+      "Saint Petersburg",
+      "Moscow",
+      "Vienna",
+      "Prague"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-159",
+    "question": "In which Spanish city is the Guggenheim Museum designed by Frank Gehry?",
+    "options": [
+      "Madrid",
+      "Bilbao",
+      "Barcelona",
+      "Seville"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-160",
+    "question": "Which Japanese artist made the print 'The Great Wave off Kanagawa'?",
+    "options": [
+      "Utagawa Hiroshige",
+      "Kitagawa Utamaro",
+      "Katsushika Hokusai",
+      "Yayoi Kusama"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-161",
+    "question": "Which French artist is famous for his paintings of ballet dancers?",
+    "options": [
+      "Claude Monet",
+      "Paul Cézanne",
+      "Henri Matisse",
+      "Edgar Degas"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-162",
+    "question": "Who painted 'American Gothic' (1930), showing a farmer holding a pitchfork?",
+    "options": [
+      "Grant Wood",
+      "Edward Hopper",
+      "Norman Rockwell",
+      "Andrew Wyeth"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-163",
+    "question": "Which Nigerian author wrote 'Things Fall Apart' (1958)?",
+    "options": [
+      "Wole Soyinka",
+      "Chinua Achebe",
+      "Ngũgĩ wa Thiong'o",
+      "Ben Okri"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-164",
+    "question": "Who wrote 'The Tale of Genji', a Japanese classic from about the year 1000?",
+    "options": [
+      "Sei Shōnagon",
+      "Matsuo Bashō",
+      "Murasaki Shikibu",
+      "Yukio Mishima"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-165",
+    "question": "Which German writer wrote the play 'Faust'?",
+    "options": [
+      "Friedrich Schiller",
+      "Heinrich Heine",
+      "Thomas Mann",
+      "Johann Wolfgang von Goethe"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-166",
+    "question": "Who wrote 'The Metamorphosis', in which a man wakes up as a giant insect?",
+    "options": [
+      "Franz Kafka",
+      "Albert Camus",
+      "Hermann Hesse",
+      "Thomas Mann"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-167",
+    "question": "The Moomins were created by an author from which country?",
+    "options": [
+      "Sweden",
+      "Finland",
+      "Norway",
+      "Denmark"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-168",
+    "question": "Who wrote 'Gulliver's Travels' (1726)?",
+    "options": [
+      "Daniel Defoe",
+      "Henry Fielding",
+      "Jonathan Swift",
+      "Laurence Sterne"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-169",
+    "question": "In 'One Thousand and One Nights', who tells the stories to the king?",
+    "options": [
+      "Aladdin",
+      "Sinbad",
+      "Jasmine",
+      "Scheherazade"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-170",
+    "question": "The Monkey King, Sun Wukong, is a hero of which Chinese classic novel?",
+    "options": [
+      "Journey to the West",
+      "Romance of the Three Kingdoms",
+      "Dream of the Red Chamber",
+      "Water Margin"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-171",
+    "question": "What do we call a word that sounds like what it describes, such as 'buzz' or 'splash'?",
+    "options": [
+      "Alliteration",
+      "Onomatopoeia",
+      "Metaphor",
+      "Simile"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-172",
+    "question": "What do we call words close together that start with the same sound, as in 'big brown bear'?",
+    "options": [
+      "Onomatopoeia",
+      "Rhyme",
+      "Alliteration",
+      "Irony"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "art",
+    "id": "art-173",
+    "question": "Which Indian poet won the Nobel Prize in Literature in 1913?",
+    "options": [
+      "Mirza Ghalib",
+      "Sarojini Naidu",
+      "R. K. Narayan",
+      "Rabindranath Tagore"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-110",
+    "question": "What is a baby duck called?",
+    "options": [
+      "A duckling",
+      "A chick",
+      "A cub",
+      "A kit"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-111",
+    "question": "What is a baby pig called?",
+    "options": [
+      "A calf",
+      "A piglet",
+      "A foal",
+      "A kid"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-112",
+    "question": "What is a baby chicken called?",
+    "options": [
+      "A cub",
+      "A pup",
+      "A chick",
+      "A joey"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-113",
+    "question": "Which reptile can pull its head inside its shell?",
+    "options": [
+      "A lizard",
+      "A snake",
+      "A crocodile",
+      "A tortoise"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-114",
+    "question": "Which animal uses its long sticky tongue to eat ants and termites?",
+    "options": [
+      "An anteater",
+      "A giraffe",
+      "A frog",
+      "A koala"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-115",
+    "question": "Which African animal is famous for a call that sounds like laughing?",
+    "options": [
+      "The lion",
+      "The hyena",
+      "The zebra",
+      "The rhino"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-116",
+    "question": "Which animal is covered in sharp quills?",
+    "options": [
+      "An otter",
+      "A beaver",
+      "A porcupine",
+      "A badger"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-117",
+    "question": "Which black-and-white animal sprays a very bad smell to defend itself?",
+    "options": [
+      "A zebra",
+      "A panda",
+      "A penguin",
+      "A skunk"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-118",
+    "question": "Which flying animal sleeps hanging upside down?",
+    "options": [
+      "A bat",
+      "An owl",
+      "A parrot",
+      "A butterfly"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-119",
+    "question": "Which slow animal spends most of its life hanging in rainforest trees?",
+    "options": [
+      "A monkey",
+      "A sloth",
+      "A koala",
+      "A lemur"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-120",
+    "question": "The kiwi, a bird that cannot fly, is a symbol of which country?",
+    "options": [
+      "Australia",
+      "South Africa",
+      "New Zealand",
+      "Argentina"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-121",
+    "question": "What do we call animals that eat only plants?",
+    "options": [
+      "Carnivores",
+      "Omnivores",
+      "Predators",
+      "Herbivores"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-122",
+    "question": "How do whales breathe?",
+    "options": [
+      "They breathe air",
+      "They breathe water through gills",
+      "They do not need to breathe",
+      "Through their skin"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-123",
+    "question": "Which sea animal with a hard shell often walks sideways?",
+    "options": [
+      "A lobster",
+      "A crab",
+      "A starfish",
+      "A jellyfish"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-124",
+    "question": "Which Arctic animal has two long tusks and thick whiskers?",
+    "options": [
+      "A seal",
+      "A polar bear",
+      "A walrus",
+      "A penguin"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-125",
+    "question": "Which rainforest bird has a huge, colourful beak?",
+    "options": [
+      "A penguin",
+      "An owl",
+      "A crow",
+      "A toucan"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-126",
+    "question": "What do we call a group of cows?",
+    "options": [
+      "A herd",
+      "A pack",
+      "A school",
+      "A pride"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-127",
+    "question": "Which shark has a very wide, flat head with an eye at each end?",
+    "options": [
+      "The great white shark",
+      "The hammerhead shark",
+      "The whale shark",
+      "The tiger shark"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-128",
+    "question": "Which insect makes its own light at night?",
+    "options": [
+      "The moth",
+      "The ant",
+      "The firefly",
+      "The ladybird"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-129",
+    "question": "What do we call a male chicken?",
+    "options": [
+      "A hen",
+      "A gander",
+      "A drake",
+      "A rooster"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-130",
+    "question": "Which of these is NOT an insect?",
+    "options": [
+      "A spider",
+      "An ant",
+      "A bee",
+      "A beetle"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-131",
+    "question": "Which large water bird scoops up fish in a pouch under its bill?",
+    "options": [
+      "A swan",
+      "A pelican",
+      "A flamingo",
+      "A heron"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-132",
+    "question": "Which bird is known for hooting at night?",
+    "options": [
+      "The eagle",
+      "The parrot",
+      "The owl",
+      "The swan"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-133",
+    "question": "What do most frogs eat?",
+    "options": [
+      "Grass",
+      "Fruit",
+      "Seeds",
+      "Insects"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-134",
+    "question": "Which animal swings through the trees, often using its tail?",
+    "options": [
+      "A monkey",
+      "A giraffe",
+      "A zebra",
+      "A hippo"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-135",
+    "question": "Which long-eared animal lives in holes it digs in the ground?",
+    "options": [
+      "A deer",
+      "A rabbit",
+      "A squirrel",
+      "A horse"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-136",
+    "question": "Gorillas, chimpanzees and orangutans are all types of what?",
+    "options": [
+      "Monkeys",
+      "Bears",
+      "Apes",
+      "Lemurs"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-137",
+    "question": "What do we call a female lion?",
+    "options": [
+      "A vixen",
+      "A doe",
+      "A mare",
+      "A lioness"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-138",
+    "question": "Which small pet rodent carries food in its cheeks?",
+    "options": [
+      "A hamster",
+      "A rabbit",
+      "A guinea pig",
+      "A ferret"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-139",
+    "question": "What do we call it when an animal's colours help it blend into its surroundings?",
+    "options": [
+      "Migration",
+      "Camouflage",
+      "Hibernation",
+      "Metamorphosis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-140",
+    "question": "What is a baby goose called?",
+    "options": [
+      "A gosling",
+      "A cygnet",
+      "A duckling",
+      "A chick"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-141",
+    "question": "Which bird is famous for laying its eggs in other birds' nests?",
+    "options": [
+      "The robin",
+      "The cuckoo",
+      "The sparrow",
+      "The pigeon"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-142",
+    "question": "What is the main food of the koala?",
+    "options": [
+      "Bamboo shoots",
+      "Insects",
+      "Eucalyptus leaves",
+      "Wild fruit"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-143",
+    "question": "What do bats use to find their way in the dark?",
+    "options": [
+      "Night vision",
+      "Magnetism",
+      "Smell only",
+      "Echolocation"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-144",
+    "question": "How many humps does a Bactrian camel have?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-145",
+    "question": "Which insects live in colonies with a queen and build tall mounds of earth?",
+    "options": [
+      "Beetles",
+      "Termites",
+      "Bees",
+      "Wasps"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-146",
+    "question": "Which fish swims up rivers to lay its eggs where it was born?",
+    "options": [
+      "Tuna",
+      "Cod",
+      "Salmon",
+      "Shark"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-147",
+    "question": "In which sea animal does the male carry the eggs until they hatch?",
+    "options": [
+      "The octopus",
+      "The crab",
+      "The jellyfish",
+      "The seahorse"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-148",
+    "question": "The Komodo dragon lives wild in which country?",
+    "options": [
+      "Indonesia",
+      "Australia",
+      "India",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-149",
+    "question": "Lemurs are native to which island?",
+    "options": [
+      "Borneo",
+      "Madagascar",
+      "Sri Lanka",
+      "Cuba"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-150",
+    "question": "What is a pangolin's body covered with?",
+    "options": [
+      "Feathers",
+      "Spines",
+      "Scales",
+      "Shells"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-151",
+    "question": "The llama comes from which mountain range?",
+    "options": [
+      "The Alps",
+      "The Himalayas",
+      "The Rockies",
+      "The Andes"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-152",
+    "question": "What is the national animal of India?",
+    "options": [
+      "The Bengal tiger",
+      "The Asian elephant",
+      "The peacock",
+      "The cobra"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-153",
+    "question": "Which tall bird that cannot fly lives wild only in Australia?",
+    "options": [
+      "The ostrich",
+      "The emu",
+      "The kiwi",
+      "The penguin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-154",
+    "question": "How many wings does a honeybee have?",
+    "options": [
+      "Four",
+      "Two",
+      "Six",
+      "Eight"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-155",
+    "question": "Scotland's official national animal is which creature?",
+    "options": [
+      "The red deer",
+      "The unicorn",
+      "The golden eagle",
+      "The lion"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-156",
+    "question": "How many legs does a crab have, counting its two claws?",
+    "options": [
+      "Eight",
+      "Six",
+      "Ten",
+      "Twelve"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-157",
+    "question": "A rhinoceros horn is made of keratin, the same material as what?",
+    "options": [
+      "Elephant tusks",
+      "Deer antlers",
+      "Shark teeth",
+      "Human hair and nails"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-158",
+    "question": "What colour is a giraffe's tongue?",
+    "options": [
+      "Dark blue-black",
+      "Bright pink",
+      "Pale yellow",
+      "Pure white"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-159",
+    "question": "A female fox is known as what?",
+    "options": [
+      "A doe",
+      "A vixen",
+      "A sow",
+      "A jenny"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-160",
+    "question": "A male duck is known as what?",
+    "options": [
+      "A gander",
+      "A cob",
+      "A drake",
+      "A rooster"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-161",
+    "question": "Apart from the platypus, which mammal lays eggs?",
+    "options": [
+      "The armadillo",
+      "The hedgehog",
+      "The pangolin",
+      "The echidna"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-162",
+    "question": "Which sea animal has no brain, no heart and no bones?",
+    "options": [
+      "The jellyfish",
+      "The octopus",
+      "The crab",
+      "The seahorse"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-163",
+    "question": "Which Australian bird is famous for copying almost any sound it hears, even camera shutters?",
+    "options": [
+      "The kookaburra",
+      "The lyrebird",
+      "The cockatoo",
+      "The emu"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-164",
+    "question": "The axolotl, a salamander that can regrow lost limbs, comes from which country?",
+    "options": [
+      "Brazil",
+      "Japan",
+      "Mexico",
+      "Australia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-165",
+    "question": "The dodo, a bird that could not fly, lived on which island?",
+    "options": [
+      "Madagascar",
+      "Sri Lanka",
+      "Tasmania",
+      "Mauritius"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-166",
+    "question": "The okapi of central Africa is most closely related to which animal?",
+    "options": [
+      "The giraffe",
+      "The zebra",
+      "The horse",
+      "The antelope"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-167",
+    "question": "What is a baby hare called?",
+    "options": [
+      "A kit",
+      "A leveret",
+      "A cub",
+      "A fawn"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-168",
+    "question": "How many eyes do most spiders have?",
+    "options": [
+      "Two",
+      "Four",
+      "Eight",
+      "Six"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-169",
+    "question": "Which big cat cannot fully pull in its claws?",
+    "options": [
+      "The lion",
+      "The leopard",
+      "The jaguar",
+      "The cheetah"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-170",
+    "question": "Which animals sometimes hold paws while they sleep in the water, so they do not drift apart?",
+    "options": [
+      "Sea otters",
+      "Seals",
+      "Penguins",
+      "Dolphins"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-171",
+    "question": "Hippos give off an oily liquid that protects their skin. What colour does it turn?",
+    "options": [
+      "Blue",
+      "Red",
+      "Green",
+      "Purple"
+    ],
+    "answer": 1,
+    "difficulty": 3
   }
 ]

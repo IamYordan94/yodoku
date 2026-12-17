@@ -1364,5 +1364,811 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-110",
+    "question": "What is a baby duck called?",
+    "options": [
+      "A duckling",
+      "A chick",
+      "A cub",
+      "A kit"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-111",
+    "question": "What is a baby pig called?",
+    "options": [
+      "A calf",
+      "A piglet",
+      "A foal",
+      "A kid"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-112",
+    "question": "What is a baby chicken called?",
+    "options": [
+      "A cub",
+      "A pup",
+      "A chick",
+      "A joey"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-113",
+    "question": "Which reptile can pull its head inside its shell?",
+    "options": [
+      "A lizard",
+      "A snake",
+      "A crocodile",
+      "A tortoise"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-114",
+    "question": "Which animal uses its long sticky tongue to eat ants and termites?",
+    "options": [
+      "An anteater",
+      "A giraffe",
+      "A frog",
+      "A koala"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-115",
+    "question": "Which African animal is famous for a call that sounds like laughing?",
+    "options": [
+      "The lion",
+      "The hyena",
+      "The zebra",
+      "The rhino"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-116",
+    "question": "Which animal is covered in sharp quills?",
+    "options": [
+      "An otter",
+      "A beaver",
+      "A porcupine",
+      "A badger"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-117",
+    "question": "Which black-and-white animal sprays a very bad smell to defend itself?",
+    "options": [
+      "A zebra",
+      "A panda",
+      "A penguin",
+      "A skunk"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-118",
+    "question": "Which flying animal sleeps hanging upside down?",
+    "options": [
+      "A bat",
+      "An owl",
+      "A parrot",
+      "A butterfly"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-119",
+    "question": "Which slow animal spends most of its life hanging in rainforest trees?",
+    "options": [
+      "A monkey",
+      "A sloth",
+      "A koala",
+      "A lemur"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-120",
+    "question": "The kiwi, a bird that cannot fly, is a symbol of which country?",
+    "options": [
+      "Australia",
+      "South Africa",
+      "New Zealand",
+      "Argentina"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-121",
+    "question": "What do we call animals that eat only plants?",
+    "options": [
+      "Carnivores",
+      "Omnivores",
+      "Predators",
+      "Herbivores"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-122",
+    "question": "How do whales breathe?",
+    "options": [
+      "They breathe air",
+      "They breathe water through gills",
+      "They do not need to breathe",
+      "Through their skin"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-123",
+    "question": "Which sea animal with a hard shell often walks sideways?",
+    "options": [
+      "A lobster",
+      "A crab",
+      "A starfish",
+      "A jellyfish"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-124",
+    "question": "Which Arctic animal has two long tusks and thick whiskers?",
+    "options": [
+      "A seal",
+      "A polar bear",
+      "A walrus",
+      "A penguin"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-125",
+    "question": "Which rainforest bird has a huge, colourful beak?",
+    "options": [
+      "A penguin",
+      "An owl",
+      "A crow",
+      "A toucan"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-126",
+    "question": "What do we call a group of cows?",
+    "options": [
+      "A herd",
+      "A pack",
+      "A school",
+      "A pride"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-127",
+    "question": "Which shark has a very wide, flat head with an eye at each end?",
+    "options": [
+      "The great white shark",
+      "The hammerhead shark",
+      "The whale shark",
+      "The tiger shark"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-128",
+    "question": "Which insect makes its own light at night?",
+    "options": [
+      "The moth",
+      "The ant",
+      "The firefly",
+      "The ladybird"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-129",
+    "question": "What do we call a male chicken?",
+    "options": [
+      "A hen",
+      "A gander",
+      "A drake",
+      "A rooster"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-130",
+    "question": "Which of these is NOT an insect?",
+    "options": [
+      "A spider",
+      "An ant",
+      "A bee",
+      "A beetle"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-131",
+    "question": "Which large water bird scoops up fish in a pouch under its bill?",
+    "options": [
+      "A swan",
+      "A pelican",
+      "A flamingo",
+      "A heron"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-132",
+    "question": "Which bird is known for hooting at night?",
+    "options": [
+      "The eagle",
+      "The parrot",
+      "The owl",
+      "The swan"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-133",
+    "question": "What do most frogs eat?",
+    "options": [
+      "Grass",
+      "Fruit",
+      "Seeds",
+      "Insects"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-134",
+    "question": "Which animal swings through the trees, often using its tail?",
+    "options": [
+      "A monkey",
+      "A giraffe",
+      "A zebra",
+      "A hippo"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-135",
+    "question": "Which long-eared animal lives in holes it digs in the ground?",
+    "options": [
+      "A deer",
+      "A rabbit",
+      "A squirrel",
+      "A horse"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-136",
+    "question": "Gorillas, chimpanzees and orangutans are all types of what?",
+    "options": [
+      "Monkeys",
+      "Bears",
+      "Apes",
+      "Lemurs"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-137",
+    "question": "What do we call a female lion?",
+    "options": [
+      "A vixen",
+      "A doe",
+      "A mare",
+      "A lioness"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-138",
+    "question": "Which small pet rodent carries food in its cheeks?",
+    "options": [
+      "A hamster",
+      "A rabbit",
+      "A guinea pig",
+      "A ferret"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-139",
+    "question": "What do we call it when an animal's colours help it blend into its surroundings?",
+    "options": [
+      "Migration",
+      "Camouflage",
+      "Hibernation",
+      "Metamorphosis"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "animals",
+    "id": "anim-140",
+    "question": "What is a baby goose called?",
+    "options": [
+      "A gosling",
+      "A cygnet",
+      "A duckling",
+      "A chick"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-141",
+    "question": "Which bird is famous for laying its eggs in other birds' nests?",
+    "options": [
+      "The robin",
+      "The cuckoo",
+      "The sparrow",
+      "The pigeon"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-142",
+    "question": "What is the main food of the koala?",
+    "options": [
+      "Bamboo shoots",
+      "Insects",
+      "Eucalyptus leaves",
+      "Wild fruit"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-143",
+    "question": "What do bats use to find their way in the dark?",
+    "options": [
+      "Night vision",
+      "Magnetism",
+      "Smell only",
+      "Echolocation"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-144",
+    "question": "How many humps does a Bactrian camel have?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-145",
+    "question": "Which insects live in colonies with a queen and build tall mounds of earth?",
+    "options": [
+      "Beetles",
+      "Termites",
+      "Bees",
+      "Wasps"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-146",
+    "question": "Which fish swims up rivers to lay its eggs where it was born?",
+    "options": [
+      "Tuna",
+      "Cod",
+      "Salmon",
+      "Shark"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-147",
+    "question": "In which sea animal does the male carry the eggs until they hatch?",
+    "options": [
+      "The octopus",
+      "The crab",
+      "The jellyfish",
+      "The seahorse"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-148",
+    "question": "The Komodo dragon lives wild in which country?",
+    "options": [
+      "Indonesia",
+      "Australia",
+      "India",
+      "Brazil"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-149",
+    "question": "Lemurs are native to which island?",
+    "options": [
+      "Borneo",
+      "Madagascar",
+      "Sri Lanka",
+      "Cuba"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-150",
+    "question": "What is a pangolin's body covered with?",
+    "options": [
+      "Feathers",
+      "Spines",
+      "Scales",
+      "Shells"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-151",
+    "question": "The llama comes from which mountain range?",
+    "options": [
+      "The Alps",
+      "The Himalayas",
+      "The Rockies",
+      "The Andes"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-152",
+    "question": "What is the national animal of India?",
+    "options": [
+      "The Bengal tiger",
+      "The Asian elephant",
+      "The peacock",
+      "The cobra"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-153",
+    "question": "Which tall bird that cannot fly lives wild only in Australia?",
+    "options": [
+      "The ostrich",
+      "The emu",
+      "The kiwi",
+      "The penguin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "animals",
+    "id": "anim-154",
+    "question": "How many wings does a honeybee have?",
+    "options": [
+      "Four",
+      "Two",
+      "Six",
+      "Eight"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-155",
+    "question": "Scotland's official national animal is which creature?",
+    "options": [
+      "The red deer",
+      "The unicorn",
+      "The golden eagle",
+      "The lion"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-156",
+    "question": "How many legs does a crab have, counting its two claws?",
+    "options": [
+      "Eight",
+      "Six",
+      "Ten",
+      "Twelve"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-157",
+    "question": "A rhinoceros horn is made of keratin, the same material as what?",
+    "options": [
+      "Elephant tusks",
+      "Deer antlers",
+      "Shark teeth",
+      "Human hair and nails"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-158",
+    "question": "What colour is a giraffe's tongue?",
+    "options": [
+      "Dark blue-black",
+      "Bright pink",
+      "Pale yellow",
+      "Pure white"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-159",
+    "question": "A female fox is known as what?",
+    "options": [
+      "A doe",
+      "A vixen",
+      "A sow",
+      "A jenny"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-160",
+    "question": "A male duck is known as what?",
+    "options": [
+      "A gander",
+      "A cob",
+      "A drake",
+      "A rooster"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-161",
+    "question": "Apart from the platypus, which mammal lays eggs?",
+    "options": [
+      "The armadillo",
+      "The hedgehog",
+      "The pangolin",
+      "The echidna"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-162",
+    "question": "Which sea animal has no brain, no heart and no bones?",
+    "options": [
+      "The jellyfish",
+      "The octopus",
+      "The crab",
+      "The seahorse"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-163",
+    "question": "Which Australian bird is famous for copying almost any sound it hears, even camera shutters?",
+    "options": [
+      "The kookaburra",
+      "The lyrebird",
+      "The cockatoo",
+      "The emu"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-164",
+    "question": "The axolotl, a salamander that can regrow lost limbs, comes from which country?",
+    "options": [
+      "Brazil",
+      "Japan",
+      "Mexico",
+      "Australia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-165",
+    "question": "The dodo, a bird that could not fly, lived on which island?",
+    "options": [
+      "Madagascar",
+      "Sri Lanka",
+      "Tasmania",
+      "Mauritius"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-166",
+    "question": "The okapi of central Africa is most closely related to which animal?",
+    "options": [
+      "The giraffe",
+      "The zebra",
+      "The horse",
+      "The antelope"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-167",
+    "question": "What is a baby hare called?",
+    "options": [
+      "A kit",
+      "A leveret",
+      "A cub",
+      "A fawn"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-168",
+    "question": "How many eyes do most spiders have?",
+    "options": [
+      "Two",
+      "Four",
+      "Eight",
+      "Six"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-169",
+    "question": "Which big cat cannot fully pull in its claws?",
+    "options": [
+      "The lion",
+      "The leopard",
+      "The jaguar",
+      "The cheetah"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-170",
+    "question": "Which animals sometimes hold paws while they sleep in the water, so they do not drift apart?",
+    "options": [
+      "Sea otters",
+      "Seals",
+      "Penguins",
+      "Dolphins"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "animals",
+    "id": "anim-171",
+    "question": "Hippos give off an oily liquid that protects their skin. What colour does it turn?",
+    "options": [
+      "Blue",
+      "Red",
+      "Green",
+      "Purple"
+    ],
+    "answer": 1,
+    "difficulty": 3
   }
 ]

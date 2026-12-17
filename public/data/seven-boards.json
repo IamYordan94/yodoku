@@ -46,15 +46,22 @@
         "those",
         "toes"
       ],
-      "maxScore": 139,
+      "maxScore": 118,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 84,
-        "genius": 112,
-        "queen": 139
-      }
+        "good": 18,
+        "solid": 36,
+        "great": 54,
+        "amazing": 71,
+        "genius": 95,
+        "queen": 118
+      },
+      "rare": [
+        "ers",
+        "ethos",
+        "homers",
+        "mets",
+        "moths"
+      ]
     },
     {
       "id": 1,
@@ -111,15 +118,31 @@
         "units",
         "use"
       ],
-      "maxScore": 161,
+      "maxScore": 101,
       "tiers": {
-        "good": 25,
-        "solid": 49,
-        "great": 73,
-        "amazing": 97,
-        "genius": 129,
-        "queen": 161
-      }
+        "good": 16,
+        "solid": 31,
+        "great": 46,
+        "amazing": 61,
+        "genius": 81,
+        "queen": 101
+      },
+      "rare": [
+        "emits",
+        "ism",
+        "menus",
+        "mets",
+        "mins",
+        "mints",
+        "mites",
+        "muse",
+        "semi",
+        "sine",
+        "stein",
+        "stun",
+        "tins",
+        "unites"
+      ]
     },
     {
       "id": 2,
@@ -171,15 +194,33 @@
         "tramp",
         "trim"
       ],
-      "maxScore": 135,
+      "maxScore": 64,
       "tiers": {
-        "good": 21,
-        "solid": 41,
-        "great": 61,
-        "amazing": 81,
-        "genius": 108,
-        "queen": 135
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 29,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 64
+      },
+      "rare": [
+        "amp",
+        "armpit",
+        "emir",
+        "emit",
+        "imp",
+        "impart",
+        "mar",
+        "mart",
+        "mite",
+        "perm",
+        "primate",
+        "remit",
+        "tame",
+        "temp",
+        "tram",
+        "tramp"
+      ]
     },
     {
       "id": 3,
@@ -235,15 +276,34 @@
         "yea",
         "yeah"
       ],
-      "maxScore": 125,
+      "maxScore": 76,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 75,
-        "genius": 100,
-        "queen": 125
-      }
+        "good": 12,
+        "solid": 23,
+        "great": 35,
+        "amazing": 46,
+        "genius": 61,
+        "queen": 76
+      },
+      "rare": [
+        "ache",
+        "alp",
+        "ape",
+        "aye",
+        "cheaply",
+        "clap",
+        "hale",
+        "hap",
+        "heap",
+        "lac",
+        "lacy",
+        "lea",
+        "leach",
+        "pac",
+        "pal",
+        "pea",
+        "yea"
+      ]
     },
     {
       "id": 4,
@@ -293,15 +353,26 @@
         "rig",
         "ring"
       ],
-      "maxScore": 129,
+      "maxScore": 95,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 59,
-        "amazing": 78,
-        "genius": 104,
-        "queen": 129
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 43,
+        "amazing": 57,
+        "genius": 76,
+        "queen": 95
+      },
+      "rare": [
+        "arid",
+        "din",
+        "grail",
+        "grin",
+        "lair",
+        "laird",
+        "ligand",
+        "ling",
+        "nil"
+      ]
     },
     {
       "id": 5,
@@ -338,15 +409,24 @@
         "units",
         "using"
       ],
-      "maxScore": 74,
+      "maxScore": 41,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 34,
-        "amazing": 45,
-        "genius": 60,
-        "queen": 74
-      }
+        "good": 7,
+        "solid": 13,
+        "great": 19,
+        "amazing": 25,
+        "genius": 33,
+        "queen": 41
+      },
+      "rare": [
+        "digs",
+        "din",
+        "dusting",
+        "gist",
+        "nit",
+        "suing",
+        "tins"
+      ]
     },
     {
       "id": 6,
@@ -389,15 +469,27 @@
         "tic",
         "trace"
       ],
-      "maxScore": 109,
+      "maxScore": 63,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 109
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "acer",
+        "cartel",
+        "cater",
+        "crate",
+        "lac",
+        "lice",
+        "recital",
+        "relic",
+        "tec",
+        "tic"
+      ]
     },
     {
       "id": 7,
@@ -441,15 +533,23 @@
         "tops",
         "trio"
       ],
-      "maxScore": 109,
+      "maxScore": 93,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 109
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 75,
+        "queen": 93
+      },
+      "rare": [
+        "mop",
+        "omit",
+        "ops",
+        "pro",
+        "pros",
+        "stomp"
+      ]
     },
     {
       "id": 8,
@@ -500,16 +600,32 @@
         "tsar",
         "xmas"
       ],
-      "maxScore": 107,
+      "maxScore": 57,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 49,
-        "amazing": 65,
-        "genius": 86,
-        "queen": 107
+        "good": 9,
+        "solid": 18,
+        "great": 26,
+        "amazing": 35,
+        "genius": 46,
+        "queen": 57
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "airs",
+        "mar",
+        "mart",
+        "mast",
+        "mats",
+        "max",
+        "sari",
+        "sax",
+        "stair",
+        "taxis",
+        "tram",
+        "trams",
+        "tsar",
+        "xmas"
+      ]
     },
     {
       "id": 9,
@@ -563,15 +679,31 @@
         "use",
         "user"
       ],
-      "maxScore": 166,
+      "maxScore": 110,
       "tiers": {
-        "good": 25,
-        "solid": 50,
-        "great": 75,
-        "amazing": 100,
-        "genius": 133,
-        "queen": 166
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 50,
+        "amazing": 66,
+        "genius": 88,
+        "queen": 110
+      },
+      "rare": [
+        "aces",
+        "arcs",
+        "clears",
+        "cues",
+        "cures",
+        "curls",
+        "ers",
+        "laces",
+        "ruse",
+        "sac",
+        "saucer",
+        "sec",
+        "slur",
+        "ulcers"
+      ]
     },
     {
       "id": 10,
@@ -617,15 +749,27 @@
         "rune",
         "unreal"
       ],
-      "maxScore": 114,
+      "maxScore": 77,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 114
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 35,
+        "amazing": 47,
+        "genius": 62,
+        "queen": 77
+      },
+      "rare": [
+        "feral",
+        "fern",
+        "flea",
+        "lea",
+        "neural",
+        "ref",
+        "renal",
+        "rue",
+        "rune",
+        "unreal"
+      ]
     },
     {
       "id": 11,
@@ -680,15 +824,33 @@
         "vets",
         "vie"
       ],
-      "maxScore": 154,
+      "maxScore": 83,
       "tiers": {
-        "good": 24,
-        "solid": 47,
-        "great": 70,
-        "amazing": 93,
-        "genius": 124,
-        "queen": 154
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "ers",
+        "heirs",
+        "heist",
+        "hires",
+        "hive",
+        "hives",
+        "ire",
+        "rev",
+        "rites",
+        "shire",
+        "shiver",
+        "sire",
+        "thrives",
+        "tiers",
+        "vets",
+        "vie"
+      ]
     },
     {
       "id": 12,
@@ -759,16 +921,34 @@
         "snag",
         "snare"
       ],
-      "maxScore": 192,
+      "maxScore": 136,
       "tiers": {
-        "good": 29,
-        "solid": 58,
-        "great": 87,
-        "amazing": 116,
-        "genius": 154,
-        "queen": 192
+        "good": 21,
+        "solid": 41,
+        "great": 62,
+        "amazing": 82,
+        "genius": 109,
+        "queen": 136
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "earns",
+        "mage",
+        "mags",
+        "mane",
+        "mans",
+        "mar",
+        "mesa",
+        "nag",
+        "rag",
+        "rages",
+        "rags",
+        "sag",
+        "seam",
+        "smear",
+        "snag",
+        "snare"
+      ]
     },
     {
       "id": 13,
@@ -814,15 +994,29 @@
         "spoil",
         "spoiler"
       ],
-      "maxScore": 126,
+      "maxScore": 72,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 58,
+        "queen": 72
+      },
+      "rare": [
+        "lore",
+        "loser",
+        "oilers",
+        "ops",
+        "poise",
+        "pore",
+        "pores",
+        "pro",
+        "pros",
+        "roe",
+        "silo",
+        "spoiler"
+      ]
     },
     {
       "id": 14,
@@ -868,15 +1062,30 @@
         "wing",
         "wings"
       ],
-      "maxScore": 118,
+      "maxScore": 73,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 71,
-        "genius": 95,
-        "queen": 118
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 59,
+        "queen": 73
+      },
+      "rare": [
+        "angst",
+        "gait",
+        "gist",
+        "nag",
+        "sag",
+        "snag",
+        "stag",
+        "swag",
+        "tang",
+        "twig",
+        "twigs",
+        "wag",
+        "wigs"
+      ]
     },
     {
       "id": 15,
@@ -925,15 +1134,24 @@
         "toe",
         "toes"
       ],
-      "maxScore": 126,
+      "maxScore": 100,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 100
+      },
+      "rare": [
+        "ethos",
+        "heist",
+        "hoe",
+        "hostel",
+        "lei",
+        "lest",
+        "lite"
+      ]
     },
     {
       "id": 16,
@@ -982,15 +1200,28 @@
         "nib",
         "nil"
       ],
-      "maxScore": 115,
+      "maxScore": 72,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 115
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 58,
+        "queen": 72
+      },
+      "rare": [
+        "bile",
+        "blinked",
+        "deli",
+        "din",
+        "dine",
+        "inked",
+        "kiln",
+        "lei",
+        "lien",
+        "nib",
+        "nil"
+      ]
     },
     {
       "id": 17,
@@ -1036,15 +1267,27 @@
         "rode",
         "roe"
       ],
-      "maxScore": 116,
+      "maxScore": 80,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 53,
-        "amazing": 70,
-        "genius": 93,
-        "queen": 116
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 80
+      },
+      "rare": [
+        "diner",
+        "gore",
+        "grin",
+        "groin",
+        "ire",
+        "noir",
+        "ogre",
+        "redo",
+        "rein",
+        "roe"
+      ]
     },
     {
       "id": 18,
@@ -1089,15 +1332,27 @@
         "use",
         "used"
       ],
-      "maxScore": 114,
+      "maxScore": 65,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 114
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 30,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 65
+      },
+      "rare": [
+        "bums",
+        "debuts",
+        "dubs",
+        "dues",
+        "dumbest",
+        "mets",
+        "muse",
+        "stub",
+        "sub",
+        "tubs"
+      ]
     },
     {
       "id": 19,
@@ -1152,15 +1407,33 @@
         "tore",
         "trope"
       ],
-      "maxScore": 119,
+      "maxScore": 64,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 119
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 29,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 64
+      },
+      "rare": [
+        "aero",
+        "ape",
+        "bae",
+        "pea",
+        "pear",
+        "peat",
+        "per",
+        "pore",
+        "pre",
+        "probate",
+        "reap",
+        "rep",
+        "robe",
+        "roe",
+        "taper",
+        "trope"
+      ]
     },
     {
       "id": 20,
@@ -1209,16 +1482,28 @@
         "wit",
         "wits"
       ],
-      "maxScore": 122,
+      "maxScore": 76,
       "tiers": {
-        "good": 19,
-        "solid": 37,
-        "great": 55,
-        "amazing": 74,
-        "genius": 98,
-        "queen": 122
+        "good": 12,
+        "solid": 23,
+        "great": 35,
+        "amazing": 46,
+        "genius": 61,
+        "queen": 76
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "edits",
+        "emit",
+        "emits",
+        "mets",
+        "mite",
+        "mites",
+        "stew",
+        "tides",
+        "widest",
+        "wits"
+      ]
     },
     {
       "id": 21,
@@ -1267,15 +1552,38 @@
         "use",
         "user"
       ],
-      "maxScore": 117,
+      "maxScore": 42,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 53,
-        "amazing": 71,
-        "genius": 94,
-        "queen": 117
-      }
+        "good": 7,
+        "solid": 13,
+        "great": 19,
+        "amazing": 26,
+        "genius": 34,
+        "queen": 42
+      },
+      "rare": [
+        "emir",
+        "emu",
+        "ers",
+        "ire",
+        "muse",
+        "per",
+        "perm",
+        "pes",
+        "piers",
+        "pies",
+        "pre",
+        "rep",
+        "reps",
+        "rue",
+        "ruse",
+        "semi",
+        "serum",
+        "sire",
+        "spire",
+        "umpire",
+        "umpires"
+      ]
     },
     {
       "id": 22,
@@ -1320,15 +1628,31 @@
         "smile",
         "soil"
       ],
-      "maxScore": 113,
+      "maxScore": 59,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 51,
-        "amazing": 68,
-        "genius": 91,
-        "queen": 113
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 59
+      },
+      "rare": [
+        "bile",
+        "bio",
+        "bios",
+        "boils",
+        "ism",
+        "lei",
+        "limbo",
+        "limo",
+        "lis",
+        "mobiles",
+        "obi",
+        "semi",
+        "silo",
+        "slime"
+      ]
     },
     {
       "id": 23,
@@ -1365,15 +1689,23 @@
         "voiced",
         "void"
       ],
-      "maxScore": 87,
+      "maxScore": 67,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 40,
-        "amazing": 53,
-        "genius": 70,
-        "queen": 87
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 31,
+        "amazing": 41,
+        "genius": 54,
+        "queen": 67
+      },
+      "rare": [
+        "cider",
+        "diver",
+        "iced",
+        "ire",
+        "vice",
+        "vie"
+      ]
     },
     {
       "id": 24,
@@ -1413,16 +1745,25 @@
         "tau",
         "tuna"
       ],
-      "maxScore": 76,
+      "maxScore": 48,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 35,
-        "amazing": 46,
-        "genius": 61,
-        "queen": 76
+        "good": 8,
+        "solid": 15,
+        "great": 22,
+        "amazing": 29,
+        "genius": 39,
+        "queen": 48
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "aunts",
+        "aunty",
+        "cant",
+        "cyst",
+        "scant",
+        "stun",
+        "tau"
+      ]
     },
     {
       "id": 25,
@@ -1463,15 +1804,25 @@
         "ton",
         "tong"
       ],
-      "maxScore": 79,
+      "maxScore": 42,
       "tiers": {
-        "good": 12,
-        "solid": 24,
-        "great": 36,
-        "amazing": 48,
-        "genius": 64,
-        "queen": 79
-      }
+        "good": 7,
+        "solid": 13,
+        "great": 19,
+        "amazing": 26,
+        "genius": 34,
+        "queen": 42
+      },
+      "rare": [
+        "anti",
+        "boating",
+        "bot",
+        "gait",
+        "nit",
+        "tang",
+        "tango",
+        "tong"
+      ]
     },
     {
       "id": 26,
@@ -1516,15 +1867,26 @@
         "toe",
         "toes"
       ],
-      "maxScore": 110,
+      "maxScore": 83,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 110
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "doe",
+        "doth",
+        "ethos",
+        "hoe",
+        "ode",
+        "ousted",
+        "outs",
+        "sod",
+        "thou"
+      ]
     },
     {
       "id": 27,
@@ -1568,15 +1930,23 @@
         "vine",
         "vinegar"
       ],
-      "maxScore": 124,
+      "maxScore": 99,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 56,
-        "amazing": 75,
-        "genius": 100,
-        "queen": 124
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 99
+      },
+      "rare": [
+        "grin",
+        "nag",
+        "nave",
+        "ravine",
+        "raving",
+        "rein"
+      ]
     },
     {
       "id": 28,
@@ -1622,15 +1992,30 @@
         "tsunami",
         "units"
       ],
-      "maxScore": 121,
+      "maxScore": 56,
       "tiers": {
-        "good": 19,
-        "solid": 37,
-        "great": 55,
-        "amazing": 73,
-        "genius": 97,
-        "queen": 121
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 26,
+        "amazing": 34,
+        "genius": 45,
+        "queen": 56
+      },
+      "rare": [
+        "aunts",
+        "ism",
+        "mains",
+        "mans",
+        "mantis",
+        "mast",
+        "mats",
+        "mins",
+        "mints",
+        "satin",
+        "stun",
+        "tins",
+        "tsunami"
+      ]
     },
     {
       "id": 29,
@@ -1665,15 +2050,22 @@
         "stoic",
         "this"
       ],
-      "maxScore": 73,
+      "maxScore": 47,
       "tiers": {
-        "good": 11,
-        "solid": 22,
-        "great": 33,
-        "amazing": 44,
-        "genius": 59,
-        "queen": 73
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 22,
+        "amazing": 29,
+        "genius": 38,
+        "queen": 47
+      },
+      "rare": [
+        "hoist",
+        "ish",
+        "ostrich",
+        "sic",
+        "stoic"
+      ]
     },
     {
       "id": 30,
@@ -1729,15 +2121,40 @@
         "spare",
         "spear"
       ],
-      "maxScore": 135,
+      "maxScore": 54,
       "tiers": {
-        "good": 21,
-        "solid": 41,
-        "great": 61,
-        "amazing": 81,
-        "genius": 108,
-        "queen": 135
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 54
+      },
+      "rare": [
+        "ape",
+        "apes",
+        "asp",
+        "aspen",
+        "hap",
+        "harp",
+        "heap",
+        "heaps",
+        "naps",
+        "pane",
+        "pans",
+        "pea",
+        "pear",
+        "pears",
+        "per",
+        "pes",
+        "pre",
+        "raps",
+        "reap",
+        "rep",
+        "reps",
+        "sharpen",
+        "spar"
+      ]
     },
     {
       "id": 31,
@@ -1787,15 +2204,28 @@
         "tech",
         "the"
       ],
-      "maxScore": 131,
+      "maxScore": 82,
       "tiers": {
-        "good": 20,
-        "solid": 40,
-        "great": 59,
-        "amazing": 79,
-        "genius": 105,
-        "queen": 131
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 37,
+        "amazing": 50,
+        "genius": 66,
+        "queen": 82
+      },
+      "rare": [
+        "ache",
+        "adept",
+        "ape",
+        "cadet",
+        "heap",
+        "paced",
+        "patched",
+        "pea",
+        "peat",
+        "taped",
+        "tec"
+      ]
     },
     {
       "id": 32,
@@ -1838,15 +2268,28 @@
         "tin",
         "tins"
       ],
-      "maxScore": 109,
+      "maxScore": 68,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 109
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 31,
+        "amazing": 41,
+        "genius": 55,
+        "queen": 68
+      },
+      "rare": [
+        "actin",
+        "anti",
+        "antics",
+        "casing",
+        "gait",
+        "gist",
+        "nit",
+        "satin",
+        "sic",
+        "tic",
+        "tins"
+      ]
     },
     {
       "id": 33,
@@ -1914,15 +2357,37 @@
         "times",
         "tins"
       ],
-      "maxScore": 216,
+      "maxScore": 130,
       "tiers": {
-        "good": 33,
-        "solid": 65,
-        "great": 98,
-        "amazing": 130,
-        "genius": 173,
-        "queen": 216
-      }
+        "good": 20,
+        "solid": 39,
+        "great": 59,
+        "amazing": 78,
+        "genius": 104,
+        "queen": 130
+      },
+      "rare": [
+        "emits",
+        "ism",
+        "mains",
+        "mans",
+        "mantis",
+        "mast",
+        "mats",
+        "meats",
+        "mesa",
+        "mets",
+        "mins",
+        "mints",
+        "mites",
+        "satin",
+        "seam",
+        "semi",
+        "sine",
+        "stein",
+        "teas",
+        "tins"
+      ]
     },
     {
       "id": 34,
@@ -1966,15 +2431,32 @@
         "urine",
         "urn"
       ],
-      "maxScore": 119,
+      "maxScore": 49,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 119
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 23,
+        "amazing": 30,
+        "genius": 40,
+        "queen": 49
+      },
+      "rare": [
+        "brie",
+        "brine",
+        "brunt",
+        "brute",
+        "inert",
+        "inter",
+        "ire",
+        "rein",
+        "rib",
+        "rue",
+        "rune",
+        "rut",
+        "tribune",
+        "turbine",
+        "urn"
+      ]
     },
     {
       "id": 35,
@@ -2011,16 +2493,21 @@
         "this",
         "thus"
       ],
-      "maxScore": 69,
+      "maxScore": 60,
       "tiers": {
-        "good": 11,
-        "solid": 21,
-        "great": 32,
-        "amazing": 42,
-        "genius": 56,
-        "queen": 69
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 60
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "huts",
+        "ish",
+        "skit"
+      ]
     },
     {
       "id": 36,
@@ -2073,15 +2560,24 @@
         "teams",
         "teas"
       ],
-      "maxScore": 143,
+      "maxScore": 114,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 65,
-        "amazing": 86,
-        "genius": 115,
-        "queen": 143
-      }
+        "good": 18,
+        "solid": 35,
+        "great": 52,
+        "amazing": 69,
+        "genius": 92,
+        "queen": 114
+      },
+      "rare": [
+        "mast",
+        "mats",
+        "meats",
+        "mesa",
+        "seam",
+        "tame",
+        "teas"
+      ]
     },
     {
       "id": 37,
@@ -2121,15 +2617,26 @@
         "urn",
         "using"
       ],
-      "maxScore": 92,
+      "maxScore": 48,
       "tiers": {
-        "good": 14,
-        "solid": 28,
-        "great": 42,
-        "amazing": 56,
-        "genius": 74,
-        "queen": 92
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 22,
+        "amazing": 29,
+        "genius": 39,
+        "queen": 48
+      },
+      "rare": [
+        "curing",
+        "cursing",
+        "gnu",
+        "grin",
+        "incur",
+        "rung",
+        "snug",
+        "suing",
+        "urn"
+      ]
     },
     {
       "id": 38,
@@ -2183,15 +2690,33 @@
         "user",
         "usher"
       ],
-      "maxScore": 144,
+      "maxScore": 71,
       "tiers": {
-        "good": 22,
-        "solid": 44,
-        "great": 65,
-        "amazing": 87,
-        "genius": 116,
-        "queen": 144
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 32,
+        "amazing": 43,
+        "genius": 57,
+        "queen": 71
+      },
+      "rare": [
+        "dues",
+        "ers",
+        "herds",
+        "hue",
+        "hues",
+        "hurdle",
+        "hurdles",
+        "hurled",
+        "leds",
+        "lured",
+        "reds",
+        "rue",
+        "ruse",
+        "shred",
+        "sled",
+        "usher"
+      ]
     },
     {
       "id": 39,
@@ -2245,15 +2770,27 @@
         "toe",
         "toes"
       ],
-      "maxScore": 138,
+      "maxScore": 94,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 83,
-        "genius": 111,
-        "queen": 138
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 43,
+        "amazing": 57,
+        "genius": 76,
+        "queen": 94
+      },
+      "rare": [
+        "abode",
+        "adobe",
+        "bae",
+        "bead",
+        "boasted",
+        "bode",
+        "doe",
+        "ode",
+        "stead",
+        "teas"
+      ]
     },
     {
       "id": 40,
@@ -2309,15 +2846,27 @@
         "mild",
         "mile"
       ],
-      "maxScore": 175,
+      "maxScore": 124,
       "tiers": {
-        "good": 27,
-        "solid": 53,
-        "great": 79,
-        "amazing": 105,
-        "genius": 140,
-        "queen": 175
-      }
+        "good": 19,
+        "solid": 38,
+        "great": 56,
+        "amazing": 75,
+        "genius": 100,
+        "queen": 124
+      },
+      "rare": [
+        "decimal",
+        "deli",
+        "iced",
+        "lei",
+        "lice",
+        "mailed",
+        "malice",
+        "medial",
+        "medic",
+        "mid"
+      ]
     },
     {
       "id": 41,
@@ -2377,15 +2926,29 @@
         "teal",
         "teas"
       ],
-      "maxScore": 187,
+      "maxScore": 126,
       "tiers": {
-        "good": 29,
-        "solid": 57,
-        "great": 85,
-        "amazing": 113,
-        "genius": 150,
-        "queen": 187
-      }
+        "good": 19,
+        "solid": 38,
+        "great": 57,
+        "amazing": 76,
+        "genius": 101,
+        "queen": 126
+      },
+      "rare": [
+        "alt",
+        "lest",
+        "salted",
+        "slated",
+        "stale",
+        "stalk",
+        "stalked",
+        "stead",
+        "tad",
+        "tasked",
+        "teal",
+        "teas"
+      ]
     },
     {
       "id": 42,
@@ -2451,15 +3014,34 @@
         "traps",
         "tsar"
       ],
-      "maxScore": 189,
+      "maxScore": 126,
       "tiers": {
-        "good": 29,
-        "solid": 57,
-        "great": 86,
-        "amazing": 114,
-        "genius": 152,
-        "queen": 189
-      }
+        "good": 19,
+        "solid": 38,
+        "great": 57,
+        "amazing": 76,
+        "genius": 101,
+        "queen": 126
+      },
+      "rare": [
+        "earns",
+        "ers",
+        "pear",
+        "pears",
+        "per",
+        "pre",
+        "rants",
+        "raps",
+        "reap",
+        "rents",
+        "rep",
+        "reps",
+        "snare",
+        "spar",
+        "taper",
+        "trans",
+        "tsar"
+      ]
     },
     {
       "id": 43,
@@ -2512,15 +3094,30 @@
         "thus",
         "tuna"
       ],
-      "maxScore": 140,
+      "maxScore": 70,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 84,
-        "genius": 112,
-        "queen": 140
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 70
+      },
+      "rare": [
+        "aunts",
+        "cant",
+        "chants",
+        "chats",
+        "haunt",
+        "haunts",
+        "hunts",
+        "huts",
+        "scant",
+        "snatch",
+        "staunch",
+        "stun",
+        "tau"
+      ]
     },
     {
       "id": 44,
@@ -2593,15 +3190,38 @@
         "traps",
         "tsar"
       ],
-      "maxScore": 214,
+      "maxScore": 122,
       "tiers": {
-        "good": 33,
-        "solid": 65,
-        "great": 97,
-        "amazing": 129,
-        "genius": 172,
-        "queen": 214
-      }
+        "good": 19,
+        "solid": 37,
+        "great": 55,
+        "amazing": 74,
+        "genius": 98,
+        "queen": 122
+      },
+      "rare": [
+        "alp",
+        "alps",
+        "alt",
+        "alto",
+        "asp",
+        "laos",
+        "oars",
+        "oats",
+        "opal",
+        "pal",
+        "pals",
+        "patrols",
+        "pats",
+        "plat",
+        "portals",
+        "raps",
+        "soar",
+        "spar",
+        "spat",
+        "taps",
+        "tsar"
+      ]
     },
     {
       "id": 45,
@@ -2646,15 +3266,27 @@
         "vice",
         "vie"
       ],
-      "maxScore": 102,
+      "maxScore": 69,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 62,
-        "genius": 82,
-        "queen": 102
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 69
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "carve",
+        "crave",
+        "hive",
+        "ire",
+        "rave",
+        "rev",
+        "vice",
+        "vie"
+      ]
     },
     {
       "id": 46,
@@ -2713,15 +3345,32 @@
         "yep",
         "yet"
       ],
-      "maxScore": 143,
+      "maxScore": 96,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 65,
-        "amazing": 86,
-        "genius": 115,
-        "queen": 143
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "ante",
+        "ape",
+        "aye",
+        "lea",
+        "leapt",
+        "neatly",
+        "pane",
+        "pea",
+        "peat",
+        "penal",
+        "petal",
+        "teal",
+        "yea",
+        "yelp",
+        "yep"
+      ]
     },
     {
       "id": 47,
@@ -2764,15 +3413,24 @@
         "tip",
         "tips"
       ],
-      "maxScore": 85,
+      "maxScore": 72,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 39,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 85
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 58,
+        "queen": 72
+      },
+      "rare": [
+        "lis",
+        "pic",
+        "pics",
+        "psi",
+        "sic",
+        "slit",
+        "tic"
+      ]
     },
     {
       "id": 48,
@@ -2858,15 +3516,45 @@
         "tapes",
         "taps"
       ],
-      "maxScore": 276,
+      "maxScore": 170,
       "tiers": {
-        "good": 42,
-        "solid": 83,
-        "great": 125,
-        "amazing": 166,
-        "genius": 221,
-        "queen": 276
-      }
+        "good": 26,
+        "solid": 51,
+        "great": 77,
+        "amazing": 102,
+        "genius": 136,
+        "queen": 170
+      },
+      "rare": [
+        "alp",
+        "alps",
+        "ape",
+        "apes",
+        "asp",
+        "aspen",
+        "lapse",
+        "leaps",
+        "leapt",
+        "naps",
+        "pal",
+        "pals",
+        "pane",
+        "pans",
+        "pant",
+        "pastel",
+        "pats",
+        "pea",
+        "peat",
+        "penal",
+        "pes",
+        "petal",
+        "petals",
+        "plat",
+        "pleas",
+        "spat",
+        "spelt",
+        "taps"
+      ]
     },
     {
       "id": 49,
@@ -2949,15 +3637,35 @@
         "the",
         "them"
       ],
-      "maxScore": 266,
+      "maxScore": 179,
       "tiers": {
-        "good": 40,
-        "solid": 80,
-        "great": 120,
-        "amazing": 160,
-        "genius": 213,
-        "queen": 266
-      }
+        "good": 27,
+        "solid": 54,
+        "great": 81,
+        "amazing": 108,
+        "genius": 144,
+        "queen": 179
+      },
+      "rare": [
+        "ahem",
+        "earths",
+        "ers",
+        "hamster",
+        "harem",
+        "haste",
+        "hater",
+        "haters",
+        "heats",
+        "hem",
+        "meats",
+        "mesa",
+        "mets",
+        "seam",
+        "shear",
+        "smear",
+        "tame",
+        "teas"
+      ]
     },
     {
       "id": 50,
@@ -2995,15 +3703,23 @@
         "thing",
         "tin"
       ],
-      "maxScore": 77,
+      "maxScore": 62,
       "tiers": {
-        "good": 12,
-        "solid": 24,
-        "great": 35,
-        "amazing": 47,
-        "genius": 62,
-        "queen": 77
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 38,
+        "genius": 50,
+        "queen": 62
+      },
+      "rare": [
+        "anti",
+        "bai",
+        "gait",
+        "nib",
+        "nigh",
+        "nit"
+      ]
     },
     {
       "id": 51,
@@ -3052,15 +3768,30 @@
         "son",
         "sonic"
       ],
-      "maxScore": 137,
+      "maxScore": 86,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 62,
-        "amazing": 83,
-        "genius": 110,
-        "queen": 137
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
+      },
+      "rare": [
+        "con",
+        "cones",
+        "cons",
+        "econ",
+        "ion",
+        "ions",
+        "mince",
+        "mins",
+        "monies",
+        "mons",
+        "omen",
+        "scion",
+        "sine"
+      ]
     },
     {
       "id": 52,
@@ -3109,15 +3840,30 @@
         "rope",
         "viper"
       ],
-      "maxScore": 116,
+      "maxScore": 83,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 53,
-        "amazing": 70,
-        "genius": 93,
-        "queen": 116
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "diver",
+        "drip",
+        "ire",
+        "per",
+        "pore",
+        "pre",
+        "pro",
+        "prod",
+        "redo",
+        "rep",
+        "rev",
+        "roe",
+        "viper"
+      ]
     },
     {
       "id": 53,
@@ -3173,15 +3919,31 @@
         "trio",
         "trope"
       ],
-      "maxScore": 152,
+      "maxScore": 96,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 122,
-        "queen": 152
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "intro",
+        "ion",
+        "nitro",
+        "noir",
+        "nope",
+        "orient",
+        "pinot",
+        "pinto",
+        "pore",
+        "pro",
+        "roe",
+        "tenor",
+        "toner",
+        "trope"
+      ]
     },
     {
       "id": 54,
@@ -3252,15 +4014,34 @@
         "trend",
         "trends"
       ],
-      "maxScore": 226,
+      "maxScore": 135,
       "tiers": {
-        "good": 34,
-        "solid": 68,
-        "great": 102,
-        "amazing": 136,
-        "genius": 181,
-        "queen": 226
-      }
+        "good": 21,
+        "solid": 41,
+        "great": 61,
+        "amazing": 81,
+        "genius": 108,
+        "queen": 135
+      },
+      "rare": [
+        "don",
+        "dons",
+        "nerds",
+        "node",
+        "nodes",
+        "nods",
+        "nosed",
+        "rents",
+        "rodent",
+        "rodents",
+        "snort",
+        "stoned",
+        "stoner",
+        "tenor",
+        "tensor",
+        "toned",
+        "toner"
+      ]
     },
     {
       "id": 55,
@@ -3313,15 +4094,37 @@
         "spoil",
         "spoiler"
       ],
-      "maxScore": 138,
+      "maxScore": 61,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 83,
-        "genius": 111,
-        "queen": 138
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 37,
+        "genius": 49,
+        "queen": 61
+      },
+      "rare": [
+        "ops",
+        "per",
+        "peril",
+        "perils",
+        "pes",
+        "piers",
+        "pies",
+        "piles",
+        "poise",
+        "pore",
+        "pores",
+        "pre",
+        "pro",
+        "pros",
+        "psi",
+        "rep",
+        "reps",
+        "rips",
+        "spire",
+        "spoiler"
+      ]
     },
     {
       "id": 56,
@@ -3367,15 +4170,24 @@
         "toes",
         "toil"
       ],
-      "maxScore": 126,
+      "maxScore": 96,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "ethos",
+        "hoe",
+        "hoist",
+        "hostel",
+        "silo",
+        "sloth",
+        "toil"
+      ]
     },
     {
       "id": 57,
@@ -3424,15 +4236,28 @@
         "rice",
         "rig"
       ],
-      "maxScore": 126,
+      "maxScore": 72,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 58,
+        "queen": 72
+      },
+      "rare": [
+        "acer",
+        "cigar",
+        "glacier",
+        "glare",
+        "grail",
+        "ire",
+        "lager",
+        "lair",
+        "rag",
+        "regal",
+        "relic"
+      ]
     },
     {
       "id": 58,
@@ -3482,15 +4307,26 @@
         "tore",
         "trace"
       ],
-      "maxScore": 105,
+      "maxScore": 69,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 63,
-        "genius": 84,
-        "queen": 105
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 69
+      },
+      "rare": [
+        "acer",
+        "aero",
+        "cater",
+        "crate",
+        "eco",
+        "erotica",
+        "ire",
+        "roe",
+        "tec"
+      ]
     },
     {
       "id": 59,
@@ -3547,15 +4383,28 @@
         "tech",
         "trace"
       ],
-      "maxScore": 168,
+      "maxScore": 125,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 76,
-        "amazing": 101,
-        "genius": 135,
-        "queen": 168
-      }
+        "good": 19,
+        "solid": 38,
+        "great": 57,
+        "amazing": 75,
+        "genius": 100,
+        "queen": 125
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "carp",
+        "cater",
+        "char",
+        "crate",
+        "crept",
+        "pac",
+        "perch",
+        "recap",
+        "tec"
+      ]
     },
     {
       "id": 60,
@@ -3598,15 +4447,23 @@
         "tan",
         "tap"
       ],
-      "maxScore": 89,
+      "maxScore": 66,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 41,
-        "amazing": 54,
-        "genius": 72,
-        "queen": 89
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 30,
+        "amazing": 40,
+        "genius": 53,
+        "queen": 66
+      },
+      "rare": [
+        "actin",
+        "anti",
+        "cant",
+        "pac",
+        "pant",
+        "patio"
+      ]
     },
     {
       "id": 61,
@@ -3658,15 +4515,24 @@
         "leg",
         "lend"
       ],
-      "maxScore": 142,
+      "maxScore": 101,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 64,
-        "amazing": 86,
-        "genius": 114,
-        "queen": 142
-      }
+        "good": 16,
+        "solid": 31,
+        "great": 46,
+        "amazing": 61,
+        "genius": 81,
+        "queen": 101
+      },
+      "rare": [
+        "angled",
+        "caged",
+        "decal",
+        "glanced",
+        "laced",
+        "lance",
+        "lea"
+      ]
     },
     {
       "id": 62,
@@ -3705,15 +4571,27 @@
         "said",
         "sin"
       ],
-      "maxScore": 84,
+      "maxScore": 53,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 38,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 84
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
+      },
+      "rare": [
+        "aids",
+        "amino",
+        "din",
+        "ion",
+        "ions",
+        "ism",
+        "maids",
+        "mains",
+        "mid",
+        "mins"
+      ]
     },
     {
       "id": 63,
@@ -3763,15 +4641,28 @@
         "ran",
         "rang"
       ],
-      "maxScore": 130,
+      "maxScore": 93,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 59,
-        "amazing": 78,
-        "genius": 104,
-        "queen": 130
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 75,
+        "queen": 93
+      },
+      "rare": [
+        "arid",
+        "darn",
+        "gal",
+        "gland",
+        "grail",
+        "lag",
+        "lair",
+        "laird",
+        "ligand",
+        "nag",
+        "rag"
+      ]
     },
     {
       "id": 64,
@@ -3821,15 +4712,24 @@
         "ray",
         "yard"
       ],
-      "maxScore": 113,
+      "maxScore": 89,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 51,
-        "amazing": 68,
-        "genius": 91,
-        "queen": 113
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 41,
+        "amazing": 54,
+        "genius": 72,
+        "queen": 89
+      },
+      "rare": [
+        "airy",
+        "alp",
+        "arid",
+        "lair",
+        "laird",
+        "pal",
+        "plaid"
+      ]
     },
     {
       "id": 65,
@@ -3885,15 +4785,29 @@
         "wed",
         "weld"
       ],
-      "maxScore": 146,
+      "maxScore": 88,
       "tiers": {
-        "good": 22,
-        "solid": 44,
-        "great": 66,
-        "amazing": 88,
-        "genius": 117,
-        "queen": 146
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 71,
+        "queen": 88
+      },
+      "rare": [
+        "acer",
+        "cadre",
+        "cradle",
+        "crawled",
+        "decal",
+        "dew",
+        "laced",
+        "lea",
+        "lewd",
+        "raced",
+        "ware",
+        "weld"
+      ]
     },
     {
       "id": 66,
@@ -3941,15 +4855,32 @@
         "sparkle",
         "spear"
       ],
-      "maxScore": 118,
+      "maxScore": 57,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 71,
-        "genius": 95,
-        "queen": 118
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 26,
+        "amazing": 35,
+        "genius": 46,
+        "queen": 57
+      },
+      "rare": [
+        "ers",
+        "lark",
+        "pear",
+        "pearls",
+        "pears",
+        "per",
+        "perk",
+        "pre",
+        "rake",
+        "raps",
+        "reap",
+        "rep",
+        "reps",
+        "spar",
+        "sparkle"
+      ]
     },
     {
       "id": 67,
@@ -3997,15 +4928,27 @@
         "sing",
         "sir"
       ],
-      "maxScore": 126,
+      "maxScore": 85,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 51,
+        "genius": 68,
+        "queen": 85
+      },
+      "rare": [
+        "airs",
+        "arming",
+        "grin",
+        "ism",
+        "mains",
+        "mins",
+        "rigs",
+        "rims",
+        "sari",
+        "sigma"
+      ]
     },
     {
       "id": 68,
@@ -4051,15 +4994,26 @@
         "reclaim",
         "rim"
       ],
-      "maxScore": 132,
+      "maxScore": 88,
       "tiers": {
-        "good": 20,
-        "solid": 40,
-        "great": 60,
-        "amazing": 80,
-        "genius": 106,
-        "queen": 132
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 71,
+        "queen": 88
+      },
+      "rare": [
+        "calmer",
+        "clam",
+        "cram",
+        "elm",
+        "emir",
+        "mace",
+        "malice",
+        "mar",
+        "reclaim"
+      ]
     },
     {
       "id": 69,
@@ -4131,15 +5085,39 @@
         "taps",
         "teas"
       ],
-      "maxScore": 220,
+      "maxScore": 133,
       "tiers": {
-        "good": 33,
-        "solid": 66,
-        "great": 99,
-        "amazing": 132,
-        "genius": 176,
-        "queen": 220
-      }
+        "good": 20,
+        "solid": 40,
+        "great": 60,
+        "amazing": 80,
+        "genius": 107,
+        "queen": 133
+      },
+      "rare": [
+        "aces",
+        "aches",
+        "apes",
+        "asp",
+        "capes",
+        "caste",
+        "chaps",
+        "chats",
+        "cheats",
+        "haste",
+        "heaps",
+        "heats",
+        "paces",
+        "pats",
+        "pes",
+        "sac",
+        "sec",
+        "sect",
+        "spat",
+        "spec",
+        "taps",
+        "teas"
+      ]
     },
     {
       "id": 70,
@@ -4181,15 +5159,23 @@
         "unit",
         "unite"
       ],
-      "maxScore": 85,
+      "maxScore": 63,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 39,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 85
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "ante",
+        "anti",
+        "auntie",
+        "nit",
+        "quaint",
+        "tau"
+      ]
     },
     {
       "id": 71,
@@ -4229,15 +5215,24 @@
         "mild",
         "mile"
       ],
-      "maxScore": 84,
+      "maxScore": 61,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 38,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 84
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 37,
+        "genius": 49,
+        "queen": 61
+      },
+      "rare": [
+        "bile",
+        "deli",
+        "iced",
+        "lei",
+        "lice",
+        "medic",
+        "mid"
+      ]
     },
     {
       "id": 72,
@@ -4286,15 +5281,30 @@
         "tires",
         "tries"
       ],
-      "maxScore": 145,
+      "maxScore": 85,
       "tiers": {
-        "good": 22,
-        "solid": 44,
-        "great": 66,
-        "amazing": 87,
-        "genius": 116,
-        "queen": 145
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 51,
+        "genius": 68,
+        "queen": 85
+      },
+      "rare": [
+        "directs",
+        "dries",
+        "edits",
+        "ers",
+        "reds",
+        "rites",
+        "sec",
+        "sect",
+        "sic",
+        "sire",
+        "stride",
+        "tides",
+        "tiers"
+      ]
     },
     {
       "id": 73,
@@ -4340,15 +5350,30 @@
         "sued",
         "used"
       ],
-      "maxScore": 114,
+      "maxScore": 53,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 114
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
+      },
+      "rare": [
+        "bends",
+        "bled",
+        "blends",
+        "bundles",
+        "dub",
+        "dubs",
+        "dues",
+        "dun",
+        "dune",
+        "dunes",
+        "leds",
+        "lends",
+        "sled"
+      ]
     },
     {
       "id": 74,
@@ -4401,15 +5426,25 @@
         "tyre",
         "yet"
       ],
-      "maxScore": 122,
+      "maxScore": 87,
       "tiers": {
-        "good": 19,
-        "solid": 37,
-        "great": 55,
-        "amazing": 74,
-        "genius": 98,
-        "queen": 122
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 70,
+        "queen": 87
+      },
+      "rare": [
+        "earthy",
+        "hart",
+        "hater",
+        "hearty",
+        "peat",
+        "taper",
+        "thy",
+        "tyre"
+      ]
     },
     {
       "id": 75,
@@ -4464,15 +5499,35 @@
         "urn",
         "user"
       ],
-      "maxScore": 161,
+      "maxScore": 90,
       "tiers": {
-        "good": 25,
-        "solid": 49,
-        "great": 73,
-        "amazing": 97,
-        "genius": 129,
-        "queen": 161
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 41,
+        "amazing": 54,
+        "genius": 72,
+        "queen": 90
+      },
+      "rare": [
+        "diner",
+        "diners",
+        "dries",
+        "ers",
+        "insure",
+        "ire",
+        "nerds",
+        "reds",
+        "rein",
+        "reins",
+        "resin",
+        "rinse",
+        "rue",
+        "rune",
+        "ruse",
+        "sire",
+        "siren",
+        "urn"
+      ]
     },
     {
       "id": 76,
@@ -4516,15 +5571,23 @@
         "tubs",
         "tug"
       ],
-      "maxScore": 111,
+      "maxScore": 88,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 50,
-        "amazing": 67,
-        "genius": 89,
-        "queen": 111
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 71,
+        "queen": 88
+      },
+      "rare": [
+        "debuts",
+        "duet",
+        "gust",
+        "stub",
+        "tubs",
+        "tug"
+      ]
     },
     {
       "id": 77,
@@ -4573,15 +5636,25 @@
         "lid",
         "lied"
       ],
-      "maxScore": 112,
+      "maxScore": 73,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 51,
-        "amazing": 68,
-        "genius": 90,
-        "queen": 112
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 59,
+        "queen": 73
+      },
+      "rare": [
+        "abide",
+        "audible",
+        "bailed",
+        "bead",
+        "bled",
+        "dab",
+        "deli",
+        "dub"
+      ]
     },
     {
       "id": 78,
@@ -4632,15 +5705,30 @@
         "user",
         "usher"
       ],
-      "maxScore": 128,
+      "maxScore": 84,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 58,
-        "amazing": 77,
-        "genius": 103,
-        "queen": 128
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 38,
+        "amazing": 51,
+        "genius": 68,
+        "queen": 84
+      },
+      "rare": [
+        "cues",
+        "cures",
+        "dues",
+        "ers",
+        "herds",
+        "hue",
+        "hues",
+        "reds",
+        "rue",
+        "ruse",
+        "sec",
+        "shred",
+        "usher"
+      ]
     },
     {
       "id": 79,
@@ -4696,16 +5784,31 @@
         "tours",
         "ups"
       ],
-      "maxScore": 160,
+      "maxScore": 116,
       "tiers": {
-        "good": 24,
-        "solid": 48,
-        "great": 72,
-        "amazing": 96,
-        "genius": 128,
-        "queen": 160
+        "good": 18,
+        "solid": 35,
+        "great": 53,
+        "amazing": 70,
+        "genius": 93,
+        "queen": 116
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "hops",
+        "huts",
+        "ops",
+        "opus",
+        "outs",
+        "posh",
+        "pours",
+        "pros",
+        "pus",
+        "spout",
+        "sprout",
+        "sup",
+        "ups"
+      ]
     },
     {
       "id": 80,
@@ -4753,16 +5856,26 @@
         "rice",
         "rim"
       ],
-      "maxScore": 103,
+      "maxScore": 74,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 47,
-        "amazing": 62,
-        "genius": 83,
-        "queen": 103
+        "good": 12,
+        "solid": 23,
+        "great": 34,
+        "amazing": 45,
+        "genius": 60,
+        "queen": 74
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "acer",
+        "airmen",
+        "cram",
+        "emir",
+        "ire",
+        "mar",
+        "miner",
+        "rein"
+      ]
     },
     {
       "id": 81,
@@ -4816,16 +5929,30 @@
         "tramp",
         "trap"
       ],
-      "maxScore": 96,
+      "maxScore": 53,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 44,
-        "amazing": 58,
-        "genius": 77,
-        "queen": 96
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "amp",
+        "apron",
+        "mao",
+        "mar",
+        "mart",
+        "matron",
+        "moan",
+        "moat",
+        "pant",
+        "roam",
+        "tram",
+        "tramp"
+      ]
     },
     {
       "id": 82,
@@ -4876,15 +6003,28 @@
         "teas",
         "tec"
       ],
-      "maxScore": 139,
+      "maxScore": 92,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 84,
-        "genius": 112,
-        "queen": 139
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 74,
+        "queen": 92
+      },
+      "rare": [
+        "cadet",
+        "cadets",
+        "casket",
+        "caste",
+        "sect",
+        "stead",
+        "tack",
+        "tad",
+        "tasked",
+        "teas",
+        "tec"
+      ]
     },
     {
       "id": 83,
@@ -4928,15 +6068,26 @@
         "rue",
         "rule"
       ],
-      "maxScore": 97,
+      "maxScore": 70,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 44,
-        "amazing": 59,
-        "genius": 78,
-        "queen": 97
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 70
+      },
+      "rare": [
+        "feral",
+        "fir",
+        "flair",
+        "frail",
+        "ire",
+        "lair",
+        "ref",
+        "rife",
+        "rue"
+      ]
     },
     {
       "id": 84,
@@ -4975,15 +6126,23 @@
         "stadium",
         "suit"
       ],
-      "maxScore": 93,
+      "maxScore": 70,
       "tiers": {
-        "good": 14,
-        "solid": 28,
-        "great": 42,
-        "amazing": 56,
-        "genius": 75,
-        "queen": 93
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 70
+      },
+      "rare": [
+        "aids",
+        "amidst",
+        "audits",
+        "ism",
+        "maids",
+        "mid"
+      ]
     },
     {
       "id": 85,
@@ -5043,15 +6202,32 @@
         "vet",
         "vets"
       ],
-      "maxScore": 182,
+      "maxScore": 99,
       "tiers": {
-        "good": 28,
-        "solid": 55,
-        "great": 82,
-        "amazing": 110,
-        "genius": 146,
-        "queen": 182
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 99
+      },
+      "rare": [
+        "advert",
+        "adverts",
+        "avert",
+        "dart",
+        "darts",
+        "starve",
+        "starved",
+        "stave",
+        "stead",
+        "tad",
+        "teas",
+        "tread",
+        "tsar",
+        "vat",
+        "vets"
+      ]
     },
     {
       "id": 86,
@@ -5093,15 +6269,24 @@
         "teal",
         "the"
       ],
-      "maxScore": 84,
+      "maxScore": 53,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 38,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 84
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
+      },
+      "rare": [
+        "aft",
+        "alt",
+        "fetal",
+        "flute",
+        "hateful",
+        "tau",
+        "teal"
+      ]
     },
     {
       "id": 87,
@@ -5147,15 +6332,27 @@
         "tile",
         "tin"
       ],
-      "maxScore": 112,
+      "maxScore": 68,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 51,
-        "amazing": 68,
-        "genius": 90,
-        "queen": 112
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 31,
+        "amazing": 41,
+        "genius": 55,
+        "queen": 68
+      },
+      "rare": [
+        "anti",
+        "entail",
+        "fiat",
+        "inflate",
+        "inlet",
+        "lei",
+        "lien",
+        "lite",
+        "nil",
+        "nit"
+      ]
     },
     {
       "id": 88,
@@ -5207,15 +6404,30 @@
         "tacos",
         "tsar"
       ],
-      "maxScore": 165,
+      "maxScore": 109,
       "tiers": {
-        "good": 25,
-        "solid": 50,
-        "great": 75,
-        "amazing": 99,
-        "genius": 132,
-        "queen": 165
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 50,
+        "amazing": 66,
+        "genius": 88,
+        "queen": 109
+      },
+      "rare": [
+        "arcs",
+        "ascot",
+        "carts",
+        "castor",
+        "farts",
+        "fats",
+        "forts",
+        "oars",
+        "oats",
+        "sac",
+        "soar",
+        "tacos",
+        "tsar"
+      ]
     },
     {
       "id": 89,
@@ -5260,15 +6472,25 @@
         "yen",
         "yin"
       ],
-      "maxScore": 96,
+      "maxScore": 69,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 44,
-        "amazing": 58,
-        "genius": 77,
-        "queen": 96
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 32,
+        "amazing": 42,
+        "genius": 56,
+        "queen": 69
+      },
+      "rare": [
+        "ante",
+        "anti",
+        "enmity",
+        "inmate",
+        "mane",
+        "nay",
+        "nit",
+        "yin"
+      ]
     },
     {
       "id": 90,
@@ -5337,15 +6559,33 @@
         "train",
         "trial"
       ],
-      "maxScore": 208,
+      "maxScore": 120,
       "tiers": {
-        "good": 32,
-        "solid": 63,
-        "great": 94,
-        "amazing": 125,
-        "genius": 167,
-        "queen": 208
-      }
+        "good": 18,
+        "solid": 36,
+        "great": 54,
+        "amazing": 72,
+        "genius": 96,
+        "queen": 120
+      },
+      "rare": [
+        "alt",
+        "ante",
+        "anti",
+        "entail",
+        "inert",
+        "inlet",
+        "inter",
+        "intra",
+        "lite",
+        "liter",
+        "litre",
+        "nit",
+        "reliant",
+        "retina",
+        "retinal",
+        "teal"
+      ]
     },
     {
       "id": 91,
@@ -5397,15 +6637,30 @@
         "spray",
         "yak"
       ],
-      "maxScore": 115,
+      "maxScore": 63,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 115
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "alp",
+        "alps",
+        "asp",
+        "lark",
+        "pal",
+        "pals",
+        "palsy",
+        "prays",
+        "raps",
+        "slay",
+        "spar",
+        "sparkly",
+        "yak"
+      ]
     },
     {
       "id": 92,
@@ -5446,15 +6701,28 @@
         "tow",
         "two"
       ],
-      "maxScore": 93,
+      "maxScore": 39,
       "tiers": {
-        "good": 14,
-        "solid": 28,
-        "great": 42,
-        "amazing": 56,
-        "genius": 75,
-        "queen": 93
-      }
+        "good": 6,
+        "solid": 12,
+        "great": 18,
+        "amazing": 24,
+        "genius": 32,
+        "queen": 39
+      },
+      "rare": [
+        "alto",
+        "autos",
+        "laos",
+        "lows",
+        "oats",
+        "outlaw",
+        "outlaws",
+        "outs",
+        "owls",
+        "sow",
+        "stow"
+      ]
     },
     {
       "id": 93,
@@ -5510,15 +6778,32 @@
         "siren",
         "snare"
       ],
-      "maxScore": 202,
+      "maxScore": 130,
       "tiers": {
-        "good": 31,
-        "solid": 61,
-        "great": 91,
-        "amazing": 122,
-        "genius": 162,
-        "queen": 202
-      }
+        "good": 20,
+        "solid": 39,
+        "great": 59,
+        "amazing": 78,
+        "genius": 104,
+        "queen": 130
+      },
+      "rare": [
+        "airmen",
+        "arisen",
+        "earns",
+        "mains",
+        "mane",
+        "mans",
+        "miner",
+        "mins",
+        "rein",
+        "reins",
+        "resin",
+        "rinse",
+        "sine",
+        "siren",
+        "snare"
+      ]
     },
     {
       "id": 94,
@@ -5577,15 +6862,33 @@
         "soar",
         "sonar"
       ],
-      "maxScore": 169,
+      "maxScore": 97,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 77,
-        "amazing": 102,
-        "genius": 136,
-        "queen": 169
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 44,
+        "amazing": 59,
+        "genius": 78,
+        "queen": 97
+      },
+      "rare": [
+        "aero",
+        "argos",
+        "arson",
+        "earns",
+        "groan",
+        "nag",
+        "oars",
+        "oranges",
+        "rag",
+        "rages",
+        "rags",
+        "sag",
+        "snag",
+        "snare",
+        "soar",
+        "sonar"
+      ]
     },
     {
       "id": 95,
@@ -5637,15 +6940,26 @@
         "tones",
         "tons"
       ],
-      "maxScore": 172,
+      "maxScore": 121,
       "tiers": {
-        "good": 26,
-        "solid": 52,
-        "great": 78,
-        "amazing": 104,
-        "genius": 138,
-        "queen": 172
-      }
+        "good": 19,
+        "solid": 37,
+        "great": 55,
+        "amazing": 73,
+        "genius": 97,
+        "queen": 121
+      },
+      "rare": [
+        "ers",
+        "mentors",
+        "mets",
+        "mons",
+        "rents",
+        "sermon",
+        "snort",
+        "stoner",
+        "tensor"
+      ]
     },
     {
       "id": 96,
@@ -5700,15 +7014,34 @@
         "wiser",
         "wives"
       ],
-      "maxScore": 153,
+      "maxScore": 83,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 123,
-        "queen": 153
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "ers",
+        "ire",
+        "rave",
+        "rev",
+        "saver",
+        "sew",
+        "sire",
+        "vase",
+        "versa",
+        "vie",
+        "waive",
+        "waiver",
+        "waivers",
+        "ware",
+        "wares",
+        "weir",
+        "wiser"
+      ]
     },
     {
       "id": 97,
@@ -5765,15 +7098,32 @@
         "wen",
         "wren"
       ],
-      "maxScore": 147,
+      "maxScore": 96,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 67,
-        "amazing": 89,
-        "genius": 118,
-        "queen": 147
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "anew",
+        "daw",
+        "dew",
+        "naw",
+        "sew",
+        "sewn",
+        "wad",
+        "wan",
+        "wand",
+        "wanders",
+        "wards",
+        "ware",
+        "wares",
+        "wen",
+        "wren"
+      ]
     },
     {
       "id": 98,
@@ -5814,15 +7164,26 @@
         "tie",
         "tin"
       ],
-      "maxScore": 98,
+      "maxScore": 55,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 45,
-        "amazing": 59,
-        "genius": 79,
-        "queen": 98
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 55
+      },
+      "rare": [
+        "chit",
+        "etching",
+        "ethic",
+        "hinge",
+        "itch",
+        "nigh",
+        "nit",
+        "thine",
+        "tic"
+      ]
     },
     {
       "id": 99,
@@ -5869,15 +7230,22 @@
         "the",
         "them"
       ],
-      "maxScore": 109,
+      "maxScore": 93,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 109
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 75,
+        "queen": 93
+      },
+      "rare": [
+        "cadet",
+        "tad",
+        "tame",
+        "tamed",
+        "tec"
+      ]
     },
     {
       "id": 100,
@@ -5952,15 +7320,31 @@
         "trade",
         "tread"
       ],
-      "maxScore": 217,
+      "maxScore": 160,
       "tiers": {
-        "good": 33,
-        "solid": 66,
-        "great": 98,
-        "amazing": 131,
-        "genius": 174,
-        "queen": 217
-      }
+        "good": 24,
+        "solid": 48,
+        "great": 72,
+        "amazing": 96,
+        "genius": 128,
+        "queen": 160
+      },
+      "rare": [
+        "ante",
+        "ardent",
+        "darn",
+        "dart",
+        "garnet",
+        "gated",
+        "grate",
+        "grated",
+        "nag",
+        "rag",
+        "raged",
+        "tad",
+        "tang",
+        "tread"
+      ]
     },
     {
       "id": 101,
@@ -6024,15 +7408,35 @@
         "yen",
         "yep"
       ],
-      "maxScore": 172,
+      "maxScore": 117,
       "tiers": {
-        "good": 26,
-        "solid": 52,
-        "great": 78,
-        "amazing": 104,
-        "genius": 138,
-        "queen": 172
-      }
+        "good": 18,
+        "solid": 36,
+        "great": 53,
+        "amazing": 71,
+        "genius": 94,
+        "queen": 117
+      },
+      "rare": [
+        "ape",
+        "aye",
+        "lea",
+        "pane",
+        "payer",
+        "pea",
+        "pear",
+        "penal",
+        "per",
+        "plenary",
+        "pre",
+        "reap",
+        "renal",
+        "rep",
+        "rye",
+        "yea",
+        "yelp",
+        "yep"
+      ]
     },
     {
       "id": 102,
@@ -6086,15 +7490,30 @@
         "toes",
         "told"
       ],
-      "maxScore": 139,
+      "maxScore": 98,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 84,
-        "genius": 112,
-        "queen": 139
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 59,
+        "genius": 79,
+        "queen": 98
+      },
+      "rare": [
+        "clot",
+        "cod",
+        "coldest",
+        "colt",
+        "cot",
+        "deco",
+        "doc",
+        "docs",
+        "doe",
+        "dole",
+        "eco",
+        "ode",
+        "sod"
+      ]
     },
     {
       "id": 103,
@@ -6154,15 +7573,33 @@
         "rod",
         "rode"
       ],
-      "maxScore": 158,
+      "maxScore": 96,
       "tiers": {
-        "good": 24,
-        "solid": 48,
-        "great": 72,
-        "amazing": 95,
-        "genius": 127,
-        "queen": 158
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "abode",
+        "adobe",
+        "adorn",
+        "bard",
+        "bead",
+        "bod",
+        "bode",
+        "broaden",
+        "dab",
+        "darn",
+        "doe",
+        "don",
+        "drab",
+        "node",
+        "ode",
+        "redo"
+      ]
     },
     {
       "id": 104,
@@ -6217,15 +7654,34 @@
         "vale",
         "veal"
       ],
-      "maxScore": 133,
+      "maxScore": 89,
       "tiers": {
-        "good": 20,
-        "solid": 40,
-        "great": 60,
-        "amazing": 80,
-        "genius": 107,
-        "queen": 133
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 41,
+        "amazing": 54,
+        "genius": 72,
+        "queen": 89
+      },
+      "rare": [
+        "aero",
+        "aloe",
+        "ape",
+        "lea",
+        "lore",
+        "pave",
+        "pea",
+        "pear",
+        "per",
+        "pore",
+        "pre",
+        "rave",
+        "reap",
+        "rep",
+        "rev",
+        "roe",
+        "veal"
+      ]
     },
     {
       "id": 105,
@@ -6281,15 +7737,27 @@
         "train",
         "trap"
       ],
-      "maxScore": 126,
+      "maxScore": 79,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 79
+      },
+      "rare": [
+        "anti",
+        "gait",
+        "intra",
+        "nag",
+        "pang",
+        "pant",
+        "parting",
+        "rag",
+        "tang",
+        "taping"
+      ]
     },
     {
       "id": 106,
@@ -6337,15 +7805,28 @@
         "plane",
         "plea"
       ],
-      "maxScore": 99,
+      "maxScore": 62,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 45,
-        "amazing": 60,
-        "genius": 80,
-        "queen": 99
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 38,
+        "genius": 50,
+        "queen": 62
+      },
+      "rare": [
+        "alp",
+        "ape",
+        "leaping",
+        "nip",
+        "pal",
+        "pane",
+        "pang",
+        "pea",
+        "peg",
+        "penal",
+        "ping"
+      ]
     },
     {
       "id": 107,
@@ -6390,15 +7871,25 @@
         "tape",
         "tip"
       ],
-      "maxScore": 88,
+      "maxScore": 61,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 40,
-        "amazing": 53,
-        "genius": 71,
-        "queen": 88
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 37,
+        "genius": 49,
+        "queen": 61
+      },
+      "rare": [
+        "ape",
+        "hap",
+        "heap",
+        "hepatic",
+        "pac",
+        "pea",
+        "peat",
+        "pic"
+      ]
     },
     {
       "id": 108,
@@ -6492,15 +7983,34 @@
         "tile",
         "tiles"
       ],
-      "maxScore": 322,
+      "maxScore": 249,
       "tiers": {
-        "good": 49,
-        "solid": 97,
-        "great": 145,
-        "amazing": 194,
-        "genius": 258,
-        "queen": 322
-      }
+        "good": 38,
+        "solid": 75,
+        "great": 113,
+        "amazing": 150,
+        "genius": 200,
+        "queen": 249
+      },
+      "rare": [
+        "aides",
+        "deli",
+        "edits",
+        "lea",
+        "leds",
+        "lei",
+        "lest",
+        "lite",
+        "salted",
+        "slated",
+        "sled",
+        "stale",
+        "stead",
+        "tailed",
+        "teal",
+        "teas",
+        "tides"
+      ]
     },
     {
       "id": 109,
@@ -6550,15 +8060,27 @@
         "this",
         "tic"
       ],
-      "maxScore": 120,
+      "maxScore": 73,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 120
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 59,
+        "queen": 73
+      },
+      "rare": [
+        "aft",
+        "catfish",
+        "chats",
+        "chit",
+        "faiths",
+        "fats",
+        "fiat",
+        "itch",
+        "sift",
+        "tic"
+      ]
     },
     {
       "id": 110,
@@ -6611,15 +8133,31 @@
         "wit",
         "wits"
       ],
-      "maxScore": 145,
+      "maxScore": 88,
       "tiers": {
-        "good": 22,
-        "solid": 44,
-        "great": 66,
-        "amazing": 87,
-        "genius": 116,
-        "queen": 145
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 71,
+        "queen": 88
+      },
+      "rare": [
+        "angst",
+        "anti",
+        "gait",
+        "gist",
+        "nit",
+        "satin",
+        "stag",
+        "swat",
+        "tang",
+        "tins",
+        "twain",
+        "twig",
+        "twigs",
+        "wits"
+      ]
     },
     {
       "id": 111,
@@ -6670,15 +8208,33 @@
         "was",
         "wasp"
       ],
-      "maxScore": 129,
+      "maxScore": 59,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 59,
-        "amazing": 78,
-        "genius": 104,
-        "queen": 129
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 59
+      },
+      "rare": [
+        "apes",
+        "asp",
+        "aspen",
+        "deans",
+        "naps",
+        "pans",
+        "paws",
+        "pes",
+        "sedan",
+        "sew",
+        "sewn",
+        "spade",
+        "spawn",
+        "spawned",
+        "sped",
+        "wasp"
+      ]
     },
     {
       "id": 112,
@@ -6720,15 +8276,31 @@
         "sire",
         "siren"
       ],
-      "maxScore": 111,
+      "maxScore": 46,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 50,
-        "amazing": 67,
-        "genius": 89,
-        "queen": 111
-      }
+        "good": 7,
+        "solid": 14,
+        "great": 21,
+        "amazing": 28,
+        "genius": 37,
+        "queen": 46
+      },
+      "rare": [
+        "diners",
+        "discern",
+        "dries",
+        "ers",
+        "nerds",
+        "reds",
+        "reins",
+        "resin",
+        "rinse",
+        "sec",
+        "sic",
+        "sine",
+        "sire",
+        "siren"
+      ]
     },
     {
       "id": 113,
@@ -6777,15 +8349,26 @@
         "tang",
         "tea"
       ],
-      "maxScore": 102,
+      "maxScore": 78,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 62,
-        "genius": 82,
-        "queen": 102
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 47,
+        "genius": 63,
+        "queen": 78
+      },
+      "rare": [
+        "ante",
+        "anti",
+        "bae",
+        "bai",
+        "bane",
+        "gait",
+        "nab",
+        "nag",
+        "tang"
+      ]
     },
     {
       "id": 114,
@@ -6833,15 +8416,27 @@
         "relic",
         "rice"
       ],
-      "maxScore": 119,
+      "maxScore": 80,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 119
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 80
+      },
+      "rare": [
+        "acer",
+        "bae",
+        "bile",
+        "brie",
+        "calibre",
+        "ire",
+        "lea",
+        "lei",
+        "lice",
+        "relic"
+      ]
     },
     {
       "id": 115,
@@ -6895,15 +8490,29 @@
         "sire",
         "smear"
       ],
-      "maxScore": 142,
+      "maxScore": 99,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 64,
-        "amazing": 86,
-        "genius": 114,
-        "queen": 142
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 99
+      },
+      "rare": [
+        "airs",
+        "emir",
+        "ers",
+        "ire",
+        "lair",
+        "liars",
+        "mar",
+        "realms",
+        "rims",
+        "sari",
+        "sire",
+        "smear"
+      ]
     },
     {
       "id": 116,
@@ -6952,15 +8561,30 @@
         "roc",
         "romance"
       ],
-      "maxScore": 126,
+      "maxScore": 81,
       "tiers": {
-        "good": 19,
-        "solid": 38,
-        "great": 57,
-        "amazing": 76,
-        "genius": 101,
-        "queen": 126
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 37,
+        "amazing": 49,
+        "genius": 65,
+        "queen": 81
+      },
+      "rare": [
+        "acer",
+        "acorn",
+        "cameo",
+        "canoe",
+        "con",
+        "cram",
+        "eco",
+        "econ",
+        "mace",
+        "macro",
+        "orc",
+        "recon",
+        "roc"
+      ]
     },
     {
       "id": 117,
@@ -7005,15 +8629,28 @@
         "tore",
         "trek"
       ],
-      "maxScore": 119,
+      "maxScore": 84,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 119
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 38,
+        "amazing": 51,
+        "genius": 68,
+        "queen": 84
+      },
+      "rare": [
+        "cores",
+        "corset",
+        "eco",
+        "ers",
+        "keto",
+        "roe",
+        "sec",
+        "sect",
+        "socket",
+        "stoke",
+        "tec"
+      ]
     },
     {
       "id": 118,
@@ -7062,15 +8699,24 @@
         "tip",
         "tips"
       ],
-      "maxScore": 105,
+      "maxScore": 83,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 63,
-        "genius": 84,
-        "queen": 105
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "alt",
+        "pats",
+        "plat",
+        "slit",
+        "spat",
+        "taps",
+        "tic"
+      ]
     },
     {
       "id": 119,
@@ -7150,15 +8796,36 @@
         "tin",
         "tins"
       ],
-      "maxScore": 246,
+      "maxScore": 147,
       "tiers": {
-        "good": 37,
-        "solid": 74,
-        "great": 111,
-        "amazing": 148,
-        "genius": 197,
-        "queen": 246
-      }
+        "good": 23,
+        "solid": 45,
+        "great": 67,
+        "amazing": 89,
+        "genius": 118,
+        "queen": 147
+      },
+      "rare": [
+        "alt",
+        "ante",
+        "anti",
+        "enlist",
+        "entail",
+        "entails",
+        "inlet",
+        "lest",
+        "lite",
+        "nit",
+        "salient",
+        "satin",
+        "slant",
+        "slit",
+        "stale",
+        "stein",
+        "teal",
+        "teas",
+        "tins"
+      ]
     },
     {
       "id": 120,
@@ -7201,15 +8868,29 @@
         "vine",
         "vines"
       ],
-      "maxScore": 115,
+      "maxScore": 63,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 115
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "ion",
+        "ions",
+        "irons",
+        "noir",
+        "ovens",
+        "rein",
+        "reins",
+        "resin",
+        "rinse",
+        "sine",
+        "siren",
+        "vines"
+      ]
     },
     {
       "id": 121,
@@ -7278,15 +8959,32 @@
         "trip",
         "trips"
       ],
-      "maxScore": 223,
+      "maxScore": 158,
       "tiers": {
-        "good": 34,
-        "solid": 67,
-        "great": 101,
-        "amazing": 134,
-        "genius": 179,
-        "queen": 223
-      }
+        "good": 24,
+        "solid": 48,
+        "great": 72,
+        "amazing": 95,
+        "genius": 127,
+        "queen": 158
+      },
+      "rare": [
+        "airs",
+        "aspire",
+        "ire",
+        "piers",
+        "pies",
+        "psi",
+        "rips",
+        "rites",
+        "sari",
+        "sire",
+        "spire",
+        "sprite",
+        "stair",
+        "stripe",
+        "tiers"
+      ]
     },
     {
       "id": 122,
@@ -7323,15 +9021,23 @@
         "wit",
         "wits"
       ],
-      "maxScore": 76,
+      "maxScore": 58,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 35,
-        "amazing": 46,
-        "genius": 61,
-        "queen": 76
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 35,
+        "genius": 47,
+        "queen": 58
+      },
+      "rare": [
+        "alt",
+        "slit",
+        "swat",
+        "tau",
+        "wilt",
+        "wits"
+      ]
     },
     {
       "id": 123,
@@ -7373,15 +9079,31 @@
         "span",
         "spar"
       ],
-      "maxScore": 97,
+      "maxScore": 35,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 44,
-        "amazing": 59,
-        "genius": 78,
-        "queen": 97
-      }
+        "good": 6,
+        "solid": 11,
+        "great": 16,
+        "amazing": 21,
+        "genius": 28,
+        "queen": 35
+      },
+      "rare": [
+        "arson",
+        "asp",
+        "hops",
+        "naps",
+        "oars",
+        "ops",
+        "orphans",
+        "pans",
+        "posh",
+        "pros",
+        "raps",
+        "soar",
+        "sonar",
+        "spar"
+      ]
     },
     {
       "id": 124,
@@ -7425,15 +9147,25 @@
         "torn",
         "trend"
       ],
-      "maxScore": 108,
+      "maxScore": 63,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 49,
-        "amazing": 65,
-        "genius": 87,
-        "queen": 108
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "forte",
+        "fret",
+        "fronted",
+        "oft",
+        "rodent",
+        "tenor",
+        "toned",
+        "toner"
+      ]
     },
     {
       "id": 125,
@@ -7492,16 +9224,31 @@
         "tour",
         "tours"
       ],
-      "maxScore": 153,
+      "maxScore": 106,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 123,
-        "queen": 153
+        "good": 16,
+        "solid": 32,
+        "great": 48,
+        "amazing": 64,
+        "genius": 85,
+        "queen": 106
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "hop",
+        "hops",
+        "ops",
+        "opus",
+        "outs",
+        "posh",
+        "pours",
+        "pro",
+        "pros",
+        "rout",
+        "spout",
+        "sprout",
+        "thou"
+      ]
     },
     {
       "id": 126,
@@ -7539,15 +9286,27 @@
         "tow",
         "two"
       ],
-      "maxScore": 81,
+      "maxScore": 34,
       "tiers": {
-        "good": 13,
-        "solid": 25,
-        "great": 37,
-        "amazing": 49,
-        "genius": 65,
-        "queen": 81
-      }
+        "good": 6,
+        "solid": 11,
+        "great": 16,
+        "amazing": 21,
+        "genius": 28,
+        "queen": 34
+      },
+      "rare": [
+        "alt",
+        "alto",
+        "autos",
+        "oats",
+        "outlaw",
+        "outlaws",
+        "outs",
+        "stow",
+        "swat",
+        "tau"
+      ]
     },
     {
       "id": 127,
@@ -7594,15 +9353,28 @@
         "wrap",
         "wraps"
       ],
-      "maxScore": 98,
+      "maxScore": 63,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 45,
-        "amazing": 59,
-        "genius": 79,
-        "queen": 98
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "asp",
+        "daw",
+        "paw",
+        "paws",
+        "raps",
+        "spar",
+        "supra",
+        "wad",
+        "wards",
+        "wasp",
+        "wraps"
+      ]
     },
     {
       "id": 128,
@@ -7645,15 +9417,22 @@
         "tiger",
         "tire"
       ],
-      "maxScore": 116,
+      "maxScore": 100,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 53,
-        "amazing": 70,
-        "genius": 93,
-        "queen": 116
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 100
+      },
+      "rare": [
+        "fir",
+        "fright",
+        "grit",
+        "ire",
+        "rife"
+      ]
     },
     {
       "id": 129,
@@ -7716,15 +9495,40 @@
         "upscale",
         "use"
       ],
-      "maxScore": 191,
+      "maxScore": 102,
       "tiers": {
-        "good": 29,
-        "solid": 58,
-        "great": 86,
-        "amazing": 115,
-        "genius": 153,
-        "queen": 191
-      }
+        "good": 16,
+        "solid": 31,
+        "great": 46,
+        "amazing": 62,
+        "genius": 82,
+        "queen": 102
+      },
+      "rare": [
+        "aces",
+        "alps",
+        "apes",
+        "asp",
+        "capes",
+        "clasp",
+        "cues",
+        "cusp",
+        "laces",
+        "lapse",
+        "leaps",
+        "paces",
+        "pals",
+        "pes",
+        "pleas",
+        "pus",
+        "sac",
+        "scalp",
+        "sec",
+        "spec",
+        "sup",
+        "ups",
+        "upscale"
+      ]
     },
     {
       "id": 130,
@@ -7783,15 +9587,31 @@
         "triad",
         "tsar"
       ],
-      "maxScore": 149,
+      "maxScore": 98,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 68,
-        "amazing": 90,
-        "genius": 120,
-        "queen": 149
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 59,
+        "genius": 79,
+        "queen": 98
+      },
+      "rare": [
+        "aids",
+        "airs",
+        "arcs",
+        "arid",
+        "cad",
+        "carts",
+        "dart",
+        "darts",
+        "sac",
+        "sari",
+        "stair",
+        "tad",
+        "triad",
+        "tsar"
+      ]
     },
     {
       "id": 131,
@@ -7852,15 +9672,40 @@
         "was",
         "wasp"
       ],
-      "maxScore": 138,
+      "maxScore": 55,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 83,
-        "genius": 111,
-        "queen": 138
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 55
+      },
+      "rare": [
+        "anew",
+        "ape",
+        "apes",
+        "asp",
+        "aspen",
+        "daw",
+        "deans",
+        "naps",
+        "naw",
+        "pane",
+        "pans",
+        "paw",
+        "pawn",
+        "paws",
+        "pea",
+        "sedan",
+        "spade",
+        "spawn",
+        "spawned",
+        "wad",
+        "wan",
+        "wand",
+        "wasp"
+      ]
     },
     {
       "id": 132,
@@ -7922,15 +9767,29 @@
         "ram",
         "reach"
       ],
-      "maxScore": 156,
+      "maxScore": 122,
       "tiers": {
-        "good": 24,
-        "solid": 47,
-        "great": 71,
-        "amazing": 94,
-        "genius": 125,
-        "queen": 156
-      }
+        "good": 19,
+        "solid": 37,
+        "great": 55,
+        "amazing": 74,
+        "genius": 98,
+        "queen": 122
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "ahem",
+        "bae",
+        "bah",
+        "bam",
+        "bra",
+        "char",
+        "cram",
+        "harem",
+        "mace",
+        "mar"
+      ]
     },
     {
       "id": 133,
@@ -7990,15 +9849,27 @@
         "reach",
         "read"
       ],
-      "maxScore": 170,
+      "maxScore": 130,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 77,
-        "amazing": 102,
-        "genius": 136,
-        "queen": 170
-      }
+        "good": 20,
+        "solid": 39,
+        "great": 59,
+        "amazing": 78,
+        "genius": 104,
+        "queen": 130
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "arched",
+        "cad",
+        "cadre",
+        "caged",
+        "char",
+        "raced",
+        "rag",
+        "raged"
+      ]
     },
     {
       "id": 134,
@@ -8061,15 +9932,27 @@
         "trash",
         "trashed"
       ],
-      "maxScore": 228,
+      "maxScore": 168,
       "tiers": {
-        "good": 35,
-        "solid": 69,
-        "great": 103,
-        "amazing": 137,
-        "genius": 183,
-        "queen": 228
-      }
+        "good": 26,
+        "solid": 51,
+        "great": 76,
+        "amazing": 101,
+        "genius": 135,
+        "queen": 168
+      },
+      "rare": [
+        "earths",
+        "hart",
+        "haste",
+        "hater",
+        "haters",
+        "heats",
+        "herds",
+        "shear",
+        "shred",
+        "trashed"
+      ]
     },
     {
       "id": 135,
@@ -8137,15 +10020,38 @@
         "sped",
         "spend"
       ],
-      "maxScore": 193,
+      "maxScore": 127,
       "tiers": {
-        "good": 29,
-        "solid": 58,
-        "great": 87,
-        "amazing": 116,
-        "genius": 155,
-        "queen": 193
-      }
+        "good": 20,
+        "solid": 39,
+        "great": 58,
+        "amazing": 77,
+        "genius": 102,
+        "queen": 127
+      },
+      "rare": [
+        "doe",
+        "dope",
+        "ers",
+        "nerds",
+        "node",
+        "nodes",
+        "nope",
+        "nosed",
+        "ode",
+        "per",
+        "pes",
+        "ponder",
+        "pore",
+        "pores",
+        "pre",
+        "redo",
+        "reds",
+        "rep",
+        "reps",
+        "roe",
+        "sped"
+      ]
     },
     {
       "id": 136,
@@ -8214,15 +10120,30 @@
         "trams",
         "tsar"
       ],
-      "maxScore": 237,
+      "maxScore": 181,
       "tiers": {
-        "good": 36,
-        "solid": 72,
-        "great": 107,
-        "amazing": 143,
-        "genius": 190,
-        "queen": 237
-      }
+        "good": 28,
+        "solid": 55,
+        "great": 82,
+        "amazing": 109,
+        "genius": 145,
+        "queen": 181
+      },
+      "rare": [
+        "ers",
+        "mast",
+        "mats",
+        "meats",
+        "mesa",
+        "mets",
+        "seam",
+        "skater",
+        "smear",
+        "takers",
+        "teas",
+        "trams",
+        "tsar"
+      ]
     },
     {
       "id": 137,
@@ -8262,16 +10183,27 @@
         "rule",
         "ulcer"
       ],
-      "maxScore": 76,
+      "maxScore": 50,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 35,
-        "amazing": 46,
-        "genius": 61,
-        "queen": 76
+        "good": 8,
+        "solid": 15,
+        "great": 23,
+        "amazing": 30,
+        "genius": 40,
+        "queen": 50
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "ire",
+        "lei",
+        "lice",
+        "lieu",
+        "ref",
+        "relic",
+        "rife",
+        "rue",
+        "ulcer"
+      ]
     },
     {
       "id": 138,
@@ -8321,15 +10253,23 @@
         "water",
         "wear"
       ],
-      "maxScore": 95,
+      "maxScore": 64,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 43,
-        "amazing": 57,
-        "genius": 76,
-        "queen": 95
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 29,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 64
+      },
+      "rare": [
+        "mar",
+        "mart",
+        "tame",
+        "tram",
+        "ware",
+        "wartime"
+      ]
     },
     {
       "id": 139,
@@ -8368,15 +10308,25 @@
         "sun",
         "use"
       ],
-      "maxScore": 82,
+      "maxScore": 42,
       "tiers": {
-        "good": 13,
-        "solid": 25,
-        "great": 37,
-        "amazing": 50,
-        "genius": 66,
-        "queen": 82
-      }
+        "good": 7,
+        "solid": 13,
+        "great": 19,
+        "amazing": 26,
+        "genius": 34,
+        "queen": 42
+      },
+      "rare": [
+        "heinous",
+        "hens",
+        "hues",
+        "ions",
+        "ish",
+        "shone",
+        "shun",
+        "sine"
+      ]
     },
     {
       "id": 140,
@@ -8487,15 +10437,51 @@
         "teal",
         "teas"
       ],
-      "maxScore": 360,
+      "maxScore": 231,
       "tiers": {
-        "good": 54,
-        "solid": 108,
-        "great": 162,
-        "amazing": 216,
-        "genius": 288,
-        "queen": 360
-      }
+        "good": 35,
+        "solid": 70,
+        "great": 104,
+        "amazing": 139,
+        "genius": 185,
+        "queen": 231
+      },
+      "rare": [
+        "alp",
+        "alps",
+        "alt",
+        "ante",
+        "ape",
+        "apes",
+        "asp",
+        "aspen",
+        "lapse",
+        "lea",
+        "leans",
+        "leaps",
+        "leapt",
+        "naps",
+        "pal",
+        "pals",
+        "pane",
+        "pans",
+        "pant",
+        "pastel",
+        "pats",
+        "pea",
+        "peat",
+        "penal",
+        "petal",
+        "petals",
+        "plat",
+        "pleas",
+        "slant",
+        "spat",
+        "stale",
+        "taps",
+        "teal",
+        "teas"
+      ]
     },
     {
       "id": 141,
@@ -8544,15 +10530,28 @@
         "since",
         "sine"
       ],
-      "maxScore": 136,
+      "maxScore": 83,
       "tiers": {
-        "good": 21,
-        "solid": 41,
-        "great": 62,
-        "amazing": 82,
-        "genius": 109,
-        "queen": 136
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 38,
+        "amazing": 50,
+        "genius": 67,
+        "queen": 83
+      },
+      "rare": [
+        "aces",
+        "canes",
+        "cinemas",
+        "mace",
+        "mane",
+        "mesa",
+        "mince",
+        "seam",
+        "sec",
+        "semi",
+        "sine"
+      ]
     },
     {
       "id": 142,
@@ -8605,15 +10604,29 @@
         "yea",
         "year"
       ],
-      "maxScore": 129,
+      "maxScore": 86,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 59,
-        "amazing": 78,
-        "genius": 104,
-        "queen": 129
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
+      },
+      "rare": [
+        "aye",
+        "glare",
+        "gravely",
+        "lager",
+        "lea",
+        "rave",
+        "regal",
+        "rev",
+        "rye",
+        "veal",
+        "veg",
+        "yea"
+      ]
     },
     {
       "id": 143,
@@ -8657,15 +10670,29 @@
         "usage",
         "using"
       ],
-      "maxScore": 114,
+      "maxScore": 57,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 114
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 26,
+        "amazing": 35,
+        "genius": 46,
+        "queen": 57
+      },
+      "rare": [
+        "aegis",
+        "easing",
+        "genus",
+        "gnu",
+        "guinea",
+        "guineas",
+        "guise",
+        "nag",
+        "sag",
+        "snag",
+        "snug",
+        "suing"
+      ]
     },
     {
       "id": 144,
@@ -8704,15 +10731,24 @@
         "tin",
         "tip"
       ],
-      "maxScore": 71,
+      "maxScore": 45,
       "tiers": {
-        "good": 11,
-        "solid": 22,
-        "great": 32,
-        "amazing": 43,
-        "genius": 57,
-        "queen": 71
-      }
+        "good": 7,
+        "solid": 14,
+        "great": 21,
+        "amazing": 27,
+        "genius": 36,
+        "queen": 45
+      },
+      "rare": [
+        "anti",
+        "imp",
+        "implant",
+        "limp",
+        "nil",
+        "nip",
+        "nit"
+      ]
     },
     {
       "id": 145,
@@ -8763,15 +10799,28 @@
         "wear",
         "wears"
       ],
-      "maxScore": 129,
+      "maxScore": 86,
       "tiers": {
-        "good": 20,
-        "solid": 39,
-        "great": 59,
-        "amazing": 78,
-        "genius": 104,
-        "queen": 129
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
+      },
+      "rare": [
+        "elk",
+        "ers",
+        "kale",
+        "lea",
+        "rake",
+        "sew",
+        "skew",
+        "slew",
+        "walkers",
+        "ware",
+        "wares"
+      ]
     },
     {
       "id": 146,
@@ -8815,15 +10864,26 @@
         "unreal",
         "urn"
       ],
-      "maxScore": 101,
+      "maxScore": 68,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 61,
-        "genius": 81,
-        "queen": 101
-      }
+        "good": 11,
+        "solid": 21,
+        "great": 31,
+        "amazing": 41,
+        "genius": 55,
+        "queen": 68
+      },
+      "rare": [
+        "feral",
+        "fern",
+        "neural",
+        "ref",
+        "renal",
+        "rue",
+        "rune",
+        "unreal",
+        "urn"
+      ]
     },
     {
       "id": 147,
@@ -8869,15 +10929,29 @@
         "tec",
         "tech"
       ],
-      "maxScore": 120,
+      "maxScore": 66,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 54,
-        "amazing": 72,
-        "genius": 96,
-        "queen": 120
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 30,
+        "amazing": 40,
+        "genius": 53,
+        "queen": 66
+      },
+      "rare": [
+        "aces",
+        "ache",
+        "aches",
+        "batches",
+        "cabs",
+        "caste",
+        "chats",
+        "cheats",
+        "sac",
+        "sec",
+        "sect",
+        "tec"
+      ]
     },
     {
       "id": 148,
@@ -8925,15 +10999,28 @@
         "yen",
         "yet"
       ],
-      "maxScore": 103,
+      "maxScore": 55,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 47,
-        "amazing": 62,
-        "genius": 83,
-        "queen": 103
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 55
+      },
+      "rare": [
+        "ante",
+        "aye",
+        "enact",
+        "lance",
+        "lancet",
+        "latency",
+        "lea",
+        "neatly",
+        "teal",
+        "tec",
+        "yea"
+      ]
     },
     {
       "id": 149,
@@ -8978,15 +11065,29 @@
         "sun",
         "thus"
       ],
-      "maxScore": 121,
+      "maxScore": 56,
       "tiers": {
-        "good": 19,
-        "solid": 37,
-        "great": 55,
-        "amazing": 73,
-        "genius": 97,
-        "queen": 121
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 26,
+        "amazing": 34,
+        "genius": 45,
+        "queen": 56
+      },
+      "rare": [
+        "aunts",
+        "chants",
+        "chats",
+        "haunts",
+        "hunts",
+        "huts",
+        "sac",
+        "scant",
+        "shun",
+        "snatch",
+        "staunch",
+        "stun"
+      ]
     },
     {
       "id": 150,
@@ -9029,15 +11130,25 @@
         "tile",
         "tin"
       ],
-      "maxScore": 97,
+      "maxScore": 55,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 44,
-        "amazing": 59,
-        "genius": 78,
-        "queen": 97
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 55
+      },
+      "rare": [
+        "gent",
+        "gilt",
+        "inlet",
+        "legit",
+        "lighten",
+        "lite",
+        "nit",
+        "thine"
+      ]
     },
     {
       "id": 151,
@@ -9085,15 +11196,27 @@
         "slander",
         "snare"
       ],
-      "maxScore": 140,
+      "maxScore": 82,
       "tiers": {
-        "good": 21,
-        "solid": 42,
-        "great": 63,
-        "amazing": 84,
-        "genius": 112,
-        "queen": 140
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 37,
+        "amazing": 50,
+        "genius": 66,
+        "queen": 82
+      },
+      "rare": [
+        "darn",
+        "deans",
+        "earns",
+        "leans",
+        "lends",
+        "nerds",
+        "renal",
+        "sedan",
+        "slander",
+        "snare"
+      ]
     },
     {
       "id": 152,
@@ -9141,15 +11264,25 @@
         "yam",
         "yea"
       ],
-      "maxScore": 101,
+      "maxScore": 79,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 61,
-        "genius": 81,
-        "queen": 101
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 79
+      },
+      "rare": [
+        "aye",
+        "mead",
+        "meaty",
+        "tad",
+        "tame",
+        "tamed",
+        "yam",
+        "yea"
+      ]
     },
     {
       "id": 153,
@@ -9195,15 +11328,28 @@
         "tier",
         "tire"
       ],
-      "maxScore": 106,
+      "maxScore": 60,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 64,
-        "genius": 85,
-        "queen": 106
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 60
+      },
+      "rare": [
+        "cipher",
+        "crept",
+        "ethic",
+        "ire",
+        "per",
+        "perch",
+        "pitcher",
+        "pre",
+        "rep",
+        "tec",
+        "thrice"
+      ]
     },
     {
       "id": 154,
@@ -9258,15 +11404,32 @@
         "toes",
         "tore"
       ],
-      "maxScore": 154,
+      "maxScore": 96,
       "tiers": {
-        "good": 24,
-        "solid": 47,
-        "great": 70,
-        "amazing": 93,
-        "genius": 124,
-        "queen": 154
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 44,
+        "amazing": 58,
+        "genius": 77,
+        "queen": 96
+      },
+      "rare": [
+        "blot",
+        "bolster",
+        "bot",
+        "bots",
+        "bro",
+        "bros",
+        "lobe",
+        "lobes",
+        "lore",
+        "loser",
+        "orb",
+        "robe",
+        "robes",
+        "roe",
+        "sob"
+      ]
     },
     {
       "id": 155,
@@ -9321,15 +11484,28 @@
         "teas",
         "tec"
       ],
-      "maxScore": 148,
+      "maxScore": 100,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 67,
-        "amazing": 89,
-        "genius": 119,
-        "queen": 148
-      }
+        "good": 15,
+        "solid": 30,
+        "great": 45,
+        "amazing": 60,
+        "genius": 80,
+        "queen": 100
+      },
+      "rare": [
+        "aces",
+        "bae",
+        "beak",
+        "beck",
+        "casket",
+        "caste",
+        "sec",
+        "sect",
+        "setback",
+        "teas",
+        "tec"
+      ]
     },
     {
       "id": 156,
@@ -9407,15 +11583,28 @@
         "teas",
         "tsar"
       ],
-      "maxScore": 245,
+      "maxScore": 187,
       "tiers": {
-        "good": 37,
-        "solid": 74,
-        "great": 111,
-        "amazing": 147,
-        "genius": 196,
-        "queen": 245
-      }
+        "good": 29,
+        "solid": 57,
+        "great": 85,
+        "amazing": 113,
+        "genius": 150,
+        "queen": 187
+      },
+      "rare": [
+        "alerts",
+        "alt",
+        "alters",
+        "blaster",
+        "brat",
+        "breast",
+        "lest",
+        "stale",
+        "teal",
+        "teas",
+        "tsar"
+      ]
     },
     {
       "id": 157,
@@ -9463,15 +11652,33 @@
         "wildest",
         "wilt"
       ],
-      "maxScore": 122,
+      "maxScore": 53,
       "tiers": {
-        "good": 19,
-        "solid": 37,
-        "great": 55,
-        "amazing": 74,
-        "genius": 98,
-        "queen": 122
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
+      },
+      "rare": [
+        "deli",
+        "leds",
+        "lei",
+        "lest",
+        "lewd",
+        "lids",
+        "lis",
+        "lite",
+        "sled",
+        "slew",
+        "slid",
+        "slit",
+        "weld",
+        "wield",
+        "wildest",
+        "wilt"
+      ]
     },
     {
       "id": 158,
@@ -9536,15 +11743,33 @@
         "mice",
         "mile"
       ],
-      "maxScore": 216,
+      "maxScore": 140,
       "tiers": {
-        "good": 33,
-        "solid": 65,
-        "great": 98,
-        "amazing": 130,
-        "genius": 173,
-        "queen": 216
-      }
+        "good": 21,
+        "solid": 42,
+        "great": 63,
+        "amazing": 84,
+        "genius": 112,
+        "queen": 140
+      },
+      "rare": [
+        "calmed",
+        "decal",
+        "decimal",
+        "deli",
+        "elm",
+        "iced",
+        "laced",
+        "lea",
+        "lei",
+        "lice",
+        "mace",
+        "mailed",
+        "malice",
+        "mead",
+        "medial",
+        "medic"
+      ]
     },
     {
       "id": 159,
@@ -9603,15 +11828,31 @@
         "tin",
         "tins"
       ],
-      "maxScore": 170,
+      "maxScore": 109,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 77,
-        "amazing": 102,
-        "genius": 136,
-        "queen": 170
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 50,
+        "amazing": 66,
+        "genius": 88,
+        "queen": 109
+      },
+      "rare": [
+        "ante",
+        "anti",
+        "inmate",
+        "mains",
+        "mane",
+        "mans",
+        "mantis",
+        "mins",
+        "mints",
+        "nit",
+        "satin",
+        "sine",
+        "stein",
+        "tins"
+      ]
     },
     {
       "id": 160,
@@ -9661,15 +11902,26 @@
         "tearing",
         "tiger"
       ],
-      "maxScore": 153,
+      "maxScore": 120,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 123,
-        "queen": 153
-      }
+        "good": 18,
+        "solid": 36,
+        "great": 54,
+        "amazing": 72,
+        "genius": 96,
+        "queen": 120
+      },
+      "rare": [
+        "gait",
+        "garnet",
+        "gent",
+        "grate",
+        "grin",
+        "grit",
+        "nag",
+        "rag",
+        "tang"
+      ]
     },
     {
       "id": 161,
@@ -9721,15 +11973,32 @@
         "speak",
         "spear"
       ],
-      "maxScore": 149,
+      "maxScore": 82,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 68,
-        "amazing": 90,
-        "genius": 120,
-        "queen": 149
-      }
+        "good": 13,
+        "solid": 25,
+        "great": 37,
+        "amazing": 50,
+        "genius": 66,
+        "queen": 82
+      },
+      "rare": [
+        "alps",
+        "apes",
+        "asp",
+        "ers",
+        "lapse",
+        "leaps",
+        "pals",
+        "pearls",
+        "pears",
+        "pes",
+        "pleas",
+        "raps",
+        "reps",
+        "spar",
+        "sparkle"
+      ]
     },
     {
       "id": 162,
@@ -9781,15 +12050,31 @@
         "use",
         "user"
       ],
-      "maxScore": 152,
+      "maxScore": 93,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 122,
-        "queen": 152
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 75,
+        "queen": 93
+      },
+      "rare": [
+        "cues",
+        "cults",
+        "cures",
+        "curl",
+        "curls",
+        "curt",
+        "cutler",
+        "rue",
+        "ruse",
+        "rut",
+        "slur",
+        "truce",
+        "ulcer",
+        "ulcers"
+      ]
     },
     {
       "id": 163,
@@ -9835,15 +12120,33 @@
         "urge",
         "urged"
       ],
-      "maxScore": 102,
+      "maxScore": 49,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 62,
-        "genius": 82,
-        "queen": 102
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 23,
+        "amazing": 30,
+        "genius": 40,
+        "queen": 49
+      },
+      "rare": [
+        "doe",
+        "dope",
+        "gore",
+        "grouped",
+        "ode",
+        "ogre",
+        "peg",
+        "per",
+        "pore",
+        "pre",
+        "purge",
+        "purged",
+        "redo",
+        "rep",
+        "roe",
+        "rue"
+      ]
     },
     {
       "id": 164,
@@ -9889,15 +12192,26 @@
         "via",
         "vicar"
       ],
-      "maxScore": 111,
+      "maxScore": 72,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 50,
-        "amazing": 67,
-        "genius": 89,
-        "queen": 111
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 58,
+        "queen": 72
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "carve",
+        "chai",
+        "char",
+        "chia",
+        "crave",
+        "rave",
+        "vicar"
+      ]
     },
     {
       "id": 165,
@@ -9942,15 +12256,27 @@
         "relic",
         "replica"
       ],
-      "maxScore": 106,
+      "maxScore": 79,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 64,
-        "genius": 85,
-        "queen": 106
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 79
+      },
+      "rare": [
+        "alp",
+        "clap",
+        "lac",
+        "lair",
+        "lea",
+        "lei",
+        "lice",
+        "pal",
+        "peril",
+        "relic"
+      ]
     },
     {
       "id": 166,
@@ -10007,15 +12333,35 @@
         "ups",
         "upset"
       ],
-      "maxScore": 143,
+      "maxScore": 85,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 65,
-        "amazing": 86,
-        "genius": 115,
-        "queen": 143
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 51,
+        "genius": 68,
+        "queen": 85
+      },
+      "rare": [
+        "adept",
+        "ape",
+        "apes",
+        "asp",
+        "pasted",
+        "pats",
+        "paused",
+        "pea",
+        "peat",
+        "pes",
+        "pus",
+        "spade",
+        "spat",
+        "sped",
+        "sup",
+        "taped",
+        "taps",
+        "ups"
+      ]
     },
     {
       "id": 167,
@@ -10058,15 +12404,28 @@
         "roam",
         "romance"
       ],
-      "maxScore": 104,
+      "maxScore": 64,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 47,
-        "amazing": 63,
-        "genius": 84,
-        "queen": 104
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 29,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 64
+      },
+      "rare": [
+        "cameo",
+        "cram",
+        "mace",
+        "macro",
+        "mane",
+        "mao",
+        "mar",
+        "moan",
+        "morn",
+        "omen",
+        "roam"
+      ]
     },
     {
       "id": 168,
@@ -10119,16 +12478,29 @@
         "rude",
         "rue"
       ],
-      "maxScore": 117,
+      "maxScore": 86,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 53,
-        "amazing": 71,
-        "genius": 94,
-        "queen": 117
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
       },
-      "retired": true
+      "retired": true,
+      "rare": [
+        "acer",
+        "aero",
+        "cadre",
+        "deco",
+        "doe",
+        "eco",
+        "ode",
+        "raced",
+        "redo",
+        "roe",
+        "rue"
+      ]
     },
     {
       "id": 169,
@@ -10189,15 +12561,32 @@
         "rode",
         "roe"
       ],
-      "maxScore": 170,
+      "maxScore": 109,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 77,
-        "amazing": 102,
-        "genius": 136,
-        "queen": 170
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 50,
+        "amazing": 66,
+        "genius": 88,
+        "queen": 109
+      },
+      "rare": [
+        "acer",
+        "aero",
+        "cadre",
+        "cameo",
+        "comrade",
+        "deco",
+        "demo",
+        "doe",
+        "eco",
+        "mace",
+        "mead",
+        "ode",
+        "raced",
+        "redo",
+        "roe"
+      ]
     },
     {
       "id": 170,
@@ -10264,15 +12653,29 @@
         "tore",
         "torn"
       ],
-      "maxScore": 237,
+      "maxScore": 155,
       "tiers": {
-        "good": 36,
-        "solid": 72,
-        "great": 107,
-        "amazing": 143,
-        "genius": 190,
-        "queen": 237
-      }
+        "good": 24,
+        "solid": 47,
+        "great": 70,
+        "amazing": 93,
+        "genius": 124,
+        "queen": 155
+      },
+      "rare": [
+        "ethos",
+        "hornet",
+        "hornets",
+        "rents",
+        "shorten",
+        "snort",
+        "stoner",
+        "tenor",
+        "tensor",
+        "thorn",
+        "thorns",
+        "toner"
+      ]
     },
     {
       "id": 171,
@@ -10312,15 +12715,28 @@
         "sob",
         "son"
       ],
-      "maxScore": 96,
+      "maxScore": 50,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 44,
-        "amazing": 58,
-        "genius": 77,
-        "queen": 96
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 23,
+        "amazing": 30,
+        "genius": 40,
+        "queen": 50
+      },
+      "rare": [
+        "abs",
+        "aces",
+        "beacons",
+        "cabs",
+        "canes",
+        "canoes",
+        "cones",
+        "cons",
+        "sac",
+        "sec",
+        "sob"
+      ]
     },
     {
       "id": 172,
@@ -10386,15 +12802,39 @@
         "teams",
         "teas"
       ],
-      "maxScore": 204,
+      "maxScore": 112,
       "tiers": {
-        "good": 31,
-        "solid": 62,
-        "great": 92,
-        "amazing": 123,
-        "genius": 164,
-        "queen": 204
-      }
+        "good": 17,
+        "solid": 34,
+        "great": 51,
+        "amazing": 68,
+        "genius": 90,
+        "queen": 112
+      },
+      "rare": [
+        "aces",
+        "aches",
+        "cams",
+        "caste",
+        "chats",
+        "cheats",
+        "haste",
+        "heats",
+        "macs",
+        "mash",
+        "mast",
+        "mats",
+        "meats",
+        "mesa",
+        "mets",
+        "sac",
+        "schema",
+        "seam",
+        "sec",
+        "sect",
+        "sham",
+        "teas"
+      ]
     },
     {
       "id": 173,
@@ -10444,15 +12884,32 @@
         "song",
         "sore"
       ],
-      "maxScore": 146,
+      "maxScore": 75,
       "tiers": {
-        "good": 22,
-        "solid": 44,
-        "great": 66,
-        "amazing": 88,
-        "genius": 117,
-        "queen": 146
-      }
+        "good": 12,
+        "solid": 23,
+        "great": 34,
+        "amazing": 45,
+        "genius": 60,
+        "queen": 75
+      },
+      "rare": [
+        "argos",
+        "arson",
+        "earns",
+        "egos",
+        "ers",
+        "goers",
+        "oars",
+        "oranges",
+        "rages",
+        "rags",
+        "sag",
+        "snag",
+        "snare",
+        "soar",
+        "sonar"
+      ]
     },
     {
       "id": 174,
@@ -10517,15 +12974,47 @@
         "spear",
         "spec"
       ],
-      "maxScore": 180,
+      "maxScore": 63,
       "tiers": {
-        "good": 27,
-        "solid": 54,
-        "great": 81,
-        "amazing": 108,
-        "genius": 144,
-        "queen": 180
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "amp",
+        "amps",
+        "ape",
+        "apes",
+        "asp",
+        "camper",
+        "campers",
+        "capes",
+        "carp",
+        "cramp",
+        "cramps",
+        "pac",
+        "pacers",
+        "paces",
+        "pea",
+        "pear",
+        "pears",
+        "per",
+        "perm",
+        "pes",
+        "pre",
+        "ramps",
+        "raps",
+        "reap",
+        "recap",
+        "rep",
+        "reps",
+        "scrape",
+        "spar",
+        "spec"
+      ]
     },
     {
       "id": 175,
@@ -10568,15 +13057,27 @@
         "ton",
         "tonic"
       ],
-      "maxScore": 81,
+      "maxScore": 54,
       "tiers": {
-        "good": 13,
-        "solid": 25,
-        "great": 37,
-        "amazing": 49,
-        "genius": 65,
-        "queen": 81
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 54
+      },
+      "rare": [
+        "actin",
+        "aft",
+        "anti",
+        "cant",
+        "cot",
+        "fiat",
+        "nit",
+        "oft",
+        "tic",
+        "tonic"
+      ]
     },
     {
       "id": 176,
@@ -10619,15 +13120,32 @@
         "toe",
         "toes"
       ],
-      "maxScore": 99,
+      "maxScore": 44,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 45,
-        "amazing": 60,
-        "genius": 80,
-        "queen": 99
-      }
+        "good": 7,
+        "solid": 14,
+        "great": 20,
+        "amazing": 27,
+        "genius": 36,
+        "queen": 44
+      },
+      "rare": [
+        "cod",
+        "cot",
+        "deco",
+        "doc",
+        "docks",
+        "docs",
+        "doe",
+        "eco",
+        "keto",
+        "ode",
+        "socket",
+        "sod",
+        "stocked",
+        "stoke",
+        "stoked"
+      ]
     },
     {
       "id": 177,
@@ -10682,15 +13200,27 @@
         "lined",
         "nailed"
       ],
-      "maxScore": 153,
+      "maxScore": 108,
       "tiers": {
-        "good": 23,
-        "solid": 46,
-        "great": 69,
-        "amazing": 92,
-        "genius": 123,
-        "queen": 153
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 49,
+        "amazing": 65,
+        "genius": 87,
+        "queen": 108
+      },
+      "rare": [
+        "deli",
+        "dine",
+        "hailed",
+        "hale",
+        "hen",
+        "inhale",
+        "inhaled",
+        "lea",
+        "lei",
+        "lien"
+      ]
     },
     {
       "id": 178,
@@ -10731,15 +13261,23 @@
         "tea",
         "teas"
       ],
-      "maxScore": 78,
+      "maxScore": 58,
       "tiers": {
-        "good": 12,
-        "solid": 24,
-        "great": 36,
-        "amazing": 47,
-        "genius": 63,
-        "queen": 78
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 35,
+        "genius": 47,
+        "queen": 58
+      },
+      "rare": [
+        "axes",
+        "haste",
+        "heats",
+        "sax",
+        "tau",
+        "teas"
+      ]
     },
     {
       "id": 179,
@@ -10773,15 +13311,24 @@
         "suing",
         "using"
       ],
-      "maxScore": 74,
+      "maxScore": 35,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 34,
-        "amazing": 45,
-        "genius": 60,
-        "queen": 74
-      }
+        "good": 6,
+        "solid": 11,
+        "great": 16,
+        "amazing": 21,
+        "genius": 28,
+        "queen": 35
+      },
+      "rare": [
+        "curing",
+        "cursing",
+        "grin",
+        "incur",
+        "rigs",
+        "sic",
+        "suing"
+      ]
     },
     {
       "id": 180,
@@ -10822,15 +13369,25 @@
         "play",
         "playing"
       ],
-      "maxScore": 74,
+      "maxScore": 63,
       "tiers": {
-        "good": 12,
-        "solid": 23,
-        "great": 34,
-        "amazing": 45,
-        "genius": 60,
-        "queen": 74
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "alp",
+        "gal",
+        "gay",
+        "lag",
+        "nag",
+        "nay",
+        "pal",
+        "pang"
+      ]
     },
     {
       "id": 181,
@@ -10875,15 +13432,23 @@
         "tyre",
         "yet"
       ],
-      "maxScore": 93,
+      "maxScore": 56,
       "tiers": {
-        "good": 14,
-        "solid": 28,
-        "great": 42,
-        "amazing": 56,
-        "genius": 75,
-        "queen": 93
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 26,
+        "amazing": 34,
+        "genius": 45,
+        "queen": 56
+      },
+      "rare": [
+        "entropy",
+        "tenor",
+        "toner",
+        "trope",
+        "typo",
+        "tyre"
+      ]
     },
     {
       "id": 182,
@@ -10926,15 +13491,26 @@
         "verb",
         "vibrate"
       ],
-      "maxScore": 85,
+      "maxScore": 50,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 39,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 85
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 23,
+        "amazing": 30,
+        "genius": 40,
+        "queen": 50
+      },
+      "rare": [
+        "avert",
+        "bra",
+        "brat",
+        "brie",
+        "ire",
+        "rave",
+        "rev",
+        "rib",
+        "vibrate"
+      ]
     },
     {
       "id": 183,
@@ -11007,15 +13583,42 @@
         "ups",
         "upset"
       ],
-      "maxScore": 198,
+      "maxScore": 113,
       "tiers": {
-        "good": 30,
-        "solid": 60,
-        "great": 90,
-        "amazing": 119,
-        "genius": 159,
-        "queen": 198
-      }
+        "good": 17,
+        "solid": 34,
+        "great": 51,
+        "amazing": 68,
+        "genius": 91,
+        "queen": 113
+      },
+      "rare": [
+        "ape",
+        "apes",
+        "asp",
+        "pasture",
+        "pats",
+        "pea",
+        "pear",
+        "pears",
+        "peat",
+        "per",
+        "pes",
+        "pre",
+        "purest",
+        "pus",
+        "raps",
+        "reap",
+        "rep",
+        "reps",
+        "spar",
+        "spat",
+        "sup",
+        "supra",
+        "taper",
+        "taps",
+        "ups"
+      ]
     },
     {
       "id": 184,
@@ -11075,15 +13678,25 @@
         "lined",
         "nailed"
       ],
-      "maxScore": 189,
+      "maxScore": 159,
       "tiers": {
-        "good": 29,
-        "solid": 57,
-        "great": 86,
-        "amazing": 114,
-        "genius": 152,
-        "queen": 189
-      }
+        "good": 24,
+        "solid": 48,
+        "great": 72,
+        "amazing": 96,
+        "genius": 128,
+        "queen": 159
+      },
+      "rare": [
+        "agile",
+        "angled",
+        "deli",
+        "dine",
+        "glide",
+        "lea",
+        "lei",
+        "lien"
+      ]
     },
     {
       "id": 185,
@@ -11126,15 +13739,22 @@
         "until",
         "unto"
       ],
-      "maxScore": 82,
+      "maxScore": 64,
       "tiers": {
-        "good": 13,
-        "solid": 25,
-        "great": 37,
-        "amazing": 50,
-        "genius": 66,
-        "queen": 82
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 29,
+        "amazing": 39,
+        "genius": 52,
+        "queen": 64
+      },
+      "rare": [
+        "inlet",
+        "lite",
+        "nit",
+        "toil",
+        "unto"
+      ]
     },
     {
       "id": 186,
@@ -11178,15 +13798,28 @@
         "tonal",
         "torn"
       ],
-      "maxScore": 87,
+      "maxScore": 40,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 40,
-        "amazing": 53,
-        "genius": 70,
-        "queen": 87
-      }
+        "good": 6,
+        "solid": 12,
+        "great": 18,
+        "amazing": 24,
+        "genius": 32,
+        "queen": 40
+      },
+      "rare": [
+        "aft",
+        "aloft",
+        "alt",
+        "alto",
+        "fart",
+        "frat",
+        "frontal",
+        "loft",
+        "oft",
+        "raft",
+        "tonal"
+      ]
     },
     {
       "id": 187,
@@ -11229,15 +13862,26 @@
         "sat",
         "shaft"
       ],
-      "maxScore": 97,
+      "maxScore": 54,
       "tiers": {
-        "good": 15,
-        "solid": 30,
-        "great": 44,
-        "amazing": 59,
-        "genius": 78,
-        "queen": 97
-      }
+        "good": 9,
+        "solid": 17,
+        "great": 25,
+        "amazing": 33,
+        "genius": 44,
+        "queen": 54
+      },
+      "rare": [
+        "aft",
+        "catfish",
+        "chai",
+        "chats",
+        "chia",
+        "faiths",
+        "fats",
+        "fiat",
+        "sac"
+      ]
     },
     {
       "id": 188,
@@ -11291,15 +13935,26 @@
         "teal",
         "ten"
       ],
-      "maxScore": 133,
+      "maxScore": 105,
       "tiers": {
-        "good": 20,
-        "solid": 40,
-        "great": 60,
-        "amazing": 80,
-        "genius": 107,
-        "queen": 133
-      }
+        "good": 16,
+        "solid": 32,
+        "great": 48,
+        "amazing": 63,
+        "genius": 84,
+        "queen": 105
+      },
+      "rare": [
+        "ante",
+        "bae",
+        "bane",
+        "beak",
+        "bleak",
+        "elk",
+        "kale",
+        "lea",
+        "teal"
+      ]
     },
     {
       "id": 189,
@@ -11341,15 +13996,24 @@
         "this",
         "thong"
       ],
-      "maxScore": 110,
+      "maxScore": 86,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 110
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
+      },
+      "rare": [
+        "gosh",
+        "hog",
+        "hogs",
+        "hoist",
+        "ish",
+        "nigh",
+        "thong"
+      ]
     },
     {
       "id": 190,
@@ -11393,15 +14057,31 @@
         "rope",
         "vapor"
       ],
-      "maxScore": 96,
+      "maxScore": 63,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 44,
-        "amazing": 58,
-        "genius": 77,
-        "queen": 96
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "alp",
+        "ape",
+        "opal",
+        "pal",
+        "pave",
+        "pea",
+        "pear",
+        "per",
+        "pore",
+        "pre",
+        "pro",
+        "reap",
+        "rep",
+        "vapor"
+      ]
     },
     {
       "id": 191,
@@ -11442,15 +14122,29 @@
         "vie",
         "viper"
       ],
-      "maxScore": 88,
+      "maxScore": 59,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 40,
-        "amazing": 53,
-        "genius": 71,
-        "queen": 88
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 59
+      },
+      "rare": [
+        "emir",
+        "ire",
+        "mover",
+        "per",
+        "perm",
+        "pore",
+        "pre",
+        "rep",
+        "rev",
+        "roe",
+        "vie",
+        "viper"
+      ]
     },
     {
       "id": 192,
@@ -11491,15 +14185,27 @@
         "shag",
         "snag"
       ],
-      "maxScore": 108,
+      "maxScore": 63,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 49,
-        "amazing": 65,
-        "genius": 87,
-        "queen": 108
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "aching",
+        "cashing",
+        "casing",
+        "chai",
+        "chia",
+        "nag",
+        "sac",
+        "sag",
+        "shag",
+        "snag"
+      ]
     },
     {
       "id": 193,
@@ -11574,15 +14280,36 @@
         "worse",
         "worsen"
       ],
-      "maxScore": 214,
+      "maxScore": 151,
       "tiers": {
-        "good": 33,
-        "solid": 65,
-        "great": 97,
-        "amazing": 129,
-        "genius": 172,
-        "queen": 214
-      }
+        "good": 23,
+        "solid": 46,
+        "great": 68,
+        "amazing": 91,
+        "genius": 121,
+        "queen": 151
+      },
+      "rare": [
+        "doe",
+        "don",
+        "dons",
+        "downer",
+        "downs",
+        "node",
+        "nodes",
+        "nods",
+        "nosed",
+        "ode",
+        "redo",
+        "rods",
+        "roe",
+        "sod",
+        "sow",
+        "swore",
+        "woe",
+        "woes",
+        "worsen"
+      ]
     },
     {
       "id": 194,
@@ -11641,15 +14368,33 @@
         "triad",
         "tried"
       ],
-      "maxScore": 175,
+      "maxScore": 107,
       "tiers": {
-        "good": 27,
-        "solid": 53,
-        "great": 79,
-        "amazing": 105,
-        "genius": 140,
-        "queen": 175
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 49,
+        "amazing": 65,
+        "genius": 86,
+        "queen": 107
+      },
+      "rare": [
+        "anti",
+        "arid",
+        "detain",
+        "din",
+        "dine",
+        "diner",
+        "inert",
+        "inter",
+        "intra",
+        "ire",
+        "nit",
+        "rained",
+        "rein",
+        "retina",
+        "tinder",
+        "triad"
+      ]
     },
     {
       "id": 195,
@@ -11691,15 +14436,30 @@
         "roe",
         "rope"
       ],
-      "maxScore": 90,
+      "maxScore": 57,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 41,
-        "amazing": 54,
-        "genius": 72,
-        "queen": 90
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 26,
+        "amazing": 35,
+        "genius": 46,
+        "queen": 57
+      },
+      "rare": [
+        "aero",
+        "cameo",
+        "corp",
+        "eco",
+        "macro",
+        "mao",
+        "mop",
+        "orc",
+        "pore",
+        "pro",
+        "roam",
+        "roc",
+        "roe"
+      ]
     },
     {
       "id": 196,
@@ -11755,15 +14515,29 @@
         "tin",
         "tins"
       ],
-      "maxScore": 157,
+      "maxScore": 109,
       "tiers": {
-        "good": 24,
-        "solid": 48,
-        "great": 71,
-        "amazing": 95,
-        "genius": 126,
-        "queen": 157
-      }
+        "good": 17,
+        "solid": 33,
+        "great": 50,
+        "amazing": 66,
+        "genius": 88,
+        "queen": 109
+      },
+      "rare": [
+        "ante",
+        "anti",
+        "deans",
+        "detain",
+        "din",
+        "dine",
+        "nit",
+        "satin",
+        "sedan",
+        "sine",
+        "stein",
+        "tins"
+      ]
     },
     {
       "id": 197,
@@ -11804,15 +14578,27 @@
         "tire",
         "trek"
       ],
-      "maxScore": 105,
+      "maxScore": 46,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 63,
-        "genius": 84,
-        "queen": 105
-      }
+        "good": 7,
+        "solid": 14,
+        "great": 21,
+        "amazing": 28,
+        "genius": 37,
+        "queen": 46
+      },
+      "rare": [
+        "hen",
+        "inert",
+        "inter",
+        "ire",
+        "kite",
+        "rein",
+        "rethink",
+        "thine",
+        "thinker",
+        "tinker"
+      ]
     },
     {
       "id": 198,
@@ -11854,15 +14640,28 @@
         "skin",
         "snag"
       ],
-      "maxScore": 102,
+      "maxScore": 52,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 62,
-        "genius": 82,
-        "queen": 102
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 42,
+        "queen": 52
+      },
+      "rare": [
+        "inks",
+        "ism",
+        "mags",
+        "mains",
+        "mans",
+        "masking",
+        "mins",
+        "sag",
+        "sigma",
+        "skim",
+        "snag"
+      ]
     },
     {
       "id": 199,
@@ -11905,15 +14704,31 @@
         "storm",
         "toad"
       ],
-      "maxScore": 104,
+      "maxScore": 47,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 47,
-        "amazing": 63,
-        "genius": 84,
-        "queen": 104
-      }
+        "good": 8,
+        "solid": 15,
+        "great": 22,
+        "amazing": 29,
+        "genius": 38,
+        "queen": 47
+      },
+      "rare": [
+        "dorm",
+        "mao",
+        "moat",
+        "mod",
+        "mods",
+        "oars",
+        "oats",
+        "roam",
+        "rods",
+        "soar",
+        "sod",
+        "soma",
+        "stardom",
+        "toad"
+      ]
     },
     {
       "id": 200,
@@ -11966,15 +14781,31 @@
         "vote",
         "voter"
       ],
-      "maxScore": 142,
+      "maxScore": 86,
       "tiers": {
-        "good": 22,
-        "solid": 43,
-        "great": 64,
-        "amazing": 86,
-        "genius": 114,
-        "queen": 142
-      }
+        "good": 13,
+        "solid": 26,
+        "great": 39,
+        "amazing": 52,
+        "genius": 69,
+        "queen": 86
+      },
+      "rare": [
+        "coven",
+        "covent",
+        "covert",
+        "eco",
+        "econ",
+        "overt",
+        "recon",
+        "rev",
+        "roe",
+        "tec",
+        "tenor",
+        "toner",
+        "trove",
+        "vector"
+      ]
     },
     {
       "id": 201,
@@ -12018,15 +14849,20 @@
         "teal",
         "ten"
       ],
-      "maxScore": 88,
+      "maxScore": 79,
       "tiers": {
-        "good": 14,
-        "solid": 27,
-        "great": 40,
-        "amazing": 53,
-        "genius": 71,
-        "queen": 88
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 36,
+        "amazing": 48,
+        "genius": 64,
+        "queen": 79
+      },
+      "rare": [
+        "alt",
+        "ante",
+        "teal"
+      ]
     },
     {
       "id": 202,
@@ -12076,15 +14912,27 @@
         "yea",
         "year"
       ],
-      "maxScore": 114,
+      "maxScore": 77,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 52,
-        "amazing": 69,
-        "genius": 92,
-        "queen": 114
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 35,
+        "amazing": 47,
+        "genius": 62,
+        "queen": 77
+      },
+      "rare": [
+        "aye",
+        "bae",
+        "barley",
+        "bra",
+        "bravely",
+        "bray",
+        "lea",
+        "rave",
+        "veal",
+        "yea"
+      ]
     },
     {
       "id": 203,
@@ -12125,15 +14973,25 @@
         "nice",
         "niche"
       ],
-      "maxScore": 101,
+      "maxScore": 73,
       "tiers": {
-        "good": 16,
-        "solid": 31,
-        "great": 46,
-        "amazing": 61,
-        "genius": 81,
-        "queen": 101
-      }
+        "good": 11,
+        "solid": 22,
+        "great": 33,
+        "amazing": 44,
+        "genius": 59,
+        "queen": 73
+      },
+      "rare": [
+        "ache",
+        "ahem",
+        "chime",
+        "hem",
+        "hen",
+        "mace",
+        "mane",
+        "mince"
+      ]
     },
     {
       "id": 204,
@@ -12174,15 +15032,24 @@
         "tide",
         "tied"
       ],
-      "maxScore": 95,
+      "maxScore": 61,
       "tiers": {
-        "good": 15,
-        "solid": 29,
-        "great": 43,
-        "amazing": 57,
-        "genius": 76,
-        "queen": 95
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 28,
+        "amazing": 37,
+        "genius": 49,
+        "queen": 61
+      },
+      "rare": [
+        "avid",
+        "detain",
+        "deviant",
+        "din",
+        "dine",
+        "diva",
+        "tad"
+      ]
     },
     {
       "id": 205,
@@ -12232,15 +15099,26 @@
         "what",
         "wheat"
       ],
-      "maxScore": 109,
+      "maxScore": 90,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 50,
-        "amazing": 66,
-        "genius": 88,
-        "queen": 109
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 41,
+        "amazing": 54,
+        "genius": 72,
+        "queen": 90
+      },
+      "rare": [
+        "ache",
+        "cad",
+        "cadet",
+        "daw",
+        "haw",
+        "tad",
+        "thaw",
+        "wad",
+        "wah"
+      ]
     },
     {
       "id": 206,
@@ -12287,15 +15165,23 @@
         "rig",
         "ring"
       ],
-      "maxScore": 117,
+      "maxScore": 95,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 53,
-        "amazing": 71,
-        "genius": 94,
-        "queen": 117
-      }
+        "good": 15,
+        "solid": 29,
+        "great": 43,
+        "amazing": 57,
+        "genius": 76,
+        "queen": 95
+      },
+      "rare": [
+        "grin",
+        "hanger",
+        "hernia",
+        "ire",
+        "rag",
+        "rein"
+      ]
     },
     {
       "id": 207,
@@ -12341,15 +15227,30 @@
         "slap",
         "spa"
       ],
-      "maxScore": 106,
+      "maxScore": 59,
       "tiers": {
-        "good": 16,
-        "solid": 32,
-        "great": 48,
-        "amazing": 64,
-        "genius": 85,
-        "queen": 106
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 36,
+        "genius": 48,
+        "queen": 59
+      },
+      "rare": [
+        "alp",
+        "alps",
+        "ape",
+        "apes",
+        "asp",
+        "lapse",
+        "lea",
+        "leaps",
+        "pal",
+        "pals",
+        "pea",
+        "plaques",
+        "pleas"
+      ]
     },
     {
       "id": 208,
@@ -12391,15 +15292,23 @@
         "rip",
         "yard"
       ],
-      "maxScore": 83,
+      "maxScore": 63,
       "tiers": {
-        "good": 13,
-        "solid": 25,
-        "great": 38,
-        "amazing": 50,
-        "genius": 67,
-        "queen": 83
-      }
+        "good": 10,
+        "solid": 19,
+        "great": 29,
+        "amazing": 38,
+        "genius": 51,
+        "queen": 63
+      },
+      "rare": [
+        "airy",
+        "arid",
+        "drip",
+        "mar",
+        "myriad",
+        "pry"
+      ]
     },
     {
       "id": 209,
@@ -12454,15 +15363,29 @@
         "real",
         "roach"
       ],
-      "maxScore": 149,
+      "maxScore": 93,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 68,
-        "amazing": 90,
-        "genius": 120,
-        "queen": 149
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 42,
+        "amazing": 56,
+        "genius": 75,
+        "queen": 93
+      },
+      "rare": [
+        "acer",
+        "ache",
+        "aero",
+        "aloe",
+        "char",
+        "cholera",
+        "choral",
+        "hale",
+        "lac",
+        "lea",
+        "leach",
+        "roach"
+      ]
     },
     {
       "id": 210,
@@ -12507,15 +15430,26 @@
         "very",
         "year"
       ],
-      "maxScore": 116,
+      "maxScore": 75,
       "tiers": {
-        "good": 18,
-        "solid": 35,
-        "great": 53,
-        "amazing": 70,
-        "genius": 93,
-        "queen": 116
-      }
+        "good": 12,
+        "solid": 23,
+        "great": 34,
+        "amazing": 45,
+        "genius": 60,
+        "queen": 75
+      },
+      "rare": [
+        "glare",
+        "gravely",
+        "gravy",
+        "lager",
+        "rag",
+        "rave",
+        "regal",
+        "rev",
+        "rye"
+      ]
     },
     {
       "id": 211,
@@ -12559,15 +15493,26 @@
         "tap",
         "tip"
       ],
-      "maxScore": 77,
+      "maxScore": 46,
       "tiers": {
-        "good": 12,
-        "solid": 24,
-        "great": 35,
-        "amazing": 47,
-        "genius": 62,
-        "queen": 77
-      }
+        "good": 7,
+        "solid": 14,
+        "great": 21,
+        "amazing": 28,
+        "genius": 37,
+        "queen": 46
+      },
+      "rare": [
+        "alp",
+        "amp",
+        "imp",
+        "implant",
+        "limp",
+        "nip",
+        "pal",
+        "pant",
+        "plat"
+      ]
     },
     {
       "id": 212,
@@ -12657,15 +15602,42 @@
         "tires",
         "tries"
       ],
-      "maxScore": 291,
+      "maxScore": 203,
       "tiers": {
-        "good": 44,
-        "solid": 88,
-        "great": 131,
-        "amazing": 175,
-        "genius": 233,
-        "queen": 291
-      }
+        "good": 31,
+        "solid": 61,
+        "great": 92,
+        "amazing": 122,
+        "genius": 163,
+        "queen": 203
+      },
+      "rare": [
+        "ape",
+        "apes",
+        "aspire",
+        "ers",
+        "ire",
+        "pea",
+        "pear",
+        "pears",
+        "peat",
+        "per",
+        "pes",
+        "piers",
+        "pies",
+        "pre",
+        "reap",
+        "rep",
+        "reps",
+        "rites",
+        "sire",
+        "spire",
+        "sprite",
+        "stripe",
+        "taper",
+        "teas",
+        "tiers"
+      ]
     },
     {
       "id": 213,
@@ -12718,15 +15690,31 @@
         "wen",
         "wren"
       ],
-      "maxScore": 149,
+      "maxScore": 87,
       "tiers": {
-        "good": 23,
-        "solid": 45,
-        "great": 68,
-        "amazing": 90,
-        "genius": 120,
-        "queen": 149
-      }
+        "good": 14,
+        "solid": 27,
+        "great": 40,
+        "amazing": 53,
+        "genius": 70,
+        "queen": 87
+      },
+      "rare": [
+        "anew",
+        "darn",
+        "deans",
+        "earns",
+        "naw",
+        "nerds",
+        "sedan",
+        "sewn",
+        "snare",
+        "wan",
+        "wand",
+        "wanders",
+        "wen",
+        "wren"
+      ]
     },
     {
       "id": 214,
@@ -12775,15 +15763,33 @@
         "tab",
         "tabs"
       ],
-      "maxScore": 117,
+      "maxScore": 58,
       "tiers": {
-        "good": 18,
-        "solid": 36,
-        "great": 53,
-        "amazing": 71,
-        "genius": 94,
-        "queen": 117
-      }
+        "good": 9,
+        "solid": 18,
+        "great": 27,
+        "amazing": 35,
+        "genius": 47,
+        "queen": 58
+      },
+      "rare": [
+        "abs",
+        "bai",
+        "bastion",
+        "bins",
+        "bio",
+        "bios",
+        "bison",
+        "boa",
+        "boast",
+        "bot",
+        "bots",
+        "nab",
+        "nib",
+        "obi",
+        "obtains",
+        "sob"
+      ]
     },
     {
       "id": 215,
@@ -12827,15 +15833,27 @@
         "turn",
         "unit"
       ],
-      "maxScore": 84,
+      "maxScore": 53,
       "tiers": {
-        "good": 13,
-        "solid": 26,
-        "great": 38,
-        "amazing": 51,
-        "genius": 68,
-        "queen": 84
-      }
+        "good": 8,
+        "solid": 16,
+        "great": 24,
+        "amazing": 32,
+        "genius": 43,
+        "queen": 53
+      },
+      "rare": [
+        "actin",
+        "anti",
+        "cant",
+        "curt",
+        "intra",
+        "nit",
+        "rut",
+        "tau",
+        "tic",
+        "tunic"
+      ]
     },
     {
       "id": 216,
@@ -12885,15 +15903,29 @@
         "tying",
         "yin"
       ],
-      "maxScore": 133,
+      "maxScore": 91,
       "tiers": {
-        "good": 20,
-        "solid": 40,
-        "great": 60,
-        "amazing": 80,
-        "genius": 107,
-        "queen": 133
-      }
+        "good": 14,
+        "solid": 28,
+        "great": 41,
+        "amazing": 55,
+        "genius": 73,
+        "queen": 91
+      },
+      "rare": [
+        "angst",
+        "anti",
+        "nag",
+        "nay",
+        "nit",
+        "sanity",
+        "satin",
+        "snag",
+        "stingy",
+        "tang",
+        "tins",
+        "yin"
+      ]
     },
     {
       "id": 217,
@@ -12935,15 +15967,27 @@
         "snail",
         "yin"
       ],
-      "maxScore": 107,
+      "maxScore": 66,
       "tiers": {
-        "good": 17,
-        "solid": 33,
-        "great": 49,
-        "amazing": 65,
-        "genius": 86,
-        "queen": 107
-      }
+        "good": 10,
+        "solid": 20,
+        "great": 30,
+        "amazing": 40,
+        "genius": 53,
+        "queen": 66
+      },
+      "rare": [
+        "ling",
+        "nag",
+        "nay",
+        "nil",
+        "slain",
+        "slang",
+        "slaying",
+        "sling",
+        "snag",
+        "yin"
+      ]
     },
     {
       "id": 218,
@@ -12988,15 +16032,26 @@
         "oil",
         "old"
       ],
-      "maxScore": 111,
+      "maxScore": 77,
       "tiers": {
-        "good": 17,
-        "solid": 34,
-        "great": 50,
-        "amazing": 67,
-        "genius": 89,
-        "queen": 111
-      }
+        "good": 12,
+        "solid": 24,
+        "great": 35,
+        "amazing": 47,
+        "genius": 62,
+        "queen": 77
+      },
+      "rare": [
+        "dialog",
+        "gal",
+        "gland",
+        "lag",
+        "ligand",
+        "ling",
+        "lingo",
+        "login",
+        "nil"
+      ]
     },
     {
       "id": 219,
@@ -13053,15 +16108,25 @@
         "nail",
         "nailed"
       ],
-      "maxScore": 185,
+      "maxScore": 159,
       "tiers": {
-        "good": 28,
-        "solid": 56,
-        "great": 84,
-        "amazing": 111,
-        "genius": 148,
-        "queen": 185
-      }
+        "good": 24,
+        "solid": 48,
+        "great": 72,
+        "amazing": 96,
+        "genius": 128,
+        "queen": 159
+      },
+      "rare": [
+        "agile",
+        "angled",
+        "gal",
+        "gland",
+        "lag",
+        "lea",
+        "ligand",
+        "nag"
+      ]
     },
     {
       "id": 220,
@@ -13125,15 +16190,30 @@
         "trim",
         "trip"
       ],
-      "maxScore": 170,
+      "maxScore": 101,
       "tiers": {
-        "good": 26,
-        "solid": 51,
-        "great": 77,
-        "amazing": 102,
-        "genius": 136,
-        "queen": 170
-      }
+        "good": 16,
+        "solid": 31,
+        "great": 46,
+        "amazing": 61,
+        "genius": 81,
+        "queen": 101
+      },
+      "rare": [
+        "armpit",
+        "emit",
+        "impart",
+        "mart",
+        "mite",
+        "peat",
+        "primate",
+        "remit",
+        "tame",
+        "taper",
+        "temp",
+        "tram",
+        "tramp"
+      ]
     }
   ]
 }

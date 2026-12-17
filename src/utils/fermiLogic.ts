@@ -131,6 +131,22 @@ export function fermiScale(guesses: FermiGuess[], answerWhenOver?: number): Ferm
   return { min, max, low: Math.max(low, min), high: Math.min(high, max), openLow: low === 0, openHigh: high === Infinity };
 }
 
+/** The shaded part in words, rounded outward to two figures so it stays honest and short. */
+export function fermiRange({ low, high, openLow, openHigh }: FermiScale): string {
+  const two = (x: number, up: boolean) => {
+    const p = Number(`1e${Math.floor(Math.log10(x)) - 1}`);
+    return formatNumber((up ? Math.ceil(x / p - 1e-9) : Math.floor(x / p + 1e-9)) * p);
+  };
+  if (openLow && openHigh) return '';
+  // "or less" / "or more": a miss of exactly 1,000× puts the answer on the edge itself.
+  if (openLow) return `${two(high, true)} or less`;
+  if (openHigh) return `${two(low, false)} or more`;
+  const from = two(low, false);
+  const to = two(high, true);
+  // Two guesses exactly on the edges of their hints leave a single number.
+  return from === to ? `About ${from}` : `Between ${from} and ${to}`;
+}
+
 export function initFermiState(puzzle: FermiPuzzle): FermiState {
   return {
     puzzle,

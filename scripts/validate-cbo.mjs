@@ -8,8 +8,11 @@
 //   - a pair's optimal_steps does not equal the true BFS distance in the list,
 //     or the pair is unsolvable within the list
 //   - a day in src/data/calendar/cbo.json names a pair that does not exist
-// Retired pairs only stay for past days, so they may use a blocked word.
+//   - a pair that can still be scheduled starts or ends on a word that is not on
+//     the easy answer list, or has no shortest ladder made of easy words only
+// Retired pairs only stay for past days, so they may use a blocked or rare word.
 import { readFileSync } from 'node:fs';
+import { loadEasy } from './lib/easy-words.mjs';
 
 const LENGTHS = [4, 5, 6, 7];
 // Game-play move ceiling (reset threshold) — used as the BFS search depth.
@@ -88,6 +91,10 @@ function bfsDistance(start, end, adj, maxDepth) {
 
 const adjByLen = {};
 for (const len of LENGTHS) adjByLen[len] = buildAdjacency([...sets[len]]);
+const easy = loadEasy();
+const easyAdjByLen = {};
+for (const len of LENGTHS) easyAdjByLen[len] = buildAdjacency([...sets[len]].filter((w) => easy.has(w)));
+let easyChecked = 0;
 
 // --- 1. every pair token is in the curated list, and every pair is solvable ---
 let checked = 0;
@@ -110,6 +117,11 @@ for (const len of LENGTHS) {
     if (dist !== p.optimal_steps) throw new Error(`${where}: optimal_steps=${p.optimal_steps} but BFS distance=${dist}`);
     if (p.optimal_steps > PAIR_MAX_STEPS[len]) throw new Error(`${where}: optimal_steps=${p.optimal_steps} exceeds approved cap ${PAIR_MAX_STEPS[len]}`);
     if (p.optimal_steps > MAX_MOVES[len]) throw new Error(`${where}: optimal_steps exceeds max moves ${MAX_MOVES[len]}`);
+    if (!p.retired) {
+      if (!easy.has(s) || !easy.has(e)) throw new Error(`${where}: still scheduled but not both words are on answer-easy.txt (retire it)`);
+      if (bfsDistance(s, e, easyAdjByLen[len], dist) !== dist) throw new Error(`${where}: no shortest ladder of easy words only (retire it)`);
+      easyChecked++;
+    }
     const key = s < e ? `${s}|${e}` : `${e}|${s}`;
     if (seen.has(key)) throw new Error(`${where}: duplicate pair`);
     seen.add(key);
@@ -117,7 +129,7 @@ for (const len of LENGTHS) {
   }
   console.log(`cbo-pairs-${len}.json: ${pairs.length} pairs ok (all tokens in list, all solvable)`);
 }
-console.log(`pair checks: ${checked} pairs validated`);
+console.log(`pair checks: ${checked} pairs validated; ${easyChecked} still to schedule, all with easy words and an all-easy shortest ladder`);
 
 // --- 2. every day in the calendar names a pair that exists ---
 const calendar = JSON.parse(readFileSync('src/data/calendar/cbo.json', 'utf8'));

@@ -117,6 +117,8 @@
 }
 .yk-ltyped__val {
   overflow-wrap: anywhere;
+  /* Fits the row's 52 px, so the first letter does not make the row (and the deck) jump. */
+  line-height: 28px;
 }
 .yk-ltyped__hint {
   color: #9a978d;
@@ -145,20 +147,76 @@
   color: #5f5e5a;
 }
 
-/* Letter tiles: six in a row. A long string scrolls inside the deck so the
-   buttons below stay on screen. */
+/* Letter tiles in two named groups side by side, Vowels and Consonants (the
+   page shares out the columns). A long string scrolls inside the deck so the
+   buttons below stay on screen. Sizes are mirrored in LetterMixPage.tsx
+   (splitColumns), which reads the three sizes below. */
 .yk-ltiles-wrap {
+  --yk-lgap: 6px;      /* between tiles */
+  --yk-lsep-gap: 8px;  /* between the groups, before the divider line */
+  --yk-lsep-pad: 8px;  /* after the divider line */
   position: relative;
   max-width: 400px;
   margin: 0 auto;
 }
+/* Narrow phones: less side padding and smaller gaps, so seven columns fit from
+   360 px up. The Hint / delete / Submit row keeps its usual 16 px sides. */
+@media (max-width: 409px) {
+  .yk-deck:has(.yk-ltiles-wrap) {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .yk-deck:has(.yk-ltiles-wrap) .yk-actions {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .yk-ltiles-wrap {
+    --yk-lgap: 4px;
+    --yk-lsep-gap: 4px;
+    --yk-lsep-pad: 4px;
+  }
+}
 .yk-ltiles {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
+  column-gap: var(--yk-lsep-gap);
   padding: 0 3px 3px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.yk-lgroup {
+  min-width: 0;
+}
+.yk-lgroup + .yk-lgroup {
+  padding-left: var(--yk-lsep-pad);
+  border-left: 2px dashed #9a978d;
+}
+/* The group name stays in view while its tiles scroll. */
+.yk-lgroup__name {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 4px;
+  background: #fff;
+  font-size: 11px;
+  line-height: 14px;
+}
+.yk-lgroup__tiles {
+  display: grid;
+  gap: var(--yk-lgap);
+}
+/* A group whose letters are all used. */
+.yk-lnone {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 2px dashed #9a978d;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: #5f5e5a;
 }
 .yk-ltile {
   min-height: 44px;

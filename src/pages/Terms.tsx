@@ -28,7 +28,7 @@ export default function Terms() {
 
       <main className="max-w-[680px] mx-auto px-5 py-10" style={{ color: 'var(--yodoku-ink)' }}>
         <p className="text-xs font-semibold mb-8" style={{ color: 'var(--yodoku-ink-soft)' }}>
-          Last updated: 13 December 2026
+          Last updated: 17 December 2026
         </p>
 
         <Section title="Acceptance">
@@ -65,6 +65,19 @@ export default function Terms() {
           Yodoku. You may not copy, reproduce, scrape, redistribute, or build derivative products
           from the puzzles or game content without written permission. The word dictionaries used in gameplay
           are derived from openly licensed sources.
+        </Section>
+
+        <Section title="Word list credit">
+          Our word lists are made with word frequency data from{' '}
+          <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>
+            wordfreq
+          </a>{' '}
+          by Robyn Speer, which includes data from OpenSubtitles.org. We changed the data: we removed words and
+          grouped them by how common they are. The word lists are shared under the{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--yodoku-ink)', textDecoration: 'underline' }}>
+            Creative Commons Attribution-ShareAlike 4.0 license
+          </a>
+          .
         </Section>
 
         <Section title="User conduct">

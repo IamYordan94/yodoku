@@ -287,9 +287,10 @@ function WordPoolGame() {
   const keep = (e: React.MouseEvent) => e.preventDefault();
   const total = level.words.length;
   const unlockedLevel = isDaily ? dailyEntry.unlockedLevel : catUnlocked;
+  // Words of this level still to find, per length (shown as chips in the card).
   const lengths = Object.entries(
-    level.words.reduce((acc, w) => { acc[w.length] = (acc[w.length] || 0) + 1; return acc; }, {} as Record<number, number>),
-  ).sort(([a], [b]) => Number(a) - Number(b)).map(([len, count]) => `${count} of ${len} letters`).join(', ');
+    level.words.reduce((acc, w) => { acc[w.length] = (acc[w.length] || 0) + (foundWords.includes(w) ? 0 : 1); return acc; }, {} as Record<number, number>),
+  ).map(([len, left]) => ({ len: Number(len), left })).sort((a, b) => a.len - b.len);
   const nextLevel = category.levels.find((l) => l.level === level.level + 1);
 
   const summary: ResultSummary = {
@@ -318,7 +319,21 @@ function WordPoolGame() {
         card={
           <>
             <div className="yk-card__main">L{level.level} · {level.name}</div>
-            <div className="yk-card__sub">{plural(total, 'hidden word')}: {lengths}</div>
+            <div className="yk-card__sub">{plural(total, 'hidden word')}</div>
+            <div className="yk-wlens" data-yk-lens>
+              {lengths.map(({ len, left }) => (
+                <span
+                  key={len}
+                  className={`yk-wlen${left === 0 ? ' is-done' : input.length === len ? ' is-lit' : ''}`}
+                  data-yk-len={len}
+                  data-left={left}
+                  data-done={left === 0 ? '' : undefined}
+                  data-lit={left > 0 && input.length === len ? '' : undefined}
+                >
+                  {len} letters · {left === 0 ? 'done ✓' : `${left} left`}
+                </span>
+              ))}
+            </div>
             {isPast && (
               <div className="yk-lbl" style={{ fontSize: 11, marginTop: 8 }}>
                 Puzzle of {formatShareDate(puzzleDate)}

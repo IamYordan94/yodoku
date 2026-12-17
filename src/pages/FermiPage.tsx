@@ -5,6 +5,7 @@ import {
   type FermiGuess,
   initFermiState,
   fermiFeedback,
+  fermiRange,
   fermiScale,
   formatNumber,
 } from '../utils/fermiLogic';
@@ -244,6 +245,8 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
     ? Math.max(2, Math.min(98, (Math.log10(x / scale.min) / Math.log10(scale.max / scale.min)) * 100))
     : 0;
 
+  const range = scale && !state.over ? fermiRange(scale) : '';
+
   const best = state.guesses.reduce<FermiGuess | null>((b, g) =>
     !b || Math.abs(Math.log(g.guess / answer)) < Math.abs(Math.log(b.guess / answer)) ? g : b, null);
   const note = (
@@ -349,6 +352,7 @@ function FermiRound({ kind, date, onPractice }: RoundProps) {
           <div className="yk-fstrip" data-yk-strip>
             <div className="yk-fstrip__ends">
               <span>{formatNumber(scale.min)}{scale.openLow && !state.over ? ' or less' : ''}</span>
+              <span className="yk-fstrip__range" data-yk-range={range ? '' : undefined}>{range}</span>
               <span>{formatNumber(scale.max)}{scale.openHigh && !state.over ? ' or more' : ''}</span>
             </div>
             <div className="yk-fstrip__track" role="img"

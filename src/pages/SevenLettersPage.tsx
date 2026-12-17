@@ -285,7 +285,7 @@ function SevenLettersGame() {
   }
 
   const sortedFound = [...foundWords].sort((a, b) => b.length - a.length || a.localeCompare(b));
-  const missed = board.words.filter((w) => !foundWords.includes(w));
+  const missed = board.words.filter((w) => !foundWords.includes(w) && !board.rare?.includes(w));
 
   // The bar runs from the start of the current rank to the next one.
   const rungs = [0, ...TIER_LADDER.map((t) => cutoffs[t.key])];
@@ -313,6 +313,12 @@ function SevenLettersGame() {
 
   const keep = (e: React.MouseEvent) => e.preventDefault();
   const tiles = [...outer.slice(0, 3), board.center, ...outer.slice(3)];
+  // Letters in the typed word get a mark; beside the word, how many of the seven it uses,
+  // or from 3 letters on a quiet reminder when the gold letter is missing.
+  const used = new Set(input);
+  const typedNote = input.length === 0 ? undefined
+    : input.length >= 3 && !used.has(board.center) ? 'needs the gold letter'
+    : `${tiles.filter((l) => used.has(l)).length} of 7 used`;
   const tag = practice ? 'PRACTICE BOARD' : `BOARD #${boardNum}`;
 
   return (
@@ -371,8 +377,9 @@ function SevenLettersGame() {
                 type="button"
                 data-haptic
                 data-yk-letter
-                className={`yk-stile${l === board.center ? ' is-gold' : ''}`}
-                aria-label={l === board.center ? `${l.toUpperCase()} (gold letter)` : l.toUpperCase()}
+                className={`yk-stile${l === board.center ? ' is-gold' : ''}${used.has(l) ? ' is-used' : ''}`}
+                data-used={used.has(l) ? '' : undefined}
+                aria-label={`${l.toUpperCase()}${l === board.center ? ' (gold letter)' : ''}${used.has(l) ? ', in your word' : ''}`}
                 // A mouse click must not leave focus here, or typing would stop working.
                 onMouseDown={keep}
                 onClick={() => typeLetter(l)}
@@ -407,7 +414,8 @@ function SevenLettersGame() {
               })}
             </div>
           )}
-          <div className="yk-stype" data-yk-typed ref={typedRef} aria-label="Your word">{input.toUpperCase()}</div>
+          {/* The note is drawn by CSS from data-note, so the row's text stays the typed word. */}
+          <div className="yk-stype" data-yk-typed ref={typedRef} aria-label="Your word" data-note={typedNote}>{input.toUpperCase()}</div>
         </div>
       </GameScreen>
 

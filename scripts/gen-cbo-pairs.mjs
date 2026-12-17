@@ -17,12 +17,22 @@
 //
 // Generation is deterministic (fixed seed) so re-runs reproduce the same pools.
 //
+// Easy words (2026-12-17): start and end words come from the easy answer list
+// (scripts/data/answer-easy.txt), and at least one shortest ladder must use easy
+// words only. optimal_steps is still the true distance in the full dictionary the
+// game accepts, so a player may take a shortcut through a rarer word but never
+// beats "best". The files are never rebuilt from scratch any more: every pair
+// already in them stays (a past day may name it). A pair that breaks the easy
+// rule is marked "retired" (kept for past days, never scheduled again), and new
+// easy pairs are added at the end until TARGET_PER_LENGTH pairs can be scheduled.
+//
 // Step caps (audit decision C, 2026-10-08): ladders are kept short so the
 // daily fits the "one minute per game" promise. 4-letter keeps its 3..10 range;
 // 5/6/7-letter are capped at 8 steps (mins unchanged at 4/5/5). The caps and
 // mins are the single source of truth below — edit them here and the re-run
 // keeps them.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { loadEasy } from './lib/easy-words.mjs';
 
 // ─── Parameters ──────────────────────────────────────────────────────────────
 // Minimum / maximum number of single-letter steps for a generated pair.
@@ -30,10 +40,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const PAIR_MIN_STEPS = { 4: 3, 5: 4, 6: 5, 7: 5 };
 const PAIR_MAX_STEPS = { 4: 10, 5: 8, 6: 8, 7: 8 };
 const TARGET_PER_LENGTH = 400;
+// Easy ladders of 6 and 7 letters are scarce, so a word may start or end up to
+// MAX_USES of the pairs that can be scheduled (one per round, so all words get a
+// turn before any word gets a second one).
+const MAX_USES = 8;
 const LENGTHS = [4, 5, 6, 7];
 const SEED = 0x0c0d0b1a; // fixed -> reproducible pools
 
 const wordsData = JSON.parse(readFileSync('public/words-cbo.json', 'utf8'));
+const easy = loadEasy();
 
 const loadBlocklist = (path) =>
   new Set(
@@ -111,54 +126,82 @@ function bfsFrom(start, adj, maxDepth) {
   return { dist, parent };
 }
 
-function shortestPath(start, end, parent) {
-  const path = [end];
-  let cur = end;
-  while (cur !== start) {
-    const p = parent.get(cur);
-    if (p === undefined) return null;
-    path.push(p);
-    cur = p;
-  }
-  return path.reverse();
+/** Shortest distance from `start` to `end` in `adj` (-1 when over maxDepth). */
+function distance(start, end, adj, maxDepth) {
+  const { dist } = bfsFrom(start, adj, maxDepth);
+  return dist.get(end) ?? -1;
+}
+
+/** True when the pair follows the easy rule (see the top of this file). */
+function isEasyPair(pair, full, easyAdj, maxSteps) {
+  if (!easy.has(pair.start_word) || !easy.has(pair.end_word)) return false;
+  const d = distance(pair.start_word, pair.end_word, full, maxSteps + 1);
+  return d === pair.optimal_steps && distance(pair.start_word, pair.end_word, easyAdj, d) === d;
 }
 
 function generatePairs(length, targetCount, minSteps, maxSteps, rng) {
+  const file = `public/cbo-pairs-${length}.json`;
+  const pairs = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
   const dict = [...new Set((wordsData[String(length)] || []).map((w) => w.toLowerCase()))];
   if (dict.length === 0) {
     console.log(`  No words of length ${length}, skipping.`);
-    return [];
+    return pairs;
   }
   const adj = buildAdjacency(dict);
+  const easyWords = dict.filter((w) => easy.has(w) && !blocked.has(w));
+  const easyAdj = buildAdjacency(easyWords);
   const edgeCount = ([...adj.values()].reduce((s, n) => s + n.length, 0) / 2) | 0;
-  console.log(`  ${dict.length} words, ${edgeCount} edges — generating pairs...`);
+  console.log(`  ${dict.length} words (${easyWords.length} easy), ${edgeCount} edges`);
 
-  const cleanStarts = dict.filter((w) => !blocked.has(w));
-  const shuffled = shuffle(cleanStarts.slice(), rng);
+  // Pairs already in the file: keep them all, retire the ones that break the rule.
+  let retiredNow = 0;
+  for (const pair of pairs) {
+    if (pair.retired || isEasyPair(pair, adj, easyAdj, maxSteps)) continue;
+    pair.retired = true;
+    retiredNow++;
+  }
+  const used = new Set(pairs.map((p) => [p.start_word, p.end_word].sort().join('|')));
+  const live = () => pairs.filter((p) => !p.retired).length;
+  console.log(`  kept ${pairs.length} pairs, retired ${retiredNow} now, ${live()} can be scheduled`);
 
-  const used = new Set();
-  const pairs = [];
+  const uses = new Map();
+  const use = (w) => uses.set(w, (uses.get(w) ?? 0) + 1);
+  for (const p of pairs) if (!p.retired) { use(p.start_word); use(p.end_word); }
+
+  const shuffled = shuffle(easyWords.slice(), rng);
   const searchDepth = maxSteps + 1;
-
-  for (const start of shuffled) {
-    if (pairs.length >= targetCount) break;
-    const { dist, parent } = bfsFrom(start, adj, searchDepth);
-
-    const candidates = [...dist.entries()]
-      .filter(([w, d]) => w !== start && d >= minSteps && d <= maxSteps && !blocked.has(w))
-      .sort(() => rng() - 0.5);
-
-    for (const [end, d] of candidates) {
-      const key = start < end ? `${start}|${end}` : `${end}|${start}`;
-      if (used.has(key)) continue;
-      const path = shortestPath(start, end, parent);
-      // Endpoint + every shortest-path step must be a clean, unblocked token.
-      if (!path || path.some((w) => blocked.has(w))) continue;
-      used.add(key);
-      pairs.push({ start_word: start, end_word: end, optimal_steps: d });
-      break;
+  const candidatesOf = new Map();
+  let added = 0;
+  for (let round = 1; round <= MAX_USES; round++) {
+    // A word takes part in at most one new pair per round, so pairs that play
+    // close together never share a word.
+    const inRound = new Set();
+    for (const start of shuffled) {
+      if (live() >= targetCount) break;
+      if ((uses.get(start) ?? 0) >= round || inRound.has(start)) continue;
+      if (!candidatesOf.has(start)) {
+        const { dist } = bfsFrom(start, adj, searchDepth);
+        const { dist: easyDist } = bfsFrom(start, easyAdj, searchDepth);
+        candidatesOf.set(start, [...dist.entries()]
+          .filter(([w, d]) => w !== start && d >= minSteps && d <= maxSteps && easy.has(w) && !blocked.has(w)
+            && easyDist.get(w) === d)
+          .sort(() => rng() - 0.5));
+      }
+      for (const [end, d] of candidatesOf.get(start)) {
+        const key = [start, end].sort().join('|');
+        if (used.has(key) || (uses.get(end) ?? 0) >= round || inRound.has(end)) continue;
+        used.add(key);
+        inRound.add(start);
+        inRound.add(end);
+        use(start);
+        use(end);
+        pairs.push({ start_word: start, end_word: end, optimal_steps: d });
+        added++;
+        break;
+      }
     }
   }
+  console.log(`  added ${added} new pairs`);
   return pairs;
 }
 
@@ -171,17 +214,18 @@ const configs = LENGTHS.map((length) => ({
 
 let ok = true;
 for (const { length, target, min, max } of configs) {
-  console.log(`\nGenerating ${length}-letter pairs (target: ${target}, steps ${min}-${max})...`);
+  console.log(`\nChecking ${length}-letter pairs (target: ${target} to schedule, steps ${min}-${max})...`);
   const rng = mulberry32(SEED + length);
   const pairs = generatePairs(length, target, min, max, rng);
-  console.log(`  Generated ${pairs.length} pairs`);
-  if (pairs.length === 0) ok = false;
+  const live = pairs.filter((p) => !p.retired).length;
+  console.log(`  ${pairs.length} pairs in the file, ${live} can be scheduled`);
+  if (live === 0) ok = false;
   writeFileSync(`public/cbo-pairs-${length}.json`, JSON.stringify(pairs, null, 2) + '\n');
   console.log(`  Saved → public/cbo-pairs-${length}.json`);
 }
 
 if (!ok) {
-  console.error('\nFAILED: at least one length produced zero pairs');
+  console.error('\nFAILED: at least one length has no pair to schedule');
   process.exit(1);
 }
 console.log('\nDone. Run: node scripts/validate-cbo.mjs');

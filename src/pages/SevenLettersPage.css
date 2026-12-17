@@ -122,6 +122,22 @@
   overflow-wrap: anywhere;
   text-align: center;
 }
+/* "3 of 7 used" or "needs the gold letter", small beside the word. It gives way
+   (cut off) before a long word would wrap, so the row never changes height. */
+.yk-stype[data-note]::after {
+  content: attr(data-note);
+  flex: 0 1000 auto; /* shrinks first, so the word itself never wraps for it */
+  min-width: 0;
+  margin-left: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #5f5e5a;
+}
 .yk-stype:empty::before {
   content: 'Type a word…';
   font-family: 'Inter', system-ui, sans-serif;
@@ -179,6 +195,20 @@
 }
 .yk-stile.is-gold {
   background: #e7b10a;
+}
+/* A letter in the typed word: a small ink dot in the corner (the tile keeps its colour). */
+.yk-stile {
+  position: relative;
+}
+.yk-stile.is-used::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #141414;
 }
 .yk-stile:active {
   transform: translate(1px, 1px);

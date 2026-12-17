@@ -416,6 +416,44 @@ const KEY_DOWN = (key, mods = {}) => `window.dispatchEvent(new KeyboardEvent('ke
 const CLICK_DECK = (label) => `(() => { const b = [...document.querySelectorAll('[data-yk-deck] button')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.click(); return true; })()`;
 const TYPED = `(document.querySelector('[data-yk-typed]') || {}).textContent || ''`;
 
+/** The strip says the band's own range in words: "Between A and B", or "A or more" / "B or less" while a side is open. */
+async function fermiRange(ws) {
+  const UNIT = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
+  const num = (t) => { const m = t.trim().match(/^([\d.,e+-]+)(?: (thousand|million|billion|trillion))?$/); return m ? Number(m[1].replace(/,/g, '')) * (UNIT[m[2]] || 1) : NaN; };
+  const RANGE = `((document.querySelector('[data-yk-strip] [data-yk-range]') || {}).textContent || '').trim()`;
+  const STRIP_H = `(document.querySelector('[data-yk-strip]') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height`;
+  const GEO = `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]'); return t && d ? { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top } : null; })()`;
+  const guess = async (digits) => { for (const ch of digits) await evalJs(ws, KEY_DOWN(ch)); await evalJs(ws, KEY_DOWN('Enter')); await sleep(500); };
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['fermi'])); true`);
+  await nav(ws, '/fermi/play');
+  check('fermi range: no range line before any guess', (await evalJs(ws, RANGE)) === '');
+  await guess('0.001');
+  let r = await evalJs(ws, RANGE);
+  const row = await evalJs(ws, `(document.querySelector('[data-yk-board] [data-yk-guess]') || {}).textContent || ''`);
+  check('fermi range: a guess far too low says "... or more"', /Higher/.test(row) ? / or more$/.test(r) || /^Between /.test(r) : / or less$/.test(r) || /^Between /.test(r), `${r} / ${row}`);
+  await guess('3');
+  r = await evalJs(ws, RANGE);
+  const rows = await evalJs(ws, `[...document.querySelectorAll('[data-yk-board] [data-yk-guess]')].map((g) => g.textContent)`);
+  const m = r.match(/^Between (.+) and (.+)$/) || r.match(/^(.+) or (more|less)$/) || r.match(/^(About) (.+)$/);
+  check('fermi range: the line reads Between / or more / or less', !!m, r);
+  if (m && /^Between/.test(r)) {
+    const lo = num(m[1]), hi = num(m[2]);
+    check('fermi range: low is below high', lo < hi, `${lo} ${hi}`);
+    const last = rows[rows.length - 1];
+    check('fermi range: the range agrees with the last guess (3)', /Higher/.test(last) ? lo >= 3 * 0.9 : hi <= 3 * 1.1, `${r} / ${last}`);
+  }
+  const h = await evalJs(ws, STRIP_H);
+  check('fermi range: strip still 36 px or less with a short range', h <= 36, String(h));
+  const geo = await evalJs(ws, GEO);
+  check('fermi range: typed number above the deck at 360 x 640', !!geo && geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await pageHealthy(ws, 'fermi range');
+  for (const g of ['5', '7', '9', '11']) { if (await evalJs(ws, HAS('[data-yk-sheet="result"]'))) break; await guess(g); }
+  check('fermi range: game over (set-up)', await evalJs(ws, HAS('[data-yk-sheet="result"]')));
+  await pressEscape(ws);
+  check('fermi range: no range line when the game is over', (await evalJs(ws, RANGE)) === '', await evalJs(ws, RANGE));
+}
+
 async function fermiApp(ws) {
   await clearStorage(ws);
   await nav(ws, '/fermi/play');
@@ -569,6 +607,49 @@ async function quizAnswerAll(ws, from = 1) {
   }
 }
 
+/** Keyboard only: A-D or 1-4 pick, Enter goes on; same guards as the other games; a held key skips nothing. */
+async function quizKeys(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['quiz'])); true`);
+  await nav(ws, '/quiz/play');
+  const Q = async () => (await evalJs(ws, QZ_STATUS)).trim();
+  const PICKED = `[...document.querySelectorAll('[data-yk-deck] [data-yk-opt]')].map((b, i) => (/is-right|is-wrong/.test(b.className) ? i : -1)).filter((i) => i >= 0)`;
+  check('quiz keys: starts on Question 1 of 10', (await Q()) === 'Question 1 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('Enter')); await sleep(200);
+  check('quiz keys: Enter before an answer does nothing', (await Q()) === 'Question 1 of 10' && (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, KEY_DOWN('a', { ctrlKey: true })); await sleep(200);
+  check('quiz keys: Ctrl+A picks nothing', (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, KEY_DOWN('b')); await sleep(200);
+  check('quiz keys: B picks the second answer', JSON.stringify(await evalJs(ws, PICKED)) === '[1]', JSON.stringify(await evalJs(ws, PICKED)));
+  await evalJs(ws, KEY_DOWN('c')); await sleep(200);
+  check('quiz keys: a second letter cannot change the answer', JSON.stringify(await evalJs(ws, PICKED)) === '[1]');
+  await evalJs(ws, KEY_DOWN('Enter', { repeat: true })); await sleep(200);
+  check('quiz keys: a held-down Enter (repeat) does not move on', (await Q()) === 'Question 1 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('Enter')); await sleep(300);
+  check('quiz keys: Enter goes on to Question 2', (await Q()) === 'Question 2 of 10', await Q());
+  await evalJs(ws, KEY_DOWN('3', { repeat: true })); await sleep(200);
+  check('quiz keys: a held-down number picks nothing', (await evalJs(ws, PICKED)).length === 0);
+  await evalJs(ws, `document.querySelector('[data-yk-help]').click(); true`); await sleep(400);
+  await evalJs(ws, KEY_DOWN('a')); await sleep(200);
+  check('quiz keys: keys ignored while a sheet is open', (await evalJs(ws, PICKED)).length === 0);
+  await pressEscape(ws);
+  await evalJs(ws, KEY_DOWN('3')); await sleep(200);
+  check('quiz keys: 3 picks the third answer', JSON.stringify(await evalJs(ws, PICKED)) === '[2]', JSON.stringify(await evalJs(ws, PICKED)));
+  await evalJs(ws, `document.querySelector('[data-yk-help]').focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  check('quiz keys: Enter on the focused ? button opens help and does not move on', (await evalJs(ws, HAS('[data-yk-sheet="help"]'))) && (await Q()) === 'Question 2 of 10', await Q());
+  await pressEscape(ws);
+  await evalJs(ws, `document.activeElement && document.activeElement.blur(); true`);
+  for (let n = 2; n <= 10; n++) {
+    if (n > 2) { await evalJs(ws, KEY_DOWN('1')); await sleep(150); }
+    await evalJs(ws, KEY_DOWN('Enter')); await sleep(300);
+  }
+  check('quiz keys: Enter on the last question opens the result', await evalJs(ws, HAS('[data-yk-sheet="result"]')), await Q());
+  await pageHealthy(ws, 'quiz keys');
+}
+
 async function quizApp(ws) {
   await clearStorage(ws);
   await evalJs(ws, `localStorage.setItem('yodoku_quiz_streak', ${JSON.stringify(QZ_SEED)}); true`);
@@ -687,6 +768,37 @@ function bigHardLetterMix() {
   for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); days.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
   return all.filter((p) => p.level === 'hard' && days.has(p.date)).sort((a, b) => b.scrambledLetters.length - a.scrambledLetters.length)[0];
 }
+/** The deck's two letter groups as the player sees them: names, letters in screen order, rows. */
+const LM_SPLIT = `(() => {
+  const name = (g) => g ? (g.getAttribute('aria-label') || (g.getAttribute('aria-labelledby') || '').split(' ').map((id) => (document.getElementById(id) || {}).textContent || '').join(' ')).trim() : null;
+  const part = (k) => { const g = document.querySelector('[data-yk-deck] [data-yk-group="' + k + '"]'); if (!g) return null;
+    const tiles = [...g.querySelectorAll('[data-yk-letter]')];
+    const rows = {}; for (const b of tiles) { const t = b.offsetTop; rows[t] = (rows[t] || 0) + 1; }
+    return { name: name(g), letters: tiles.map((b) => b.textContent.trim().toLowerCase()).join(''),
+      rows: Object.keys(rows).map(Number).sort((a, b) => a - b).map((t) => rows[t]),
+      small: tiles.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).length }; };
+  const deck = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+  const grid = document.querySelector('.yk-ltiles');
+  const all = [...document.querySelectorAll('[data-yk-deck] [data-yk-letter]')];
+  return { v: part('vowels'), c: part('consonants'), all: all.length,
+    sideways: !!grid && grid.scrollWidth > grid.clientWidth + 0.5,
+    outside: all.filter((b) => { const r = b.getBoundingClientRect(); return r.left < deck.left - 0.5 || r.right > deck.right + 0.5; }).length };
+})()`;
+const LM_VOWELS = new Set('aeiou');
+/** Vowels in one group, consonants (Y too) in the other, the puzzle's own order kept, no tile lost, nothing sideways. */
+async function lmSplitChecks(ws, label, letters) {
+  const s = await evalJs(ws, LM_SPLIT);
+  const wantV = [...letters].filter((ch) => LM_VOWELS.has(ch)).join('');
+  const wantC = [...letters].filter((ch) => !LM_VOWELS.has(ch)).join('');
+  check(`${label}: two letter groups named Vowels and Consonants`, !!s.v && !!s.c && s.v.name === 'Vowels' && s.c.name === 'Consonants', JSON.stringify([s.v && s.v.name, s.c && s.c.name]));
+  check(`${label}: every vowel tile is in the Vowels group, in the puzzle's order`, !!s.v && s.v.letters === wantV, `${s.v && s.v.letters} / want ${wantV}`);
+  check(`${label}: every consonant tile (Y too) is in the Consonants group, in the puzzle's order`, !!s.c && s.c.letters === wantC, `${s.c && s.c.letters} / want ${wantC}`);
+  check(`${label}: the tile total is unchanged`, s.all === letters.length && !!s.v && !!s.c && s.v.letters.length + s.c.letters.length === letters.length, `${s.all} of ${letters.length}`);
+  const ragged = (g) => !g || g.rows.slice(0, -1).some((n) => n !== g.rows[0]) || g.rows[g.rows.length - 1] > g.rows[0];
+  check(`${label}: in each group every row but the last is full`, !ragged(s.v) && !ragged(s.c), JSON.stringify([s.v && s.v.rows, s.c && s.c.rows]));
+  check(`${label}: every tile at least 44 x 44`, !!s.v && !!s.c && s.v.small + s.c.small === 0, JSON.stringify([s.v && s.v.small, s.c && s.c.small]));
+  check(`${label}: no tile sticks out sideways`, !s.sideways && s.outside === 0 && (await overflow(ws)) === false, JSON.stringify({ sideways: s.sideways, outside: s.outside }));
+}
 const typedLetters = async (ws) => (await evalJs(ws, `((document.querySelector('[data-yk-typed] .yk-ltyped__val') || {}).textContent || '')`)).length;
 
 async function lettermixApp(ws) {
@@ -708,10 +820,7 @@ async function lettermixApp(ws) {
   const lens = await evalJs(ws, `[...document.querySelectorAll('.yk-card [data-yk-slot]')].map((s) => s.querySelectorAll('i').length).join(',')`);
   check('lettermix: each empty slot is as long as its word', lens === easy.solutionWords.map((w) => w.length).join(','), lens);
   check('lettermix: one tile per letter in the deck', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length);
-  const rows = await evalJs(ws, `new Set(${LM_TILES}.slice(0, 6).map((b) => Math.round(b.getBoundingClientRect().top))).size`);
-  check('lettermix: the first six tiles share a row (6-column grid)', rows === 1, String(rows));
-  const row2 = await evalJs(ws, `Math.round(${LM_TILES}[6].getBoundingClientRect().top) > Math.round(${LM_TILES}[0].getBoundingClientRect().top)`);
-  check('lettermix: the seventh tile starts a new row', row2 === true);
+  await lmSplitChecks(ws, 'lettermix 360 x 640', easy.scrambledLetters);
   const names = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button')].map((b) => b.textContent.trim()).join('|')`);
   check('lettermix: actions are Hint, ⌫, Submit', names === 'Hint|⌫|Submit', names);
   const tooSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim())`);
@@ -840,7 +949,7 @@ async function lettermixHard(ws) {
   const big = bigHardLetterMix();
   const word = big.solutionWords[0];
   const GRID = `document.querySelector('.yk-ltiles')`;
-  const FULL_ROWS = `(() => { const g = ${GRID}.getBoundingClientRect(); return [...document.querySelectorAll('[data-yk-letter]')].filter((b) => { const r = b.getBoundingClientRect(); return r.top >= g.top - 0.5 && r.bottom <= g.bottom + 0.5; }).length; })()`;
+  const FULL_ROWS = `(() => { const g = ${GRID}.getBoundingClientRect(); return new Set([...document.querySelectorAll('[data-yk-letter]')].filter((b) => { const r = b.getBoundingClientRect(); return r.top >= g.top - 0.5 && r.bottom <= g.bottom + 0.5; }).map((b) => b.offsetTop)).size; })()`;
   const GEO = `(() => { const t = document.querySelector('[data-yk-typed]').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { typedBottom: t.bottom, deckTop: d.top }; })()`;
   for (const [vp, label] of [[PHONE, '360 x 640'], [{ width: 390, height: 844 }, '390 x 844']]) {
     await setViewport(ws, vp);
@@ -848,11 +957,12 @@ async function lettermixHard(ws) {
     await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
     await nav(ws, `/lettermix/play/${big.date}/hard`);
     check(`lettermix hard ${label}: board loaded with every tile`, (await evalJs(ws, `${LM_TILES}.length`)) === big.scrambledLetters.length, `${big.date} ${big.scrambledLetters.length}`);
+    await lmSplitChecks(ws, `lettermix hard ${label}`, big.scrambledLetters);
     for (const ch of word.slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
     await sleep(300);
     const geo = await evalJs(ws, GEO);
     check(`lettermix hard ${label}: typed word above the deck`, geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
-    const rows = (await evalJs(ws, FULL_ROWS)) / 6;
+    const rows = await evalJs(ws, FULL_ROWS);
     check(`lettermix hard ${label}: at least 3 full rows of tiles visible`, rows >= 3, String(rows));
     const small = await evalJs(ws, `${LM_TILES}.filter((b) => b.getBoundingClientRect().height < 43.5).length`);
     check(`lettermix hard ${label}: every tile at least 44 px tall`, small === 0, String(small));
@@ -879,6 +989,51 @@ async function lettermixHard(ws) {
     check(`lettermix hard ${label}: scrolling reaches the last tile`, await evalJs(ws, `(() => { const g = ${GRID}.getBoundingClientRect(); const t = ${LM_TILES}.pop().getBoundingClientRect(); return t.bottom <= g.bottom + 0.5 && t.top >= g.top - 0.5; })()`));
     check(`lettermix hard ${label}: the cue is gone at the end`, !(await evalJs(ws, HAS('[data-yk-more]'))));
     await pageHealthy(ws, `lettermix hard ${label}`);
+  }
+  await setViewport(ws, PHONE);
+  // A group whose letters are all used up keeps its name and says so, instead of vanishing or collapsing.
+  const today = todayLetterMix().today;
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); localStorage.setItem('yodoku_resume_v1', JSON.stringify({ 'lettermix:easy': { d: ${JSON.stringify(today)}, t: Date.now(), s: { foundWords: ['zzz'], letters: ['t', 'r', 'y', 's', 'h'], hintsUsed: 0 } } })); true`);
+  await nav(ws, '/lettermix/play');
+  const empty = await evalJs(ws, `(() => { const g = document.querySelector('[data-yk-deck] [data-yk-group="vowels"]'); const c = document.querySelector('[data-yk-deck] [data-yk-group="consonants"]');
+    const n = g && g.querySelector('[data-yk-none]'); return { tiles: g ? g.querySelectorAll('[data-yk-letter]').length : -1, none: n ? n.textContent.trim() : '', h: n ? n.getBoundingClientRect().height : 0, cons: c ? c.querySelectorAll('[data-yk-letter]').length : -1 }; })()`);
+  check('lettermix: an emptied Vowels group stays, with a "none left" note as tall as a tile', empty.tiles === 0 && /none left/i.test(empty.none) && empty.h >= 43.5 && empty.cons === 5, JSON.stringify(empty));
+  await pageHealthy(ws, 'lettermix emptied group');
+}
+
+/** Narrow phones: seven tile columns from 360 px up, the action row as before, wide screens untouched. */
+async function lettermixNarrow(ws) {
+  const { byLevel } = todayLetterMix();
+  const big = bigHardLetterMix();
+  const VOW = (p) => [...p.scrambledLetters].filter((ch) => LM_VOWELS.has(ch)).length;
+  const bestRows = (p, cols) => { const v = VOW(p), c = p.scrambledLetters.length - v; let best = Infinity;
+    for (let a = 1; a < cols; a++) best = Math.min(best, Math.max(Math.ceil(v / a), Math.ceil(c / (cols - a)))); return best; };
+  const STATE = `(() => { const tracks = (k) => getComputedStyle(document.querySelector('[data-yk-group="' + k + '"] .yk-lgroup__tiles')).gridTemplateColumns.split(' ').length;
+    const g = document.querySelector('.yk-ltiles'); const rows = new Set([...document.querySelectorAll('[data-yk-letter]')].map((b) => b.offsetTop)).size;
+    const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); const a = document.querySelector('[data-yk-deck] .yk-actions').getBoundingClientRect();
+    const t = document.querySelector('[data-yk-typed]').getBoundingClientRect();
+    return { cols: tracks('vowels') + tracks('consonants'), rows, hidden: g.scrollHeight > g.clientHeight + 4, more: !!document.querySelector('[data-yk-more]'),
+      actLeft: Math.round(a.left - d.left), actRight: Math.round(d.right - a.right), deckTop: Math.round(d.top), typedBottom: t.bottom, deckTopExact: d.top }; })()`;
+  for (const [vp, label, cols] of [[{ width: 360, height: 712 }, '360 x 712', 7], [{ width: 384, height: 760 }, '384 x 760', 7], [{ width: 411, height: 891 }, '411 x 891', 7], [PHONE, '360 x 640', 7]]) {
+    await setViewport(ws, vp);
+    for (const [p, lvl] of [[byLevel.easy, 'easy'], [big, 'hard']]) {
+      await clearStorage(ws);
+      await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
+      await nav(ws, lvl === 'easy' ? '/lettermix/play' : `/lettermix/play/${p.date}/hard`);
+      const st = await evalJs(ws, STATE);
+      const want = bestRows(p, cols);
+      check(`lettermix narrow ${label} ${lvl}: ${cols} tile columns in all`, st.cols === cols, JSON.stringify(st));
+      check(`lettermix narrow ${label} ${lvl}: ${want} rows (the fewest ${cols} columns allow)`, st.rows === want, `${st.rows} rows`);
+      if (label === '360 x 712' && lvl === 'easy' && want <= 3) check('lettermix narrow 360 x 712 easy: nothing hidden, no More letters cue', !st.hidden && !st.more, JSON.stringify(st));
+      check(`lettermix narrow ${label} ${lvl}: Hint / ⌫ / Submit row keeps its 16 px sides`, st.actLeft === 16 && st.actRight === 16, JSON.stringify(st));
+      await lmSplitChecks(ws, `lettermix narrow ${label} ${lvl}`, p.scrambledLetters);
+      for (const ch of p.solutionWords[0].slice(0, 3)) await evalJs(ws, KEY_DOWN(ch));
+      await sleep(300);
+      const after = await evalJs(ws, STATE);
+      check(`lettermix narrow ${label} ${lvl}: no jump while typing, typed word above the deck`, after.deckTop === st.deckTop && after.typedBottom <= after.deckTopExact + 0.5, JSON.stringify([st.deckTop, after.deckTop, after.typedBottom]));
+      await pageHealthy(ws, `lettermix narrow ${label} ${lvl}`);
+    }
   }
   await setViewport(ws, PHONE);
 }
@@ -1142,6 +1297,69 @@ async function changebyoneApp(ws) {
   await pageHealthy(ws, 'changebyone 7 letters');
 }
 
+/** Tap a slot, then a letter: the row starts from the last word and only that slot changes. Enter still needed. */
+async function changebyoneSlots(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['changebyone'])); true`);
+  await nav(ws, '/changebyone/play');
+  const start = (await cboReadGoals(ws))[4].start;
+  const SLOTS = `[...document.querySelectorAll('[data-yk-typed] [data-yk-cslot]')]`;
+  const ST = `(() => { const s = ${SLOTS}; return { n: s.length, buttons: s.every((b) => b.tagName === 'BUTTON'), ghost: s.map((b) => b.getAttribute('data-ghost') || '').join(''),
+    picked: s.map((b, i) => (b.getAttribute('aria-pressed') === 'true' ? i : -1)).filter((i) => i >= 0), small: s.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).length,
+    chain: document.querySelectorAll('[data-yk-row]').length, pill: document.querySelector('.yk-pill').textContent.trim() }; })()`;
+  const tapSlot = (i) => evalJs(ws, `(() => { const b = ${SLOTS}[${i}]; if (!b) return false; b.click(); return true; })()`);
+  let st = await evalJs(ws, ST);
+  check('changebyone slots: four slots, each a button of at least 44 x 44', st.n === 4 && st.buttons && st.small === 0, JSON.stringify(st));
+  const NAMES = `${SLOTS}.map((b) => b.getAttribute('aria-label') || '').join('|')`;
+  const named = (w) => [...w.toUpperCase()].map((c, i) => `Letter ${i + 1}, ${c}`).join('|');
+  check('changebyone slots: a screen reader hears the letters of the last word', (await evalJs(ws, NAMES)) === named(start), await evalJs(ws, NAMES));
+  check('changebyone slots: an empty row shows the last word as a ghost, not as text', st.ghost === start.toUpperCase() && (await cboTypedText(ws)) === '', `${st.ghost} / "${await cboTypedText(ws)}"`);
+  await tapSlot(1); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: tapping slot 2 fills the row with the last word and picks that slot', (await cboTypedText(ws)) === start.toUpperCase() && JSON.stringify(st.picked) === '[1]', `${await cboTypedText(ws)} ${JSON.stringify(st.picked)}`);
+  check('changebyone slots: no ghost while the row is filled', st.ghost === '', st.ghost);
+  const other = start[1] === 'x' ? 'Z' : 'X';
+  await evalJs(ws, KEY_PD(other)); await sleep(150);
+  const want = (start.slice(0, 1) + other + start.slice(2)).toUpperCase();
+  st = await evalJs(ws, ST);
+  check('changebyone slots: the next letter replaces only the picked slot', (await cboTypedText(ws)) === want, await cboTypedText(ws));
+  check('changebyone slots: a screen reader hears the changed letter', (await evalJs(ws, NAMES)) === named(want), await evalJs(ws, NAMES));
+  check('changebyone slots: nothing is submitted by itself', st.chain === 1 && st.pill === '0 of 10 moves', JSON.stringify(st));
+  await tapSlot(2); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: another slot starts again from the last word with that slot picked', (await cboTypedText(ws)) === start.toUpperCase() && JSON.stringify(st.picked) === '[2]', `${await cboTypedText(ws)} ${JSON.stringify(st.picked)}`);
+  await tapSlot(2); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: tapping the picked slot again cancels to the empty row', (await cboTypedText(ws)) === '' && st.picked.length === 0 && st.ghost === start.toUpperCase(), JSON.stringify(st));
+  await tapSlot(0); await sleep(100);
+  await evalJs(ws, KEY_PD('⌫')); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: ⌫ after picking a slot cancels to the empty row', (await cboTypedText(ws)) === '' && st.picked.length === 0, JSON.stringify(st));
+  // A real one-letter step: slot, real key, then a real Enter with the slot focused.
+  const step = CBO_WORDS()['4'].find((w) => w !== start && [...w].filter((c, i) => c !== start[i]).length === 1);
+  const p = [...step].findIndex((c, i) => c !== start[i]);
+  await tapSlot(p); await sleep(100);
+  await evalJs(ws, KEY_DOWN(step[p])); await sleep(100);
+  check('changebyone slots: a real key replaces the picked slot', (await cboTypedText(ws)) === step.toUpperCase(), `${await cboTypedText(ws)} / ${step}`);
+  await evalJs(ws, `${SLOTS}[${p}].focus(); true`);
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
+  await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+  await sleep(500);
+  st = await evalJs(ws, ST);
+  check('changebyone slots: Enter with a slot focused submits the step', st.chain === 2 && st.pill === '1 of 10 moves' && (await cboTypedText(ws)) === '', JSON.stringify(st));
+  check('changebyone slots: the ghost now shows the new last word', st.ghost === step.toUpperCase() && st.picked.length === 0, st.ghost);
+  await pageHealthy(ws, 'changebyone slots');
+  // Seven slots on a small phone: still 44 x 44 and inside the screen.
+  await evalJs(ws, cboChip(7)); await sleep(300);
+  st = await evalJs(ws, ST);
+  check('changebyone slots 7: seven slot buttons of at least 44 x 44 at 360 px', st.n === 7 && st.small === 0, JSON.stringify(st));
+  check('changebyone slots 7: the row fits the screen', await evalJs(ws, `(() => { const r = document.querySelector('[data-yk-typed]').getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; })()`));
+  await tapSlot(6); await sleep(150);
+  const geo = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]'); return { typedBottom: t.getBoundingClientRect().bottom, deckTop: d.getBoundingClientRect().top }; })()`);
+  check('changebyone slots 7: typed row above the deck at 360 x 640 after a slot tap', geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
+  await pageHealthy(ws, 'changebyone slots 7');
+}
+
 async function changebyoneWeb(ws) {
   await clearStorage(ws);
   await nav(ws, '/changebyone/play');
@@ -1220,6 +1438,49 @@ const wpEntry = (cat, upTo) => {
   for (const l of cat.levels.slice(0, upTo)) levels[String(l.level)] = { words: l.words, hintsUsed: 0 };
   return JSON.stringify({ levels, unlockedLevel: upTo + 1 });
 };
+
+/** Length chips in the card: words left per length for this level, a finished length marked done, the typed length lit. */
+async function wordpoolLens(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, wpSeen + ' true');
+  await nav(ws, '/wordpool/play');
+  const cat = await wpCategory(ws);
+  check('wordpool lens: category found (check set-up)', !!cat);
+  if (!cat) return;
+  const words = cat.levels[0].words;
+  const want = {}; for (const w of words) want[w.length] = (want[w.length] || 0) + 1;
+  const CHIPS = `[...document.querySelectorAll('.yk-card [data-yk-lens] [data-yk-len]')].map((c) => ({ len: Number(c.dataset.ykLen), left: Number(c.dataset.left), done: c.hasAttribute('data-done'), lit: c.hasAttribute('data-lit'), text: c.textContent.trim(), right: c.getBoundingClientRect().right, card: c.closest('.yk-card').getBoundingClientRect().right }))`;
+  const GEO = `(() => { const t = document.querySelector('[data-yk-typed]').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { typedBottom: t.bottom, deckTop: d.top, deckH: d.height }; })()`;
+  let chips = await evalJs(ws, CHIPS);
+  check('wordpool lens: one chip per word length in the card, with the words left', chips.length === Object.keys(want).length && chips.every((c) => c.left === want[c.len] && !c.done && !c.lit), JSON.stringify(chips.map((c) => [c.len, c.left, c.text])));
+  check('wordpool lens: the card still gives the total', new RegExp(`${words.length} hidden words`).test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)));
+  check('wordpool lens: the old fixed length list is gone', !/\d of \d letters/.test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)));
+  check('wordpool lens: chips stay inside the card at 360 px', chips.every((c) => c.right <= c.card + 0.5), JSON.stringify(chips.map((c) => [c.right, c.card])));
+  const geo0 = await evalJs(ws, GEO);
+  const len = words[0].length;
+  await wpKeyWord(ws, 'q'.repeat(len));
+  chips = await evalJs(ws, CHIPS);
+  check(`wordpool lens: typing ${len} letters lights the ${len}-letter chip only`, chips.filter((c) => c.lit).map((c) => c.len).join() === String(len), JSON.stringify(chips.map((c) => [c.len, c.lit])));
+  const geo1 = await evalJs(ws, GEO);
+  check('wordpool lens: no jump while typing, typed word above the deck', geo1.deckTop === geo0.deckTop && geo1.deckH === geo0.deckH && geo1.typedBottom <= geo1.deckTop + 0.5, JSON.stringify([geo0, geo1]));
+  for (let i = 0; i < len; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+  check('wordpool lens: nothing lit with nothing typed', (await evalJs(ws, CHIPS)).every((c) => !c.lit));
+  const same = words.filter((w) => w.length === len);
+  await wpKeyWord(ws, same[0]); await evalJs(ws, KEY_DOWN('Enter')); await sleep(400);
+  chips = await evalJs(ws, CHIPS);
+  const c1 = chips.find((c) => c.len === len);
+  check(`wordpool lens: finding a ${len}-letter word counts that chip down`, !!c1 && c1.left === want[len] - 1, JSON.stringify(c1));
+  for (const w of same.slice(1)) { await wpKeyWord(ws, w); await evalJs(ws, KEY_DOWN('Enter')); await sleep(400); }
+  chips = await evalJs(ws, CHIPS);
+  const c2 = chips.find((c) => c.len === len);
+  check(`wordpool lens: all ${len}-letter words found shows that length as done`, !!c2 && c2.done && c2.left === 0 && /done|✓/i.test(c2.text), JSON.stringify(c2));
+  await wpKeyWord(ws, 'q'.repeat(len));
+  check(`wordpool lens: the finished ${len}-letter chip does not light up again`, (await evalJs(ws, CHIPS)).every((c) => !c.lit), JSON.stringify((await evalJs(ws, CHIPS)).map((c) => [c.len, c.lit])));
+  for (let i = 0; i < len; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  check('wordpool lens: other lengths unchanged', chips.filter((c) => c.len !== len).every((c) => c.left === want[c.len]), JSON.stringify(chips.map((c) => [c.len, c.left])));
+  await pageHealthy(ws, 'wordpool lens');
+}
 
 async function wordpoolApp(ws) {
   const today = await evalJs(ws, DAY_JS(0));
@@ -1504,6 +1765,42 @@ async function svKeyWord(ws, word) { for (const ch of word) await evalJs(ws, KEY
 async function svSubmit(ws, word) { await svKeyWord(ws, word); await evalJs(ws, KEY_DOWN('Enter')); await sleep(250); }
 const svTyped = async (ws) => ((await evalJs(ws, TYPED)) || '').trim();
 
+/** Letters in the typed word get a mark (none fade), with "N of 7 used" or a gold-letter reminder beside the word. */
+async function sevenMarks(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, svSeen + ' true');
+  await nav(ws, '/seven/play');
+  const b = await svBoard(ws);
+  check('seven marks: board found (check set-up)', !!b);
+  if (!b) return;
+  const outer = [...b.letters].filter((c) => c !== b.center);
+  const ST = `(() => { const t = ${SV_TILES}; const row = document.querySelector('[data-yk-typed]'); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+    return { used: t.filter((x) => x.hasAttribute('data-used')).map((x) => x.textContent.trim().toLowerCase()).sort().join(''),
+      faded: t.filter((x) => Number(getComputedStyle(x).opacity) < 1).length, gold: getComputedStyle(t[3]).backgroundColor,
+      note: row.getAttribute('data-note') || '', rowH: row.getBoundingClientRect().height, deckTop: d.top, typedBottom: row.getBoundingClientRect().bottom }; })()`;
+  const s0 = await evalJs(ws, ST);
+  check('seven marks: nothing marked and no note with nothing typed', s0.used === '' && s0.note === '', JSON.stringify(s0));
+  await evalJs(ws, `${SV_TILES}.find((x) => x.textContent.trim().toLowerCase() === '${outer[0]}').click(); true`);
+  await evalJs(ws, `${SV_TILES}.find((x) => x.textContent.trim().toLowerCase() === '${outer[0]}').click(); true`);
+  await sleep(150);
+  let st = await evalJs(ws, ST);
+  check('seven marks: a tapped letter is marked, used twice still counts once', st.used === outer[0] && st.note === '1 of 7 used', JSON.stringify(st));
+  check('seven marks: no tile fades, the gold tile stays gold', st.faded === 0 && st.gold === s0.gold, JSON.stringify(st));
+  check('seven marks: the typed row text is the typed word only', (await svTyped(ws)) === (outer[0] + outer[0]).toUpperCase(), await svTyped(ws));
+  check('seven marks: no jump while typing (row and deck stay put)', st.rowH === s0.rowH && st.deckTop === s0.deckTop && st.typedBottom <= st.deckTop + 0.5, JSON.stringify([s0, st]));
+  await evalJs(ws, KEY_DOWN(outer[1])); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: three letters without the gold one show a quiet reminder', /needs the gold letter/i.test(st.note) && (await svTyped(ws)) === (outer[0] + outer[0] + outer[1]).toUpperCase(), JSON.stringify(st));
+  await evalJs(ws, KEY_DOWN(b.center)); await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: with the gold letter the count comes back (3 of 7 used)', st.note === '3 of 7 used' && st.used === [outer[0], outer[1], b.center].sort().join(''), JSON.stringify(st));
+  for (let i = 0; i < 4; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(150);
+  st = await evalJs(ws, ST);
+  check('seven marks: cleared word, no marks and no note', st.used === '' && st.note === '', JSON.stringify(st));
+  await pageHealthy(ws, 'seven marks');
+}
+
 async function sevenApp(ws) {
   const today = await evalJs(ws, DAY_JS(0));
   const yesterday = await evalJs(ws, DAY_JS(-1));
@@ -1674,7 +1971,8 @@ async function sevenApp(ws) {
   check('seven mastermind panel: tag DONE, Mastermind, 3 stars', /DONE/.test(panel) && /Mastermind/.test(panel) && (await evalJs(ws, LM_STARS)) === 3, panel.slice(0, 160));
   check('seven mastermind: marked done and saved with done: true', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven') && (await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}'].done`)) === true);
   const listed = await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] .yk-sanswers .yk-sfound')].map((b) => b.textContent.trim().toLowerCase())`);
-  const wantMissed = b2.words.filter((w) => ![...seed, closer].includes(w));
+  // Rare words are a bonus, never shown as missed.
+  const wantMissed = b2.words.filter((w) => ![...seed, closer].includes(w) && !(b2.rare ?? []).includes(w));
   check('seven mastermind panel: missed-words reveal lists only the words not found', JSON.stringify([...listed].sort()) === JSON.stringify([...wantMissed].sort()) && listed.length > 0, `${listed.length} vs ${wantMissed.length}`);
   await pressEscape(ws);
   const extra = desc.find((w) => w !== closer && !seed.includes(w));
@@ -2470,6 +2768,12 @@ async function moneyAdsApp(ws) {
   check('ads second break shows: one ad shown', countOf(c2, 'show') === 1, callNames(c2));
   check('ads second break shows: the next game opens once the ad has closed', !!t2 && t2.path === t2.want && !!closed && closed.at <= t2.at, JSON.stringify({ t2, closed }));
   check('ads second break shows: then the toast "No ads with Yodoku Full" appears', await evalJs(ws, FULL_TOAST));
+  await sleep(500); // the toast has settled
+  const covered = await evalJs(ws, `(() => { const t = document.querySelector('[data-yk-toast] a'); if (!t) return ['no toast'];
+    const r = t.getBoundingClientRect(); const out = r.left < 0 || r.right > innerWidth || r.top < 0 ? ['off the screen'] : [];
+    for (const b of document.querySelectorAll('button, a')) { if (b === t) continue; const q = b.getBoundingClientRect(); if (q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top) out.push(b.textContent.trim() || b.getAttribute('aria-label')); }
+    return out; })()`);
+  check('ads toast: on the screen and over no other button', covered.length === 0, covered.join(','));
   check('ads second break shows: the next ad is loaded after it closed', !!closed && c2.filter((c) => c.name === 'prepare' && c.at >= closed.at).length === 1, callNames(c2));
   const log2 = await adLog(ws);
   check('ads second break shows: 2 breaks and 1 ad counted', !!log2 && log2.breaks === 2 && log2.shown === 1 && log2.lastShownAt > 0, JSON.stringify(log2));
@@ -2548,6 +2852,30 @@ async function moneyAdsApp(ws) {
     s8 > 0 && countOf(await adCalls(ws), 'show') === 1 && !!log8 && log8.breaks === 6 && !!t8 && t8.path === t8.want, JSON.stringify({ s8, calls: callNames(await adCalls(ws)), log8, t8 }));
 
   // The last 7 days are all won now: start over with empty storage for the rest.
+  await clearStorage(ws);
+  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+
+  // 9b. The panel's second button ("Practice another" here; "Try again", "Next
+  // level", "Play again" in other games) leaves the panel too: it is the break.
+  // Two quick taps: one break, one ad, and the new round starts once the ad has closed.
+  await evalJs(ws, `${AD_LOG_OPEN(today)} true`);
+  const s2nd = await finishOrderle(ws, 1);
+  const t2nd = await evalJs(ws, `(async () => {
+    const b = [...document.querySelectorAll('[data-yk-sheet="result"] button')].find((x) => x.textContent.trim() === 'Practice another');
+    if (!b) return null;
+    const t0 = performance.now();
+    b.click(); b.click();
+    while (document.querySelector('[data-yk-sheet="result"]') && performance.now() - t0 < 3000) await new Promise((r) => setTimeout(r, 10));
+    return { gone: !document.querySelector('[data-yk-sheet="result"]'), at: performance.now() };
+  })()`);
+  await sleep(300);
+  const c2nd = await adCalls(ws);
+  const closed2nd = c2nd.find((c) => c.name === 'closed');
+  const log2nd = await adLog(ws);
+  check('ads second button: "Practice another" on a game won on this visit is a break that shows the ad (two taps, one ad, one break)',
+    s2nd > 0 && countOf(c2nd, 'show') === 1 && !!log2nd && log2nd.breaks === 6 && log2nd.shown === 2, JSON.stringify({ s2nd, calls: callNames(c2nd), log2nd }));
+  check('ads second button: the practice round opens once the ad has closed',
+    !!t2nd && t2nd.gone && !!closed2nd && closed2nd.at <= t2nd.at, JSON.stringify({ t2nd, closed2nd }));
   await clearStorage(ws);
   await evalJs(ws, `${ALL_HELP_SEEN} true`);
 
@@ -2660,7 +2988,8 @@ async function moneyAdsWeb(ws) {
 // A fake store stands in for Google Play (the app takes it from
 // window.CapacitorCustomPlatform.plugins.YkStoreFake). sessionStorage picks its
 // answers: __storePrice ('none' = no price; default €2.99), __storeBuy (default
-// 'bought'), __storeOwned (what owned() answers; default 'notOwned'). It records
+// 'bought'), __storeOwned (what owned() answers; default 'notOwned'), __storeWait
+// (ms before owned() answers; 'never' = no answer at all). It records
 // every call in window.__store, and a buy takes 400 ms so a second tap can be tried.
 const STORE_FAKE = `(() => {
   const calls = (window.__store = []);
@@ -2668,7 +2997,13 @@ const STORE_FAKE = `(() => {
   window.CapacitorCustomPlatform.plugins.YkStoreFake = {
     init: async () => { calls.push('init'); return true; },
     price: () => (mode('__storePrice', '€2.99') === 'none' ? null : mode('__storePrice', '€2.99')),
-    owned: async () => { calls.push('owned'); return mode('__storeOwned', 'notOwned'); },
+    owned: async () => {
+      calls.push('owned');
+      const wait = mode('__storeWait', '0');
+      if (wait === 'never') return new Promise(() => {});
+      if (wait !== '0') await new Promise((r) => setTimeout(r, Number(wait)));
+      return mode('__storeOwned', 'notOwned');
+    },
     buy: () => { calls.push('buy'); return new Promise((r) => setTimeout(() => r(mode('__storeBuy', 'bought')), 400)); },
   };
 })();`;
@@ -2677,6 +3012,27 @@ const storeCalls = async (ws) => JSON.parse((await evalJs(ws, 'JSON.stringify(wi
 const LOCK_CARD = `(() => { const s = document.querySelector('section[aria-label="Locked puzzle"]'); return s ? s.innerText : null; })()`;
 const CLICK_TEXT = (sel, re) => `(() => { const b = [...document.querySelectorAll('${sel}')].find((x) => ${re}.test(x.textContent.trim())); if (!b || b.disabled) return false; b.click(); return true; })()`;
 const FULL_TEXT = `(() => document.body.innerText)()`;
+
+/** A new phone (nothing remembered): the ads wait for Google Play's answer, but never for long. */
+async function moneyNewPhone(ws) {
+  const fakes = [];
+  for (const source of [ADS_FAKE(false), STORE_FAKE]) fakes.push(await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source }));
+  await setViewport(ws, PHONE);
+  await clearStorage(ws);
+  await evalJs(ws, STORE_SET({ Owned: 'owned', Wait: '900' }));
+  await nav(ws, '/');
+  await sleep(2500);
+  check('new phone: Google Play says this player owns Full', (await evalJs(ws, `localStorage.getItem('yodoku_full')`)) === '1');
+  check('new phone: a buyer gets no ad question and no ad is loaded', callNames(await adCalls(ws)) === '', callNames(await adCalls(ws)));
+
+  await evalJs(ws, `localStorage.clear(); true`);
+  await evalJs(ws, STORE_SET({ Owned: 'notOwned', Wait: 'never' }));
+  await nav(ws, '/');
+  await sleep(5000);
+  check('new phone: without an answer from Google Play the ads still start within 5 seconds', callNames(await adCalls(ws)) === 'consent,init,prepare', callNames(await adCalls(ws)));
+  await evalJs(ws, `sessionStorage.clear(); localStorage.clear(); true`);
+  for (const f of fakes) await send(ws, 'Page.removeScriptToEvaluateOnNewDocument', { identifier: f.identifier });
+}
 
 async function moneyFullApp(ws) {
   const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });
@@ -2986,18 +3342,24 @@ async function main() {
     console.log('── app pass');
     if (!ONLY || ONLY === 'orderle') await orderleApp(ws);
     if (!ONLY || ONLY === 'fermi') await fermiApp(ws);
+    if (!ONLY || ONLY === 'fermi' || ONLY === 'fermirange') await fermiRange(ws);
     if (!ONLY || ONLY === 'quiz') await quizApp(ws);
     if (!ONLY || ONLY === 'quiz') await quizStates(ws);
+    if (!ONLY || ONLY === 'quiz' || ONLY === 'quizkeys') await quizKeys(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixApp(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixHard(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixRestart(ws);
     if (!ONLY || ONLY === 'lettermix') await lettermixShare(ws);
+    if (!ONLY || ONLY === 'lettermix' || ONLY === 'lmnarrow') await lettermixNarrow(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneApp(ws);
     if (!ONLY || ONLY === 'changebyone') await changebyoneShare(ws);
+    if (!ONLY || ONLY === 'changebyone' || ONLY === 'cboslots') await changebyoneSlots(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolShare(ws);
+    if (!ONLY || ONLY === 'wordpool' || ONLY === 'wplens') await wordpoolLens(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
     if (!ONLY || ONLY === 'seven') await sevenAutoDone(ws);
+    if (!ONLY || ONLY === 'seven' || ONLY === 'sevenmarks') await sevenMarks(ws);
     if (!ONLY || ONLY === 'sticky') await stickyStatus(ws);
     if (!ONLY || ONLY === 'tabs') await tabsApp(ws);
     if (!ONLY || ONLY === 'tabs') await tabsBack(ws);
@@ -3006,6 +3368,7 @@ async function main() {
     if (!ONLY || ONLY === 'tabs') await playLogMidnight(ws);
     if (ONLY === 'supply') await tabsSupply(ws, true);
     if (!ONLY || ONLY === 'money') await moneyAdsApp(ws);
+    if (!ONLY || ONLY === 'money') await moneyNewPhone(ws);
     if (!ONLY || ONLY === 'money') await moneyFullApp(ws);
     if (!ONLY || ONLY === 'money') await moneyFullCalendars(ws);
     if (!ONLY || ONLY === 'money') await moneyPastLocks(ws);

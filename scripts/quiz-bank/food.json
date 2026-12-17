@@ -1362,5 +1362,798 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-110",
+    "question": "Which vegetable are French fries made from?",
+    "options": [
+      "Potatoes",
+      "Carrots",
+      "Onions",
+      "Turnips"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-111",
+    "question": "Popcorn is made from which grain?",
+    "options": [
+      "Rice",
+      "Corn",
+      "Wheat",
+      "Barley"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-112",
+    "question": "What colour is the inside of a ripe green kiwi fruit?",
+    "options": [
+      "Orange",
+      "Purple",
+      "Green",
+      "White"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-113",
+    "question": "Which fruit has a crown of spiky leaves on top?",
+    "options": [
+      "Mango",
+      "Papaya",
+      "Melon",
+      "Pineapple"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-114",
+    "question": "Which vegetable can make your eyes water when you cut it?",
+    "options": [
+      "Onion",
+      "Carrot",
+      "Potato",
+      "Cucumber"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-115",
+    "question": "Prunes are dried versions of which fruit?",
+    "options": [
+      "Grapes",
+      "Plums",
+      "Apricots",
+      "Figs"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-116",
+    "question": "The baguette, a long thin loaf of bread, is a symbol of which country?",
+    "options": [
+      "Italy",
+      "Germany",
+      "France",
+      "Spain"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-117",
+    "question": "What do we call a meal eaten outdoors, often on a blanket?",
+    "options": [
+      "A banquet",
+      "A buffet",
+      "A brunch",
+      "A picnic"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-118",
+    "question": "Butter is made by churning what?",
+    "options": [
+      "Cream",
+      "Water",
+      "Oil",
+      "Cheese"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-119",
+    "question": "Which large brown nut has a hairy shell and liquid inside?",
+    "options": [
+      "Walnut",
+      "Coconut",
+      "Chestnut",
+      "Almond"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-120",
+    "question": "Ramen is a noodle soup closely linked with which country?",
+    "options": [
+      "Mexico",
+      "India",
+      "Japan",
+      "Italy"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-121",
+    "question": "Tapas, small plates of food, come from which country?",
+    "options": [
+      "Greece",
+      "Turkey",
+      "Brazil",
+      "Spain"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-123",
+    "question": "What colour is wasabi, often served with sushi?",
+    "options": [
+      "Red",
+      "Green",
+      "Yellow",
+      "White"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-124",
+    "question": "Champagne, a sparkling wine, comes from which country?",
+    "options": [
+      "Italy",
+      "Spain",
+      "France",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-125",
+    "question": "Pickles, or gherkins, are usually made from which vegetable?",
+    "options": [
+      "Carrots",
+      "Peppers",
+      "Courgettes",
+      "Cucumbers"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-126",
+    "question": "'Granny Smith' and 'Gala' are types of which fruit?",
+    "options": [
+      "Apple",
+      "Pear",
+      "Plum",
+      "Grape"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-127",
+    "question": "Porridge is usually made from which grain?",
+    "options": [
+      "Rice",
+      "Oats",
+      "Corn",
+      "Barley"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-128",
+    "question": "Marmalade is a jam usually made from which fruit?",
+    "options": [
+      "Strawberries",
+      "Apples",
+      "Oranges",
+      "Grapes"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-129",
+    "question": "What does a vegan not eat?",
+    "options": [
+      "Any vegetables",
+      "Any bread",
+      "Any fruit",
+      "Any food from animals"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-130",
+    "question": "A cappuccino is espresso topped with what?",
+    "options": [
+      "Steamed milk and foam",
+      "Whipped cream",
+      "Hot water",
+      "Chocolate sauce"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-131",
+    "question": "Basmati is a type of what?",
+    "options": [
+      "Bread",
+      "Rice",
+      "Cheese",
+      "Tea"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-132",
+    "question": "Which green vegetable looks like a small tree?",
+    "options": [
+      "Spinach",
+      "Lettuce",
+      "Broccoli",
+      "Cabbage"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-133",
+    "question": "Gelato is a type of ice cream from which country?",
+    "options": [
+      "France",
+      "Greece",
+      "Spain",
+      "Italy"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-134",
+    "question": "Which nut looks like a tiny brain?",
+    "options": [
+      "Walnut",
+      "Peanut",
+      "Cashew",
+      "Pistachio"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-135",
+    "question": "Which orange vegetable is carved into lanterns at Halloween?",
+    "options": [
+      "Carrot",
+      "Pumpkin",
+      "Sweet potato",
+      "Orange pepper"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-136",
+    "question": "What do we call meat that comes from a pig?",
+    "options": [
+      "Beef",
+      "Mutton",
+      "Pork",
+      "Veal"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-137",
+    "question": "Which Mexican dish is a tortilla folded around melted cheese?",
+    "options": [
+      "Burrito",
+      "Nachos",
+      "Guacamole",
+      "Quesadilla"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-138",
+    "question": "What do we call the yellow part of an egg?",
+    "options": [
+      "The yolk",
+      "The white",
+      "The shell",
+      "The skin"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-139",
+    "question": "Which leafy vegetable is the main ingredient of a Caesar salad?",
+    "options": [
+      "Spinach",
+      "Lettuce",
+      "Cabbage",
+      "Kale"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "food",
+    "id": "food-140",
+    "question": "Jollof rice is a famous dish from which part of the world?",
+    "options": [
+      "South America",
+      "East Asia",
+      "West Africa",
+      "Northern Europe"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-141",
+    "question": "Haggis is a traditional dish of which country?",
+    "options": [
+      "Ireland",
+      "Wales",
+      "Norway",
+      "Scotland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-142",
+    "question": "Cheese fondue is a famous dish from which country?",
+    "options": [
+      "Switzerland",
+      "Belgium",
+      "Austria",
+      "Denmark"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-143",
+    "question": "Tequila is made from which plant?",
+    "options": [
+      "Sugarcane",
+      "Agave",
+      "Cactus",
+      "Potato"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-144",
+    "question": "Rum is made from which plant?",
+    "options": [
+      "Rice",
+      "Barley",
+      "Sugarcane",
+      "Grapes"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-145",
+    "question": "Port, a sweet wine, comes from which country?",
+    "options": [
+      "Spain",
+      "Italy",
+      "France",
+      "Portugal"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-146",
+    "question": "Which spice comes from the bark of a tree?",
+    "options": [
+      "Cinnamon",
+      "Pepper",
+      "Nutmeg",
+      "Ginger"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-147",
+    "question": "What is a sommelier an expert in?",
+    "options": [
+      "Cheese",
+      "Wine",
+      "Bread",
+      "Coffee"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-148",
+    "question": "Where do peanuts grow?",
+    "options": [
+      "On trees",
+      "On bushes",
+      "Under the ground",
+      "Under water"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-149",
+    "question": "Bubble tea, with chewy tapioca balls, comes from which place?",
+    "options": [
+      "Thailand",
+      "Japan",
+      "South Korea",
+      "Taiwan"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-150",
+    "question": "Gouda cheese comes from which country?",
+    "options": [
+      "The Netherlands",
+      "Switzerland",
+      "France",
+      "Denmark"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-151",
+    "question": "Nori, used to wrap sushi, is a type of what?",
+    "options": [
+      "Rice paper",
+      "Seaweed",
+      "Leaf",
+      "Fish skin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-152",
+    "question": "True caviar is the eggs of which fish?",
+    "options": [
+      "Salmon",
+      "Cod",
+      "Sturgeon",
+      "Tuna"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-153",
+    "question": "Polenta is made from which ingredient?",
+    "options": [
+      "Rice",
+      "Potato",
+      "Semolina",
+      "Cornmeal"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "food",
+    "id": "food-154",
+    "question": "Which spiky fruit, famous for its strong smell, is called the 'king of fruits' in South-East Asia?",
+    "options": [
+      "Durian",
+      "Jackfruit",
+      "Rambutan",
+      "Mangosteen"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-155",
+    "question": "Smørrebrød, an open sandwich on rye bread, comes from which country?",
+    "options": [
+      "Germany",
+      "Denmark",
+      "Poland",
+      "Russia"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-156",
+    "question": "Injera, the spongy flatbread of Ethiopia, is made from which grain?",
+    "options": [
+      "Wheat",
+      "Corn",
+      "Teff",
+      "Rice"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-157",
+    "question": "Which spice is made from dried flower buds?",
+    "options": [
+      "Cinnamon",
+      "Nutmeg",
+      "Cumin",
+      "Cloves"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-158",
+    "question": "Dulce de leche, popular in Latin America, is made by slowly heating what?",
+    "options": [
+      "Milk and sugar",
+      "Cream and eggs",
+      "Honey and butter",
+      "Coconut and rice"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-159",
+    "question": "Quinoa was first grown as food in which mountain range?",
+    "options": [
+      "The Himalayas",
+      "The Andes",
+      "The Alps",
+      "The Atlas Mountains"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-160",
+    "question": "A cashew nut grows attached to the bottom of what?",
+    "options": [
+      "An underground root",
+      "A pine cone",
+      "A cashew apple",
+      "A long bean pod"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-161",
+    "question": "What is the largest fruit that grows on trees?",
+    "options": [
+      "Watermelon",
+      "Coconut",
+      "Pumpkin",
+      "Jackfruit"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-162",
+    "question": "Kombucha is a fizzy drink made by fermenting what?",
+    "options": [
+      "Sweet tea",
+      "Apple juice",
+      "Milk",
+      "Coconut water"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-163",
+    "question": "Roquefort cheese is made from the milk of which animal?",
+    "options": [
+      "Goat",
+      "Sheep",
+      "Cow",
+      "Buffalo"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-164",
+    "question": "Arepas, round corn cakes, are a classic food of Venezuela and which other country?",
+    "options": [
+      "Chile",
+      "Argentina",
+      "Colombia",
+      "Cuba"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-165",
+    "question": "Bobotie, a baked dish of spiced minced meat with an egg topping, comes from which country?",
+    "options": [
+      "India",
+      "Indonesia",
+      "Jamaica",
+      "South Africa"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-166",
+    "question": "What is ghee, widely used in Indian cooking?",
+    "options": [
+      "Clarified butter",
+      "Chickpea flour",
+      "Fresh cheese",
+      "Coconut oil"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-167",
+    "question": "Tapioca comes from which plant?",
+    "options": [
+      "Potato",
+      "Cassava",
+      "Rice",
+      "Wheat"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-168",
+    "question": "Basil pesto first came from which Italian city?",
+    "options": [
+      "Naples",
+      "Venice",
+      "Genoa",
+      "Bologna"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-169",
+    "question": "The French liqueur crème de cassis is made from which fruit?",
+    "options": [
+      "Cherries",
+      "Raspberries",
+      "Plums",
+      "Blackcurrants"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-170",
+    "question": "Which soft Italian cheese is used in tiramisu?",
+    "options": [
+      "Mascarpone",
+      "Ricotta",
+      "Mozzarella",
+      "Gorgonzola"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "food",
+    "id": "food-171",
+    "question": "Mirin, used in Japanese cooking, is a sweet kind of what?",
+    "options": [
+      "Soy sauce",
+      "Rice wine",
+      "Vinegar",
+      "Fish sauce"
+    ],
+    "answer": 1,
+    "difficulty": 3
   }
 ]

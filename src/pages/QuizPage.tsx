@@ -29,7 +29,13 @@ import { markDone } from '../utils/doneLog';
 import { starsQuiz } from '../utils/stars';
 import { isNativeApp } from '../utils/platform';
 import { formatShareDate } from '../utils/shareText';
+import { hasOverlay } from '../utils/overlayStack';
 import './QuizPage.css';
+
+/** Enter and Space belong to a focused button, link or the like. */
+const yieldsToControl = (e: KeyboardEvent) =>
+  (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element
+  && !!e.target.closest('button, a, input, textarea, select, summary, [role="button"]');
 
 const HELP_STEPS: [ReactNode, ReactNode, ReactNode] = [
   'Read the question. Some come with a hint.',
@@ -163,6 +169,29 @@ function QuizGame() {
     setQIndex(0);
     setOver(false);
   };
+
+  // Physical keys: A-D or 1-4 pick an answer, Enter goes on to the next question or the
+  // result. Nothing while a sheet or panel is open, with Ctrl/Meta/Alt held, or for a
+  // held-down key (it must not skip a question); Enter on a focused control is that control's.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!quiz || over || e.repeat || hasOverlay() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (yieldsToControl(e)) return;
+      const answeredNow = answers[qIndex] !== null && answers[qIndex] !== undefined;
+      if (e.key === 'Enter') {
+        if (!answeredNow) return;
+        e.preventDefault();
+        if (qIndex + 1 >= quiz.length) finish(answers);
+        else handleNext();
+        return;
+      }
+      const k = e.key.toLowerCase();
+      const idx = 'abcd'.indexOf(k) >= 0 && k.length === 1 ? 'abcd'.indexOf(k) : '1234'.indexOf(e.key);
+      if (idx >= 0 && e.key.length === 1 && idx < quiz[qIndex].options.length) handlePick(idx);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   // ── Loading / error states ────────────────────────────────────────────────
   if (loadError) {

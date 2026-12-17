@@ -1364,5 +1364,824 @@
     ],
     "answer": 0,
     "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-110",
+    "question": "Which giant ape climbs the Empire State Building in a famous 1933 film?",
+    "options": [
+      "Mighty Joe",
+      "King Kong",
+      "Godzilla",
+      "Bigfoot"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-111",
+    "question": "In the Harry Potter films, which sport do players play on flying broomsticks?",
+    "options": [
+      "Croquet",
+      "Polo",
+      "Quidditch",
+      "Hockey"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-112",
+    "question": "In Disney's 'The Lion King', who is Simba's father?",
+    "options": [
+      "Scar",
+      "Rafiki",
+      "Pumbaa",
+      "Mufasa"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-113",
+    "question": "In 'The Wizard of Oz', what is the name of Dorothy's dog?",
+    "options": [
+      "Toto",
+      "Rex",
+      "Buddy",
+      "Max"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-114",
+    "question": "Which superhero is secretly Peter Parker?",
+    "options": [
+      "Batman",
+      "Spider-Man",
+      "Iron Man",
+      "The Flash"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-115",
+    "question": "Which superhero is the Amazon princess Diana?",
+    "options": [
+      "Supergirl",
+      "Black Widow",
+      "Wonder Woman",
+      "Storm"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-116",
+    "question": "Scientist Bruce Banner turns into which green superhero?",
+    "options": [
+      "Thor",
+      "Green Lantern",
+      "Iron Man",
+      "The Hulk"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-117",
+    "question": "Which superhero was born on the planet Krypton?",
+    "options": [
+      "Superman",
+      "Batman",
+      "Captain America",
+      "Aquaman"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-118",
+    "question": "In 'The Jungle Book', what kind of animal is Baloo?",
+    "options": [
+      "A tiger",
+      "A bear",
+      "A panther",
+      "A monkey"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-119",
+    "question": "In Disney's 'Aladdin', who grants three wishes?",
+    "options": [
+      "Jafar",
+      "Abu",
+      "The Genie",
+      "The Sultan"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-120",
+    "question": "What kind of animal is Dumbo?",
+    "options": [
+      "A mouse",
+      "A horse",
+      "A donkey",
+      "An elephant"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-121",
+    "question": "What kind of animal is Bambi?",
+    "options": [
+      "A deer",
+      "A rabbit",
+      "A fox",
+      "A horse"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-122",
+    "question": "Which character in 'The Simpsons' is famous for saying 'D'oh!'?",
+    "options": [
+      "Bart",
+      "Homer",
+      "Marge",
+      "Lisa"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-123",
+    "question": "In 'Star Wars', what is the glowing sword of a Jedi called?",
+    "options": [
+      "A laser blade",
+      "A plasma sword",
+      "A lightsaber",
+      "A star blade"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-124",
+    "question": "What is Indiana Jones's job in the films?",
+    "options": [
+      "Pilot",
+      "Detective",
+      "Doctor",
+      "Archaeologist"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-125",
+    "question": "Which fictional spy has the code number 007?",
+    "options": [
+      "James Bond",
+      "Jason Bourne",
+      "Ethan Hunt",
+      "Jack Ryan"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-126",
+    "question": "In 'Peter Pan', which pirate captain is afraid of a ticking crocodile?",
+    "options": [
+      "Long John Silver",
+      "Captain Hook",
+      "Blackbeard",
+      "Captain Flint"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-127",
+    "question": "In Disney's 'Frozen', what is the name of Elsa's sister?",
+    "options": [
+      "Ariel",
+      "Belle",
+      "Anna",
+      "Aurora"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-128",
+    "question": "In the 'Ice Age' films, what kind of animal is Manny?",
+    "options": [
+      "A rhino",
+      "A bear",
+      "A sloth",
+      "A mammoth"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-129",
+    "question": "Which Pixar film follows a small robot cleaning up an empty Earth?",
+    "options": [
+      "WALL-E",
+      "Robots",
+      "Big Hero 6",
+      "Toy Story"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-130",
+    "question": "In which country is the Cannes Film Festival held?",
+    "options": [
+      "Italy",
+      "France",
+      "Spain",
+      "Monaco"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-131",
+    "question": "What is the golden statuette given at the Academy Awards usually called?",
+    "options": [
+      "A Grammy",
+      "An Emmy",
+      "An Oscar",
+      "A Tony"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-132",
+    "question": "Which Disney princess has very long magic hair and lives in a tower?",
+    "options": [
+      "Cinderella",
+      "Jasmine",
+      "Mulan",
+      "Rapunzel"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-133",
+    "question": "In the Pixar film 'Up', what lifts the old man's house into the sky?",
+    "options": [
+      "Balloons",
+      "A rocket",
+      "A tornado",
+      "A plane"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-134",
+    "question": "In 'Cinderella', what does the fairy godmother turn into a coach?",
+    "options": [
+      "An apple",
+      "A pumpkin",
+      "A melon",
+      "A shoe"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-135",
+    "question": "The monster Godzilla first appeared in a film from which country?",
+    "options": [
+      "USA",
+      "China",
+      "Japan",
+      "South Korea"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-136",
+    "question": "Which comic actor plays the nearly silent character Mr. Bean?",
+    "options": [
+      "Hugh Grant",
+      "Jim Carrey",
+      "Sacha Baron Cohen",
+      "Rowan Atkinson"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-137",
+    "question": "Which silent-film star played a character called 'The Tramp'?",
+    "options": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-138",
+    "question": "In the cartoon 'Tom and Jerry', what kind of animal is Tom?",
+    "options": [
+      "A dog",
+      "A cat",
+      "A mouse",
+      "A fox"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-139",
+    "question": "Which cartoon rabbit often asks 'What's up, Doc?'",
+    "options": [
+      "Peter Rabbit",
+      "Roger Rabbit",
+      "Bugs Bunny",
+      "Thumper"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-140",
+    "question": "In 'Star Wars', which small green Jedi Master trains Luke Skywalker?",
+    "options": [
+      "Obi-Wan",
+      "Chewbacca",
+      "Jabba",
+      "Yoda"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-141",
+    "question": "Which city does Batman protect?",
+    "options": [
+      "Gotham City",
+      "Metropolis",
+      "Star City",
+      "Central City"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "movies",
+    "id": "mov-142",
+    "question": "What is the name of the hidden African kingdom in 'Black Panther'?",
+    "options": [
+      "Zamunda",
+      "Genovia",
+      "Latveria",
+      "Wakanda"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-143",
+    "question": "In which town do the Simpsons live?",
+    "options": [
+      "Springfield",
+      "Shelbyville",
+      "Riverdale",
+      "Quahog"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-144",
+    "question": "Bollywood is the Hindi-language film industry based in which city?",
+    "options": [
+      "Delhi",
+      "Mumbai",
+      "Kolkata",
+      "Chennai"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-145",
+    "question": "Nollywood is the film industry of which country?",
+    "options": [
+      "Ghana",
+      "Kenya",
+      "Nigeria",
+      "South Africa"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-146",
+    "question": "In the TV series 'Friends', what is the name of the friends' favourite coffee shop?",
+    "options": [
+      "Java Joe's",
+      "The Coffee Bean",
+      "Moondance",
+      "Central Perk"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-147",
+    "question": "In Pixar's 'Inside Out', which emotion is blue?",
+    "options": [
+      "Sadness",
+      "Fear",
+      "Disgust",
+      "Anger"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-148",
+    "question": "Which Pixar film follows a Mexican boy into the Land of the Dead?",
+    "options": [
+      "Luca",
+      "Coco",
+      "Onward",
+      "Soul"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-149",
+    "question": "In the Harry Potter films, what kind of animal is Hedwig?",
+    "options": [
+      "A black cat",
+      "A toad",
+      "A snowy owl",
+      "A rat"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-150",
+    "question": "'The Sound of Music' is set in which country?",
+    "options": [
+      "Germany",
+      "Switzerland",
+      "Italy",
+      "Austria"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-151",
+    "question": "In 'Back to the Future', which car is turned into a time machine?",
+    "options": [
+      "A DeLorean",
+      "A Ford Mustang",
+      "A Volkswagen Beetle",
+      "A Cadillac"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-152",
+    "question": "In 'Star Trek', Spock is half human and half what?",
+    "options": [
+      "Klingon",
+      "Vulcan",
+      "Romulan",
+      "Borg"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-153",
+    "question": "In 'Doctor Who', what is the Doctor's time machine called?",
+    "options": [
+      "The DeLorean",
+      "The Enterprise",
+      "The TARDIS",
+      "The Falcon"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-154",
+    "question": "Which was the first James Bond film, released in 1962?",
+    "options": [
+      "Goldfinger",
+      "From Russia with Love",
+      "Thunderball",
+      "Dr. No"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "movies",
+    "id": "mov-155",
+    "question": "Which was the first non-English-language film to win the Oscar for Best Picture?",
+    "options": [
+      "Roma",
+      "Amélie",
+      "Parasite",
+      "Life Is Beautiful"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-156",
+    "question": "What is the top prize of the Cannes Film Festival called?",
+    "options": [
+      "Golden Lion",
+      "Golden Bear",
+      "Golden Shell",
+      "Palme d'Or"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-157",
+    "question": "Which award is the main prize at the Berlinale, Berlin's film festival?",
+    "options": [
+      "Golden Bear",
+      "Golden Lion",
+      "Palme d'Or",
+      "Golden Eagle"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-158",
+    "question": "Who directed the Japanese animated films 'My Neighbor Totoro' and 'Spirited Away'?",
+    "options": [
+      "Akira Kurosawa",
+      "Hayao Miyazaki",
+      "Makoto Shinkai",
+      "Isao Takahata"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-159",
+    "question": "Which actress played Mary Poppins in the 1964 film?",
+    "options": [
+      "Audrey Hepburn",
+      "Judy Garland",
+      "Julie Andrews",
+      "Doris Day"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-160",
+    "question": "Which 2001 Indian film, about villagers playing cricket against British officers, was nominated for an Oscar?",
+    "options": [
+      "Sholay",
+      "Dangal",
+      "Devdas",
+      "Lagaan"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-161",
+    "question": "The song 'Naatu Naatu', which won an Oscar in 2023, comes from which Indian film?",
+    "options": [
+      "RRR",
+      "Lagaan",
+      "Pathaan",
+      "Baahubali"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-162",
+    "question": "Which 1927 film was the first feature-length film with synchronised speech?",
+    "options": [
+      "Metropolis",
+      "The Jazz Singer",
+      "Wings",
+      "Sunrise"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-163",
+    "question": "Which 1927 German silent film by Fritz Lang features a famous robot?",
+    "options": [
+      "Nosferatu",
+      "The Golem",
+      "Metropolis",
+      "Faust"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-164",
+    "question": "The 1922 silent film 'Nosferatu' is an unofficial version of which story?",
+    "options": [
+      "Frankenstein",
+      "Faust",
+      "The Wolf Man",
+      "Dracula"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-165",
+    "question": "Which 1937 film was Disney's first full-length animated feature?",
+    "options": [
+      "Snow White",
+      "Pinocchio",
+      "Fantasia",
+      "Bambi"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-166",
+    "question": "Which Italian director made 'La Dolce Vita' (1960)?",
+    "options": [
+      "Sergio Leone",
+      "Federico Fellini",
+      "Roberto Rossellini",
+      "Luchino Visconti"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-167",
+    "question": "Which Swedish director made 'The Seventh Seal' (1957)?",
+    "options": [
+      "Lars von Trier",
+      "Carl Dreyer",
+      "Ingmar Bergman",
+      "Bille August"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-168",
+    "question": "Which Indian director made the 'Apu Trilogy'?",
+    "options": [
+      "Raj Kapoor",
+      "Guru Dutt",
+      "Mani Ratnam",
+      "Satyajit Ray"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-169",
+    "question": "Which Mexican director made 'Pan's Labyrinth' (2006)?",
+    "options": [
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Alejandro G. Iñárritu",
+      "Luis Buñuel"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-170",
+    "question": "The Brazilian film 'City of God' (2002) is set in which city?",
+    "options": [
+      "São Paulo",
+      "Rio de Janeiro",
+      "Salvador",
+      "Brasília"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-171",
+    "question": "In the X-Men films, which metal covers Wolverine's skeleton?",
+    "options": [
+      "Vibranium",
+      "Titanium",
+      "Adamantium",
+      "Uru"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "movies",
+    "id": "mov-172",
+    "question": "Which Spanish director made 'All About My Mother' (1999)?",
+    "options": [
+      "Luis Buñuel",
+      "Carlos Saura",
+      "Alejandro Amenábar",
+      "Pedro Almodóvar"
+    ],
+    "answer": 3,
+    "difficulty": 3
   }
 ]

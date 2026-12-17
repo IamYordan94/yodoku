@@ -1365,5 +1365,798 @@
     ],
     "answer": 2,
     "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-110",
+    "question": "What is the capital of China?",
+    "options": [
+      "Shanghai",
+      "Beijing",
+      "Hong Kong",
+      "Guangzhou"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-111",
+    "question": "What is the capital of Belgium?",
+    "options": [
+      "Antwerp",
+      "Bruges",
+      "Brussels",
+      "Ghent"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-112",
+    "question": "What is the capital of Thailand?",
+    "options": [
+      "Phuket",
+      "Chiang Mai",
+      "Pattaya",
+      "Bangkok"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-113",
+    "question": "What is the capital of Denmark?",
+    "options": [
+      "Copenhagen",
+      "Aarhus",
+      "Odense",
+      "Aalborg"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-114",
+    "question": "What is the capital of Scotland?",
+    "options": [
+      "Glasgow",
+      "Edinburgh",
+      "Aberdeen",
+      "Dundee"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-115",
+    "question": "The Leaning Tower of Pisa is in which country?",
+    "options": [
+      "Spain",
+      "Greece",
+      "Italy",
+      "France"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-116",
+    "question": "The clock tower known as Big Ben is in which city?",
+    "options": [
+      "Paris",
+      "Dublin",
+      "Edinburgh",
+      "London"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-117",
+    "question": "The Statue of Liberty stands in which city?",
+    "options": [
+      "New York",
+      "Washington",
+      "Boston",
+      "Chicago"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-118",
+    "question": "In which country is the Taj Mahal?",
+    "options": [
+      "Pakistan",
+      "India",
+      "Iran",
+      "Bangladesh"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-119",
+    "question": "In which country is the ancient city of Machu Picchu?",
+    "options": [
+      "Mexico",
+      "Chile",
+      "Peru",
+      "Bolivia"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-120",
+    "question": "In which country is the Sydney Opera House?",
+    "options": [
+      "New Zealand",
+      "South Africa",
+      "Canada",
+      "Australia"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-121",
+    "question": "The giant Christ the Redeemer statue looks over which city?",
+    "options": [
+      "Rio de Janeiro",
+      "Buenos Aires",
+      "Lisbon",
+      "Mexico City"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-122",
+    "question": "The Acropolis, with the Parthenon temple, is in which city?",
+    "options": [
+      "Rome",
+      "Athens",
+      "Istanbul",
+      "Cairo"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-123",
+    "question": "On which continent is India?",
+    "options": [
+      "Africa",
+      "Europe",
+      "Asia",
+      "Oceania"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-124",
+    "question": "Which currency is used in the United States?",
+    "options": [
+      "The euro",
+      "The pound",
+      "The peso",
+      "The dollar"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-125",
+    "question": "Mount Everest is part of which mountain range?",
+    "options": [
+      "The Himalayas",
+      "The Alps",
+      "The Andes",
+      "The Rockies"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-126",
+    "question": "Which mountain range covers much of Switzerland?",
+    "options": [
+      "The Andes",
+      "The Alps",
+      "The Pyrenees",
+      "The Urals"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-127",
+    "question": "Which country lies directly north of the United States?",
+    "options": [
+      "Mexico",
+      "Russia",
+      "Canada",
+      "Greenland"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-128",
+    "question": "Which country shares the southern border of the United States?",
+    "options": [
+      "Canada",
+      "Cuba",
+      "Brazil",
+      "Mexico"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-129",
+    "question": "Which country lies between France and Portugal?",
+    "options": [
+      "Spain",
+      "Italy",
+      "Belgium",
+      "Andorra"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-130",
+    "question": "Which island country lies south-east of Australia?",
+    "options": [
+      "Fiji",
+      "New Zealand",
+      "Japan",
+      "Madagascar"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-131",
+    "question": "In which ocean are the islands of Hawaii?",
+    "options": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-132",
+    "question": "Which canal joins the Atlantic and Pacific Oceans through Central America?",
+    "options": [
+      "Suez Canal",
+      "Kiel Canal",
+      "Erie Canal",
+      "Panama Canal"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-133",
+    "question": "England, Scotland, Wales and Northern Ireland together form which country?",
+    "options": [
+      "The United Kingdom",
+      "Great Britain",
+      "The British Isles",
+      "Ireland"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-134",
+    "question": "In which country is the old temple city of Kyoto?",
+    "options": [
+      "China",
+      "Japan",
+      "South Korea",
+      "Vietnam"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-135",
+    "question": "Which country is famous for its many deep fjords?",
+    "options": [
+      "Spain",
+      "Egypt",
+      "Norway",
+      "Hungary"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-136",
+    "question": "Which Italian city is famous for its canals and gondolas?",
+    "options": [
+      "Milan",
+      "Naples",
+      "Turin",
+      "Venice"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-137",
+    "question": "Australia lies in which half of the world?",
+    "options": [
+      "The Southern Hemisphere",
+      "The Northern Hemisphere",
+      "On the equator",
+      "Both halves equally"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-138",
+    "question": "Niagara Falls lies on the border between the United States and which country?",
+    "options": [
+      "Mexico",
+      "Canada",
+      "Cuba",
+      "Greenland"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-139",
+    "question": "The Ganges River flows mainly through which country?",
+    "options": [
+      "China",
+      "Egypt",
+      "India",
+      "Brazil"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "geography",
+    "id": "geo-140",
+    "question": "What is the capital of the Netherlands?",
+    "options": [
+      "Amsterdam",
+      "Rotterdam",
+      "Utrecht",
+      "Eindhoven"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-141",
+    "question": "What is the capital of Peru?",
+    "options": [
+      "Cusco",
+      "Lima",
+      "Quito",
+      "Bogotá"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-142",
+    "question": "What is the capital of Pakistan?",
+    "options": [
+      "Karachi",
+      "Lahore",
+      "Islamabad",
+      "Peshawar"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-143",
+    "question": "What is the currency of India?",
+    "options": [
+      "The rand",
+      "The ringgit",
+      "The baht",
+      "The rupee"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-144",
+    "question": "What is the currency of South Korea?",
+    "options": [
+      "The won",
+      "The yen",
+      "The yuan",
+      "The baht"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-145",
+    "question": "The Prime Meridian, the line of 0° longitude, passes through which part of London?",
+    "options": [
+      "Westminster",
+      "Greenwich",
+      "Camden",
+      "Chelsea"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-146",
+    "question": "The island of Bali belongs to which country?",
+    "options": [
+      "Thailand",
+      "Malaysia",
+      "Indonesia",
+      "The Philippines"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-147",
+    "question": "In which country is Mount Kilimanjaro?",
+    "options": [
+      "Kenya",
+      "Uganda",
+      "Ethiopia",
+      "Tanzania"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-148",
+    "question": "Which canal connects the Mediterranean Sea and the Red Sea?",
+    "options": [
+      "Suez Canal",
+      "Panama Canal",
+      "Corinth Canal",
+      "Kiel Canal"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-149",
+    "question": "The tiny country of Monaco has a land border with only one country. Which one?",
+    "options": [
+      "Italy",
+      "France",
+      "Spain",
+      "Switzerland"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-150",
+    "question": "Table Mountain overlooks which city?",
+    "options": [
+      "Nairobi",
+      "Rio de Janeiro",
+      "Cape Town",
+      "Sydney"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-151",
+    "question": "Which European capital was formed by joining the towns of Buda and Pest?",
+    "options": [
+      "Bucharest",
+      "Belgrade",
+      "Bratislava",
+      "Budapest"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-152",
+    "question": "Which sea lies between the Arabian Peninsula and north-east Africa?",
+    "options": [
+      "The Red Sea",
+      "The Black Sea",
+      "The Caspian Sea",
+      "The North Sea"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "geography",
+    "id": "geo-153",
+    "question": "What is the capital of Nigeria?",
+    "options": [
+      "Abuja",
+      "Lagos",
+      "Kano",
+      "Ibadan"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-154",
+    "question": "What is the capital of Ghana?",
+    "options": [
+      "Kumasi",
+      "Accra",
+      "Lagos",
+      "Dakar"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-155",
+    "question": "What is the capital of Ethiopia?",
+    "options": [
+      "Asmara",
+      "Nairobi",
+      "Addis Ababa",
+      "Mogadishu"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-156",
+    "question": "What is the capital of Mongolia?",
+    "options": [
+      "Almaty",
+      "Bishkek",
+      "Tashkent",
+      "Ulaanbaatar"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-157",
+    "question": "What is the capital of Bhutan?",
+    "options": [
+      "Thimphu",
+      "Kathmandu",
+      "Dhaka",
+      "Lhasa"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-158",
+    "question": "What is the capital of Slovenia?",
+    "options": [
+      "Bratislava",
+      "Ljubljana",
+      "Zagreb",
+      "Skopje"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-159",
+    "question": "What is the official capital of Tanzania?",
+    "options": [
+      "Dar es Salaam",
+      "Arusha",
+      "Dodoma",
+      "Zanzibar City"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-160",
+    "question": "What is the capital of Ecuador?",
+    "options": [
+      "Guayaquil",
+      "Lima",
+      "Bogotá",
+      "Quito"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-161",
+    "question": "What is the largest island in the Mediterranean Sea?",
+    "options": [
+      "Sicily",
+      "Sardinia",
+      "Cyprus",
+      "Crete"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-162",
+    "question": "Which river flows through Baghdad?",
+    "options": [
+      "Euphrates",
+      "Tigris",
+      "Jordan",
+      "Nile"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-163",
+    "question": "Victoria Falls lies on the border between Zambia and which country?",
+    "options": [
+      "Botswana",
+      "Mozambique",
+      "Zimbabwe",
+      "Namibia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-164",
+    "question": "Which river flows through Rome?",
+    "options": [
+      "Po",
+      "Arno",
+      "Adige",
+      "Tiber"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-165",
+    "question": "Which strait runs through the city of Istanbul?",
+    "options": [
+      "Bosphorus",
+      "Dardanelles",
+      "Strait of Hormuz",
+      "Strait of Messina"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-166",
+    "question": "Which small republic is completely surrounded by Italy?",
+    "options": [
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Andorra"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-167",
+    "question": "Which river forms part of the border between France and Germany?",
+    "options": [
+      "Danube",
+      "Elbe",
+      "Rhine",
+      "Seine"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-168",
+    "question": "In which country is the Okavango Delta?",
+    "options": [
+      "Namibia",
+      "Zambia",
+      "Kenya",
+      "Botswana"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-169",
+    "question": "Lake Titicaca lies on the border between Peru and which country?",
+    "options": [
+      "Bolivia",
+      "Chile",
+      "Ecuador",
+      "Argentina"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "geography",
+    "id": "geo-170",
+    "question": "South Africa's money is called what?",
+    "options": [
+      "The shilling",
+      "The rand",
+      "The naira",
+      "The kwacha"
+    ],
+    "answer": 1,
+    "difficulty": 3
   }
 ]
