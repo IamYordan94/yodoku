@@ -1404,5 +1404,811 @@
     ],
     "answer": 0,
     "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-110",
+    "question": "On Windows, what does pressing Ctrl+Z usually do?",
+    "options": [
+      "Close the window",
+      "Zoom in",
+      "Undo the last action",
+      "Save the file"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-111",
+    "question": "On Windows, which action does the shortcut Ctrl+S perform?",
+    "options": [
+      "Send an email",
+      "Select everything",
+      "Search the page",
+      "Save the file"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-112",
+    "question": "What do we call the small picture you click on to open a program?",
+    "options": [
+      "An icon",
+      "A cursor",
+      "A window",
+      "A pixel"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-113",
+    "question": "Which wireless technology connects headphones to a phone over a short distance?",
+    "options": [
+      "Ethernet",
+      "Bluetooth",
+      "Fibre optic",
+      "HDMI"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-114",
+    "question": "What do we call a photo you take of yourself?",
+    "options": [
+      "A snapshot",
+      "A portrait mode",
+      "A selfie",
+      "A screenshot"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-115",
+    "question": "What does 'PIN' stand for, as in a bank card PIN?",
+    "options": [
+      "Private Internet Network",
+      "Personal Internet Name",
+      "Protected Identity Note",
+      "Personal Identification Number"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-116",
+    "question": "What is an 'e-book'?",
+    "options": [
+      "A book you read on a screen",
+      "A book about electricity",
+      "A very old book",
+      "A book with pictures only"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-117",
+    "question": "What do we call unwanted junk email sent to many people?",
+    "options": [
+      "Cookies",
+      "Spam",
+      "Bugs",
+      "Pop-ups"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-118",
+    "question": "On social media, what do we call a word that starts with the # symbol?",
+    "options": [
+      "A handle",
+      "A hyperlink",
+      "A hashtag",
+      "A headline"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-119",
+    "question": "What does antivirus software protect a computer from?",
+    "options": [
+      "Power cuts",
+      "Dust",
+      "Overheating",
+      "Harmful programs"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-120",
+    "question": "Which two digits does the binary system use?",
+    "options": [
+      "0 and 1",
+      "1 and 2",
+      "0 and 9",
+      "1 and 10"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-121",
+    "question": "In file sizes, what does 'GB' stand for?",
+    "options": [
+      "Great byte",
+      "Gigabyte",
+      "Global bit",
+      "Gigabit"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-122",
+    "question": "Which of these is the largest amount of data?",
+    "options": [
+      "A gigabyte",
+      "A megabyte",
+      "A terabyte",
+      "A kilobyte"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-123",
+    "question": "What does 'VR' stand for?",
+    "options": [
+      "Very real",
+      "Video recording",
+      "Visual radio",
+      "Virtual reality"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-124",
+    "question": "What is a drone?",
+    "options": [
+      "An aircraft with no pilot on board",
+      "A kind of robot vacuum",
+      "A type of satellite",
+      "A small submarine"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-125",
+    "question": "Which company makes the Galaxy range of smartphones?",
+    "options": [
+      "Apple",
+      "Samsung",
+      "Nokia",
+      "Sony"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-126",
+    "question": "Which company created the Super Mario video games?",
+    "options": [
+      "Sony",
+      "Sega",
+      "Nintendo",
+      "Microsoft"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-127",
+    "question": "In which video game do you fit falling blocks together to clear lines?",
+    "options": [
+      "Pac-Man",
+      "Minecraft",
+      "Pong",
+      "Tetris"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-128",
+    "question": "In the game Minecraft, what is the world made of?",
+    "options": [
+      "Blocks",
+      "Bubbles",
+      "Clouds",
+      "Coins"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-129",
+    "question": "Who co-founded Facebook in 2004 while a student at Harvard?",
+    "options": [
+      "Bill Gates",
+      "Mark Zuckerberg",
+      "Jeff Bezos",
+      "Elon Musk"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-130",
+    "question": "Who founded the online shop Amazon in 1994?",
+    "options": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Jeff Bezos",
+      "Larry Page"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-131",
+    "question": "On a keyboard, what is the 'Esc' key short for?",
+    "options": [
+      "Escort",
+      "Estimate",
+      "Escalate",
+      "Escape"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-132",
+    "question": "What does the Caps Lock key do?",
+    "options": [
+      "Makes letters type as capitals",
+      "Locks the computer",
+      "Turns off the screen",
+      "Deletes a word"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-133",
+    "question": "Where does the keyboard name 'QWERTY' come from?",
+    "options": [
+      "A typewriter company's name",
+      "The first letters of a keyboard row",
+      "The inventor's initials",
+      "A code word in Morse"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-134",
+    "question": "What does a solar panel turn into electricity?",
+    "options": [
+      "Wind",
+      "Water",
+      "Sunlight",
+      "Heat from the ground"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-135",
+    "question": "What is a chatbot?",
+    "options": [
+      "A robot toy",
+      "A video phone",
+      "A web browser",
+      "A program you can talk to"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-136",
+    "question": "What is a podcast?",
+    "options": [
+      "An audio show",
+      "A phone case",
+      "A video game",
+      "A small speaker"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-137",
+    "question": "Morse code sends messages using what?",
+    "options": [
+      "Colours",
+      "Dots and dashes",
+      "Pictures",
+      "Numbers only"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-138",
+    "question": "What does '3D' stand for?",
+    "options": [
+      "Three digital",
+      "Triple display",
+      "Three-dimensional",
+      "Third device"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-139",
+    "question": "If a device is 'offline', what does that mean?",
+    "options": [
+      "Switched off for good",
+      "Broken beyond repair",
+      "Charging its battery",
+      "Not connected to the internet"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "technology",
+    "id": "tech-140",
+    "question": "On Windows, which keyboard shortcut selects everything?",
+    "options": [
+      "Ctrl+S",
+      "Ctrl+E",
+      "Ctrl+X",
+      "Ctrl+A"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-141",
+    "question": "What does 'QR' stand for in 'QR code'?",
+    "options": [
+      "Quick Response",
+      "Quality Rating",
+      "Quick Reader",
+      "Query Result"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-142",
+    "question": "'Emoji' is a word borrowed from which language?",
+    "options": [
+      "English",
+      "Japanese",
+      "Chinese",
+      "Korean"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-143",
+    "question": "What is the main circuit board inside a computer called?",
+    "options": [
+      "The keyboard",
+      "The dashboard",
+      "The motherboard",
+      "The switchboard"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-144",
+    "question": "The phone company Nokia comes from which country?",
+    "options": [
+      "Sweden",
+      "Japan",
+      "Germany",
+      "Finland"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-145",
+    "question": "The arcade game Pac-Man was made in which country?",
+    "options": [
+      "Japan",
+      "USA",
+      "South Korea",
+      "United Kingdom"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-146",
+    "question": "Who founded Google in 1998?",
+    "options": [
+      "Bill Gates and Paul Allen",
+      "Larry Page and Sergey Brin",
+      "Steve Jobs and Steve Wozniak",
+      "Jeff Bezos and Elon Musk"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-147",
+    "question": "Which British mathematician proposed a famous test of whether a machine can think?",
+    "options": [
+      "Isaac Newton",
+      "Charles Darwin",
+      "Alan Turing",
+      "Stephen Hawking"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-148",
+    "question": "What does 'LCD' stand for in screens?",
+    "options": [
+      "Light colour diode",
+      "Low current display",
+      "Laser crystal device",
+      "Liquid crystal display"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-149",
+    "question": "In email, what does 'CC' stand for?",
+    "options": [
+      "Carbon copy",
+      "Computer copy",
+      "Copy check",
+      "Common contact"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-150",
+    "question": "What is the binary number 101 in our everyday numbers?",
+    "options": [
+      "101",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-151",
+    "question": "What does sonar use to find objects under water?",
+    "options": [
+      "Light",
+      "Magnets",
+      "Sound waves",
+      "Radio waves"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-152",
+    "question": "Which Swedish inventor created dynamite?",
+    "options": [
+      "Anders Celsius",
+      "Carl Linnaeus",
+      "Ivar Kreuger",
+      "Alfred Nobel"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-153",
+    "question": "Which country uses the internet domain '.de'?",
+    "options": [
+      "Germany",
+      "Denmark",
+      "Spain",
+      "Netherlands"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-154",
+    "question": "James Watt is famous for improving which machine?",
+    "options": [
+      "The printing press",
+      "The steam engine",
+      "The telephone",
+      "The light bulb"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "technology",
+    "id": "tech-155",
+    "question": "The QR code was invented in 1994 in which country?",
+    "options": [
+      "USA",
+      "South Korea",
+      "Germany",
+      "Japan"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-156",
+    "question": "What does 'SIM' stand for in 'SIM card'?",
+    "options": [
+      "Subscriber Identity Module",
+      "Secure Internet Mobile",
+      "System Integrated Memory",
+      "Signal Input Module"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-157",
+    "question": "What does 'PNG' stand for in image files?",
+    "options": [
+      "Picture Network Group",
+      "Portable Network Graphics",
+      "Pixel Number Graphic",
+      "Printed Normal Graphics"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-158",
+    "question": "At which research centre was the World Wide Web invented in 1989?",
+    "options": [
+      "NASA",
+      "MIT",
+      "CERN",
+      "Bell Labs"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-159",
+    "question": "In which year did Ray Tomlinson send the first email between two computers on a network?",
+    "options": [
+      "1981",
+      "1965",
+      "1991",
+      "1971"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-160",
+    "question": "Moore's law is about the number of what on a computer chip?",
+    "options": [
+      "Transistors",
+      "Pixels",
+      "Wires",
+      "Batteries"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-161",
+    "question": "Which company sold the first commercial microprocessor, the 4004, in 1971?",
+    "options": [
+      "IBM",
+      "Intel",
+      "Apple",
+      "Texas Instruments"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-162",
+    "question": "What colour is an aircraft's 'black box' flight recorder?",
+    "options": [
+      "Black",
+      "Silver",
+      "Bright orange",
+      "Dark blue"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-163",
+    "question": "What does 'radar' stand for?",
+    "options": [
+      "Radio detector and receiver",
+      "Rapid detection and response",
+      "Range and direction alarm",
+      "Radio detection and ranging"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-164",
+    "question": "What does the 'L' in 'laser' stand for?",
+    "options": [
+      "Light",
+      "Line",
+      "Lens",
+      "Long"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-165",
+    "question": "Which Scottish inventor gave the first public demonstration of a working television in 1926?",
+    "options": [
+      "Alexander Graham Bell",
+      "John Logie Baird",
+      "James Watt",
+      "Guglielmo Marconi"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-166",
+    "question": "The video game Tetris was created in 1984 in which country?",
+    "options": [
+      "Japan",
+      "USA",
+      "The Soviet Union",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-167",
+    "question": "Websites ending in '.ch' belong to which country?",
+    "options": [
+      "China",
+      "Chile",
+      "Chad",
+      "Switzerland"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-168",
+    "question": "Charles Babbage designed which early mechanical computer?",
+    "options": [
+      "The Analytical Engine",
+      "The Enigma machine",
+      "ENIAC",
+      "The abacus"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-169",
+    "question": "In 1886, Karl Benz patented what?",
+    "options": [
+      "A bicycle",
+      "A motor car",
+      "A telephone",
+      "An electric light"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-170",
+    "question": "The word 'wiki', as in Wikipedia, comes from a Hawaiian word meaning what?",
+    "options": [
+      "Knowledge",
+      "Together",
+      "Quick",
+      "Open"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "technology",
+    "id": "tech-171",
+    "question": "Who invented the computer mouse in the 1960s?",
+    "options": [
+      "Steve Jobs",
+      "Bill Gates",
+      "Alan Turing",
+      "Douglas Engelbart"
+    ],
+    "answer": 3,
+    "difficulty": 3
   }
 ]

@@ -1340,5 +1340,837 @@
     ],
     "answer": 1,
     "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-110",
+    "question": "Samurai were warriors in which country?",
+    "options": [
+      "China",
+      "Korea",
+      "Japan",
+      "Mongolia"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-111",
+    "question": "Ancient Egyptians preserved the bodies of their dead as what?",
+    "options": [
+      "Statues",
+      "Fossils",
+      "Skeletons",
+      "Mummies"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-112",
+    "question": "Knights in armour and stone castles belong to which period of history?",
+    "options": [
+      "The Middle Ages",
+      "The Stone Age",
+      "The Space Age",
+      "The Ice Age"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-113",
+    "question": "Mahatma Gandhi led a peaceful struggle for the independence of which country?",
+    "options": [
+      "Egypt",
+      "India",
+      "South Africa",
+      "Kenya"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-114",
+    "question": "The Aztecs lived in what is now which country?",
+    "options": [
+      "Peru",
+      "Brazil",
+      "Mexico",
+      "Chile"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-115",
+    "question": "Which ancient empire built Hadrian's Wall in northern Britain?",
+    "options": [
+      "The Greek Empire",
+      "The Persian Empire",
+      "The Mongol Empire",
+      "The Roman Empire"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-116",
+    "question": "Rulers called tsars once ruled which country?",
+    "options": [
+      "Russia",
+      "Japan",
+      "Spain",
+      "India"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-117",
+    "question": "Mao Zedong was the leader of which country?",
+    "options": [
+      "Japan",
+      "China",
+      "Vietnam",
+      "Korea"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-119",
+    "question": "Which language did the ancient Romans speak?",
+    "options": [
+      "Greek",
+      "Italian",
+      "French",
+      "Latin"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-120",
+    "question": "The old trade routes called the Silk Road linked Europe with which country, where silk was made?",
+    "options": [
+      "China",
+      "India",
+      "Egypt",
+      "Persia"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-121",
+    "question": "The Cold War was mainly a rivalry between the United States and which country?",
+    "options": [
+      "China",
+      "The Soviet Union",
+      "Germany",
+      "Cuba"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-122",
+    "question": "Queen Victoria ruled which country?",
+    "options": [
+      "France",
+      "Spain",
+      "The United Kingdom",
+      "Germany"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-123",
+    "question": "What did the ancient Romans build to carry water into their cities?",
+    "options": [
+      "Pyramids",
+      "Canals",
+      "Windmills",
+      "Aqueducts"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-124",
+    "question": "What were the long, narrow ships of the Vikings called?",
+    "options": [
+      "Longships",
+      "Galleons",
+      "Junks",
+      "Canoes"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-126",
+    "question": "What loose robe did men wear in ancient Rome?",
+    "options": [
+      "A kimono",
+      "A sari",
+      "A toga",
+      "A poncho"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-127",
+    "question": "What do we call the time before people invented writing?",
+    "options": [
+      "The Middle Ages",
+      "The Renaissance",
+      "Antiquity",
+      "Prehistory"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-128",
+    "question": "What do we call people who dig up and study objects from the past?",
+    "options": [
+      "Archaeologists",
+      "Astronomers",
+      "Geologists",
+      "Botanists"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-129",
+    "question": "The conquistadors who conquered the Aztec and Inca empires came from which country?",
+    "options": [
+      "Portugal",
+      "Spain",
+      "England",
+      "France"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-130",
+    "question": "Which American refused to give up her bus seat in 1955, a key moment in the civil rights movement?",
+    "options": [
+      "Harriet Tubman",
+      "Maya Angelou",
+      "Rosa Parks",
+      "Coretta Scott King"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-131",
+    "question": "What was the currency of France before the euro?",
+    "options": [
+      "The mark",
+      "The lira",
+      "The peseta",
+      "The franc"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-133",
+    "question": "Which explosive powder used in fireworks was invented in China?",
+    "options": [
+      "Dynamite",
+      "Gunpowder",
+      "TNT",
+      "Baking powder"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-134",
+    "question": "Which explorer sailed with the ships Niña, Pinta and Santa María?",
+    "options": [
+      "Vasco da Gama",
+      "Ferdinand Magellan",
+      "Christopher Columbus",
+      "James Cook"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-135",
+    "question": "The Māori were the first people to settle which country?",
+    "options": [
+      "Australia",
+      "Hawaii",
+      "Fiji",
+      "New Zealand"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-136",
+    "question": "Who were the first people to live in Australia?",
+    "options": [
+      "Aboriginal Australians",
+      "The Māori",
+      "The Inuit",
+      "The Vikings"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-137",
+    "question": "What was a pirate flag with a skull and crossbones called?",
+    "options": [
+      "The Union Jack",
+      "The Jolly Roger",
+      "The Black Prince",
+      "The Red Baron"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-138",
+    "question": "Which nurse was known as 'the Lady with the Lamp'?",
+    "options": [
+      "Mary Seacole",
+      "Clara Barton",
+      "Florence Nightingale",
+      "Edith Cavell"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-139",
+    "question": "Joan of Arc is a national hero of which country?",
+    "options": [
+      "England",
+      "Spain",
+      "Italy",
+      "France"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "category": "history",
+    "id": "his-140",
+    "question": "In 1963, who became the first woman to travel into space?",
+    "options": [
+      "Valentina Tereshkova",
+      "Sally Ride",
+      "Mae Jemison",
+      "Helen Sharman"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-141",
+    "question": "Which civilisation built the city of Chichén Itzá in Mexico?",
+    "options": [
+      "The Aztecs",
+      "The Maya",
+      "The Inca",
+      "The Olmecs"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-142",
+    "question": "In which year did India become independent?",
+    "options": [
+      "1950",
+      "1945",
+      "1947",
+      "1960"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-143",
+    "question": "What was the city of Istanbul officially called before 1930?",
+    "options": [
+      "Alexandria",
+      "Ankara",
+      "Smyrna",
+      "Constantinople"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-144",
+    "question": "What was Iran called in other countries until 1935?",
+    "options": [
+      "Persia",
+      "Mesopotamia",
+      "Arabia",
+      "Babylon"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-145",
+    "question": "Who wrote 'The Communist Manifesto' together with Friedrich Engels?",
+    "options": [
+      "Vladimir Lenin",
+      "Karl Marx",
+      "Leon Trotsky",
+      "Joseph Stalin"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-146",
+    "question": "Which Portuguese explorer was the first European to reach India by sea, in 1498?",
+    "options": [
+      "Ferdinand Magellan",
+      "Bartolomeu Dias",
+      "Vasco da Gama",
+      "Pedro Cabral"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-147",
+    "question": "Which South American country is named after Simón Bolívar?",
+    "options": [
+      "Paraguay",
+      "Colombia",
+      "Ecuador",
+      "Bolivia"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-148",
+    "question": "What was launched as Sputnik 1 in 1957?",
+    "options": [
+      "The first artificial satellite",
+      "The first space station",
+      "The first rocket to the Moon",
+      "The first space telescope"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-149",
+    "question": "Which Greek philosopher was the teacher of Alexander the Great?",
+    "options": [
+      "Socrates",
+      "Aristotle",
+      "Plato",
+      "Pythagoras"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-150",
+    "question": "The Hanging Gardens, one of the Seven Wonders of the Ancient World, were said to be in which city?",
+    "options": [
+      "Athens",
+      "Alexandria",
+      "Babylon",
+      "Rome"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-151",
+    "question": "Ancient Egyptians wrote on a paper-like material made from which plant?",
+    "options": [
+      "Bamboo",
+      "Cotton",
+      "Flax",
+      "Papyrus"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-152",
+    "question": "After Neil Armstrong, who stepped onto the Moon next?",
+    "options": [
+      "Buzz Aldrin",
+      "Michael Collins",
+      "Yuri Gagarin",
+      "John Glenn"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-153",
+    "question": "Which is the only one of the Seven Wonders of the Ancient World still standing?",
+    "options": [
+      "The Colossus of Rhodes",
+      "The Great Pyramid of Giza",
+      "The Lighthouse of Alexandria",
+      "The Temple of Artemis"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-154",
+    "question": "Which explorer gave the Pacific Ocean its name?",
+    "options": [
+      "Christopher Columbus",
+      "James Cook",
+      "Ferdinand Magellan",
+      "Abel Tasman"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-155",
+    "question": "The huge stone heads called moai stand on which island?",
+    "options": [
+      "Crete",
+      "Madagascar",
+      "Sri Lanka",
+      "Easter Island"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-156",
+    "question": "In which year did the Soviet Union break up?",
+    "options": [
+      "1991",
+      "1989",
+      "1985",
+      "1995"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "category": "history",
+    "id": "his-157",
+    "question": "Which was the first self-governing country to give all women the vote in national elections, in 1893?",
+    "options": [
+      "New Zealand",
+      "Finland",
+      "Norway",
+      "Australia"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-158",
+    "question": "Which city was called Edo until 1868?",
+    "options": [
+      "Kyoto",
+      "Tokyo",
+      "Osaka",
+      "Nagasaki"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-159",
+    "question": "Which country was called Ceylon until 1972?",
+    "options": [
+      "Myanmar",
+      "Bangladesh",
+      "Sri Lanka",
+      "Malaysia"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-160",
+    "question": "Which country was known as Siam?",
+    "options": [
+      "Cambodia",
+      "Laos",
+      "Vietnam",
+      "Thailand"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-161",
+    "question": "Which African country was called the Gold Coast before 1957?",
+    "options": [
+      "Ghana",
+      "Nigeria",
+      "Ivory Coast",
+      "Senegal"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-162",
+    "question": "The great 14th-century traveller Ibn Battuta came from which country?",
+    "options": [
+      "Egypt",
+      "Morocco",
+      "Persia",
+      "India"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-163",
+    "question": "Zheng He led great sea voyages in the 1400s for which country?",
+    "options": [
+      "Japan",
+      "Portugal",
+      "China",
+      "Korea"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-164",
+    "question": "Mansa Musa, famous for his great wealth, ruled which empire?",
+    "options": [
+      "The Ottoman Empire",
+      "The Mughal Empire",
+      "The Persian Empire",
+      "The Mali Empire"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-165",
+    "question": "Who founded the Mughal Empire in India in 1526?",
+    "options": [
+      "Babur",
+      "Akbar",
+      "Shah Jahan",
+      "Aurangzeb"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-166",
+    "question": "Emperor Ashoka ruled which ancient Indian empire?",
+    "options": [
+      "The Gupta Empire",
+      "The Maurya Empire",
+      "The Mughal Empire",
+      "The Chola Empire"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-167",
+    "question": "Most of the Great Wall of China that still stands was built under which dynasty?",
+    "options": [
+      "Han",
+      "Qin",
+      "Ming",
+      "Tang"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-168",
+    "question": "Who became the world's first woman prime minister, in 1960?",
+    "options": [
+      "Indira Gandhi",
+      "Golda Meir",
+      "Margaret Thatcher",
+      "Sirimavo Bandaranaike"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-169",
+    "question": "Which ancient people invented the cuneiform writing system?",
+    "options": [
+      "The Sumerians",
+      "The Egyptians",
+      "The Greeks",
+      "The Phoenicians"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-170",
+    "question": "In which year is the Western Roman Empire usually said to have ended?",
+    "options": [
+      "1066",
+      "476",
+      "312",
+      "800"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-171",
+    "question": "The Eiffel Tower was built for the World's Fair of which year?",
+    "options": [
+      "1900",
+      "1851",
+      "1889",
+      "1925"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-172",
+    "question": "Who made the first flight across the English Channel in an aeroplane, in 1909?",
+    "options": [
+      "Charles Lindbergh",
+      "Orville Wright",
+      "Roland Garros",
+      "Louis Blériot"
+    ],
+    "answer": 3,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-173",
+    "question": "The ruins of the ancient city of Carthage are in which modern country?",
+    "options": [
+      "Tunisia",
+      "Libya",
+      "Egypt",
+      "Morocco"
+    ],
+    "answer": 0,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-174",
+    "question": "The Great Pyramid of Giza was built for which pharaoh?",
+    "options": [
+      "Tutankhamun",
+      "Khufu",
+      "Ramesses II",
+      "Akhenaten"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-175",
+    "question": "Which ancient Greek writer is called 'the Father of History'?",
+    "options": [
+      "Homer",
+      "Plato",
+      "Herodotus",
+      "Thucydides"
+    ],
+    "answer": 2,
+    "difficulty": 3
+  },
+  {
+    "category": "history",
+    "id": "his-176",
+    "question": "What was the name of the Apollo 11 lunar module that landed on the Moon?",
+    "options": [
+      "Columbia",
+      "Falcon",
+      "Discovery",
+      "Eagle"
+    ],
+    "answer": 3,
+    "difficulty": 3
   }
 ]
