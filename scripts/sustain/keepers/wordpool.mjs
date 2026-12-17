@@ -7,11 +7,15 @@
 // This keeper appends new themed categories (6 levels each) from
 // scripts/sustain/facts/wordpool-facts.json. A category is rejected if its name
 // collides with an existing one or if a level is too thin to be a real puzzle.
+// Levels go from broad to very specific on purpose, so a rarer word may be an
+// answer; the note lists every answer that is not on the easy answer list
+// (scripts/data/answer-easy.txt) so a person can check it is fair.
 //
 // Usage: node scripts/sustain/keepers/wordpool.mjs [--apply]
 
 import fs from 'node:fs';
 import { p, readJson, writeIfChanged, log, arg, norm } from '../lib.mjs';
+import { loadEasy } from '../../lib/easy-words.mjs';
 
 export const game = 'Word Pool';
 const FILE = () => p('public', 'data', 'wordpool-categories.json');
@@ -61,11 +65,15 @@ export function topUp({ dryRun = true } = {}) {
     added.push(cat);
   }
 
+  const easy = loadEasy();
+  const notEasy = [...new Set(added.flatMap((c) => c.levels.flatMap((l) => l.words)))].filter((w) => !easy.has(w));
+  const check = notEasy.length ? ` — check these answers are fair, they are not on the easy list: ${notEasy.join(', ')}` : '';
+
   if (!added.length || dryRun) {
     return {
       ok: true, added: added.length, rejected,
       note: added.length
-        ? `would add ${added.length} categories (${before} → ${before + added.length})`
+        ? `would add ${added.length} categories (${before} → ${before + added.length})${check}`
         : `nothing to add (${rejected.length} rejected)`,
     };
   }
@@ -75,7 +83,7 @@ export function topUp({ dryRun = true } = {}) {
   return {
     ok: true, added: added.length, rejected,
     note: changed
-      ? `${before} → ${existing.length} categories`
+      ? `${before} → ${existing.length} categories${check}`
       : 'file already up to date',
   };
 }
