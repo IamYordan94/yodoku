@@ -2,57 +2,68 @@
   {
     "start_word": "fetch",
     "end_word": "lunch",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "groin",
     "end_word": "crops",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "creep",
     "end_word": "triad",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "flash",
     "end_word": "slabs",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "shade",
     "end_word": "suite",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "bogus",
     "end_word": "gamer",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "books",
     "end_word": "fakes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hanks",
     "end_word": "women",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "flung",
     "end_word": "ewing",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "scans",
     "end_word": "beads",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "rails",
     "end_word": "joins",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "choke",
@@ -63,92 +74,110 @@
   {
     "start_word": "roads",
     "end_word": "cages",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "sewer",
     "end_word": "hated",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "trope",
     "end_word": "phony",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "belts",
     "end_word": "sword",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "asset",
     "end_word": "acres",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "ramps",
     "end_word": "bumpy",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "grids",
     "end_word": "meats",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "poles",
     "end_word": "booty",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "snake",
     "end_word": "slump",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "prize",
     "end_word": "whole",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "bathe",
     "end_word": "soils",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "fangs",
     "end_word": "mints",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "bites",
     "end_word": "mocks",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "rumor",
     "end_word": "tires",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "sworn",
     "end_word": "swaps",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "skins",
     "end_word": "germs",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "grain",
     "end_word": "think",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "curvy",
     "end_word": "roses",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "ditch",
@@ -158,17 +187,20 @@
   {
     "start_word": "shall",
     "end_word": "slate",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "rules",
     "end_word": "reefs",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "horse",
     "end_word": "rough",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "phone",
@@ -178,37 +210,44 @@
   {
     "start_word": "beast",
     "end_word": "weave",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "slime",
     "end_word": "spare",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "pumps",
     "end_word": "limbo",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "taper",
     "end_word": "aired",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "focal",
     "end_word": "modem",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "salts",
     "end_word": "taken",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "typed",
     "end_word": "fonts",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "grave",
@@ -219,7 +258,8 @@
   {
     "start_word": "these",
     "end_word": "chili",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "shook",
@@ -235,27 +275,32 @@
   {
     "start_word": "suite",
     "end_word": "prone",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "volts",
     "end_word": "taken",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "mules",
     "end_word": "famed",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "seven",
     "end_word": "words",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "frees",
     "end_word": "seems",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "booed",
@@ -266,87 +311,104 @@
   {
     "start_word": "tasty",
     "end_word": "taxis",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "daily",
     "end_word": "years",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "famed",
     "end_word": "bolts",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "soles",
     "end_word": "ponds",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "spelt",
     "end_word": "fling",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "whole",
     "end_word": "quite",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "soils",
     "end_word": "males",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "towns",
     "end_word": "rooms",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "doves",
     "end_word": "malls",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "paved",
     "end_word": "party",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "slang",
     "end_word": "flaps",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "trunk",
     "end_word": "brain",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "seats",
     "end_word": "boxed",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "vents",
     "end_word": "caste",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "whose",
     "end_word": "crate",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "laces",
     "end_word": "earns",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "props",
     "end_word": "flaps",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "spies",
@@ -357,192 +419,230 @@
   {
     "start_word": "facet",
     "end_word": "leads",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "faded",
     "end_word": "reeds",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "ruled",
     "end_word": "rants",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "baked",
     "end_word": "waits",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "finds",
     "end_word": "longs",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "tours",
     "end_word": "kilos",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "leash",
     "end_word": "wards",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "goals",
     "end_word": "prays",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "specs",
     "end_word": "shook",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "trash",
     "end_word": "slots",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "sleek",
     "end_word": "cheek",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "leafy",
     "end_word": "jerky",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "crypt",
     "end_word": "flask",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "drier",
     "end_word": "grasp",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "slows",
     "end_word": "loans",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "winds",
     "end_word": "fools",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "moles",
     "end_word": "dairy",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "sects",
     "end_word": "slips",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "rests",
     "end_word": "berth",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "posed",
     "end_word": "force",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "disks",
     "end_word": "heads",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "spice",
     "end_word": "slump",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "shiny",
     "end_word": "clams",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "rolls",
     "end_word": "nerdy",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "tires",
     "end_word": "seems",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cares",
     "end_word": "penal",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "ovens",
     "end_word": "alert",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "eaten",
     "end_word": "dunes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hyper",
     "end_word": "winds",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "weeds",
     "end_word": "bases",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "drank",
     "end_word": "slime",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "moans",
     "end_word": "weave",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "mains",
     "end_word": "pools",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "magic",
     "end_word": "tango",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "finch",
     "end_word": "batch",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "divas",
     "end_word": "lager",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "areas",
     "end_word": "check",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "belly",
     "end_word": "feels",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "walks",
@@ -557,7 +657,8 @@
   {
     "start_word": "deeds",
     "end_word": "tired",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "vines",
@@ -568,47 +669,56 @@
   {
     "start_word": "decoy",
     "end_word": "fetal",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "crock",
     "end_word": "suits",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "carts",
     "end_word": "folks",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "capes",
     "end_word": "liter",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "dying",
     "end_word": "whine",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "whack",
     "end_word": "slope",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "tents",
     "end_word": "slums",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "ticks",
     "end_word": "tolls",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cites",
     "end_word": "bucks",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "slave",
@@ -619,52 +729,62 @@
   {
     "start_word": "scope",
     "end_word": "stabs",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stash",
     "end_word": "snaps",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "fists",
     "end_word": "curls",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "kings",
     "end_word": "laces",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "those",
     "end_word": "prime",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "wages",
     "end_word": "fixed",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "domes",
     "end_word": "tells",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "ships",
     "end_word": "trash",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "piles",
     "end_word": "fouls",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "swans",
     "end_word": "chops",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "dread",
@@ -675,62 +795,74 @@
   {
     "start_word": "fixer",
     "end_word": "mates",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "mined",
     "end_word": "inter",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "lands",
     "end_word": "later",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stops",
     "end_word": "grain",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "spine",
     "end_word": "swaps",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "faces",
     "end_word": "fangs",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "chefs",
     "end_word": "crypt",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "paths",
     "end_word": "beats",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "fuels",
     "end_word": "hello",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "tyres",
     "end_word": "fades",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "souls",
     "end_word": "solos",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "scarf",
     "end_word": "spine",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "sores",
@@ -741,17 +873,20 @@
   {
     "start_word": "aimed",
     "end_word": "cured",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "decal",
     "end_word": "modem",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cited",
     "end_word": "docks",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "andes",
@@ -762,42 +897,50 @@
   {
     "start_word": "texts",
     "end_word": "heals",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "snipe",
     "end_word": "flick",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "hurts",
     "end_word": "bogus",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "break",
     "end_word": "tries",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "wired",
     "end_word": "taped",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "train",
     "end_word": "thick",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "cater",
     "end_word": "popes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "trade",
     "end_word": "crazy",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "goats",
@@ -807,37 +950,44 @@
   {
     "start_word": "comes",
     "end_word": "lined",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stunt",
     "end_word": "swine",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "gorge",
     "end_word": "rants",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "swell",
     "end_word": "scant",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "prose",
     "end_word": "thing",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "barns",
     "end_word": "cafes",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "fares",
     "end_word": "volts",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "poems",
@@ -848,17 +998,20 @@
   {
     "start_word": "delay",
     "end_word": "local",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "needs",
     "end_word": "stamp",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "smack",
     "end_word": "shift",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "suits",
@@ -869,37 +1022,44 @@
   {
     "start_word": "barks",
     "end_word": "wipes",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "feels",
     "end_word": "goats",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "cents",
     "end_word": "poker",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "risen",
     "end_word": "foray",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "basis",
     "end_word": "rages",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "bloke",
     "end_word": "bravo",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "bored",
     "end_word": "cites",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "norms",
@@ -909,27 +1069,32 @@
   {
     "start_word": "plane",
     "end_word": "swine",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "booms",
     "end_word": "wives",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "petal",
     "end_word": "nodes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "clans",
     "end_word": "roads",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "trail",
     "end_word": "flock",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "spock",
@@ -940,97 +1105,116 @@
   {
     "start_word": "moons",
     "end_word": "comes",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "swaps",
     "end_word": "blown",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "biker",
     "end_word": "boxed",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "fated",
     "end_word": "packs",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "ewing",
     "end_word": "spice",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "shock",
     "end_word": "snout",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "dives",
     "end_word": "mocks",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fatal",
     "end_word": "renal",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "added",
     "end_word": "heats",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "heirs",
     "end_word": "tells",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "fines",
     "end_word": "wards",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "earns",
     "end_word": "tasty",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "rooms",
     "end_word": "paved",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "graze",
     "end_word": "prize",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "bikes",
     "end_word": "force",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "fixes",
     "end_word": "woven",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "brush",
     "end_word": "prays",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "falls",
     "end_word": "flaws",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "thyme",
     "end_word": "whose",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "kinky",
@@ -1041,42 +1225,50 @@
   {
     "start_word": "drone",
     "end_word": "chili",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "farts",
     "end_word": "tunes",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "scorn",
     "end_word": "skate",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "lured",
     "end_word": "voter",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "curve",
     "end_word": "fares",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "stars",
     "end_word": "flaps",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "least",
     "end_word": "bands",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "busty",
     "end_word": "taxes",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "mater",
@@ -1093,137 +1285,164 @@
   {
     "start_word": "swing",
     "end_word": "slows",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "gusto",
     "end_word": "fakes",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "slash",
     "end_word": "plant",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stoke",
     "end_word": "flags",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "risks",
     "end_word": "force",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "coded",
     "end_word": "gangs",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "grows",
     "end_word": "shops",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "makes",
     "end_word": "metal",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "glide",
     "end_word": "stink",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "reply",
     "end_word": "fetal",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "joint",
     "end_word": "soaps",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "teeth",
     "end_word": "seams",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "rides",
     "end_word": "taken",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "woken",
     "end_word": "lands",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "mails",
     "end_word": "skips",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "mixes",
     "end_word": "faked",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "stung",
     "end_word": "ships",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "spank",
     "end_word": "flows",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "slums",
     "end_word": "feels",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "sails",
     "end_word": "rarer",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "lobes",
     "end_word": "masks",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "fully",
     "end_word": "soils",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fakes",
     "end_word": "beams",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "tamed",
     "end_word": "party",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "pairs",
     "end_word": "flops",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "bells",
     "end_word": "fouls",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "bonus",
     "end_word": "rates",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "grate",
@@ -1234,97 +1453,116 @@
   {
     "start_word": "spire",
     "end_word": "crops",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "slide",
     "end_word": "shots",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fever",
     "end_word": "foxes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "women",
     "end_word": "ranks",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "cling",
     "end_word": "slice",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "ruler",
     "end_word": "loner",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "pipes",
     "end_word": "gases",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "mixed",
     "end_word": "wives",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "pants",
     "end_word": "aunty",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "basin",
     "end_word": "leads",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "grips",
     "end_word": "sects",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "sized",
     "end_word": "hives",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "dazed",
     "end_word": "heads",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "stale",
     "end_word": "slums",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hosts",
     "end_word": "oasis",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hails",
     "end_word": "dunes",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "knack",
     "end_word": "shout",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "yikes",
     "end_word": "dukes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "sever",
     "end_word": "wakes",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "dover",
@@ -1335,207 +1573,248 @@
   {
     "start_word": "leads",
     "end_word": "spank",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cramp",
     "end_word": "leaks",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "gowns",
     "end_word": "modes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "rouse",
     "end_word": "porch",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "latex",
     "end_word": "fails",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "rower",
     "end_word": "woman",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "mocks",
     "end_word": "malls",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "hangs",
     "end_word": "pests",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "gated",
     "end_word": "forms",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "lists",
     "end_word": "hosts",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "fails",
     "end_word": "cover",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "seams",
     "end_word": "forks",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "lends",
     "end_word": "flaws",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "owing",
     "end_word": "scent",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "crate",
     "end_word": "whole",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "tenth",
     "end_word": "meals",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "wakes",
     "end_word": "leafy",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cries",
     "end_word": "tread",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "spicy",
     "end_word": "shalt",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "soaps",
     "end_word": "reads",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "phony",
     "end_word": "flung",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "grams",
     "end_word": "birds",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "shame",
     "end_word": "spoke",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "wiped",
     "end_word": "bangs",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "sting",
     "end_word": "spots",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "drugs",
     "end_word": "flows",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "taker",
     "end_word": "looms",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "lacks",
     "end_word": "cases",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "crank",
     "end_word": "twain",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "hairs",
     "end_word": "soaps",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "cooks",
     "end_word": "vices",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "curly",
     "end_word": "force",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "shaky",
     "end_word": "store",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "muses",
     "end_word": "cells",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "flaws",
     "end_word": "hoods",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "hooks",
     "end_word": "seams",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "flare",
     "end_word": "graph",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "drive",
     "end_word": "spite",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "coven",
     "end_word": "fared",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "boast",
     "end_word": "leaps",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "tests",
     "end_word": "fines",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "facto",
@@ -1546,12 +1825,14 @@
   {
     "start_word": "bucks",
     "end_word": "dazed",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "share",
     "end_word": "specs",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "penal",
@@ -1562,27 +1843,32 @@
   {
     "start_word": "shone",
     "end_word": "suing",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "crows",
     "end_word": "twain",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "place",
     "end_word": "slump",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "meals",
     "end_word": "clasp",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "chops",
     "end_word": "spins",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "rogue",
@@ -1592,7 +1878,8 @@
   {
     "start_word": "forty",
     "end_word": "flats",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "stats",
@@ -1602,127 +1889,152 @@
   {
     "start_word": "vases",
     "end_word": "lifts",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "laser",
     "end_word": "lived",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "punch",
     "end_word": "fetch",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "shine",
     "end_word": "track",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "waste",
     "end_word": "lords",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "backs",
     "end_word": "fools",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fused",
     "end_word": "taken",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "males",
     "end_word": "inner",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "drawn",
     "end_word": "clams",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "rover",
     "end_word": "sails",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "lived",
     "end_word": "naked",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fires",
     "end_word": "lungs",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "stood",
     "end_word": "seems",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "traps",
     "end_word": "bells",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "scalp",
     "end_word": "slums",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "balls",
     "end_word": "racks",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "crash",
     "end_word": "boats",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "feral",
     "end_word": "mural",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "parts",
     "end_word": "doves",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "golds",
     "end_word": "eater",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "eased",
     "end_word": "basic",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "dense",
     "end_word": "leaks",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "plots",
     "end_word": "clash",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "jelly",
     "end_word": "feats",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "genus",
     "end_word": "winds",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "cords",
@@ -1733,52 +2045,62 @@
   {
     "start_word": "lover",
     "end_word": "hikes",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "store",
     "end_word": "slant",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "thong",
     "end_word": "spits",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "woven",
     "end_word": "noses",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "blows",
     "end_word": "spite",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "leaky",
     "end_word": "leave",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "calls",
     "end_word": "cones",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "speak",
     "end_word": "shoot",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "shove",
     "end_word": "prose",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "arose",
     "end_word": "shirt",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "cheat",
@@ -1788,7 +2110,8 @@
   {
     "start_word": "towel",
     "end_word": "lanes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "worms",
@@ -1798,27 +2121,32 @@
   {
     "start_word": "frail",
     "end_word": "crock",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "seeks",
     "end_word": "scent",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "cloth",
     "end_word": "spite",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "sinks",
     "end_word": "soils",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "liner",
     "end_word": "saved",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "thank",
@@ -1828,196 +2156,2175 @@
   {
     "start_word": "waves",
     "end_word": "poles",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "lumps",
     "end_word": "limbo",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "scant",
     "end_word": "skins",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "crest",
     "end_word": "cramp",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "crazy",
     "end_word": "chime",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "bumpy",
     "end_word": "limbs",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "loses",
     "end_word": "voter",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "wires",
     "end_word": "loner",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "chaos",
     "end_word": "groin",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "track",
     "end_word": "seize",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "genes",
     "end_word": "boots",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "deans",
     "end_word": "hides",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "fined",
     "end_word": "divas",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "bytes",
     "end_word": "domes",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "flies",
     "end_word": "seems",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "teach",
     "end_word": "tough",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "bleep",
     "end_word": "cheek",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "liked",
     "end_word": "warns",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "hints",
     "end_word": "darts",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "reels",
     "end_word": "dealt",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "sword",
     "end_word": "smoky",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "touch",
     "end_word": "rouse",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "plump",
     "end_word": "store",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "blind",
     "end_word": "sheen",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "zones",
     "end_word": "fared",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "fouls",
     "end_word": "salts",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "silky",
     "end_word": "norms",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "comet",
     "end_word": "loans",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "fonts",
     "end_word": "minds",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "snuck",
     "end_word": "crook",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "modal",
     "end_word": "boats",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "nosed",
     "end_word": "loved",
-    "optimal_steps": 4
+    "optimal_steps": 4,
+    "retired": true
   },
   {
     "start_word": "ropes",
     "end_word": "picks",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "spend",
     "end_word": "flows",
-    "optimal_steps": 8
+    "optimal_steps": 8,
+    "retired": true
   },
   {
     "start_word": "prays",
     "end_word": "swans",
-    "optimal_steps": 7
+    "optimal_steps": 7,
+    "retired": true
   },
   {
     "start_word": "coils",
     "end_word": "fairy",
-    "optimal_steps": 5
+    "optimal_steps": 5,
+    "retired": true
   },
   {
     "start_word": "grass",
     "end_word": "bends",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "brave",
     "end_word": "grime",
-    "optimal_steps": 6
+    "optimal_steps": 6,
+    "retired": true
   },
   {
     "start_word": "flips",
     "end_word": "dials",
+    "optimal_steps": 7,
+    "retired": true
+  },
+  {
+    "start_word": "hoped",
+    "end_word": "hills",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "mails",
+    "end_word": "fines",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "chunk",
+    "end_word": "frank",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "homes",
+    "end_word": "risen",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "trait",
+    "end_word": "blows",
     "optimal_steps": 7
+  },
+  {
+    "start_word": "cross",
+    "end_word": "smash",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "match",
+    "end_word": "punch",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "swing",
+    "end_word": "tails",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "faded",
+    "end_word": "gamer",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "clash",
+    "end_word": "chefs",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "stole",
+    "end_word": "scars",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shirt",
+    "end_word": "slope",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "added",
+    "end_word": "songs",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "brace",
+    "end_word": "dying",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "zones",
+    "end_word": "ranks",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "stone",
+    "end_word": "stuck",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "gases",
+    "end_word": "tales",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "wants",
+    "end_word": "peaks",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "posed",
+    "end_word": "poems",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "creek",
+    "end_word": "swept",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "marsh",
+    "end_word": "pitch",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "touch",
+    "end_word": "route",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sites",
+    "end_word": "lover",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "sheep",
+    "end_word": "flick",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "liner",
+    "end_word": "bells",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "firms",
+    "end_word": "cases",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "fever",
+    "end_word": "posts",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "linen",
+    "end_word": "seeds",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "wills",
+    "end_word": "maths",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "balls",
+    "end_word": "tiles",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "model",
+    "end_word": "loved",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "forms",
+    "end_word": "lined",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "tears",
+    "end_word": "bully",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "rains",
+    "end_word": "aired",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "board",
+    "end_word": "words",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "tries",
+    "end_word": "click",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "rests",
+    "end_word": "feels",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "while",
+    "end_word": "small",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "drive",
+    "end_word": "brake",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "tents",
+    "end_word": "hangs",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "lords",
+    "end_word": "beans",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sides",
+    "end_word": "rolls",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "teach",
+    "end_word": "plays",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "farms",
+    "end_word": "aided",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cooks",
+    "end_word": "goals",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "types",
+    "end_word": "lower",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "dread",
+    "end_word": "green",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "ruins",
+    "end_word": "fined",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "basil",
+    "end_word": "fares",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "waves",
+    "end_word": "baths",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "skirt",
+    "end_word": "story",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "brain",
+    "end_word": "brown",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "lying",
+    "end_word": "trace",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "gangs",
+    "end_word": "likes",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "joint",
+    "end_word": "stint",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "saved",
+    "end_word": "gates",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "kills",
+    "end_word": "tapes",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "thing",
+    "end_word": "brave",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "facts",
+    "end_word": "wines",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "wiped",
+    "end_word": "tanks",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "sharp",
+    "end_word": "skull",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "decks",
+    "end_word": "parts",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "clock",
+    "end_word": "spicy",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "blank",
+    "end_word": "slice",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "bones",
+    "end_word": "picks",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "times",
+    "end_word": "wakes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "dolls",
+    "end_word": "tasks",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "cream",
+    "end_word": "cheer",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "brass",
+    "end_word": "drawn",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "tying",
+    "end_word": "flock",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "drown",
+    "end_word": "class",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "skate",
+    "end_word": "stack",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "feeds",
+    "end_word": "masks",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "banks",
+    "end_word": "seems",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "crack",
+    "end_word": "graph",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "print",
+    "end_word": "hairy",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "myths",
+    "end_word": "rated",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "place",
+    "end_word": "spare",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "ruled",
+    "end_word": "rides",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "crowd",
+    "end_word": "drain",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "handy",
+    "end_word": "moves",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "whale",
+    "end_word": "scary",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "years",
+    "end_word": "bills",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "bound",
+    "end_word": "court",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "rider",
+    "end_word": "level",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "beast",
+    "end_word": "theme",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "grams",
+    "end_word": "drops",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "ready",
+    "end_word": "ports",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "spike",
+    "end_word": "smack",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "taken",
+    "end_word": "armed",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "pills",
+    "end_word": "rails",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "chest",
+    "end_word": "glass",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "breed",
+    "end_word": "traps",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "mills",
+    "end_word": "faced",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "react",
+    "end_word": "plane",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "those",
+    "end_word": "spill",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "quote",
+    "end_word": "slide",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "scale",
+    "end_word": "smell",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shown",
+    "end_word": "plots",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "wears",
+    "end_word": "boots",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "goods",
+    "end_word": "polls",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "meals",
+    "end_word": "pulls",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cured",
+    "end_word": "buses",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "fried",
+    "end_word": "chuck",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "heard",
+    "end_word": "poets",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "fears",
+    "end_word": "loads",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "lease",
+    "end_word": "clone",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "trail",
+    "end_word": "draws",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "lived",
+    "end_word": "boats",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "bloom",
+    "end_word": "flour",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "snack",
+    "end_word": "space",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "tooth",
+    "end_word": "walls",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "comet",
+    "end_word": "motel",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "creed",
+    "end_word": "flies",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "prose",
+    "end_word": "broke",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "count",
+    "end_word": "would",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sport",
+    "end_word": "shame",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "along",
+    "end_word": "whole",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "seals",
+    "end_word": "plate",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cried",
+    "end_word": "brick",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "hatch",
+    "end_word": "harsh",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "steak",
+    "end_word": "sheet",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "looks",
+    "end_word": "beard",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "tower",
+    "end_word": "wives",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "spell",
+    "end_word": "shave",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "fires",
+    "end_word": "liked",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "check",
+    "end_word": "steer",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shiny",
+    "end_word": "slick",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "these",
+    "end_word": "shake",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "sorts",
+    "end_word": "belts",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "swift",
+    "end_word": "shore",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shale",
+    "end_word": "write",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "candy",
+    "end_word": "backs",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "flint",
+    "end_word": "raids",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "globe",
+    "end_word": "trick",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "finds",
+    "end_word": "sells",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "slack",
+    "end_word": "truck",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "gains",
+    "end_word": "fixed",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "caves",
+    "end_word": "funds",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "holes",
+    "end_word": "bulls",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "cards",
+    "end_word": "minds",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "lakes",
+    "end_word": "fills",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "books",
+    "end_word": "beams",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shoot",
+    "end_word": "swell",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "given",
+    "end_word": "maker",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "slips",
+    "end_word": "spots",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "roses",
+    "end_word": "lines",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sneak",
+    "end_word": "sweat",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "saint",
+    "end_word": "falls",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "flank",
+    "end_word": "thick",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "grade",
+    "end_word": "drunk",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "hosts",
+    "end_word": "jelly",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "fewer",
+    "end_word": "towel",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "freak",
+    "end_word": "blink",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "bleed",
+    "end_word": "tried",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "rooms",
+    "end_word": "reads",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "wings",
+    "end_word": "calls",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "tells",
+    "end_word": "sings",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "basin",
+    "end_word": "saves",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "bravo",
+    "end_word": "arose",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "lives",
+    "end_word": "ruler",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "pools",
+    "end_word": "woody",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "roots",
+    "end_word": "beads",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "flush",
+    "end_word": "grabs",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "games",
+    "end_word": "gives",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "glove",
+    "end_word": "chick",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "pants",
+    "end_word": "hooks",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "mines",
+    "end_word": "newer",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "trunk",
+    "end_word": "stock",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "slept",
+    "end_word": "steam",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "cover",
+    "end_word": "kinds",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "torch",
+    "end_word": "rouge",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "point",
+    "end_word": "hairs",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "ropes",
+    "end_word": "costs",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "close",
+    "end_word": "where",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "jeans",
+    "end_word": "miles",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "fries",
+    "end_word": "broad",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "crane",
+    "end_word": "black",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "shall",
+    "end_word": "score",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "coins",
+    "end_word": "sting",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "tiger",
+    "end_word": "wired",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "dated",
+    "end_word": "taxes",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "prank",
+    "end_word": "grace",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "decay",
+    "end_word": "reply",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "crash",
+    "end_word": "chess",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "wells",
+    "end_word": "snake",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "shift",
+    "end_word": "scout",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "rainy",
+    "end_word": "stunt",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "cells",
+    "end_word": "fired",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "parks",
+    "end_word": "rises",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "sales",
+    "end_word": "minus",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "faces",
+    "end_word": "rings",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "poses",
+    "end_word": "beats",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "speak",
+    "end_word": "sweet",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "roads",
+    "end_word": "riots",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "swear",
+    "end_word": "steep",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "flash",
+    "end_word": "grown",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "bases",
+    "end_word": "paved",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "teams",
+    "end_word": "coats",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "flesh",
+    "end_word": "gross",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "pages",
+    "end_word": "kings",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "peers",
+    "end_word": "means",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "scare",
+    "end_word": "shell",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "reach",
+    "end_word": "state",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "blind",
+    "end_word": "block",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "great",
+    "end_word": "cries",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "paint",
+    "end_word": "daily",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "dream",
+    "end_word": "sheer",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "nasty",
+    "end_word": "pasta",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "moved",
+    "end_word": "hotel",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "curry",
+    "end_word": "mercy",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "meant",
+    "end_word": "terms",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "yeast",
+    "end_word": "phase",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "rough",
+    "end_word": "porch",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shots",
+    "end_word": "sands",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "stick",
+    "end_word": "smart",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "start",
+    "end_word": "scope",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "alone",
+    "end_word": "choke",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "locks",
+    "end_word": "party",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "belle",
+    "end_word": "weary",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "leads",
+    "end_word": "works",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "dates",
+    "end_word": "token",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "drank",
+    "end_word": "trade",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "teeth",
+    "end_word": "heels",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "going",
+    "end_word": "think",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "plans",
+    "end_word": "stars",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "mount",
+    "end_word": "world",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "booth",
+    "end_word": "seats",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "trips",
+    "end_word": "greet",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "dairy",
+    "end_word": "joins",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "loans",
+    "end_word": "hears",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "train",
+    "end_word": "clown",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cared",
+    "end_word": "loves",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "store",
+    "end_word": "shelf",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "items",
+    "end_word": "texts",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "bucks",
+    "end_word": "perks",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "hated",
+    "end_word": "names",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "rover",
+    "end_word": "sandy",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "crest",
+    "end_word": "grasp",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "march",
+    "end_word": "pinch",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "curly",
+    "end_word": "merry",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "river",
+    "end_word": "wages",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "tires",
+    "end_word": "makes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shark",
+    "end_word": "scans",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "woods",
+    "end_word": "films",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "marks",
+    "end_word": "mates",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "seeks",
+    "end_word": "shows",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "shove",
+    "end_word": "spark",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "tends",
+    "end_word": "steps",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cease",
+    "end_word": "there",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "moody",
+    "end_word": "heads",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "rocky",
+    "end_word": "bears",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "peace",
+    "end_word": "stare",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "dealt",
+    "end_word": "colts",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "power",
+    "end_word": "bites",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "crank",
+    "end_word": "stark",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "spite",
+    "end_word": "shock",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "brush",
+    "end_word": "grass",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "belly",
+    "end_word": "nails",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "boxes",
+    "end_word": "lands",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "heart",
+    "end_word": "foods",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "basic",
+    "end_word": "yards",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "grape",
+    "end_word": "drone",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "hides",
+    "end_word": "risky",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "scarf",
+    "end_word": "slate",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "pairs",
+    "end_word": "owing",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "stove",
+    "end_word": "shady",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "bolts",
+    "end_word": "doses",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "bonds",
+    "end_word": "takes",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "spear",
+    "end_word": "steel",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "boxer",
+    "end_word": "tunes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "hopes",
+    "end_word": "fools",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "feast",
+    "end_word": "chose",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "files",
+    "end_word": "cakes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "races",
+    "end_word": "named",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "fails",
+    "end_word": "winds",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "males",
+    "end_word": "ducks",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "trust",
+    "end_word": "slash",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "skill",
+    "end_word": "short",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "shaft",
+    "end_word": "shout",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "timer",
+    "end_word": "lever",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "chase",
+    "end_word": "wrote",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "talks",
+    "end_word": "lanes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "daisy",
+    "end_word": "pains",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "scene",
+    "end_word": "speed",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shops",
+    "end_word": "deeds",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "shade",
+    "end_word": "still",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "bunch",
+    "end_word": "witch",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "paths",
+    "end_word": "cares",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "break",
+    "end_word": "blend",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "poles",
+    "end_word": "risks",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "treat",
+    "end_word": "freed",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "fresh",
+    "end_word": "grows",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "stake",
+    "end_word": "bench",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "rates",
+    "end_word": "baker",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "peach",
+    "end_word": "stays",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "tubes",
+    "end_word": "bonus",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "beach",
+    "end_word": "stage",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "shape",
+    "end_word": "white",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "cheap",
+    "end_word": "crush",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "deals",
+    "end_word": "loops",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "based",
+    "end_word": "liver",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "wider",
+    "end_word": "roles",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "grove",
+    "end_word": "arise",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "plant",
+    "end_word": "storm",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "weeks",
+    "end_word": "bands",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cents",
+    "end_word": "hands",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "whose",
+    "end_word": "leave",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "aimed",
+    "end_word": "halls",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "wires",
+    "end_word": "modes",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "holds",
+    "end_word": "loses",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "timed",
+    "end_word": "links",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "ships",
+    "end_word": "sends",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "stems",
+    "end_word": "chips",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "blown",
+    "end_word": "flats",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "codes",
+    "end_word": "bikes",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "poker",
+    "end_word": "never",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "fuels",
+    "end_word": "tenth",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "needs",
+    "end_word": "stops",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cited",
+    "end_word": "sized",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "filed",
+    "end_word": "hates",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "packs",
+    "end_word": "tones",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "clips",
+    "end_word": "shoes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "wheat",
+    "end_word": "crust",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "steal",
+    "end_word": "creep",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "shine",
+    "end_word": "suits",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "basis",
+    "end_word": "hired",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "crown",
+    "end_word": "flaws",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "suite",
+    "end_word": "smoke",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "tests",
+    "end_word": "hardy",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "quite",
+    "end_word": "spoke",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "hoped",
+    "end_word": "codes",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "mails",
+    "end_word": "fires",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "chunk",
+    "end_word": "fried",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "homes",
+    "end_word": "pills",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "trait",
+    "end_word": "crown",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "cross",
+    "end_word": "trash",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "swing",
+    "end_word": "coins",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "faded",
+    "end_word": "games",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "clash",
+    "end_word": "chest",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "stole",
+    "end_word": "sport",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "shirt",
+    "end_word": "scope",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "added",
+    "end_word": "halls",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "brace",
+    "end_word": "slick",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "zones",
+    "end_word": "hangs",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "stone",
+    "end_word": "blink",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "gases",
+    "end_word": "wills",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "wants",
+    "end_word": "perks",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "posed",
+    "end_word": "walls",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "creek",
+    "end_word": "block",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "marsh",
+    "end_word": "punch",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "sites",
+    "end_word": "wider",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sheep",
+    "end_word": "slept",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "liner",
+    "end_word": "fills",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "firms",
+    "end_word": "loads",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "fever",
+    "end_word": "miles",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "linen",
+    "end_word": "stems",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "doing",
+    "end_word": "thick",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "gears",
+    "end_word": "boots",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "balls",
+    "end_word": "cooks",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "tales",
+    "end_word": "liver",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "model",
+    "end_word": "links",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "forms",
+    "end_word": "beers",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "tears",
+    "end_word": "hooks",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "rains",
+    "end_word": "timed",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "board",
+    "end_word": "polls",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "tries",
+    "end_word": "sheet",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "rests",
+    "end_word": "fuels",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "mixed",
+    "end_word": "fares",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "while",
+    "end_word": "scans",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "drive",
+    "end_word": "bravo",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "tents",
+    "end_word": "deeds",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "lords",
+    "end_word": "bears",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "sides",
+    "end_word": "lover",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "teach",
+    "end_word": "state",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "farms",
+    "end_word": "songs",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "types",
+    "end_word": "loves",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "track",
+    "end_word": "drone",
+    "optimal_steps": 6
+  },
+  {
+    "start_word": "dread",
+    "end_word": "cried",
+    "optimal_steps": 4
+  },
+  {
+    "start_word": "ruins",
+    "end_word": "belle",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "basil",
+    "end_word": "lives",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "waves",
+    "end_word": "aimed",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "skirt",
+    "end_word": "shock",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "brain",
+    "end_word": "clown",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "lying",
+    "end_word": "trunk",
+    "optimal_steps": 7
+  },
+  {
+    "start_word": "gangs",
+    "end_word": "maths",
+    "optimal_steps": 8
+  },
+  {
+    "start_word": "joint",
+    "end_word": "rails",
+    "optimal_steps": 5
+  },
+  {
+    "start_word": "saved",
+    "end_word": "files",
+    "optimal_steps": 5
   }
 ]
