@@ -12,17 +12,28 @@
 // and add more, --seed-base=N where to start scanning seeds (append defaults to
 // the number of boards already present, so a top-up does not rescan them),
 // --rescore to keep every board's letters and only rebuild its word list after
-// the word lists changed.
+// the word lists changed, --rank to keep every board's words and only redo
+// "rare", maxScore and tiers (after answer-easy.txt changed).
+//
+// Easy words (2026-12-17): a board still accepts every curated word, but its
+// ranks count only the easy answer words (scripts/data/answer-easy.txt). The
+// other words are listed in "rare": they score as a bonus, so the top rank never
+// needs one, and the game does not show them as "missed". maxScore and tiers are
+// the easy words' total. New boards start from an easy seven-letter word and
+// need MIN_EASY_WORDS easy words.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEasy } from './lib/easy-words.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, 'data');
 const OUT_PATH = join(__dirname, '..', 'public', 'data', 'seven-boards.json');
 
 const MIN_WORDS = 25;
+const MIN_EASY_WORDS = 15;
+const easy = loadEasy();
 const DEFAULT_COUNT = 180;
 // Fixed base seed → fully deterministic generation (no Math.random anywhere).
 const BASE_SEED = 0;
@@ -33,7 +44,8 @@ const getArg = (n, dflt) => {
   return hit ? hit.slice(n.length + 3) : dflt;
 };
 const RESCORE = argv.includes('--rescore');
-const APPEND = RESCORE || argv.includes('--append');
+const RANK = argv.includes('--rank');
+const APPEND = RESCORE || RANK || argv.includes('--append');
 const COUNT = Number(getArg('count', DEFAULT_COUNT));
 
 // Same mulberry32 PRNG family as the repo's dailySeed.ts (deterministic)
@@ -78,8 +90,8 @@ console.log(
   `= ${universe.length} words (blocked words excluded)`
 );
 
-// Pangram seeds: curated words with exactly 7 distinct letters.
-const pangramSeeds = (byLen[7] ?? []).filter((w) => new Set(w).size === 7);
+// Pangram seeds: easy curated words with exactly 7 distinct letters.
+const pangramSeeds = (byLen[7] ?? []).filter((w) => new Set(w).size === 7 && easy.has(w));
 if (pangramSeeds.length === 0) {
   console.error('FAILED: no 7-distinct-letter curated words to seed from');
   process.exit(1);
@@ -120,6 +132,13 @@ function tierBlock(maxScore) {
   return { good: at(0.15), solid: at(0.3), great: at(0.45), amazing: at(0.6), genius: at(0.8), queen: at(1) };
 }
 
+/** Ranks from the easy words only: rare words are a bonus on top. */
+function rank(words, letters) {
+  const rare = words.filter((w) => !easy.has(w));
+  const maxScore = words.filter((w) => easy.has(w)).reduce((s, w) => s + scoreWord(w, letters), 0);
+  return { rare, maxScore, tiers: tierBlock(maxScore) };
+}
+
 // ── Generation ─────────────────────────────────────────────────────────────
 const boards = [];
 
@@ -133,17 +152,19 @@ if (APPEND) {
   }
 }
 
+if (RANK) {
+  for (const b of boards) Object.assign(b, rank(b.words, b.letters));
+}
 if (RESCORE) {
   for (const b of boards) {
     b.words = solve(b.letters, b.center);
-    b.maxScore = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
-    b.tiers = tierBlock(b.maxScore);
+    Object.assign(b, rank(b.words, b.letters));
     // Its only seven-letter word is blocked now: keep it for the archive, but
     // never schedule it again.
     if (!b.words.some((w) => isPangram(w, b.letters))) b.retired = true;
   }
 }
-const NUM_BOARDS = RESCORE ? boards.length : COUNT;
+const NUM_BOARDS = RESCORE || RANK ? boards.length : COUNT;
 
 let candidateSeed = Number(getArg('seed-base', APPEND ? boards.length : BASE_SEED));
 const SEED_LIMIT = 200000;
@@ -154,11 +175,11 @@ function tryMakeBoard(seedNum) {
   const letters = [...new Set(pangramWord)].sort();
   // Evaluate every center; keep only boards rich enough to play.
   const perCenter = letters.map((center) => ({ center, words: solve(letters, center) }));
-  const qualifying = perCenter.filter((c) => c.words.length >= MIN_WORDS);
+  const qualifying = perCenter.filter((c) => c.words.length >= MIN_WORDS
+    && c.words.filter((w) => easy.has(w)).length >= MIN_EASY_WORDS);
   if (qualifying.length === 0) return null;
   const pick = qualifying[Math.floor(rng() * qualifying.length)];
-  const maxScore = pick.words.reduce((s, w) => s + scoreWord(w, letters), 0);
-  return { letters, center: pick.center, words: pick.words, maxScore };
+  return { letters, center: pick.center, words: pick.words };
 }
 
 while (boards.length < NUM_BOARDS && candidateSeed < SEED_LIMIT) {
@@ -171,8 +192,7 @@ while (boards.length < NUM_BOARDS && candidateSeed < SEED_LIMIT) {
     letters: board.letters,
     center: board.center,
     words: board.words,
-    maxScore: board.maxScore,
-    tiers: tierBlock(board.maxScore),
+    ...rank(board.words, board.letters),
   });
 }
 
@@ -200,8 +220,8 @@ for (const b of boards) {
     if (isPangram(w, b.letters)) pangrams++;
   }
   if (pangrams < 1 && !b.retired) { console.error(`FAILED: board ${b.id} has no pangram`); process.exit(1); }
-  const recomputed = b.words.reduce((s, w) => s + scoreWord(w, b.letters), 0);
-  if (recomputed !== b.maxScore) { console.error(`FAILED: board ${b.id} maxScore ${b.maxScore} != recomputed ${recomputed}`); process.exit(1); }
+  const recomputed = rank(b.words, b.letters).maxScore;
+  if (recomputed !== b.maxScore) { console.error(`FAILED: board ${b.id} maxScore ${b.maxScore} != easy words' total ${recomputed}`); process.exit(1); }
 }
 
 mkdirSync(dirname(OUT_PATH), { recursive: true });

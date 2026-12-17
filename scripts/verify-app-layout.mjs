@@ -1712,7 +1712,8 @@ async function sevenApp(ws) {
   check('seven mastermind panel: tag DONE, Mastermind, 3 stars', /DONE/.test(panel) && /Mastermind/.test(panel) && (await evalJs(ws, LM_STARS)) === 3, panel.slice(0, 160));
   check('seven mastermind: marked done and saved with done: true', JSON.parse(await evalJs(ws, DONE_FOR(JSON.stringify(today)))).includes('seven') && (await evalJs(ws, `(JSON.parse(localStorage.getItem('yodoku_seven_letters') || '{}'))['${today}'].done`)) === true);
   const listed = await evalJs(ws, `[...document.querySelectorAll('[data-yk-sheet="result"] .yk-sanswers .yk-sfound')].map((b) => b.textContent.trim().toLowerCase())`);
-  const wantMissed = b2.words.filter((w) => ![...seed, closer].includes(w));
+  // Rare words are a bonus, never shown as missed.
+  const wantMissed = b2.words.filter((w) => ![...seed, closer].includes(w) && !(b2.rare ?? []).includes(w));
   check('seven mastermind panel: missed-words reveal lists only the words not found', JSON.stringify([...listed].sort()) === JSON.stringify([...wantMissed].sort()) && listed.length > 0, `${listed.length} vs ${wantMissed.length}`);
   await pressEscape(ws);
   const extra = desc.find((w) => w !== closer && !seed.includes(w));

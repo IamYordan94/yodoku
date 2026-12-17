@@ -285,7 +285,7 @@ function SevenLettersGame() {
   }
 
   const sortedFound = [...foundWords].sort((a, b) => b.length - a.length || a.localeCompare(b));
-  const missed = board.words.filter((w) => !foundWords.includes(w));
+  const missed = board.words.filter((w) => !foundWords.includes(w) && !board.rare?.includes(w));
 
   // The bar runs from the start of the current rank to the next one.
   const rungs = [0, ...TIER_LADDER.map((t) => cutoffs[t.key])];
