@@ -2771,27 +2771,39 @@ async function moneyFullApp(ws) {
 }
 
 async function moneyFullWeb(ws) {
+  // The website plays today only (decided 2026-12-17): every past day points to the app,
+  // whatever this browser remembers about Yodoku Full. Nothing is sold on the website.
   await clearStorage(ws);
-  await evalJs(ws, `${ALL_HELP_SEEN} true`);
+  await evalJs(ws, `${ALL_HELP_SEEN} localStorage.setItem('yodoku_full', '1'); true`);
   const old = await evalJs(ws, DAY_JS(-10));
+  const yesterday = await evalJs(ws, DAY_JS(-1));
   await nav(ws, `/orderle/play?date=${old}`);
-  check('full web: the same old day is not locked, the board opens', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
-  check('full web: no "Yodoku Full" text anywhere', !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
+  const card = await evalJs(ws, LOCK_CARD);
+  check('web lock: an old day shows the app card, not the board', !!card && !(await evalJs(ws, HAS('[data-yk-board]'))), String(card).slice(0, 80));
+  check('web lock: the card points to the app and sells nothing', !!card && card.includes('Past days are in the Yodoku app') && /Coming soon to Google Play|Get it on Google Play/.test(card) && !/Get Yodoku Full|Restore purchase/i.test(card), String(card));
+  await nav(ws, `/orderle/play?date=${yesterday}`);
+  check('web lock: yesterday is locked too', !!(await evalJs(ws, LOCK_CARD)) && !(await evalJs(ws, HAS('[data-yk-board]'))));
+  await nav(ws, '/orderle/play');
+  check('web lock: today opens the board', (await evalJs(ws, LOCK_CARD)) === null && await evalJs(ws, HAS('[data-yk-board]')));
+  check('web lock: no link to the old /plus page', !(await evalJs(ws, `!!document.querySelector('a[href="/plus"], a[href^="/plus#"]')`)));
   await nav(ws, '/settings');
   check('full web: Settings has no Yodoku Full group', !(await evalJs(ws, HAS('#full'))) && !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)));
   for (const path of CALENDARS) {
     await nav(ws, path);
-    const locks = await evalJs(ws, LOCKED_OPENERS);
-    check(`full web: ${path} has no locked day and no "Yodoku Full" text`, locks === 0 && !/yodoku full/i.test(await evalJs(ws, FULL_TEXT)), `${locks} locked`);
+    const locks = await evalJs(ws, WEB_LOCKS);
+    const text = await evalJs(ws, FULL_TEXT);
+    check(`web lock: ${path} shows past days locked and sells nothing`, locks > 0 && !/Get Yodoku Full|Yodoku\+/i.test(text), `${locks} locked`);
   }
 }
 
 // ── Money: each game's calendar follows Yodoku Full at once ─────────────────
-// Locked days open the unlock sheet (PlusLocked.tsx): a "🔒 FULL" badge in the
-// list calendars, a button titled "Yodoku+ archive …" in the month grids.
+// Locked days open the lock sheet (LockSheet.tsx): a "🔒 FULL" badge in the
+// list calendars, a button titled "Locked day …" in the month grids. On the
+// website the list badge reads "🔒 APP" instead.
 const CALENDARS = ['/orderle/calendar', '/fermi/calendar', '/quiz/archive', '/seven/archive', '/changebyone/calendar', '/lettermix/calendar', '/wordpool/previous'];
-const LOCKED_LIST = `[...document.querySelectorAll('button')].filter((b) => /🔒 FULL/.test(b.textContent) || /^Yodoku\\+ archive/.test(b.title || ''))`;
+const LOCKED_LIST = `[...document.querySelectorAll('button')].filter((b) => /🔒 FULL/.test(b.textContent) || /^Locked day/.test(b.title || ''))`;
 const LOCKED_OPENERS = `${LOCKED_LIST}.length`;
+const WEB_LOCKS = `[...document.querySelectorAll('button')].filter((b) => /🔒 APP/.test(b.textContent) || /^Locked day/.test(b.title || '')).length`;
 
 async function moneyFullCalendars(ws) {
   const fake = await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: STORE_FAKE });

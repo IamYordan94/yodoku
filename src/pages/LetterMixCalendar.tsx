@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getTodayDateStr } from '../utils/dailySeed';
 import { getLetterMixCompletedFor } from '../utils/storage';
-import { showsPlusHint } from '../utils/monetization';
-import { PlusSheet } from '../components/PlusLocked';
+import { isDayLocked } from '../utils/monetization';
+import { LockSheet } from '../components/LockSheet';
 import { useFullActive } from '../utils/full/useFull';
 
 const LEVELS = ['easy', 'medium', 'hard'] as const;
@@ -78,7 +78,7 @@ export default function LetterMixCalendar() {
     const available = isDateAvailable(day);
     const completed = hasCompletedPuzzle(day);
     const isToday = dateStr === todayStr;
-    const locked = available && showsPlusHint(dateStr);
+    const locked = available && isDayLocked(dateStr);
 
     days.push(
       <div key={day} className="aspect-square">
@@ -87,7 +87,7 @@ export default function LetterMixCalendar() {
             <button
               type="button"
               onClick={() => setLockOpen(true)}
-              title="Yodoku+ archive — tap to unlock"
+              title="Locked day — tap for details"
               className="w-full h-full flex items-center justify-center rounded text-sm font-semibold transition-colors"
               style={{
                 border: '1px solid var(--lm-border)',
@@ -140,7 +140,7 @@ export default function LetterMixCalendar() {
 
   return (
     <div className="space-y-6">
-      <PlusSheet open={lockOpen} onClose={() => setLockOpen(false)} context="Clear the String" />
+      <LockSheet open={lockOpen} onClose={() => setLockOpen(false)} context="Clear the String" />
       <div className="flex items-center justify-between flex-wrap gap-y-2">
         <h2 className="text-xl font-semibold" style={{ color: 'var(--lm-accent)' }}>Calendar</h2>
         <div className="flex items-center gap-2">

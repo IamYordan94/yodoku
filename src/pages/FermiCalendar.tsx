@@ -3,26 +3,21 @@ import { Link } from 'react-router-dom';
 import { fermiDaily } from '../utils/bankDaily';
 import { addDays, dayNumber } from '../utils/calendar';
 import { getTodayDateStr } from '../utils/dailySeed';
-import { PAID_ENABLED, showsPlusHint } from '../utils/monetization';
-import { usePlusActive } from '../utils/usePlusActive';
-import { LockBadge, PlusSheet } from '../components/PlusLocked';
+import { isDayLocked } from '../utils/monetization';
+import { isNativeApp } from '../utils/platform';
+import { LockBadge, LockSheet } from '../components/LockSheet';
 import { useFullActive } from '../utils/full/useFull';
 
 const DAYS_SHOWN = 19;
-// With Yodoku+ the whole library is listed, this many more days per tap.
-const MORE_DAYS = 60;
 
 export default function FermiCalendar() {
   const [lockOpen, setLockOpen] = useState(false);
   useFullActive(); // in the app, a buy in the lock sheet opens the locked days at once
-  const [extraDays, setExtraDays] = useState(0);
-  const plus = usePlusActive();
 
   const today = getTodayDateStr();
   // Every day since the first puzzle, today included.
   const allDays = Math.max(dayNumber(today, fermiDaily.start) + 1, 1);
-  const shown = Math.min(allDays, DAYS_SHOWN + (plus ? extraDays : 0));
-  const olderDays = allDays - shown;
+  const shown = Math.min(allDays, DAYS_SHOWN);
   const dates = Array.from({ length: shown }, (_, i) => addDays(today, -i))
     .filter((dateStr) => dateStr >= fermiDaily.start)
     .map((dateStr) => ({
@@ -34,7 +29,7 @@ export default function FermiCalendar() {
 
   return (
     <div className="space-y-4">
-      <PlusSheet open={lockOpen} onClose={() => setLockOpen(false)} context="FERMI" />
+      <LockSheet open={lockOpen} onClose={() => setLockOpen(false)} context="FERMI" />
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-black flex items-center gap-2" style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--fm-ink)' }}>
           FERMI
@@ -48,13 +43,15 @@ export default function FermiCalendar() {
       </div>
 
       <p className="text-sm font-bold" style={{ color: 'var(--fm-ink-soft)' }}>
-        Play any puzzle from the last few weeks. Past puzzles don&apos;t change today&apos;s progress.
+        {isNativeApp()
+          ? <>Play any puzzle from the last few weeks. Past puzzles don&apos;t change today&apos;s progress.</>
+          : <>On the website you can play today&apos;s puzzle. Every past day is in the Yodoku app.</>}
       </p>
 
       <div className="flex flex-col gap-3">
         {dates.map((d, i) => {
           const { num, item: p } = fermiDaily.forDate(d.dateStr);
-          const locked = showsPlusHint(d.dateStr);
+          const locked = isDayLocked(d.dateStr);
           const tile = (
             <div style={{
               background: 'var(--fm-panel)', border: '2.5px solid var(--fm-ink)',
@@ -91,17 +88,6 @@ export default function FermiCalendar() {
         })}
       </div>
 
-      {PAID_ENABLED && olderDays > 0 && (plus ? (
-        <button type="button" onClick={() => setExtraDays((n) => n + MORE_DAYS)} className="w-full text-sm font-bold"
-          style={{ background: 'var(--fm-panel)', color: 'var(--fm-ink)', border: '2.5px solid var(--fm-ink)', borderRadius: '10px', padding: '11px 16px', cursor: 'pointer' }}>
-          Show older puzzles ({olderDays} more)
-        </button>
-      ) : (
-        <Link to="/plus" className="block text-sm font-bold text-center"
-          style={{ color: 'var(--fm-ink)', border: '2.5px dashed var(--fm-ink)', borderRadius: '10px', padding: '11px 16px', textDecoration: 'none' }}>
-          🔒 {olderDays} older FERMI puzzles are in the library. See Yodoku+ →
-        </Link>
-      ))}
     </div>
   );
 }

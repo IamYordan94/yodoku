@@ -1,12 +1,11 @@
-// PlusLocked.tsx — the library lock on calendars: small badge + the unlock sheet.
+// LockSheet.tsx — the lock on calendars: a small badge and the sheet a locked day opens.
+// Website: past days are in the Yodoku app. App: they open with Yodoku Full.
 // (The lock in front of a game board is components/ArchiveGate.tsx.)
-// Design reference: docs/design/yodoku-plus-preview.html (approved 2026-10-03).
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { PLUS_PRICE } from '../utils/monetization';
 import { isNativeApp } from '../utils/platform';
 import FullOffer from './FullOffer';
+import { AppOnlyText, PlayButton } from './GetTheApp';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -28,13 +27,13 @@ export function LockBadge() {
         flexShrink: 0,
       }}
     >
-      {isNativeApp() ? '🔒 FULL' : '🔒 PLUS'}
+      {isNativeApp() ? '🔒 FULL' : '🔒 APP'}
     </span>
   );
 }
 
 /** The unlock sheet — one small modal, no dead ends. */
-export function PlusSheet({
+export function LockSheet({
   open,
   onClose,
   context,
@@ -43,7 +42,7 @@ export function PlusSheet({
   onClose: () => void;
   context?: string;
 }) {
-  const full = isNativeApp(); // the app sells Yodoku Full; the website's wording stays as it was
+  const full = isNativeApp(); // the app sells Yodoku Full; the website points to the app
   return (
     <AnimatePresence>
       {open && (
@@ -82,31 +81,8 @@ export function PlusSheet({
               </>
             ) : (
               <>
-                <h4 style={{ margin: '10px 0 6px', fontSize: 19 }}>This one&rsquo;s in the library</h4>
-                <p style={{ color: 'rgba(20,20,20,0.62)', fontSize: 14, margin: '0 0 18px' }}>
-                  {context ? `${context} puzzles` : 'Puzzles'} older than 7 days are in the library.
-                  Yodoku+ opens every past puzzle of all seven games: one payment, no subscription.
-                </p>
-                <Link
-                  to="/plus"
-                  onClick={onClose}
-                  style={{
-                    display: 'inline-block',
-                    width: '100%',
-                    textAlign: 'center',
-                    textDecoration: 'none',
-                    border: '2.5px solid #141414',
-                    borderRadius: '10px',
-                    padding: '13px 16px',
-                    fontWeight: 800,
-                    fontSize: 15,
-                    boxShadow: '4px 4px 0 #141414',
-                    background: '#d9f24b',
-                    color: '#141414',
-                  }}
-                >
-                  See Yodoku+ — {PLUS_PRICE} once
-                </Link>
+                <AppOnlyText game={context} />
+                <PlayButton />
               </>
             )}
             <button

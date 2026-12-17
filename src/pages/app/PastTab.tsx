@@ -9,9 +9,9 @@ import { GAME_META, GAME_ORDER, gamePath, type GameId } from '../../utils/gameMe
 import { ALL_GAMES_START } from '../../utils/gameStarts';
 import { doneIdsFor, loadDoneLog } from '../../utils/doneLog';
 import { loadPlayLog } from '../../utils/playLog';
-import { showsPlusHint } from '../../utils/monetization';
+import { isDayLocked } from '../../utils/monetization';
 import { useFullActive } from '../../utils/full/useFull';
-import { PlusSheet } from '../../components/PlusLocked';
+import { LockSheet } from '../../components/LockSheet';
 
 const WEEKDAYS: [string, string][] = [
   ['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday'],
@@ -80,7 +80,7 @@ export default function PastTab() {
             }
             const n = doneOn(date).length;
             const isToday = date === today;
-            const locked = !isToday && showsPlusHint(date); // older than 7 days, without Yodoku Full
+            const locked = !isToday && isDayLocked(date); // older than 7 days, without Yodoku Full
             return (
               <button
                 key={date}
@@ -123,7 +123,7 @@ export default function PastTab() {
 
 function DayCard({ date, today, done }: { date: string; today: string; done: string[] }) {
   const [offer, setOffer] = useState(false);
-  const locked = date !== today && showsPlusHint(date);
+  const locked = date !== today && isDayLocked(date);
   const missed = GAME_ORDER.filter((id) => !done.includes(id));
   // Today's games open as today's puzzle; a past day opens that day's.
   const to = (id: GameId) => (date === today ? gamePath(id) : gamePath(id, date));
@@ -164,7 +164,7 @@ function DayCard({ date, today, done }: { date: string; today: string; done: str
       ) : (
         <div className="yk-abtn yk-abtn--quiet" role="status">All 7 done</div>
       )}
-      <PlusSheet open={offer} onClose={() => setOffer(false)} />
+      <LockSheet open={offer} onClose={() => setOffer(false)} />
     </section>
   );
 }

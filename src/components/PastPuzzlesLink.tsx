@@ -3,6 +3,7 @@
 // rather than a buried menu row.
 
 import { Link } from 'react-router-dom';
+import { isNativeApp } from '../utils/platform';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -54,7 +55,7 @@ export default function PastPuzzlesLink({
         <span style={{ fontWeight: 800, fontSize: '14px', fontFamily: mono, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
         {label}
         </span>
-        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--yodoku-ink-soft)' }}>{sublabel}</span>
+        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--yodoku-ink-soft)' }}>{isNativeApp() ? sublabel : 'Past days are in the Yodoku app'}</span>
       </span>
       <span style={{ marginLeft: 'auto', fontWeight: 900, fontSize: '18px' }} aria-hidden="true">→</span>
     </Link>

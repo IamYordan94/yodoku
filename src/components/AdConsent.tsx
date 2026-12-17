@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { shouldLoadAdTagNow } from '../utils/adFree';
 import { AD_CHOICE_EVENT, isPlayPath, readAdChoice, saveAdChoice, type AdChoice } from '../utils/adConsent';
-import { usePlusActive } from '../utils/usePlusActive';
 
 const mono = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -36,13 +35,11 @@ function ChoiceButton({ label, onClick, pressed }: { label: string; onClick: () 
  * The ad question, for website visitors who have not answered yet.
  * Sticky at the end of the page: always in view, but it never covers the last
  * lines of a page. Not shown on the boards, not on the privacy page (which has
- * the same two buttons inside its text) and not on the Yodoku+ page, where a
- * buyer is about to have no ads at all.
+ * the same two buttons inside its text).
  */
 export function AdConsentBanner() {
   const { pathname } = useLocation();
   const [answered, setAnswered] = useState(() => readAdChoice() !== null);
-  usePlusActive(); // the question goes away the moment Yodoku+ (no ads) is switched on
 
   useEffect(() => {
     const onChange = () => setAnswered(true);
@@ -50,7 +47,7 @@ export function AdConsentBanner() {
     return () => window.removeEventListener(AD_CHOICE_EVENT, onChange);
   }, []);
 
-  if (answered || pathname === '/privacy' || pathname === '/plus' || isPlayPath(pathname) || !shouldLoadAdTagNow()) return null;
+  if (answered || pathname === '/privacy' || isPlayPath(pathname) || !shouldLoadAdTagNow()) return null;
 
   return (
     <section

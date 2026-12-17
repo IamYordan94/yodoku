@@ -7,6 +7,7 @@
 //   • the start screen mark (same sticker on the dark background)
 //   • the small symbol next to the daily reminder
 //   • picture files for old Android versions and for the Play Store listing
+//   • the website's icon (public/images/yodoku-logo.png)
 //
 // Nothing here needs an extra package: the pictures are computed point by point
 // and saved as PNG with what Node already has. Change a number below, run the
@@ -282,6 +283,11 @@ for (const [name, d] of Object.entries(DENSITY)) {
 // Google Play listing icon: a full square, Google rounds the corners itself
 save(join(ROOT, 'docs', 'play-store', 'icon-512.png'),
   draw(512, 512, { background: LIME, shape: 'full', pxPerUnit: 512 / 72, colours: onLime }));
+
+// Website icon (browser tab, home-screen shortcut, link previews): the same
+// sticker on lime, with rounded corners like the app icon
+save(join(ROOT, 'public', 'images', 'yodoku-logo.png'),
+  draw(512, 512, { background: LIME, shape: 'rounded', pxPerUnit: 512 / 72, colours: onLime }));
 
 // Files of the old icon that nothing uses any more
 const old = [
