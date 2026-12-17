@@ -687,6 +687,37 @@ function bigHardLetterMix() {
   for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); days.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
   return all.filter((p) => p.level === 'hard' && days.has(p.date)).sort((a, b) => b.scrambledLetters.length - a.scrambledLetters.length)[0];
 }
+/** The deck's two letter groups as the player sees them: names, letters in screen order, rows. */
+const LM_SPLIT = `(() => {
+  const name = (g) => g ? (g.getAttribute('aria-label') || (g.getAttribute('aria-labelledby') || '').split(' ').map((id) => (document.getElementById(id) || {}).textContent || '').join(' ')).trim() : null;
+  const part = (k) => { const g = document.querySelector('[data-yk-deck] [data-yk-group="' + k + '"]'); if (!g) return null;
+    const tiles = [...g.querySelectorAll('[data-yk-letter]')];
+    const rows = {}; for (const b of tiles) { const t = b.offsetTop; rows[t] = (rows[t] || 0) + 1; }
+    return { name: name(g), letters: tiles.map((b) => b.textContent.trim().toLowerCase()).join(''),
+      rows: Object.keys(rows).map(Number).sort((a, b) => a - b).map((t) => rows[t]),
+      small: tiles.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).length }; };
+  const deck = document.querySelector('[data-yk-deck]').getBoundingClientRect();
+  const grid = document.querySelector('.yk-ltiles');
+  const all = [...document.querySelectorAll('[data-yk-deck] [data-yk-letter]')];
+  return { v: part('vowels'), c: part('consonants'), all: all.length,
+    sideways: !!grid && grid.scrollWidth > grid.clientWidth + 0.5,
+    outside: all.filter((b) => { const r = b.getBoundingClientRect(); return r.left < deck.left - 0.5 || r.right > deck.right + 0.5; }).length };
+})()`;
+const LM_VOWELS = new Set('aeiou');
+/** Vowels in one group, consonants (Y too) in the other, the puzzle's own order kept, no tile lost, nothing sideways. */
+async function lmSplitChecks(ws, label, letters) {
+  const s = await evalJs(ws, LM_SPLIT);
+  const wantV = [...letters].filter((ch) => LM_VOWELS.has(ch)).join('');
+  const wantC = [...letters].filter((ch) => !LM_VOWELS.has(ch)).join('');
+  check(`${label}: two letter groups named Vowels and Consonants`, !!s.v && !!s.c && s.v.name === 'Vowels' && s.c.name === 'Consonants', JSON.stringify([s.v && s.v.name, s.c && s.c.name]));
+  check(`${label}: every vowel tile is in the Vowels group, in the puzzle's order`, !!s.v && s.v.letters === wantV, `${s.v && s.v.letters} / want ${wantV}`);
+  check(`${label}: every consonant tile (Y too) is in the Consonants group, in the puzzle's order`, !!s.c && s.c.letters === wantC, `${s.c && s.c.letters} / want ${wantC}`);
+  check(`${label}: the tile total is unchanged`, s.all === letters.length && !!s.v && !!s.c && s.v.letters.length + s.c.letters.length === letters.length, `${s.all} of ${letters.length}`);
+  const ragged = (g) => !g || g.rows.slice(0, -1).some((n) => n !== g.rows[0]) || g.rows[g.rows.length - 1] > g.rows[0];
+  check(`${label}: in each group every row but the last is full`, !ragged(s.v) && !ragged(s.c), JSON.stringify([s.v && s.v.rows, s.c && s.c.rows]));
+  check(`${label}: every tile at least 44 x 44`, !!s.v && !!s.c && s.v.small + s.c.small === 0, JSON.stringify([s.v && s.v.small, s.c && s.c.small]));
+  check(`${label}: no tile sticks out sideways`, !s.sideways && s.outside === 0 && (await overflow(ws)) === false, JSON.stringify({ sideways: s.sideways, outside: s.outside }));
+}
 const typedLetters = async (ws) => (await evalJs(ws, `((document.querySelector('[data-yk-typed] .yk-ltyped__val') || {}).textContent || '')`)).length;
 
 async function lettermixApp(ws) {
@@ -708,10 +739,7 @@ async function lettermixApp(ws) {
   const lens = await evalJs(ws, `[...document.querySelectorAll('.yk-card [data-yk-slot]')].map((s) => s.querySelectorAll('i').length).join(',')`);
   check('lettermix: each empty slot is as long as its word', lens === easy.solutionWords.map((w) => w.length).join(','), lens);
   check('lettermix: one tile per letter in the deck', (await evalJs(ws, `${LM_TILES}.length`)) === easy.scrambledLetters.length);
-  const rows = await evalJs(ws, `new Set(${LM_TILES}.slice(0, 6).map((b) => Math.round(b.getBoundingClientRect().top))).size`);
-  check('lettermix: the first six tiles share a row (6-column grid)', rows === 1, String(rows));
-  const row2 = await evalJs(ws, `Math.round(${LM_TILES}[6].getBoundingClientRect().top) > Math.round(${LM_TILES}[0].getBoundingClientRect().top)`);
-  check('lettermix: the seventh tile starts a new row', row2 === true);
+  await lmSplitChecks(ws, 'lettermix 360 x 640', easy.scrambledLetters);
   const names = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] .yk-actions button')].map((b) => b.textContent.trim()).join('|')`);
   check('lettermix: actions are Hint, ⌫, Submit', names === 'Hint|⌫|Submit', names);
   const tooSmall = await evalJs(ws, `[...document.querySelectorAll('[data-yk-deck] button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim())`);
@@ -840,7 +868,7 @@ async function lettermixHard(ws) {
   const big = bigHardLetterMix();
   const word = big.solutionWords[0];
   const GRID = `document.querySelector('.yk-ltiles')`;
-  const FULL_ROWS = `(() => { const g = ${GRID}.getBoundingClientRect(); return [...document.querySelectorAll('[data-yk-letter]')].filter((b) => { const r = b.getBoundingClientRect(); return r.top >= g.top - 0.5 && r.bottom <= g.bottom + 0.5; }).length; })()`;
+  const FULL_ROWS = `(() => { const g = ${GRID}.getBoundingClientRect(); return new Set([...document.querySelectorAll('[data-yk-letter]')].filter((b) => { const r = b.getBoundingClientRect(); return r.top >= g.top - 0.5 && r.bottom <= g.bottom + 0.5; }).map((b) => b.offsetTop)).size; })()`;
   const GEO = `(() => { const t = document.querySelector('[data-yk-typed]').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { typedBottom: t.bottom, deckTop: d.top }; })()`;
   for (const [vp, label] of [[PHONE, '360 x 640'], [{ width: 390, height: 844 }, '390 x 844']]) {
     await setViewport(ws, vp);
@@ -848,11 +876,12 @@ async function lettermixHard(ws) {
     await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); true`);
     await nav(ws, `/lettermix/play/${big.date}/hard`);
     check(`lettermix hard ${label}: board loaded with every tile`, (await evalJs(ws, `${LM_TILES}.length`)) === big.scrambledLetters.length, `${big.date} ${big.scrambledLetters.length}`);
+    await lmSplitChecks(ws, `lettermix hard ${label}`, big.scrambledLetters);
     for (const ch of word.slice(0, 4)) await evalJs(ws, KEY_DOWN(ch));
     await sleep(300);
     const geo = await evalJs(ws, GEO);
     check(`lettermix hard ${label}: typed word above the deck`, geo.typedBottom <= geo.deckTop + 0.5, JSON.stringify(geo));
-    const rows = (await evalJs(ws, FULL_ROWS)) / 6;
+    const rows = await evalJs(ws, FULL_ROWS);
     check(`lettermix hard ${label}: at least 3 full rows of tiles visible`, rows >= 3, String(rows));
     const small = await evalJs(ws, `${LM_TILES}.filter((b) => b.getBoundingClientRect().height < 43.5).length`);
     check(`lettermix hard ${label}: every tile at least 44 px tall`, small === 0, String(small));
@@ -881,6 +910,15 @@ async function lettermixHard(ws) {
     await pageHealthy(ws, `lettermix hard ${label}`);
   }
   await setViewport(ws, PHONE);
+  // A group whose letters are all used up keeps its name and says so, instead of vanishing or collapsing.
+  const today = todayLetterMix().today;
+  await clearStorage(ws);
+  await evalJs(ws, `localStorage.setItem('yodoku_help_seen_v1', JSON.stringify(['lettermix'])); localStorage.setItem('yodoku_resume_v1', JSON.stringify({ 'lettermix:easy': { d: ${JSON.stringify(today)}, t: Date.now(), s: { foundWords: ['zzz'], letters: ['t', 'r', 'y', 's', 'h'], hintsUsed: 0 } } })); true`);
+  await nav(ws, '/lettermix/play');
+  const empty = await evalJs(ws, `(() => { const g = document.querySelector('[data-yk-deck] [data-yk-group="vowels"]'); const c = document.querySelector('[data-yk-deck] [data-yk-group="consonants"]');
+    const n = g && g.querySelector('[data-yk-none]'); return { tiles: g ? g.querySelectorAll('[data-yk-letter]').length : -1, none: n ? n.textContent.trim() : '', h: n ? n.getBoundingClientRect().height : 0, cons: c ? c.querySelectorAll('[data-yk-letter]').length : -1 }; })()`);
+  check('lettermix: an emptied Vowels group stays, with a "none left" note as tall as a tile', empty.tiles === 0 && /none left/i.test(empty.none) && empty.h >= 43.5 && empty.cons === 5, JSON.stringify(empty));
+  await pageHealthy(ws, 'lettermix emptied group');
 }
 
 async function lettermixWeb(ws) {

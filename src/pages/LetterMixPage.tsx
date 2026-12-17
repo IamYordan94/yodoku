@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef, useId, type ReactNode } from 'react';
 import { useParams, useNavigate, Link, useOutletContext } from 'react-router-dom';
 import ResumeBanner from '../components/ResumeBanner';
 import { getTodayDateStr } from '../utils/dailySeed';
@@ -51,6 +51,26 @@ const HELP_STARS = [
   { label: '1–2 hints', value: '2 stars' },
   { label: '3 or more', value: '1 star' },
 ];
+
+/** The deck splits the letters into these and the rest (Y counts as a consonant). */
+const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
+// Sizes from LetterMixPage.css: a tile is at least 44 x 44 with 6 px between tiles, and
+// the two groups take 18 px of width between them (gap, divider line and its padding).
+const TILE = 44, GAP = 6, SIDE_GAP = 18;
+type Split = { v: number; c: number };
+
+/** Vowels and Consonants sit side by side, so both are always in view. The columns that fit
+ *  are shared out so the taller group is as short as it can be. Decided from the full string,
+ *  so the columns stay put while tiles vanish. */
+function splitColumns(width: number, v: number, c: number): Split {
+  const cols = Math.max(2, Math.floor((width - SIDE_GAP + GAP) / (TILE + GAP)));
+  const rows = (n: number, k: number) => Math.ceil(n / k);
+  let best: Split = { v: 1, c: cols - 1 };
+  for (let a = 2; a < cols; a++) {
+    if (Math.max(rows(v, a), rows(c, cols - a)) < Math.max(rows(v, best.v), rows(c, best.c))) best = { v: a, c: cols - a };
+  }
+  return best;
+}
 
 const pluralHints = (n: number) => `${n} ${n === 1 ? 'hint' : 'hints'}`;
 
@@ -110,6 +130,8 @@ function LetterMixGame() {
   const gridRef = useRef<HTMLDivElement>(null);
   const [gridMax, setGridMax] = useState<number | undefined>(undefined);
   const [moreBelow, setMoreBelow] = useState(false);
+  const [split, setSplit] = useState<Split>({ v: 2, c: 4 });
+  const groupId = useId();
 
   // Opening another level or day starts loading again: the board resets first.
   useEffect(() => {
@@ -251,6 +273,12 @@ function LetterMixGame() {
   const measureGrid = useCallback(() => {
     const grid = gridRef.current;
     if (!grid) return;
+    // Columns for the two letter groups, from the full string's counts and the width (less the 3 px shadow room).
+    const wrap = grid.parentElement;
+    if (wrap) {
+      const next = splitColumns(wrap.clientWidth - 3, Number(wrap.dataset.vowels), Number(wrap.dataset.consonants));
+      setSplit(prev => (prev.v === next.v && prev.c === next.c ? prev : next));
+    }
     const game = grid.closest<HTMLElement>('.yk-game--app');
     if (game) {
       const board = game.querySelector<HTMLElement>('[data-yk-board]');
@@ -380,6 +408,7 @@ function LetterMixGame() {
   const foundCount = foundSolutionWords.length;
   const bonusWords = foundWords.filter(w => !puzzle.solutionWords.includes(w));
   const unfound = puzzle.solutionWords.filter(w => !foundWords.includes(w));
+  const fullVowels = Array.from(puzzle.scrambledLetters).filter(l => VOWELS.has(l)).length;
   const nextLevel = level === 'easy' ? 'medium' : level === 'medium' ? 'hard' : null;
 
   // Only Easy counts the game: a share for another level names that level.
@@ -484,30 +513,45 @@ function LetterMixGame() {
         feedback={feedback}
         onHelp={openHelp}
         deck={over ? undefined : (
-          <div className="yk-ltiles-wrap">
+          <div className="yk-ltiles-wrap" data-vowels={fullVowels} data-consonants={puzzle.scrambledLetters.length - fullVowels}>
           <div
             className="yk-ltiles"
             role="group"
             aria-label="Letters"
             ref={gridRef}
-            style={gridMax === undefined ? undefined : { maxHeight: gridMax }}
+            style={{
+              maxHeight: gridMax,
+              gridTemplateColumns: `minmax(0, ${split.v}fr) minmax(0, ${split.c}fr)`,
+            }}
             onScroll={measureGrid}
           >
-            {letters.map((letter, i) => (
-              <button
-                key={`${i}-${letter}`}
-                type="button"
-                data-haptic
-                data-yk-letter
-                className={`yk-ltile${selectedIndices.includes(i) ? ' is-on' : ''}`}
-                aria-pressed={selectedIndices.includes(i)}
-                // A mouse click must not leave focus here, or typing would stop working.
-                onMouseDown={keep}
-                onClick={() => toggleLetter(i)}
-              >
-                {letter.toUpperCase()}
-              </button>
-            ))}
+            {([['vowels', 'Vowels', split.v], ['consonants', 'Consonants', split.c]] as const).map(([key, name, cols]) => {
+              // Indices into the whole string, so picking, typing and saving work as before.
+              const mine = letters.flatMap((l, i) => (VOWELS.has(l) === (key === 'vowels') ? [i] : []));
+              return (
+                <div key={key} className="yk-lgroup" role="group" aria-labelledby={`${groupId}-${key}`} data-yk-group={key}>
+                  <div className="yk-lbl yk-lgroup__name" id={`${groupId}-${key}`}>{name}</div>
+                  <div className="yk-lgroup__tiles" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+                    {mine.length === 0 && <div className="yk-lnone" data-yk-none>None left</div>}
+                    {mine.map((i) => (
+                      <button
+                        key={`${i}-${letters[i]}`}
+                        type="button"
+                        data-haptic
+                        data-yk-letter
+                        className={`yk-ltile${selectedIndices.includes(i) ? ' is-on' : ''}`}
+                        aria-pressed={selectedIndices.includes(i)}
+                        // A mouse click must not leave focus here, or typing would stop working.
+                        onMouseDown={keep}
+                        onClick={() => toggleLetter(i)}
+                      >
+                        {letters[i].toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
           {moreBelow && (
             <div className="yk-lmore" data-yk-more aria-hidden="true"><span>More letters ↓</span></div>
