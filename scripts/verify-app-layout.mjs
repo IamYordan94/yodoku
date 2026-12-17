@@ -1354,6 +1354,46 @@ const wpEntry = (cat, upTo) => {
   return JSON.stringify({ levels, unlockedLevel: upTo + 1 });
 };
 
+/** Length chips in the card: words left per length for this level, a finished length marked done, the typed length lit. */
+async function wordpoolLens(ws) {
+  await clearStorage(ws);
+  await evalJs(ws, wpSeen + ' true');
+  await nav(ws, '/wordpool/play');
+  const cat = await wpCategory(ws);
+  check('wordpool lens: category found (check set-up)', !!cat);
+  if (!cat) return;
+  const words = cat.levels[0].words;
+  const want = {}; for (const w of words) want[w.length] = (want[w.length] || 0) + 1;
+  const CHIPS = `[...document.querySelectorAll('.yk-card [data-yk-lens] [data-yk-len]')].map((c) => ({ len: Number(c.dataset.ykLen), left: Number(c.dataset.left), done: c.hasAttribute('data-done'), lit: c.hasAttribute('data-lit'), text: c.textContent.trim(), right: c.getBoundingClientRect().right, card: c.closest('.yk-card').getBoundingClientRect().right }))`;
+  const GEO = `(() => { const t = document.querySelector('[data-yk-typed]').getBoundingClientRect(); const d = document.querySelector('[data-yk-deck]').getBoundingClientRect(); return { typedBottom: t.bottom, deckTop: d.top, deckH: d.height }; })()`;
+  let chips = await evalJs(ws, CHIPS);
+  check('wordpool lens: one chip per word length in the card, with the words left', chips.length === Object.keys(want).length && chips.every((c) => c.left === want[c.len] && !c.done && !c.lit), JSON.stringify(chips.map((c) => [c.len, c.left, c.text])));
+  check('wordpool lens: the card still gives the total', new RegExp(`${words.length} hidden words`).test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)));
+  check('wordpool lens: the old fixed length list is gone', !/\d of \d letters/.test(await evalJs(ws, `document.querySelector('.yk-card').textContent`)));
+  check('wordpool lens: chips stay inside the card at 360 px', chips.every((c) => c.right <= c.card + 0.5), JSON.stringify(chips.map((c) => [c.right, c.card])));
+  const geo0 = await evalJs(ws, GEO);
+  const len = words[0].length;
+  await wpKeyWord(ws, 'q'.repeat(len));
+  chips = await evalJs(ws, CHIPS);
+  check(`wordpool lens: typing ${len} letters lights the ${len}-letter chip only`, chips.filter((c) => c.lit).map((c) => c.len).join() === String(len), JSON.stringify(chips.map((c) => [c.len, c.lit])));
+  const geo1 = await evalJs(ws, GEO);
+  check('wordpool lens: no jump while typing, typed word above the deck', geo1.deckTop === geo0.deckTop && geo1.deckH === geo0.deckH && geo1.typedBottom <= geo1.deckTop + 0.5, JSON.stringify([geo0, geo1]));
+  for (let i = 0; i < len; i++) await evalJs(ws, KEY_DOWN('Backspace'));
+  await sleep(100);
+  check('wordpool lens: nothing lit with nothing typed', (await evalJs(ws, CHIPS)).every((c) => !c.lit));
+  const same = words.filter((w) => w.length === len);
+  await wpKeyWord(ws, same[0]); await evalJs(ws, KEY_DOWN('Enter')); await sleep(400);
+  chips = await evalJs(ws, CHIPS);
+  const c1 = chips.find((c) => c.len === len);
+  check(`wordpool lens: finding a ${len}-letter word counts that chip down`, !!c1 && c1.left === want[len] - 1, JSON.stringify(c1));
+  for (const w of same.slice(1)) { await wpKeyWord(ws, w); await evalJs(ws, KEY_DOWN('Enter')); await sleep(400); }
+  chips = await evalJs(ws, CHIPS);
+  const c2 = chips.find((c) => c.len === len);
+  check(`wordpool lens: all ${len}-letter words found shows that length as done`, !!c2 && c2.done && c2.left === 0 && /done|✓/i.test(c2.text), JSON.stringify(c2));
+  check('wordpool lens: other lengths unchanged', chips.filter((c) => c.len !== len).every((c) => c.left === want[c.len]), JSON.stringify(chips.map((c) => [c.len, c.left])));
+  await pageHealthy(ws, 'wordpool lens');
+}
+
 async function wordpoolApp(ws) {
   const today = await evalJs(ws, DAY_JS(0));
   const yesterday = await evalJs(ws, DAY_JS(-1));
@@ -3161,6 +3201,7 @@ async function main() {
     if (!ONLY || ONLY === 'changebyone' || ONLY === 'cboslots') await changebyoneSlots(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolApp(ws);
     if (!ONLY || ONLY === 'wordpool') await wordpoolShare(ws);
+    if (!ONLY || ONLY === 'wordpool' || ONLY === 'wplens') await wordpoolLens(ws);
     if (!ONLY || ONLY === 'seven') await sevenApp(ws);
     if (!ONLY || ONLY === 'seven') await sevenAutoDone(ws);
     if (!ONLY || ONLY === 'sticky') await stickyStatus(ws);

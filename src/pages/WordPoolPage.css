@@ -42,6 +42,34 @@
 }
 
 /* The hint on the card. */
+/* Words left per length; the length being typed is lit, a finished one is done. */
+.yk-wlens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.yk-wlen {
+  padding: 3px 8px;
+  background: #fff;
+  border: 2px solid #141414;
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.yk-wlen.is-done {
+  border-color: #9a978d;
+  color: #5f5e5a;
+  background: #f6f3ec;
+}
+.yk-wlen.is-lit {
+  background: #d9f24b;
+  border-color: #141414;
+  color: #141414;
+}
 .yk-whint {
   margin-top: 12px;
   padding: 8px 10px;
