@@ -132,6 +132,10 @@
     ["gen-366","his-068","anim-064","food-064","spo-072","art-095","mus-023","mov-097","geo-054","sci-049"],
     ["mov-111","geo-122","gen-440","tech-118","his-154","art-024","food-149","spo-101","mus-051","anim-168"],
     ["mov-116","mus-115","sci-140","spo-118","his-155","tech-154","gen-441","food-163","anim-169","art-083"],
-    ["mov-117","geo-123","gen-422","art-063","his-156","tech-152","anim-030","spo-165","mus-045","food-162"]
+    ["mov-117","geo-123","gen-422","art-063","his-156","tech-152","anim-030","spo-165","mus-045","food-162"],
+    ["tech-119","mus-114","anim-067","spo-119","his-147","gen-442","art-022","mov-080","geo-053","sci-157"],
+    ["sci-094","mov-114","geo-120","gen-423","mus-025","his-150","tech-153","spo-164","anim-164","art-082"],
+    ["art-010","tech-112","mus-117","anim-006","food-152","geo-140","mov-035","gen-049","his-157","spo-167"],
+    ["food-138","spo-110","sci-090","mov-115","anim-025","gen-443","his-146","mus-053","geo-050","art-060"]
   ]
 }
