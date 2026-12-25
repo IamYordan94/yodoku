@@ -38,6 +38,7 @@
     { "source": "/seven/about", "destination": "/seven/about/index.html" },
 
     { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/robot-release/privacy", "destination": "/robot-release/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
 
     { "source": "/(.*)", "destination": "/index.html" }
