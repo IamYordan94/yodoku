@@ -355,7 +355,7 @@
   {
     "start_word": "gaming",
     "end_word": "paying",
-    "optimal_steps": 5,
+    "optimal_steps": 7,
     "retired": true
   },
   {
@@ -779,7 +779,7 @@
   {
     "start_word": "saying",
     "end_word": "typing",
-    "optimal_steps": 5,
+    "optimal_steps": 6,
     "retired": true
   },
   {
@@ -1207,7 +1207,7 @@
   },
   {
     "start_word": "gaping",
-    "end_word": "tuning",
+    "end_word": "during",
     "optimal_steps": 7,
     "retired": true
   },
@@ -1236,7 +1236,7 @@
     "retired": true
   },
   {
-    "start_word": "raping",
+    "start_word": "having",
     "end_word": "curing",
     "optimal_steps": 5,
     "retired": true

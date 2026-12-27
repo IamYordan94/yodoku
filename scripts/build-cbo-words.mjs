@@ -21,7 +21,7 @@ const MAX_LEN = 8;
 const loadBlocklist = (path) =>
   new Set(
     readFileSync(path, 'utf8')
-      .split(/\r?\n/)
+      .split(/\s+/) // safety-blocklist.txt keeps all its words on one line
       .map((w) => w.trim().toLowerCase())
       .filter(Boolean)
   );
