@@ -1453,8 +1453,8 @@
   },
   {
     "start_word": "tort",
-    "end_word": "clit",
-    "optimal_steps": 5,
+    "end_word": "clip",
+    "optimal_steps": 6,
     "retired": true
   },
   {
@@ -1676,7 +1676,7 @@
     "retired": true
   },
   {
-    "start_word": "clit",
+    "start_word": "clip",
     "end_word": "scan",
     "optimal_steps": 5,
     "retired": true

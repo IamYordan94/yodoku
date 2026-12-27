@@ -26,7 +26,7 @@ const wordsData = JSON.parse(readFileSync('public/words-cbo.json', 'utf8'));
 const loadBlocklist = (path) =>
   new Set(
     readFileSync(path, 'utf8')
-      .split('\n')
+      .split(/\s+/) // safety-blocklist.txt keeps all its words on one line
       .map((w) => w.trim().toLowerCase())
       .filter(Boolean)
   );
@@ -42,6 +42,13 @@ for (const len of LENGTHS) {
   if (list.length === 0) throw new Error(`words-cbo.json has no words for length ${len}`);
   sets[len] = new Set(list.map((w) => w.toLowerCase()));
 }
+// Profanity and slurs (safety-blocklist.txt) are never in the word list. Every
+// start and end word must be in the list, so this also keeps them out of all
+// pairs, retired ones and past days included.
+const safety = loadBlocklist('scripts/data/safety-blocklist.txt');
+if (safety.size < 20) throw new Error('safety-blocklist.txt was not read word by word');
+const unsafe = Object.values(wordsData).flat().filter((w) => safety.has(w.toLowerCase()));
+if (unsafe.length) throw new Error(`words-cbo.json has ${unsafe.length} blocked word(s): run node scripts/build-cbo-words.mjs`);
 console.log('words-cbo.json:', LENGTHS.map((l) => `${l}L=${sets[l].size}`).join(' '));
 
 const pairsByLen = {};
